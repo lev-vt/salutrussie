@@ -5,6 +5,7 @@ import argparse, hashlib, html, json, re, shutil
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urljoin, urlunsplit
 from xml.etree.ElementTree import Element, SubElement, ElementTree
+from schema_entities import enrich_schema
 
 def complete_language_switch(doc, route, routes, languages):
     """Generate static, reciprocal language choices in the release copy."""
@@ -160,30 +161,7 @@ def main():
             if not suffix:
                 tags += '<link rel="alternate" hreflang="x-default" href="' + escaped(base) + '">'
         def update_schema(match):
-            data = json.loads(match.group(1))
-            def normalize(node):
-                if isinstance(node, list):
-                    return [normalize(value) for value in node]
-                if not isinstance(node, dict):
-                    return node
-                result = {}
-                for key, value in node.items():
-                    if key in ("@id", "url", "image", "item") and isinstance(value, str):
-                        result[key] = urljoin(canonical, value)
-                    else:
-                        result[key] = normalize(value)
-                return result
-            data = normalize(data)
-            if isinstance(data, dict) and data.get("@type") == "Article":
-                data["url"] = canonical
-                data["mainEntityOfPage"] = {"@type": "WebPage", "@id": canonical}
-                for role in ("author", "publisher"):
-                    entity = data.get(role)
-                    if isinstance(entity, dict):
-                        if entity.get("@type") == "Organization":
-                            entity["url"] = base + lang + "/"
-                        elif entity.get("@type") == "Person":
-                            entity["url"] = base + lang + "/about/"
+            data = enrich_schema(json.loads(match.group(1)), base, route)
             return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + '</script>'
         doc = re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', update_schema, doc)
         doc = put_tags(doc, tags)
