@@ -47,6 +47,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', required=True, type=Path)
     p.add_argument('--archive', required=True, type=Path)
+    p.add_argument('--indexable', action='store_true', help='Package a separately requested indexable candidate; never deploy')
     args = p.parse_args()
     root = args.root.resolve()
     archive = args.archive.resolve()
@@ -108,7 +109,10 @@ def main():
         errors.append(f'Unexpected language counts: {counts}')
     if len(excluded) != 3 or len(routes) - 4 * len(excluded) + 1 != 205:
         errors.append('Incorrect expected future sitemap count')
-    if (root / 'sitemap.xml').exists():
+    if args.indexable:
+        if not (root / 'sitemap.xml').is_file():
+            errors.append('Indexable candidate must contain sitemap.xml')
+    elif (root / 'sitemap.xml').exists():
         errors.append('Review archive must not contain sitemap.xml')
     print(f'Routes by language: {dict(counts)}; expected future sitemap: 205; audit errors: {len(errors)}')
     for error in errors:
@@ -123,6 +127,8 @@ def main():
         if z.testzip() is not None:
             raise ValueError('Corrupt archive')
         expected = {'index.html', 'robots.txt'} | {r + 'index.html' for r in routes}
+        if args.indexable:
+            expected.add('sitemap.xml')
         if not expected.issubset(z.namelist()):
             raise ValueError('Archive lacks required files')
         print(f'ZIP verified: {len(z.namelist())} files, {archive.stat().st_size} bytes; no publication')

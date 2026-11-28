@@ -24,6 +24,19 @@ jobs:
           path: SalutRussie-V3.2-DE-review-noindex.zip
           if-no-files-found: error
           retention-days: 7
+      # Explicitly requested publication candidate. This only writes a downloadable artifact.
+      - run: python v3-release/prepare_seo.py --source v3 --output release-candidate --site-url https://salutrussie.ru/ --enable-indexing
+      - run: python v3-release/validate_release.py --root release-candidate --site-url https://salutrussie.ru/ --indexable
+      - run: python v3-release/audit_review.py --root release-candidate --archive SalutRussie-V3.2-DE-publication-candidate.zip --indexable
+      - run: sha256sum SalutRussie-V3.2-DE-publication-candidate.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-V3.2-DE-publication-candidate
+          path: |
+            SalutRussie-V3.2-DE-publication-candidate.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
   responsive:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
