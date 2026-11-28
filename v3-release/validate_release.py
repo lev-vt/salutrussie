@@ -17,6 +17,7 @@ class Page(HTMLParser):
         self.alternates = []
         self.robots = []
         self.links = []
+        self.language_links = []
         self.schemas = []
         self.h1 = 0
         self.lang = None
@@ -37,6 +38,8 @@ class Page(HTMLParser):
                 self.canonical.append(a.get('href'))
             if 'alternate' in rel and 'hreflang' in a:
                 self.alternates.append((a['hreflang'], a.get('href')))
+        if tag == 'a' and a.get('hreflang'):
+            self.language_links.append((a['hreflang'], a.get('lang'), a.get('href', ''), a.get('aria-current'), 'active' in a.get('class', '').split()))
         for key in ('href', 'src', 'poster'):
             if a.get(key):
                 self.links.append(a[key])
@@ -116,6 +119,14 @@ def validate(root, base, routes, excluded, indexing):
                 expected_alts.append(('x-default', base))
         if Counter(page.alternates) != Counter(expected_alts):
             fail(route, f'incorrect hreflang: {page.alternates}')
+        expected_switch = [(l, l, base + l + '/' + suffix,
+                            'page' if route and l == route.split('/')[0] else None,
+                            bool(route and l == route.split('/')[0]))
+                           for l in languages if l + '/' + suffix in routes]
+        actual_switch = [(l, lang, urljoin(canonical, href), current, active)
+                         for l, lang, href, current, active in page.language_links]
+        if Counter(actual_switch) != Counter(expected_switch):
+            fail(route, f'incorrect visible language links: {actual_switch}')
         for link in set(page.links):
             if link.startswith('#'):
                 continue

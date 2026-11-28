@@ -1,5 +1,17 @@
 // Remember only a deliberate language-switch click. Direct language URLs stay unchanged.
 (function(){document.addEventListener('click',function(event){var el=event.target;if(!el||!el.closest)return;var link=el.closest('a[hreflang]');if(!link)return;var lang=link.getAttribute('hreflang');if(['ru','en','fr','de'].indexOf(lang)<0)return;try{localStorage.setItem('salutrussie.language',lang)}catch(e){}},true)})();
+// Development-source preview: release preparation emits the same DE link statically.
+(() => {
+ const sw=document.querySelector('.lang-switch');
+ if(!sw||sw.querySelector('a[hreflang="de"]'))return;
+ const fr=sw.querySelector('a[hreflang="fr"]');
+ const raw=fr?.getAttribute('href');
+ if(!raw||!/^((?:\.\.\/)+)fr\/(?:[^?#]*\/)?$/.test(raw))return;
+ const a=document.createElement('a');
+ a.href=raw.replace(/^((?:\.\.\/)+)fr\//,'$1de/');
+ a.lang='de';a.hreflang='de';a.textContent='DE';
+ sw.append(a);
+})();
 (() => {
  const menu=document.getElementById('navLinks');
  const burger=document.getElementById('burger');
