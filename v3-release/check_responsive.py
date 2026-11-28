@@ -61,6 +61,8 @@ def main():
                     }""")
                     if result['scroll'] > result['width'] + 2:
                         errors.append(f"Horizontal overflow: {result['scroll']} > {result['width']}")
+                        offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect(); const style = getComputedStyle(el); return r.width > 0 && r.right > document.documentElement.clientWidth + 2 && style.position !== 'fixed'; }).slice(0, 12).map(el => ({tag: el.tagName, classes: String(el.className?.baseVal ?? el.className), right: Math.round(el.getBoundingClientRect().right), text: (el.textContent || '').trim().slice(0, 100)}))""")
+                        errors.append(f"Overflow candidates: {offenders}")
                     if result['lang'] != route.split('/')[0] or not result['heading'] or result['links'] < 4:
                         errors.append(f'Language/heading/switch issue: {result}')
                     if route in ('ru/', 'en/', 'fr/', 'de/'):
