@@ -17,6 +17,13 @@ jobs:
       - run: python -m unittest discover -s v3-release -p 'test_*.py' -v
       - run: python v3-release/prepare_seo.py --source v3 --output release-review --site-url https://salutrussie.ru/
       - run: python v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
+      - run: python v3-release/audit_review.py --root release-review --archive SalutRussie-V3.2-DE-review-noindex.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-V3.2-DE-review-noindex
+          path: SalutRussie-V3.2-DE-review-noindex.zip
+          if-no-files-found: error
+          retention-days: 7
   responsive:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
