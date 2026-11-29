@@ -156,3 +156,11 @@
 - `año natural a efectos fiscales` — календарный налоговый год; отдельно от года проживания с даты получения разрешения.
 - `a más tardar ... antes de su vencimiento` — не позднее чем за ... до окончания действия.
 - `justificante de recepción` — подтверждение приёма уведомления; `admisión a trámite de la solicitud` — принятие заявления к рассмотрению.
+
+
+### Уточнения аудита экспертных материалов (12h)
+
+- `modalidad presencial a tiempo completo` — очная форма обучения; отдельно сохранять условие государственной аккредитации программы.
+- `admisión a trámite` — юридически значимое принятие заявления к рассмотрению, не простая запись на приём; `justificante de recepción` — подтверждение приёма уведомления.
+- `medidas cautelares` — меры предварительной судебной защиты.
+- `anotaciones de control fronterizo` — пограничные отметки; `participación en la propiedad` — доля в праве собственности.
