@@ -167,7 +167,7 @@ def main():
             if not suffix:
                 tags += '<link rel="alternate" hreflang="x-default" href="' + escaped(base) + '">'
         def update_schema(match):
-            data = enrich_schema(json.loads(match.group(1)), base, route)
+            data = enrich_schema(json.loads(match.group(1)), base, route, languages)
             return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + '</script>'
         doc = re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', update_schema, doc)
         doc = put_tags(doc, tags)
