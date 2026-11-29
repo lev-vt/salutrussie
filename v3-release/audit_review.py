@@ -1,4 +1,4 @@
-"""Check release completeness, German metadata and Telegram contacts; no network."""
+"""Check release completeness, German and Spanish metadata and Telegram contacts; no network."""
 import argparse
 import json
 import re
@@ -86,35 +86,37 @@ def main():
                     channels.add('email')
             if channels != {'telegram', 'whatsapp', 'email'}:
                 errors.append(f'{route}: missing contact channels {channels}')
-        if lang == 'de':
+        if lang in ('de', 'es'):
             if not page.title.strip():
                 errors.append(f'{route}: missing title')
-            titles[page.title.strip()] += 1
+            titles[(lang, page.title.strip())] += 1
             for key in ('description', 'og:title', 'og:description', 'og:type', 'og:url'):
                 values = page.meta.get(key, [])
                 if len(values) != 1 or not values[0].strip():
                     errors.append(f'{route}: missing or duplicate {key}')
-            descriptions.update(page.meta.get('description', []))
+            descriptions.update((lang, value) for value in page.meta.get('description', []))
             if suffix not in excluded and not page.schemas:
                 errors.append(f'{route}: missing JSON-LD')
     for label, values in [('title', titles), ('description', descriptions)]:
-        for value, count in values.items():
+        for (lang, value), count in values.items():
             if count > 1:
-                errors.append(f'Duplicate German {label}: {value}')
+                errors.append(f'Duplicate {lang} {label}: {value}')
     for path in (root / 'assets').rglob('*.js'):
         for match in telegram.finditer(path.read_text(encoding='utf-8')):
             if match.group(1) != 'RussiaLawLev':
                 errors.append(f'{path.name}: unexpected Telegram account {match.group(1)}')
-    if counts != Counter({'ru':54,'en':54,'fr':54,'de':54}):
+    if counts != Counter({'ru':54,'en':54,'fr':54,'de':54,'es':54}):
         errors.append(f'Unexpected language counts: {counts}')
-    if len(excluded) != 3 or len(routes) - 4 * len(excluded) + 1 != 205:
+    if len(excluded) != 3 or len(routes) - 5 * len(excluded) + 1 != 256:
         errors.append('Incorrect expected future sitemap count')
+    if (root / 'zh').exists():
+        errors.append('Unregistered Chinese directory in five-language release')
     if args.indexable:
         if not (root / 'sitemap.xml').is_file():
             errors.append('Indexable candidate must contain sitemap.xml')
     elif (root / 'sitemap.xml').exists():
         errors.append('Review archive must not contain sitemap.xml')
-    print(f'Routes by language: {dict(counts)}; expected future sitemap: 205; audit errors: {len(errors)}')
+    print(f'Routes by language: {dict(counts)}; expected future sitemap: 256; audit errors: {len(errors)}')
     for error in errors:
         print('ERROR:', error)
     if errors:
