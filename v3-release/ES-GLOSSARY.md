@@ -106,3 +106,11 @@
 52. `/ru/relocation/everyday-life/` → `/es/relocation/everyday-life/`
 53. `/ru/relocation/russian-language/` → `/es/relocation/russian-language/`
 54. `/ru/services/` → `/es/services/`
+
+
+### Уточнения аудита ES (12b)
+
+- Название направления: `Asesoramiento fiscal`; коммерческое сопровождение: `Asistencia jurídica a empresas`.
+- Общее направление консультаций: `Consultas jurídicas generales` (включая тему предварительно заполненного сообщения).
+- Для миграционного основания: `fundamento jurídico`; для выдворения: `expulsión administrativa`, не смешивать с `deportación`.
+- В публичных карточках услуг использовать естественное название `Asistencia para el alquiler de vivienda`. Термины `arrendamiento` и `contrato de arrendamiento de vivienda` сохранять в юридических текстах.
