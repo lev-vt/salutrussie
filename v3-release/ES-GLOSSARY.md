@@ -172,3 +172,12 @@
 - `indexación anual de los umbrales` — ежегодная индексация порогов вознаграждения.
 - `gravamen sobre el derecho de propiedad` — обременение права собственности; `inscripción estatal del gravamen` — государственная регистрация обременения.
 - `renta` — плата за наём; `depósito en garantía` — обеспечительный платёж.
+
+
+### Уточнения аудита экспертных материалов (12j)
+
+- `minoración de la cuota del impuesto` — уменьшение суммы налога, в отличие от уменьшения налоговой базы.
+- `deducir de la cuota rusa el impuesto pagado en el extranjero` — зачёт иностранного налога в счёт российского налога, не вычет из дохода.
+- `cotizaciones propias del IP` — страховые взносы ИП за себя.
+- `indexación anual` — ежегодная индексация.
+- `personas extranjeras que viven en Rusia` — иностранцы, проживающие в России, без предположения об их налоговом или валютном резидентстве.
