@@ -164,3 +164,11 @@
 - `admisión a trámite` — юридически значимое принятие заявления к рассмотрению, не простая запись на приём; `justificante de recepción` — подтверждение приёма уведомления.
 - `medidas cautelares` — меры предварительной судебной защиты.
 - `anotaciones de control fronterizo` — пограничные отметки; `participación en la propiedad` — доля в праве собственности.
+
+
+### Уточнения аудита экспертных материалов (12i)
+
+- `mantenimiento de la vigencia de los documentos` — сохранение действия документов, не физическое хранение.
+- `indexación anual de los umbrales` — ежегодная индексация порогов вознаграждения.
+- `gravamen sobre el derecho de propiedad` — обременение права собственности; `inscripción estatal del gravamen` — государственная регистрация обременения.
+- `renta` — плата за наём; `depósito en garantía` — обеспечительный платёж.
