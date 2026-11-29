@@ -122,3 +122,11 @@
 - Дееспособность: `capacidad de obrar`.
 - Принимающая сторона: `parte receptora`; отрывная часть уведомления: `parte desprendible de la notificación`.
 - Административное выдворение: `expulsión administrativa`; депортация: `deportación`.
+
+
+### Уточнения аудита недвижимости и бизнеса (12d)
+
+- Для прекращения договора в широком смысле: `extinción del contrato`; `resolución` — при наличии соответствующего основания, не как универсальный эквивалент прекращения.
+- Нотариальное удостоверение сделки: `certificación notarial de la operación`; не смешивать с государственной регистрацией или гарантией неоспоримости.
+- Сохранять различие между предпринимателем в общем смысле (`empresario`) и российским ИП (`empresario individual (IP)`).
+- `Asistencia jurídica empresarial` — профильная услуга для бизнеса; `Asistencia jurídica a empresas` — также допустимое общее название B2B-направления. `Asesoramiento fiscal` — единое название налогового направления.
