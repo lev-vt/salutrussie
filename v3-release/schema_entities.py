@@ -2,7 +2,7 @@
 from urllib.parse import urljoin
 
 
-def enrich_schema(data, base, route):
+def enrich_schema(data, base, route, languages=None):
     """Keep editorial claims intact; change only machine-readable relationships."""
     canonical = urljoin(base, route)
     lang, suffix = route.split('/', 1)
@@ -25,6 +25,8 @@ def enrich_schema(data, base, route):
             result['url'] = urljoin(base, 'ru/about/')
         elif identity == website_id and result.get('@type') == 'WebSite':
             result['url'] = base
+            if languages is not None:
+                result['inLanguage'] = list(languages)
         kind = result.get('@type')
         if kind == 'Article':
             result['@id'] = canonical + '#article'
