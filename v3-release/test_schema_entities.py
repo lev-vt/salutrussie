@@ -6,7 +6,7 @@ BASE = 'https://example.test/site/'
 
 class SchemaTests(unittest.TestCase):
     def test_service_identity_and_localized_page(self):
-        for lang in ('ru', 'en', 'fr', 'de'):
+        for lang in ('ru', 'en', 'fr', 'de', 'es'):
             route = lang + '/migration/rvp/'
             source = {'@context': 'https://schema.org', '@graph': [
                 {'@type': 'Service', 'name': lang, 'provider': {'@type': 'Organization',
