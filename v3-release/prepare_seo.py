@@ -113,7 +113,7 @@ def main():
     manifest_path = Path(__file__).with_name("v3-seo-manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     routes = set(manifest["routes"])
-    languages = tuple(lang for lang in ("ru", "en", "fr", "de") if lang + "/" in routes)
+    languages = tuple(lang for lang in ("ru", "en", "fr", "de", "es") if lang + "/" in routes)
     if {route.split("/", 1)[0] for route in routes} != set(languages):
         parser.error("Every registered language must be supported and have a homepage.")
     suffix_sets = [{r.split("/", 1)[1] for r in routes if r.startswith(lang + "/")} for lang in languages]
@@ -124,13 +124,19 @@ def main():
             parser.error(f"Missing required route: {route}")
     actual_routes = {
         path.parent.relative_to(args.source).as_posix() + "/"
-        for lang in ("ru", "en", "fr", "de")
+        for lang in ("ru", "en", "fr", "de", "es")
         for path in (args.source / lang).rglob("index.html")
         if path.parent.relative_to(args.source).as_posix() != "ru/migration/decree-702-design"
     }
     if actual_routes != routes:
         parser.error(f"Route manifest mismatch; missing: {sorted(routes - actual_routes)}; unlisted: {sorted(actual_routes - routes)}")
-    shutil.copytree(args.source, args.output)
+    # Only registered language directories and shared assets may enter a release.
+    def exclude_unregistered(directory, names):
+        if Path(directory).resolve() == args.source.resolve():
+            return [name for name in names if (Path(directory) / name).is_dir()
+                    and name not in {*languages, 'assets'}]
+        return []
+    shutil.copytree(args.source, args.output, ignore=exclude_unregistered)
     exclusion = set(manifest["excludedFromSitemap"])
     sitemap_urls = []
     def escaped(v):
