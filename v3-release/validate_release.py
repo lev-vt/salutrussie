@@ -59,7 +59,7 @@ class Page(HTMLParser):
 
 def validate(root, base, routes, excluded, indexing):
     errors = []
-    languages = tuple(lang for lang in ('ru', 'en', 'fr', 'de') if lang + '/' in routes)
+    languages = tuple(lang for lang in ('ru', 'en', 'fr', 'de', 'es') if lang + '/' in routes)
     base_parts = urlsplit(base)
     def fail(route, msg):
         errors.append(f'{route or "/"}: {msg}')
