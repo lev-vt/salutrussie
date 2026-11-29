@@ -114,3 +114,11 @@
 - Общее направление консультаций: `Consultas jurídicas generales` (включая тему предварительно заполненного сообщения).
 - Для миграционного основания: `fundamento jurídico`; для выдворения: `expulsión administrativa`, не смешивать с `deportación`.
 - В публичных карточках услуг использовать естественное название `Asistencia para el alquiler de vivienda`. Термины `arrendamiento` и `contrato de arrendamiento de vivienda` сохранять в юридических текстах.
+
+
+### Уточнения аудита миграционного раздела (12c)
+
+- Диплом с отличием: `título universitario con honores` / `título con honores` вместо `con distinción`.
+- Дееспособность: `capacidad de obrar`.
+- Принимающая сторона: `parte receptora`; отрывная часть уведомления: `parte desprendible de la notificación`.
+- Административное выдворение: `expulsión administrativa`; депортация: `deportación`.
