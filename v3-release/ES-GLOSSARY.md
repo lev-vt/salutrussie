@@ -181,3 +181,12 @@
 - `cotizaciones propias del IP` — страховые взносы ИП за себя.
 - `indexación anual` — ежегодная индексация.
 - `personas extranjeras que viven en Rusia` — иностранцы, проживающие в России, без предположения об их налоговом или валютном резидентстве.
+
+
+### Уточнения аудита служебных страниц (12k)
+
+- `aceptación` — акцепт; полное и безоговорочное согласие с условиями конкретного заказа.
+- `desistimiento del contrato` — отказ от исполнения договора в контексте ст. 782 ГК РФ, без подмены расторжением по соглашению.
+- `procedimiento extrajudicial previo obligatorio` — обязательный досудебный порядок.
+- `responsable del tratamiento` — оператор персональных данных; `encomendar el tratamiento a terceros` — поручение обработки третьим лицам.
+- `entidad que procesa el pago` — организация, осуществляющая обработку платежа; `delimitación de los derechos de acceso` — разграничение прав доступа.
