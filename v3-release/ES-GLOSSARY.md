@@ -130,3 +130,12 @@
 - Нотариальное удостоверение сделки: `certificación notarial de la operación`; не смешивать с государственной регистрацией или гарантией неоспоримости.
 - Сохранять различие между предпринимателем в общем смысле (`empresario`) и российским ИП (`empresario individual (IP)`).
 - `Asistencia jurídica empresarial` — профильная услуга для бизнеса; `Asistencia jurídica a empresas` — также допустимое общее название B2B-направления. `Asesoramiento fiscal` — единое название налогового направления.
+
+
+### Уточнения аудита инвестиций и юридических услуг (12e)
+
+- `sociedades de importancia estratégica` — общества, имеющие стратегическое значение (57-ФЗ).
+- `riesgos de litigios e insolvencia` — судебные и банкротные риски; `procedimientos concursales` — процедуры банкротства.
+- `argumentación jurídica` / `postura jurídica` — правовая позиция, в зависимости от контекста; `demandas contencioso-administrativas` — административные исковые заявления.
+- `acuerdos modificativos o complementarios` — дополнительные соглашения.
+- `apoyo jurídico continuado` — постоянное юридическое сопровождение; не подразумевает корпоративного участия юридической команды в проекте.
