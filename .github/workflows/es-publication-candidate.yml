@@ -1,0 +1,89 @@
+name: ES publication candidate (archive only)
+on:
+  push:
+    branches: [es-zh-development]
+    paths: ['.github/workflows/es-publication-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/es-zh-development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 51b7d72598c7bd6b1c5061c25efdf601f9003152
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s v3-release -p 'test_*.py' -v
+      - run: python v3-release/prepare_seo.py --source v3 --output release-candidate --site-url https://salutrussie.ru/ --enable-indexing
+      - run: python v3-release/validate_release.py --root release-candidate --site-url https://salutrussie.ru/ --indexable
+      - run: python v3-release/audit_review.py --root release-candidate --archive SalutRussie-V3.2-ES-publication-candidate.zip --indexable
+      - name: Independently verify archive contents and sitemap
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from zipfile import ZipFile
+          from xml.etree import ElementTree
+          from html.parser import HTMLParser
+          base = 'https://salutrussie.ru/'
+          languages = ('ru', 'en', 'fr', 'de', 'es')
+          manifest = json.loads(Path('v3-release/v3-seo-manifest.json').read_text())
+          routes = set(manifest['routes'])
+          excluded = set(manifest['excludedFromSitemap'])
+          assert len(routes) == 270
+          assert Counter(r.split('/')[0] for r in routes) == Counter({l:54 for l in languages})
+          assert excluded == {'offer/', 'payment/', 'privacy/'}
+          expected = {base} | {base+r for r in routes if r.split('/',1)[1] not in excluded}
+          class Robots(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.values = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta' and a.get('name','').lower() == 'robots':
+                      self.values.append(a.get('content',''))
+          with ZipFile('SalutRussie-V3.2-ES-publication-candidate.zip') as z:
+              assert z.testzip() is None
+              names = z.namelist()
+              assert len(names) == len(set(names))
+              assert all(not n.startswith('/') and '..' not in Path(n).parts for n in names)
+              assert not any(n.startswith('zh/') for n in names)
+              assert {n.split('/')[0] for n in names if '/' in n} <= set(languages) | {'assets'}
+              root = ElementTree.fromstring(z.read('sitemap.xml'))
+              urls = [n.text for n in root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+              assert len(urls) == 256 and set(urls) == expected
+              robots = z.read('robots.txt').decode()
+              assert 'Sitemap: '+base+'sitemap.xml' in robots and 'Allow: /' in robots and 'Disallow: /' not in robots
+              for route in [''] + sorted(routes):
+                  parser = Robots()
+                  parser.feed(z.read(route+'index.html').decode())
+                  blocked = bool(route and route.split('/',1)[1] in excluded)
+                  assert parser.values == ['noindex,follow' if blocked else 'index,follow'], (route, parser.values)
+              legacy = 'ru/migration/decree-702-design/index.html'
+              if legacy in names:
+                  assert 'noindex' in z.read(legacy).decode().lower()
+              print('Verified publication ZIP:', len(names), 'files; 271 primary HTML; 256 sitemap URLs; 15 noindex service pages; no ZH.')
+              print('Sitemap language counts:', dict(Counter(u.removeprefix(base).split('/')[0] or 'root' for u in urls)))
+          PY
+      - name: Record source and verify checksum
+        run: |
+          git rev-parse HEAD > SOURCE-COMMIT.txt
+          cat SOURCE-COMMIT.txt
+          sha256sum SalutRussie-V3.2-ES-publication-candidate.zip > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-V3.2-ES-publication-candidate
+          path: |
+            SalutRussie-V3.2-ES-publication-candidate.zip
+            SHA256SUMS.txt
+            SOURCE-COMMIT.txt
+          if-no-files-found: error
+          retention-days: 30
