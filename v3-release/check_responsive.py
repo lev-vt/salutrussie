@@ -14,6 +14,95 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_spanish_scenarios(page, origin):
+    """Exercise actual UI without contacting external services."""
+    from urllib.parse import parse_qs
+    from playwright.sync_api import expect
+
+    page.goto(origin + 'es/', wait_until='load')
+    opener = page.locator('main [data-sr-direct-contact]').first
+    expect(opener).to_be_visible()
+    opener.click()
+    dialog = page.locator('dialog.sr-direct-contact')
+    expect(dialog).to_be_visible()
+    expect(dialog.locator('h2')).to_have_text('¿Cómo prefiere ponerse en contacto con nosotros?')
+    expect(dialog.locator('a.sr-direct-contact-option')).to_have_count(3)
+    assert dialog.locator('a.sr-direct-contact-option').evaluate_all(
+        "(links) => links.map(a => a.getAttribute('href'))") == [
+            'https://wa.me/79685341915', 'https://t.me/RussiaLawLev',
+            'mailto:salutrussie@salutrussie.ru']
+    dialog.locator('button.sr-direct-contact-close').click()
+    expect(dialog).not_to_be_visible()
+    expect(opener).to_be_focused()
+    opener.click()
+    page.keyboard.press('Escape')
+    expect(dialog).not_to_be_visible()
+
+    page.goto(origin + 'es/consultations/', wait_until='load')
+    details = page.locator('main details.sr-contact-details')
+    expect(details).to_have_count(6)
+    messages = set()
+    for i in range(6):
+        item = details.nth(i)
+        if item.get_attribute('open') is None:
+            item.locator('summary').click()
+        links = item.locator('a[data-analytics-event="consultation_outbound"]')
+        expect(links).to_have_count(3)
+        hrefs = links.evaluate_all("(links) => links.map(a => a.getAttribute('href'))")
+        wa, tg, mail = map(urlsplit, hrefs)
+        assert (wa.netloc, wa.path) == ('wa.me', '/79685341915')
+        assert (tg.netloc, tg.path) == ('t.me', '/RussiaLawLev')
+        assert (mail.scheme, mail.path) == ('mailto', 'salutrussie@salutrussie.ru')
+        msg = parse_qs(wa.query)['text'][0]
+        assert msg.startswith('¡Hola!') and 'Quisiera solicitar una consulta' in msg
+        assert parse_qs(tg.query)['text'][0] == msg
+        assert parse_qs(mail.query)['body'][0] == msg
+        assert parse_qs(mail.query)['subject'][0].startswith('Consulta')
+        messages.add(msg)
+    assert len(messages) == 6
+
+    page.goto(origin + 'es/contacts/', wait_until='load')
+    expect(page.locator('main a.sr-contacts-card')).to_have_count(3)
+    assert page.locator('main a.sr-contacts-card').evaluate_all(
+        "(links) => links.map(a => a.getAttribute('href'))") == [
+            'https://wa.me/79685341915', 'https://t.me/RussiaLawLev',
+            'mailto:salutrussie@salutrussie.ru']
+
+    page.goto(origin + 'es/knowledge/', wait_until='load')
+    search = page.locator('#sr-search')
+    visible = page.locator('.sr-result:not(.sr-hidden)')
+    expect(visible).to_have_count(12)
+    search.fill('Decreto 702')
+    assert visible.count() > 0
+    expect(visible.filter(has=page.locator('h3', has_text='RVP conforme al Decreto 702'))).to_have_count(1)
+    search.fill('zzzxq-no-result-987654')
+    expect(visible).to_have_count(0)
+    expect(page.locator('#sr-empty')).to_be_visible()
+    search.fill('')
+    for topic, count in [('migration', 7), ('real-estate', 1), ('business', 4), ('investments', 0), ('all', 12)]:
+        page.locator(f'[data-topic-filter="{topic}"]').click()
+        expect(visible).to_have_count(count)
+    for fmt, count in [('guide', 2), ('article', 10), ('all', 12)]:
+        page.locator(f'[data-format-filter="{fmt}"]').click()
+        expect(visible).to_have_count(count)
+    page.locator('[data-topic-filter="migration"]').click()
+    page.locator('[data-format-filter="guide"]').click()
+    expect(visible).to_have_count(1)
+
+    page.goto(origin + 'es/migration/rvp/', wait_until='load')
+    page.locator('.lang-switch a[hreflang="en"]').click()
+    page.wait_for_url(origin + 'en/migration/rvp/')
+    assert page.evaluate("localStorage.getItem('salutrussie.language')") == 'en'
+    page.locator('.lang-switch a[hreflang="es"]').click()
+    page.wait_for_url(origin + 'es/migration/rvp/')
+    assert page.evaluate("localStorage.getItem('salutrussie.language')") == 'es'
+    page.goto(origin, wait_until='load')
+    page.wait_for_url(origin + 'es/')
+    page.goto(origin + 'fr/migration/rvp/', wait_until='load')
+    assert page.url == origin + 'fr/migration/rvp/'
+    return 5
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', required=True, type=Path)
@@ -28,6 +117,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = []
     tested = 0
+    functional = 0
     try:
         with sync_playwright() as p:
             browser = getattr(p, args.browser).launch()
@@ -82,6 +172,10 @@ def main():
                     page.remove_listener('pageerror', on_error)
                 if errors:
                     failures.append({'route': route, 'errors': errors})
+            try:
+                functional = check_spanish_scenarios(page, origin)
+            except Exception as exc:
+                failures.append({'route': 'ES functional scenarios', 'errors': [str(exc)]})
             context.close()
             # The root is a language chooser/redirect. Check its static fallback separately.
             root_context = browser.new_context(viewport={'width': args.width, 'height': args.height}, java_script_enabled=False)
@@ -97,11 +191,11 @@ def main():
         server.shutdown()
         server.server_close()
     report = {'browser': args.browser, 'viewport': [args.width, args.height], 'tested': tested,
-              'expected': len(manifest['routes']) + 1, 'failures': failures}
+              'expected': len(manifest['routes']) + 1, 'functional_groups': functional, 'failures': failures}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    raise SystemExit(bool(failures) or tested != report['expected'])
+    raise SystemExit(bool(failures) or tested != report['expected'] or functional != 5)
 
 
 if __name__ == '__main__':
