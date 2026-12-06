@@ -31,3 +31,6 @@ Short visit and explicit RVP/VNZh/citizenship target matching; Russian citizensh
 - unknown nationality not excluded: PASS
 - no route lost or approved: PASS
 27 scenario assertions and 36 previous route/roadmap assertions executed in V8 with CommonJS/assertion adapters. No browser execution, no full legal sign-off. Task 27 partial: full predicate review and complete real-questionnaire scenario paths remain pending. Next task 28 browser/mobile QA. Tasks 12/15/24/26 remain open.
+
+## Cross-layer follow-up
+Card view now honors the actual screening top list, including short-visit filters and individual review suppression; routine guide is hidden for reported Russian citizenship or minor status, and service referrals limited to individual strategy review. Re-executed the saved scenario suite: 34 assertions (27 scenario checks plus 7 cross-layer assertions), and 8 prior card assertions passed in V8. UI syntax checked only. Note: age is only known where asked; this is not a comprehensive minor detection mechanism. No legal approval.

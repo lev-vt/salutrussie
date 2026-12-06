@@ -17,6 +17,7 @@ function renderRoutes(target){
  const isPreview=target==="topics";
  const live=$(isPreview?"pathwayAnnouncement":"resultPathwayAnnouncement");live.textContent=view.message;
  if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active),"Urgent legal review resources");}
+ if(result.reviewRequired&&!view.urgent)dest.append(el("p",(result.reviewReasons||[]).join(" "),"small"));
  if(view.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
  const card=r=>{
   const d=el("article",undefined,"path-card path-"+r.tone);

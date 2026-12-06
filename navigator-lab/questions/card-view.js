@@ -17,15 +17,15 @@ function makeCardView(){
   const all=Array.isArray(result.all)?result.all:[];
   const hasContext=typeof answers.citizenships==="string"&&!["unknown","prefer_not","none",""].includes(answers.citizenships.trim().toLowerCase())||!!answers.location;
   const candidate=all.filter(r=>["reported_match","future_option"].includes(r.state));
-  const top=!result.urgent&&hasContext?candidate.slice(0,4):[];
+  const top=!result.urgent&&!result.reviewRequired&&hasContext?(Array.isArray(result.top)?result.top:candidate).slice(0,4):[];
   const topKeys=new Set(top.map(r=>r.key||r.id));
   const remaining=candidate.filter(r=>!topKeys.has(r.key||r.id));
-  const groups=[{id:"other",label:result.urgent?"Conditional options after legal review":"Other potential pathways",items:remaining.map(card)},{id:"unassessed",label:"Not yet assessed",items:all.filter(r=>r.state==="unassessed").map(card)},{id:"review",label:"Individual legal review",items:all.filter(r=>r.state==="individual_review").map(card)}].filter(g=>g.items.length);
+  const groups=[{id:"other",label:result.urgent||result.reviewRequired?"Conditional options after legal review":"Other potential pathways",items:remaining.map(card)},{id:"unassessed",label:"Not yet assessed",items:all.filter(r=>r.state==="unassessed").map(card)},{id:"review",label:"Individual legal review",items:all.filter(r=>r.state==="individual_review").map(card)}].filter(g=>g.items.length);
   const items=top.map(card),snapshot=Object.fromEntries(items.map(r=>[r.key,r.state]));
   const hadPrevious=Object.keys(previous).length>0;
   const added=items.filter(r=>!Object.prototype.hasOwnProperty.call(previous,r.key)).length;
   const changed=items.filter(r=>Object.prototype.hasOwnProperty.call(previous,r.key)&&previous[r.key]!==r.state).length;
-  let message=result.urgent?"Current immigration issue needs attention first.":!hasContext?"Answer a few questions to explore relevant pathways.":items.length?items.length+" pathways highlighted for further checking.":"More information is needed before highlighting pathways.";
+  let message=result.urgent?"Current immigration issue needs attention first.":result.reviewRequired?"Individual status review is required before selecting a pathway.":!hasContext?"Answer a few questions to explore relevant pathways.":items.length?items.length+" pathways highlighted for further checking.":"More information is needed before highlighting pathways.";
   if(hadPrevious&&!result.urgent&&(added||changed))message+=" Pathway suggestions updated.";
   return {items,groups,snapshot,message,urgent:!!result.urgent,riskUnclear:!!result.riskUnclear,hasContext,total:all.length,counts:{highlighted:items.length,other:remaining.length,unassessed:all.filter(r=>r.state==="unassessed").length,review:all.filter(r=>r.state==="individual_review").length}};
  }

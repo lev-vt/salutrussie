@@ -31,3 +31,7 @@ const cases=[
 ["no route lost or approved",{},x=>x.s.all.length===130&&x.s.all.every(y=>!y.approved&&!y.executable&&y.legalConclusion==="not_assessed")]
 ];
 for(const [n,a,fn] of cases){assert.ok(fn(run(a)),n);console.log("PASS",n)}
+
+const C=require("../questions/card-view.js"),S=require("../commerce/service-engine.js");
+for(const a of [{primaryGoal:"settle",citizenships:"France, Russia"},{primaryGoal:"settle",citizenships:"France",ageBand:"14_17"}]){const x=run(a);assert.ok(C.build(x.s,a).items.length===0);assert.ok(!x.v.commercial.guideVisible);assert.ok(S.build(a,x.s,x.m).cards.length===1&&S.build(a,x.s,x.m).cards[0].id==="strategy");}
+const visit={primaryGoal:"temporary",goalDetail:"visit",horizon:"short",citizenships:"France"};assert.ok(C.build(run(visit).s,visit).items.every(r=>/^(entry|stay)\./.test(r.id)));console.log("PASS cross-layer promotion and guide suppression");
