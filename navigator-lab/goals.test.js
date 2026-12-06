@@ -1,6 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {GOALS,goalInfo,needsHorizon,effectiveOutcome,longTerm,needsPreference,topicsFor,pruneAnswers}=require("./goals.js");
+const G=require("./goals.js");
 const cases=[
 ["unique ids",()=>new Set(GOALS.map(x=>x.id)).size===GOALS.length],
 ["all bilingual",()=>GOALS.every(x=>x.en&&x.ru)],
@@ -25,7 +26,29 @@ const cases=[
 ["unknown location clears stale status",()=>!Object.hasOwn(pruneAnswers({goal:"settle",location:"unknown",status:"rvp"},"location","yes"),"status")],
 ["no fabricated route",()=>topicsFor({goal:"citizenship",citizenship:"France"}).every(x=>!x[0].includes("702"))],
 ["citizenship topic via work",()=>topicsFor({goal:"work",horizon:"citizenship"}).some(x=>x[0]==="Citizenship pathways")],
-["investment topic separate",()=>topicsFor({goal:"investment",horizon:"year"}).some(x=>x[0]==="Business and investment")]
+["investment topic separate",()=>topicsFor({goal:"investment",horizon:"year"}).some(x=>x[0]==="Business and investment")],
+["seven groups",()=>G.PRIMARY_GOALS.length===7],
+["all thirteen internal goals remain reachable",()=>G.GOALS.every(x=>G.PRIMARY_GOALS.some(g=>g.defaultGoal===x.id||g.details.some(d=>d[0]===x.id)))],
+["unique group IDs",()=>new Set(G.PRIMARY_GOALS.map(g=>g.id)).size===7],
+["citizenship no detail or horizon",()=>!G.needsDetail({primaryGoal:"citizenship"})&&!G.primaryNeedsHorizon({primaryGoal:"citizenship"})],
+["status no detail or horizon",()=>!G.needsDetail({primaryGoal:"status"})&&!G.primaryNeedsHorizon({primaryGoal:"status"})],
+["direct RVP",()=>G.primaryOutcome({primaryGoal:"settle",goalDetail:"rvp"})==="temporary_residence"],
+["direct VNZh",()=>G.primaryOutcome({primaryGoal:"settle",goalDetail:"vnzh"})==="permanent_residence"],
+["family",()=>G.resolveAnswers({primaryGoal:"settle",goalDetail:"family"}).goal==="family"],
+["visit",()=>G.resolveAnswers({primaryGoal:"temporary",goalDetail:"visit"}).goal==="visit"],
+["study and citizenship",()=>G.primaryOutcome({primaryGoal:"workStudy",goalDetail:"study",horizon:"citizenship"})==="citizenship"],
+["work and short stay",()=>G.primaryOutcome({primaryGoal:"workStudy",goalDetail:"work",horizon:"year"})==="temporary"],
+["both work and study keep topics",()=>["Education","Employment"].every(n=>G.primaryTopics({primaryGoal:"workStudy",goalDetail:"both"}).some(t=>t[0]===n))],
+["both work and study short preference",()=>["study","work"].every(id=>G.primaryNeedsPreference({primaryGoal:"workStudy",goalDetail:"both",horizon:"year"},id))],
+["investment distinct",()=>G.resolveAnswers({primaryGoal:"businessInvestment",goalDetail:"investment"}).goal==="investment"],
+["both investment and business",()=>G.primaryTopics({primaryGoal:"businessInvestment",goalDetail:"both"}).some(t=>t[0]==="Business and investment")],
+["unknown does not imply status",()=>G.primaryOutcome({primaryGoal:"businessInvestment",goalDetail:"both"})==="unknown"],
+["changed group clears detail and horizon",()=>(()=>{const a=G.prunePrimaryAnswers({primaryGoal:"citizenship",goalDetail:"work",horizon:"year"},"primaryGoal","workStudy");return !("goalDetail" in a)&&!("horizon" in a)})()],
+["changed detail clears horizon",()=>!("horizon" in G.prunePrimaryAnswers({primaryGoal:"workStudy",goalDetail:"study",horizon:"year"},"goalDetail","work"))],
+["invalid stale detail ignored",()=>G.resolveAnswers({primaryGoal:"citizenship",goalDetail:"rvp"}).goal==="citizenship"],
+["status branch distinct",()=>G.primaryTopics({primaryGoal:"status",statusIntent:"challenge",study:"yes"}).length===2],
+["short family visit accessible",()=>G.primaryOutcome({primaryGoal:"temporary",goalDetail:"family",horizon:"short"})==="temporary"],
+["all translations present",()=>G.PRIMARY_GOALS.every(g=>g.en&&g.ru&&g.details.every(d=>d.length===3&&d.every(Boolean)))]
 ];
 for(const [name,fn] of cases){assert.ok(fn(),name);console.log("PASS",name)}
 console.log(cases.length+" checks passed");

@@ -1,12 +1,13 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.2 goal taxonomy and UI scaffold only. NOT a legal assessment or production release.
+Status: 0.3 simplified goal taxonomy and UI scaffold only. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
 
 ## Product
 First screen: Find your path to Russia / Find my immigration pathway / Free assessment · Personalized results.
+Core UX principle: minimize visible choices and questions without reducing legal coverage. Seven plain-language first-screen groups retain all 13 internal goal IDs; only ask clarifications when they change the outcome or route evaluation. Never equate unknown with no; never eliminate a legally possible route just to simplify the UI.
 Start with goal, then adapt questions; show candidate routes progressively with explanations and reasons. Re-evaluate when a previous answer changes. The final free result should explain conditions, not promise status; optional paid individual guide, legal consultation and packages. Payment is not implemented and pricing is not approved.
 Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, light #FCFAF6, display/body fonts. Navigator-specific CTA green #24564B per approved concept. Mobile first; keyboard accessible.
 
@@ -48,4 +49,4 @@ Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection
 
 ## Next increment
 Task 06: verified RVP grounds, including Decree 702, without prematurely encoding unverified rules. See GOALS.md for completed task 05 and goals.test.js for reproducible logic checks.
-0.2 includes goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+0.3 includes simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.

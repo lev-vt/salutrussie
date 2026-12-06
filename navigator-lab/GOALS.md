@@ -1,8 +1,22 @@
-# Task 05 — Goal taxonomy and onboarding logic (0.2)
+# Task 05 — Goal taxonomy and onboarding logic (0.3)
 
 Product specification; not legal eligibility or legal advice. User-facing EN prototype; RU labels supplied for review. Goal IDs are stable and independent from translations. The initial screen remains unchanged.
 
-## First question: What is your main goal?
+## First question: What is your main goal? — seven public groups
+
+| ID | English | Russian |
+| --- | --- | --- |
+| temporary | Visit or live in Russia temporarily | Посетить Россию или временно пожить в ней |
+| settle | Move to Russia long-term or join family | Переехать в Россию надолго или к семье |
+| citizenship | Obtain Russian citizenship | Получить российское гражданство |
+| workStudy | Work or study in Russia | Работать или учиться в России |
+| businessInvestment | Start a business or invest | Открыть бизнес или инвестировать |
+| status | Resolve my immigration status | Решить вопрос с миграционным статусом |
+| unsure | Explore my options | Изучить возможности — пока не определился |
+
+The 13 original goal IDs below remain the internal taxonomy. Group-specific clarification is shown only when useful; work/study and business/investment retain a both/either choice. Citizenship and status review bypass redundant horizon questions. Long-term/family group includes explicit RVP and VNZh as optional specific intentions. Temporary group includes tourism, temporary living and family visit. The uncertainty option does not imply ineligibility.
+
+## Internal taxonomy (not shown as 13 first-screen choices)
 
 | ID | English | Russian | Type |
 | --- | --- | --- | --- |
@@ -44,5 +58,5 @@ Question display uses a provisional total because later answers change the set o
 
 ## Test evidence
 
-24/24 pure-function checks executed against the same function definitions used to generate goals.js in the development tool. Reproducible Node test: `node navigator-lab/goals.test.js`. Full browser execution and accessibility audit remain pending. Next task 06: RVP legal inventory with official sources and effective dates. Do not publish.
+24/24 pure-function checks executed against the same function definitions used to generate goals.js in the development tool. Reproducible Node test: `node navigator-lab/goals.test.js`. Version 0.3 adds 22 regression checks for grouping, reachability, backtracking and topic handling. They are provided in goals.test.js; execution of these new checks and full browser/accessibility QA remain pending. Next task 06: RVP legal inventory with official sources and effective dates. Do not publish.
 
