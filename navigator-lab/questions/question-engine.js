@@ -12,7 +12,7 @@ function makeQuestionEngine(G,data){
  const horizonNeeded=a=>["temporary","visit","family","work","study","business","investment","both","unsure"].includes(outcome(a));
  const long=a=>["settle","citizenship","rvp","vnzh"].includes(outcome(a))||["settle","citizenship","multi","unknown"].includes(a.horizon)||a.primaryGoal==="unsure";
  const statusGoal=a=>a.primaryGoal==="status";
- const riskRelevant=a=>a.location==="ru"||a.russiaHistory!=="no"||statusGoal(a);
+ const riskRelevant=a=>a.location==="ru"||a.russiaHistory!=="no"||statusGoal(a)||["current","past"].includes(a.riskScreen);
  const hasConnection=a=>a.location==="ru"||a.russiaHistory==="yes"||statusGoal(a);
  const critical=a=>a.riskScreen==="current"&&has(a,"riskTypes","detained","removal","register","expiry","refusal","ban");
  const potentialUrgent=a=>a.riskScreen==="current"||statusGoal(a);
@@ -122,19 +122,8 @@ function makeQuestionEngine(G,data){
   if(q.type==="date_optional"&&!/^\d{4}-\d{2}-\d{2}$/.test(v))return {ok:false,reason:"Choose a date or Not sure."};
   return {ok:true,value:v};
  }
- function edit(a,id,value){
-  const old=steps(a),q=old.find(x=>x.id===id),v=validate(q,value);
-  if(!v.ok)return {ok:false,reason:v.reason,answers:a};
-  if(JSON.stringify(a[id])===JSON.stringify(v.value))return {ok:true,answers:{...a},changed:false};
-  const next={...a,[id]:v.value};
-  // Keep only answers on unchanged reachable prefix. Later answers might depend on a changed fact.
-  // Reuse earlier facts; explicitly discard all later answers on a changed existing response.
-  if(present(a,id)){
-   const index=old.findIndex(x=>x.id===id);
-   for(const x of old.slice(index+1))delete next[x.id];
-  }
-  return {ok:true,answers:next,changed:true};
- }
+ const reuse=(typeof module!=="undefined"&&module.exports?require("./answer-reuse.js"):makeAnswerReuse)(steps,validate);
+ function edit(a,id,value){return reuse.edit(a,id,value)}
  function nextQuestion(a){return steps(a).find(q=>!present(a,q.id))||null}
  function topics(a){
   const t=[["Entry and current status","Review the legal basis for entry and stay."]];
@@ -148,7 +137,7 @@ function makeQuestionEngine(G,data){
   if(long(a))t.push(["Special programmes","Check all relevant citizenships, residence rights and programme conditions; nothing is confirmed."]);
   return t;
  }
- return {steps,validate,edit,nextQuestion,topics,critical,potentialUrgent,exclusive,present};
+ return {steps,validate,edit,nextQuestion,topics,critical,potentialUrgent,exclusive,present,activeAnswers:reuse.active,nextPosition:reuse.position,progress:reuse.progress};
 }
 const NavigatorQuestionEngine=makeQuestionEngine(typeof module!=="undefined"&&module.exports?require("../goals.js"):NavigatorGoals,typeof module!=="undefined"&&module.exports?require("./question-data.js"):NavigatorQuestionData);
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorQuestionEngine;
