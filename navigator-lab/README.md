@@ -1,6 +1,6 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.1 UI scaffold only. NOT a legal assessment or production release.
+Status: 0.2 goal taxonomy and UI scaffold only. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
@@ -15,7 +15,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [x] 02 Review source homepage, CSS and responsive approach.
 - [x] 03 Create isolated development branch.
 - [x] 04 Initialize isolated technical scaffold and documentation.
-- [ ] 05 Define goals and user intents.
+- [x] 05 Define goals and user intents.
 - [ ] 06 Inventory RVP legal grounds.
 - [ ] 07 Inventory RVPO grounds.
 - [ ] 08 Inventory VNZh grounds.
@@ -47,5 +47,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 05: define goals taxonomy and distinguish outcome (temporary stay, settlement, citizenship) from means (work, study, family, business, investment). Then task 06: verified RVP grounds, including Decree 702, without prematurely encoding unverified rules.
-0.1 includes only sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 06: verified RVP grounds, including Decree 702, without prematurely encoding unverified rules. See GOALS.md for completed task 05 and goals.test.js for reproducible logic checks.
+0.2 includes goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
