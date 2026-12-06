@@ -21,7 +21,7 @@ function makeRouteEngine(data){
  const goalLong=a=>["settle","citizenship","unsure"].includes(a.primaryGoal)||["multi","settle","citizenship","unknown"].includes(a.horizon)||["rvp","vnzh"].includes(a.goalDetail);
  const goalCit=a=>a.primaryGoal==="citizenship"||a.horizon==="citizenship";
  const goalWork=a=>a.primaryGoal==="workStudy"&&["work","both",undefined].includes(a.goalDetail)||has(a,"workFacts","employed","past","offer","looking");
- const goalStudy=a=>a.primaryGoal==="workStudy"&&["study","both",undefined].includes(a.goalDetail)||a.studyInterest==="yes"||has(a,"educationFacts","current","completed");
+ const goalStudy=a=>a.primaryGoal==="workStudy"&&["study","both",undefined].includes(a.goalDetail)||a.studyInterest==="yes"||has(a,"educationFacts","current");
  const goalInvest=a=>a.primaryGoal==="businessInvestment"||has(a,"investmentFacts","existing","own","invest");
  const urgent=a=>a.riskScreen==="current"||a.primaryGoal==="status";
  const riskUnclear=a=>["unknown","prefer_not"].includes(a.riskScreen)||a.riskScreen==="past";
@@ -35,7 +35,7 @@ function makeRouteEngine(data){
  "cit.treaty1999":{test:(a,c)=>any(c,["BY","KZ","KG"]),reason:"Reported citizenship suggests checking the international agreement.",pending:"Verify additional historical or family grounds, permanent relocation and documents.",priority:83},
  "work.eaeu":{test:(a,c)=>any(c,["AM","BY","KZ","KG"]),reason:"Reported EAEU citizenship is relevant to employment screening.",pending:"Verify the contract, applicable treaty and stay conditions.",priority:89},
  "rvp.marriage":{test:a=>has(a,"familyStatus:spouse","russian"),reason:"You reported a Russian spouse.",pending:"Check permanent residence of the spouse, marriage duration, common child born/adopted in the marriage and region.",priority:84},
- "vnzh.russian_family":{test:a=>has(a,"familyStatus:parent","russian")||has(a,"familyStatus:child","russian"),reason:"You reported a Russian parent or child.",pending:"Verify the precise relationship, applicable legal conditions and residence of the relative.",priority:94},
+ "vnzh.russian_family":{test:a=>has(a,"familyStatus:parent","russian"),reason:"You reported a Russian parent.",pending:"Verify that the qualifying relative is a Russian citizen permanently residing in Russia, and all other requirements.",priority:94},
  "cit.parent":{test:a=>has(a,"familyStatus:parent","russian"),reason:"You reported a Russian parent.",pending:"Check their residence, your status and applicable exceptions.",priority:95},
  "cit.child":{test:a=>has(a,"familyStatus:child","russian"),reason:"You reported a Russian child.",pending:"Check their residence, your status and applicable exceptions.",priority:95},
  "cit.marriage_child":{test:a=>has(a,"familyStatus:spouse","russian")&&a.commonChild==="yes",reason:"You reported a Russian spouse and common child.",pending:"Verify both facts, residence and all relevant restrictions.",priority:95},
@@ -50,7 +50,7 @@ function makeRouteEngine(data){
  "vnzh.hqs":{test:a=>has(a,"workConditions","hqs"),reason:"You reported existing HQS status.",pending:"Verify permit and route-specific requirements.",priority:93},
  "work.hqs":{test:a=>has(a,"workConditions","hqs"),reason:"You reported existing HQS status.",pending:"Check the salary rule for the relevant date and employer conditions.",priority:87},
  "work.patent":{test:a=>has(a,"workConditions","patent"),reason:"You reported an existing work patent.",pending:"Verify validity, payments, region and legal stay.",priority:87},
- "vnzh.qualified_profession":{test:a=>has(a,"workFacts","employed","past")&&typeof a.occupation==="string"&&!["unknown","prefer_not"].includes(a.occupation),reason:"You reported Russian work experience and a profession.",pending:"Check the operative occupation list, employment continuity, contributions and employment at filing.",priority:76},
+ "vnzh.qualified_profession":{test:a=>has(a,"workFacts","employed")&&typeof a.occupation==="string"&&!["unknown","prefer_not"].includes(a.occupation),reason:"You reported Russian work experience and a profession.",pending:"Check the operative occupation list, employment continuity, contributions and employment at filing.",priority:76},
  "vnzh.investor":{test:a=>has(a,"investmentFacts","existing"),reason:"You reported existing business or investments.",pending:"Verify which statutory investment criterion, if any, is met; assets or budget alone are insufficient.",priority:88},
  "rvp.decree883_principal":{test:a=>has(a,"specialStatus","883"),reason:"You reported official recognition under the programme.",pending:"Verify recognition document, dates and applicable conditions.",priority:91},
  "vnzh.decree883_principal":{test:a=>has(a,"specialStatus","883"),reason:"You reported official recognition under the programme.",pending:"Verify recognition document and direct residence requirements.",priority:96},
@@ -94,8 +94,10 @@ function makeRouteEngine(data){
 }
  function evaluate(a){
   const c=countryScreen(a.citizenships),p=countryScreen(a.permanentResidence);
+  const reviewReasons=[];if(c.codes.includes("RU")||a.currentStatus==="citizen")reviewReasons.push("Reported Russian citizenship: verify status before any foreign-national route.");if(["under14","14_17"].includes(a.ageBand))reviewReasons.push("Minor applicant: verify representative and age-specific procedure.");
+  const short=a.goalDetail==="visit"||a.primaryGoal==="temporary"&&a.horizon==="short";
   const items=data.routes.map(r=>{
-   const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r);
+   const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r)||(r.id==="vnzh.russian_family"&&has(a,"familyStatus:child","russian")&&!has(a,"familyStatus:parent","russian"))||(r.id==="rvp.marriage"&&has(a,"familyStatus:spouse","russian")&&(a.marriageDuration==="under3"&&a.commonChild==="no"||has(a,"familyResidence:spouse","abroad")&&!has(a,"familyResidence:spouse","permanent","unknown","prefer_not")));
    let state=manual?"individual_review":match?"reported_match":prospect?"future_option":"unassessed";
    let relevance=match?rule.priority:prospect?prospectivePriority(r.id,a,goalLong,goalStudy,goalWork,goalInvest):0;
    if(r.registry==="citizenship")relevance+=goalCit(a)?15:goalLong(a)?-15:-30;
@@ -103,13 +105,14 @@ function makeRouteEngine(data){
    if(r.id.startsWith("work."))relevance+=goalWork(a)?8:-8;
    if(r.id.startsWith("entry.")||r.id.startsWith("stay."))relevance+=goalLong(a)?-5:12;
    if(r.id==="rvp.decree702"&&match&&goalLong(a))relevance+=8;
+   if(short&&/^(rvp|rvpo|vnzh|cit)\./.test(r.id))relevance-=120;
    if(manual)relevance=0;
    const pending=rule?.pending||"Verify the applicable provision, facts, documents and exceptions.";
    return {...r,state,relevance,reason:match?rule.reason:prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
   }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
   const candidates=items.filter(x=>["reported_match","future_option"].includes(x.state));
-  const top=urgent(a)?[]:candidates.slice(0,4);
-  return {releaseEnabled:false,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
+  const top=urgent(a)||reviewReasons.length?[]:candidates.filter(x=>!short||/^(entry|stay)\./.test(x.id)).slice(0,4);
+  return {releaseEnabled:false,reviewRequired:reviewReasons.length>0,reviewReasons,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
  }
  return {evaluate,countryScreen};
 }

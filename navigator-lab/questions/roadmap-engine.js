@@ -23,6 +23,7 @@ function makeRoadmapEngine(data){
   const urgent=!!screen?.urgent||a.riskScreen==="current"||a.primaryGoal==="status";
   const undecided=!a.primaryGoal||a.primaryGoal==="unsure";
   if(urgent)return {releaseEnabled:false,urgent:true,goal:a.primaryGoal||"unknown",primary:null,alternatives:[],nextActions:[step("urgent_review","Review the current immigration problem promptly","Срочно проверить текущую миграционную проблему","Obtain the decision and relevant dates where available; seek qualified legal review. Do not rely on this prototype for appeal or departure deadlines.",[],"urgent")],unplanned:candidates.map(r=>r.id),notice:"Other migration options remain conditional and accessible in the pathway list. No routine roadmap is promoted while the current problem is unresolved."};
+  if(screen?.reviewRequired)return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary:null,alternatives:[],nextActions:[step("verify","Review status and applicant-specific requirements","Проверить статус и требования к заявителю",(screen.reviewReasons||[]).join(" "),[],"review")],unplanned:candidates.map(r=>r.id),notice:"Individual review is required before selecting a strategy."};
   if(existingVnzh){
    if(cit(a)){
     for(const id of ["cit.d962_by","cit.d962_kz_md","cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.compatriot","cit.treaty1999"])add("existing_vnzh_"+id,"Citizenship from your existing VNZh","Гражданство при уже имеющемся ВНЖ",id,[verify(),directCit(id)],{priority:score(id)+25});
@@ -34,8 +35,8 @@ function makeRoadmapEngine(data){
    for(const id of direct){
     const r=get(id);if(!r)continue;
     let prep=[];
-    if(id==="vnzh.investor"&&r.state==="future_option")prep=[step("investment","Assess a qualifying investment or business criterion","Проверить инвестиционный или предпринимательский критерий","Compare the statutory alternatives and evidence before committing funds. Budget or property ownership alone is insufficient.",[id])];
-    if(id==="vnzh.decree883_principal"&&r.state==="future_option")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite; achievements alone do not establish it.",[id])];
+    if(id==="vnzh.investor")prep=[step("investment","Assess a qualifying investment or business criterion","Проверить инвестиционный или предпринимательский критерий","Compare the statutory alternatives and evidence before committing funds. Budget or property ownership alone is insufficient.",[id])];
+    if(id==="vnzh.decree883_principal")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite; achievements alone do not establish it.",[id])];
     add("direct_"+id,"Direct permanent residence — "+r.en,"Прямой ВНЖ — "+r.ru,id,finish([verify(),entry(),...prep,permanent(id)],a),{priority:score(id)+(long(a)?12:0)});
    }
    if(existingRvp)add("existing_rvp","Transition from your existing RVP","Переход с имеющегося РВП","vnzh.general_rvp",finish([verify(),permanent()],a),{priority:score("vnzh.general_rvp")+20});
@@ -77,6 +78,14 @@ function makeRoadmapEngine(data){
    }
   }
   plans.sort((x,y)=>y.priority-x.priority||x.id.localeCompare(y.id));
+  const short=a.goalDetail==="visit"||a.primaryGoal==="temporary"&&a.horizon==="short";
+  for(const plan of plans){
+   const ids=plan.steps.map(s=>s.id);
+   if(short&&!existingVnzh&&!existingRvp&&!existingRvpo&&!/^(entry|stay)\./.test(plan.anchor||""))plan.alternativeGoal=true;
+   if(a.goalDetail==="vnzh"&&!existingVnzh&&!ids.includes("vnzh"))plan.alternativeGoal=true;
+   if(a.goalDetail==="rvp"&&!existingRvp&&!ids.includes("rvp"))plan.alternativeGoal=true;
+   if(cit(a)&&!ids.includes("citizenship"))plan.alternativeGoal=true;
+  }
   const selected=plans.filter(x=>!x.alternativeGoal);
   const primary=undecided?null:selected[0]||null;
   const represented=new Set(plans.flatMap(x=>[x.anchor,...x.steps.flatMap(s=>s.refs)].filter(Boolean)));

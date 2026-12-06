@@ -6,9 +6,9 @@ function makeResultView(){
  const safe=v=>missing(v)?"Not specified":String(v);
  function build(a,screen,roadmap){
   const urgent=!!screen.urgent||!!roadmap.urgent||a.riskScreen==="current"||a.primaryGoal==="status";
-  const primary=urgent?null:roadmap.primary&&!roadmap.primary.alternativeGoal?roadmap.primary:null;
-  const alternatives=urgent?[]:[...new Map((roadmap.alternatives||[]).filter(p=>p.id!==primary?.id).map(p=>[p.id,p])).values()];
-  if(!urgent&&roadmap.primary?.alternativeGoal&&!alternatives.some(p=>p.id===roadmap.primary.id))alternatives.unshift(roadmap.primary);
+  const primary=urgent||screen.reviewRequired?null:roadmap.primary&&!roadmap.primary.alternativeGoal?roadmap.primary:null;
+  const alternatives=urgent||screen.reviewRequired?[]:[...new Map((roadmap.alternatives||[]).filter(p=>p.id!==primary?.id).map(p=>[p.id,p])).values()];
+  if(!urgent&&!screen.reviewRequired&&roadmap.primary?.alternativeGoal&&!alternatives.some(p=>p.id===roadmap.primary.id))alternatives.unshift(roadmap.primary);
   const routes=new Map((screen.all||[]).map(r=>[r.id,r]));
   const plan=p=>({id:p.id,title:p.en,steps:p.steps||[],basis:p.basisState==="reported_status"?"Based on your reported existing status":p.basisState==="reported_match"?"Based on a reported circumstance":p.basisState==="future_option"?"Based on your stated plans":"Conditional strategy",objective:p.alternativeGoal?"Different or partial objective":"Strategy to check",reason:routes.get(p.anchor)?.reason||"Review your reported circumstances and documents.",pending:routes.get(p.anchor)?.pending||"Verify the applicable conditions and documents."});
   const profile=[["Main goal",goals[a.primaryGoal]||"Not specified"],["Citizenship(s)",safe(a.citizenships)],["Current location",a.location==="ru"?"In Russia":a.location==="abroad"?"Outside Russia":"Not specified"],["Current Russian status",statuses[a.currentStatus]||"Not specified"]];
@@ -16,7 +16,7 @@ function makeResultView(){
   const unresolved=[...new Set([...(screen.countryScreen?.citizenships?.unresolved||[]),...(screen.countryScreen?.permanentResidence?.unresolved||[])])];
   const next=urgent?(roadmap.nextActions||[]):primary?primary.steps.slice(0,2):(roadmap.nextActions||[]);
   const mode=urgent?"urgent":primary?"strategy":alternatives.length?"compare":"review";
-  return {mode,urgent,heading:urgent?"Your next step: legal review":"Your personal immigration roadmap",profile,primary:primary?plan(primary):null,alternatives:alternatives.map(plan),next,unresolved,riskUnclear:!!screen.riskUnclear,unplannedCount:(roadmap.unplanned||[]).length,releaseEnabled:false,commercial:{guideVisible:!urgent,guideEnabled:false,consultationVisible:true,checkoutEnabled:false},notice:urgent?"Resolve the current issue before relying on a routine immigration strategy. Other possibilities remain conditional.":"This free result is based on your reported answers. It is not a legal eligibility determination. No status, timing or outcome is guaranteed."};
+  return {mode,urgent,heading:urgent?"Your next step: legal review":"Your personal immigration roadmap",profile,primary:primary?plan(primary):null,alternatives:alternatives.map(plan),next,unresolved,riskUnclear:!!screen.riskUnclear,unplannedCount:(roadmap.unplanned||[]).length,releaseEnabled:false,commercial:{guideVisible:!urgent,guideEnabled:false,consultationVisible:true,checkoutEnabled:false},notice:screen.reviewRequired&&!urgent?"Individual review is required before choosing a migration strategy.":urgent?"Resolve the current issue before relying on a routine immigration strategy. Other possibilities remain conditional.":"This free result is based on your reported answers. It is not a legal eligibility determination. No status, timing or outcome is guaranteed."};
  }
  return {build};
 }

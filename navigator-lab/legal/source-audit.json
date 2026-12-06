@@ -1785,5 +1785,28 @@
       "name": "release blocked",
       "pass": true
     }
-  ]
+  ],
+  "scenarioQa": {
+    "date": "2026-12-06",
+    "status": "partial",
+    "checkedSources": [
+      {
+        "url": "https://base.garant.ru/409548235/",
+        "scope": "Decree 702 paragraph 1: nationality/permanent residence and qualifying relocation motive"
+      },
+      {
+        "url": "https://base.garant.ru/483427306/8b7b3c1c76e91f88d33c08b3736aa67a/",
+        "scope": "115-FZ art 6(5.2) future repeat application, effective 2027-02-01; 6 to 4 months before expiry"
+      },
+      {
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_541000/",
+        "scope": "314-FZ amendment identity"
+      },
+      {
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/",
+        "scope": "115-FZ art 8(1.1),(2)(4),(7.1),(10),(11),(17),(18),(23),(24),(2.1): spot-check, not full review"
+      }
+    ],
+    "releaseGateUnchanged": true
+  }
 }
