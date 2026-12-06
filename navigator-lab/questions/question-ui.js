@@ -40,7 +40,16 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  }
  status();topics();$("question").focus();
 }
-function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderRoutes("resultTopics");$("resultHeading").focus();}
+function renderRoadmap(){
+ const result=NavigatorRoadmapEngine.build(answers,NavigatorRouteEngine.evaluate(answers)),dest=$("roadmap");dest.replaceChildren();
+ dest.append(el("p",result.notice,"small"));
+ const stage=s=>{const li=el("li");li.append(el("b",s.en),el("p",s.detail));return li};
+ const plan=p=>{const d=el("div",undefined,"roadmap-plan");d.append(el("h3",p.en),el("p",p.alternativeGoal?"Alternative objective — not a complete route to your stated goal.":"Conditional sequence — subject to legal review.","small"));const ol=el("ol",undefined,"roadmap-steps");ol.append(...p.steps.map(stage));d.append(ol);return d};
+ if(result.primary)dest.append(plan(result.primary));else{const ol=el("ol",undefined,"roadmap-steps");ol.append(...result.nextActions.map(stage));dest.append(ol);}
+ if(result.alternatives.length){const d=el("details",undefined,"route-details");d.append(el("summary","Alternative strategies ("+result.alternatives.length+")"));for(const p of result.alternatives)d.append(plan(p));dest.append(d);}
+ if(result.unplanned.length)dest.append(el("p","Additional pathways without a composed strategy: "+result.unplanned.length+". See the full pathway list below.","small"));
+}
+function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderRoadmap();renderRoutes("resultTopics");$("resultHeading").focus();}
 $("start").addEventListener("click",()=>{answers={};cursor=0;render()});
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").textContent=r.reason;return}answers=r.answers;cursor++;render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").focus()}});

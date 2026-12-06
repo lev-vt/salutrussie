@@ -1,0 +1,87 @@
+"use strict";
+function makeRoadmapEngine(data){
+ const has=(a,k,...vs)=>Array.isArray(a[k])&&a[k].some(x=>vs.includes(x));
+ const cit=a=>a.primaryGoal==="citizenship"||a.horizon==="citizenship";
+ const long=a=>cit(a)||a.primaryGoal==="settle"||["multi","settle"].includes(a.horizon)||["rvp","vnzh"].includes(a.goalDetail);
+ const routeIds=new Set(data.routes.map(r=>r.id));
+ const step=(id,en,ru,detail,refs=[],kind="conditional")=>({id,en,ru,detail,refs,kind});
+ const verify=()=>step("verify","Check your legal starting position","Проверить исходный миграционный статус","Confirm documents, applicable law, admissibility and any existing restrictions. No status is assumed.",[],"review");
+ const entry=(id="entry")=>step(id,"Confirm entry or lawful stay","Проверить законный въезд или пребывание","If abroad, verify the appropriate entry procedure before travel. If already in Russia, check current lawful stay and whether applying in Russia is possible.",[]);
+ const permanent=(ref="vnzh.general_rvp")=>step("vnzh","Check and apply for permanent residence (VNZh)","Проверить основание и подать на ВНЖ","Confirm the independent or transition ground, applicable residence period, filing window and restrictions. Approval is not assumed.",[ref]);
+ const generalCit=()=>step("citizenship","Check citizenship requirements","Проверить условия получения гражданства","Compare any independent simplified grounds first. If none applies, assess the ordinary route, including the statutory residence period after VNZh.",["cit.general"]);
+ const directCit=(ref)=>step("citizenship","Check the specific citizenship procedure","Проверить специальное основание гражданства","Confirm residence prerequisites, all statutory conditions and documentation; a residence permit alone does not establish this right.",[ref]);
+ const rvp=(ref)=>step("rvp","Check and apply for temporary residence (RVP)","Проверить основание и подать на РВП","Verify the specific legal ground, documents, admissibility and applicable filing procedure.",[ref]);
+ const finish=(steps,a)=>cit(a)?[...steps,generalCit()]:steps;
+ const mk=(id,en,ru,anchor,steps,extra={})=>({id,en,ru,anchor,steps,status:"conditional",...extra});
+ function build(a,screen){
+  const all=Array.isArray(screen?.all)?screen.all:[],candidates=all.filter(r=>["reported_match","future_option"].includes(r.state));
+  const get=id=>candidates.find(r=>r.id===id);
+  const score=id=>get(id)?.relevance||0;
+  const plans=[];
+  const add=(id,en,ru,anchor,steps,extra={})=>{if(get(anchor))plans.push(mk(id,en,ru,anchor,steps,{priority:score(anchor),basisState:get(anchor).state,...extra}));};
+  const existingVnzh=a.currentStatus==="vnzh",existingRvp=a.currentStatus==="rvp",existingRvpo=a.currentStatus==="rvpo";
+  const urgent=!!screen?.urgent||a.riskScreen==="current"||a.primaryGoal==="status";
+  const undecided=!a.primaryGoal||a.primaryGoal==="unsure";
+  if(urgent)return {releaseEnabled:false,urgent:true,goal:a.primaryGoal||"unknown",primary:null,alternatives:[],nextActions:[step("urgent_review","Review the current immigration problem promptly","Срочно проверить текущую миграционную проблему","Obtain the decision and relevant dates where available; seek qualified legal review. Do not rely on this prototype for appeal or departure deadlines.",[],"urgent")],unplanned:candidates.map(r=>r.id),notice:"Other migration options remain conditional and accessible in the pathway list. No routine roadmap is promoted while the current problem is unresolved."};
+  if(existingVnzh){
+   if(cit(a)){
+    for(const id of ["cit.d962_by","cit.d962_kz_md","cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.compatriot","cit.treaty1999"])add("existing_vnzh_"+id,"Citizenship from your existing VNZh","Гражданство при уже имеющемся ВНЖ",id,[verify(),directCit(id)],{priority:score(id)+25});
+    add("existing_vnzh_general","Citizenship through your existing VNZh","Гражданство на основании имеющегося ВНЖ","cit.general",[verify(),generalCit()]);
+   }
+   plans.push(mk("retain_vnzh","Review and maintain your existing VNZh","Проверить и сохранить имеющийся ВНЖ",null,[verify(),step("maintain","Check ongoing obligations","Проверить текущие обязанности","Confirm validity, applicable notifications, permitted absences and employment conditions. No new residence permit is assumed necessary.")],{priority:cit(a)?10:120,basisState:"reported_status"}));
+  } else {
+   const direct=["vnzh.kzmdua","vnzh.belarus","vnzh.russian_family","vnzh.honours_degree","rvpo.to_vnzh","vnzh.it","vnzh.hqs","vnzh.qualified_profession","vnzh.investor","vnzh.decree883_principal","vnzh.ancestry"];
+   for(const id of direct){
+    const r=get(id);if(!r)continue;
+    let prep=[];
+    if(id==="vnzh.investor"&&r.state==="future_option")prep=[step("investment","Assess a qualifying investment or business criterion","Проверить инвестиционный или предпринимательский критерий","Compare the statutory alternatives and evidence before committing funds. Budget or property ownership alone is insufficient.",[id])];
+    if(id==="vnzh.decree883_principal"&&r.state==="future_option")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite; achievements alone do not establish it.",[id])];
+    add("direct_"+id,"Direct permanent residence — "+r.en,"Прямой ВНЖ — "+r.ru,id,finish([verify(),entry(),...prep,permanent(id)],a),{priority:score(id)+(long(a)?12:0)});
+   }
+   if(existingRvp)add("existing_rvp","Transition from your existing RVP","Переход с имеющегося РВП","vnzh.general_rvp",finish([verify(),permanent()],a),{priority:score("vnzh.general_rvp")+20});
+   if(!existingRvp&&!existingRvpo){
+    if(get("rvp.decree702")){
+     const steps=[verify(),entry("entry702"),rvp("rvp.decree702")];
+     steps[1].refs=["entry.702"];steps[1].detail="Verify whether the special private visa is appropriate or whether another lawful entry/stay procedure applies. It is not mandatory in every case.";
+     add("shared_values","Shared Values pathway — Decree 702","Программа разделения ценностей — Указ № 702","rvp.decree702",cit(a)||a.goalDetail==="vnzh"?finish([...steps,permanent()],a):steps,{priority:score("rvp.decree702")});
+     if(long(a)&&a.goalDetail!=="vnzh")add("shared_values_repeat","Multi-year stay through Decree 702","Многолетнее проживание по Указу № 702","rvp.decree702",[...steps,step("repeat702","Check a subsequent RVP application","Проверить повторное получение РВП","Enacted rule recorded from "+data.repeat702+". Verify filing-date law and the six-to-four-month window before expiry. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed.",["rvp.decree702"])],{priority:score("rvp.decree702")+(cit(a)?-18:3),alternativeGoal:cit(a)});
+    }
+    for(const id of ["rvp.marriage","rvp.compatriot","rvp.kzmdua","rvp.decree883_principal","rvp.quota"]){
+     const r=get(id);if(!r)continue;
+     // Prospective 883 requires prior recognition, not a direct application based on achievements.
+     const prep=id==="rvp.decree883_principal"&&r.state==="future_option"?[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite.",[id])]:[];
+     add("temporary_"+id,"Temporary residence — "+r.en,"РВП — "+r.ru,id,finish([verify(),entry(),...prep,rvp(id),...(cit(a)||a.goalDetail==="vnzh"?[permanent()]:[])],a));
+    }
+   }
+   if(existingRvpo){
+    plans.push(mk("existing_rvpo","Continue from your existing RVPO","Продолжить маршрут с имеющегося РВПО",null,finish([verify(),step("graduate","Check completion of qualifying education","Проверить окончание соответствующего обучения","Confirm programme, dates, current status and any change or transfer.",["rvpo.initial"]),permanent("rvpo.to_vnzh")],a),{priority:115,basisState:"reported_status"}));
+   }else if(!existingRvp){
+    if(get("rvpo.initial")){
+     const steps=[verify()];
+     if(!has(a,"educationFacts","current"))steps.push(step("admission","Select a qualifying programme and obtain admission","Выбрать подходящую программу и поступить","Confirm institution, programme, study form and admission requirements.",["entry.study"]),entry("student_entry"));
+     steps.push(step("rvpo","Check and apply for RVPO","Проверить основание и подать на РВПО","Verify qualifying current enrolment and documents.",["rvpo.initial"]));
+     if(long(a))steps.push(step("graduate","Complete qualifying education","Окончить соответствующее обучение","Check completion documents and maintain lawful status throughout.",["rvpo.initial"]),permanent("rvpo.to_vnzh"));
+     add("education","Education-based pathway","Образовательный маршрут","rvpo.initial",finish(steps,a),{priority:score("rvpo.initial")+8});
+    }
+   }
+   if(cit(a))for(const id of ["cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.d962_by","cit.d962_kz_md","cit.treaty1999","cit.compatriot","cit.exceptional_interest"]){
+    if(!get(id))continue;
+    // Do not assume every simplified citizenship ground requires VNZh; inspect prerequisites explicitly.
+    add("cit_check_"+id,"Check a special citizenship pathway","Проверить специальный маршрут к гражданству",id,[verify(),step("prerequisites","Establish the required residence or special status","Установить необходимый статус или основание","Verify whether this particular procedure requires VNZh, another status or no prior residence permit. Compare direct VNZh candidates if needed.",[id]),directCit(id)],{priority:score(id)+6});
+   }
+   if(!existingRvp&&!existingRvpo)for(const id of ["work.eaeu","work.permit","work.hqs","work.patent","entry.study","entry.tourist","entry.private","entry.private_family","stay.family","entry.business","business.ownership"]){
+    const r=get(id);if(!r)continue;
+    if(id==="entry.study"&&plans.some(x=>x.id==="education"))continue;
+    add("stay_"+id,"Entry, stay or work — "+r.en,"Въезд, пребывание или работа — "+r.ru,id,[verify(),entry(),step("purpose","Check the specific entry, stay or work conditions","Проверить условия въезда, пребывания или работы","Confirm the separate requirements for lawful stay and any intended employment. This does not by itself establish a residence or citizenship route.",[id])],{priority:score(id)-(long(a)?20:0),alternativeGoal:long(a)});
+   }
+  }
+  plans.sort((x,y)=>y.priority-x.priority||x.id.localeCompare(y.id));
+  const selected=plans.slice(0,4);
+  const represented=new Set(plans.flatMap(x=>[x.anchor,...x.steps.flatMap(s=>s.refs)].filter(Boolean)));
+  const unplanned=candidates.filter(r=>!represented.has(r.id)).map(r=>r.id);
+  return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary:undecided?null:selected[0]||null,alternatives:undecided?plans:plans.slice(1),nextActions:[verify()],unplanned,notice:undecided?"Your final goal is not yet fixed; compare options rather than choosing a single strategy.":"All steps are conditional. The order is a product heuristic, not a legal decision. Other routes remain accessible in the pathway list."};
+ }
+ return {build,routeIds};
+}
+const NavigatorRoadmapEngine=makeRoadmapEngine(typeof module!=="undefined"&&module.exports?require("./route-data.js"):NavigatorRouteData);
+if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorRoadmapEngine;
