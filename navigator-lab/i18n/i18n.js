@@ -504,8 +504,8 @@ const NavigatorI18n=(()=>{
  const d={...ES.options,...ES.strings};
  const translate=(lang,s)=>{
   if(lang!=="es"){
-   if(typeof s==="string"&&s.trim()==="DEVELOPMENT PROTOTYPE 0.37."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.37.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.37.",de:"ENTWICKLUNGSPROTOTYP 0.37."};
+   if(typeof s==="string"&&s.trim()==="DEVELOPMENT PROTOTYPE 0.38."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.38.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.38.",de:"ENTWICKLUNGSPROTOTYP 0.38."};
     if(labels[lang])return s.replace(s.trim(),labels[lang]);
    }
    return base.translate(lang,s);
