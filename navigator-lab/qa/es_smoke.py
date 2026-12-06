@@ -7,9 +7,9 @@ with sync_playwright() as pw:
     page.goto("http://127.0.0.1:8765/navigator-lab/index.html?lang=es")
     expect(page.locator("html")).to_have_attribute("lang","es")
     expect(page.locator("#launchHeading")).to_have_text("Encuentre su camino hacia Rusia")
-    expect(page.locator("#localeNotice")).to_contain_text("Prototipo parcial")
+    expect(page.locator("#localeNotice")).to_contain_text("Prototipo en español")
     expect(page.locator('.lab-languages a[lang="es"]')).to_have_attribute("aria-current","page")
-    expect(page.locator("a[href='privacy/notice.html']")).to_contain_text("en inglés")
+    expect(page.locator("a[href='privacy/notice-es.html']")).to_have_count(1)
     page.locator("#start").click()
     expect(page.locator("#question")).to_have_text("¿Cuál es su objetivo principal?")
     expect(page.locator("#options")).to_contain_text("Trasladarme a Rusia a largo plazo")
@@ -44,6 +44,29 @@ with sync_playwright() as pw:
     expect(page.locator("#serviceRecommendations")).to_contain_text("Asistencia jurídica sobre el Decreto n.º 702")
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert all("/es/" in x for x in links if x and x.startswith("../v3/"))
-    assert "guide/preview.html" in links
+    assert "guide/preview.html?lang=es" in links
+    page.goto("http://127.0.0.1:8765/navigator-lab/privacy/notice-es.html")
+    expect(page.locator("html")).to_have_attribute("lang","es")
+    expect(page.locator("h1")).to_have_text("Aviso de privacidad del prototipo")
+    expect(page.locator("a[href='../index.html?lang=es']")).to_have_count(1)
+    page.goto("http://127.0.0.1:8765/navigator-lab/guide/preview.html?lang=es")
+    expect(page.locator("html")).to_have_attribute("lang","es")
+    expect(page.locator("#document h1")).to_have_text("Guía migratoria personalizada")
+    expect(page.locator("#document")).to_contain_text("NO DESTINADO A LA VENTA")
+    expect(page.locator("#document")).to_contain_text("requiere verificación")
+    for scenario in ["fr","study","kz","invest"]:
+        page.locator("#scenario").select_option(scenario)
+        expect(page.locator("#print")).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    from pathlib import Path
+    out=Path("navigator-qa-report/es")
+    out.mkdir(parents=True,exist_ok=True)
+    page.screenshot(path=str(out/"guide.png"))
+    page.pdf(path=str(out/"synthetic-guide.pdf"),format="A4",prefer_css_page_size=True)
+    assert (out/"synthetic-guide.pdf").read_bytes().startswith(b"%PDF-")
+    for scenario in ["urgent","unsure"]:
+        page.locator("#scenario").select_option(scenario)
+        expect(page.locator("#print")).to_be_disabled()
+        expect(page.locator("#document h1")).to_have_text("Se requiere revisión individual o comparación")
     assert not errors,errors
     browser.close()
