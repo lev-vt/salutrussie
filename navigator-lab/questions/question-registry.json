@@ -1,0 +1,4852 @@
+{
+  "version": "0.1",
+  "asOf": "2026-12-06",
+  "status": "question_design_not_executable",
+  "questions": [
+    {
+      "id": "primaryGoal",
+      "stage": "start",
+      "en": "What is your main goal?",
+      "ru": "Какова ваша основная цель?",
+      "type": "single",
+      "options": [],
+      "when": "always",
+      "notes": "Reuse the seven existing primary groups from goals.js. Do not ask again.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "goalDetail",
+      "stage": "clarify",
+      "en": "Which option best describes your plans?",
+      "ru": "Какой вариант лучше описывает ваши планы?",
+      "type": "single",
+      "options": [],
+      "when": "existingGoalsNeedsDetail",
+      "notes": "Reuse goals.js group-specific choices; skip when already clear.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "horizon",
+      "stage": "clarify",
+      "en": "How long would you like to live in Russia?",
+      "ru": "Как долго вы хотите жить в России?",
+      "type": "single",
+      "options": [],
+      "when": "existingGoalsNeedsHorizon",
+      "notes": "Reuse goals.js; avoid redundant outcome questions.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "citizenships",
+      "stage": "core",
+      "en": "What citizenships do you hold?",
+      "ru": "Гражданство каких государств у вас есть?",
+      "type": "country_multi",
+      "options": [],
+      "when": "always",
+      "notes": "All current citizenships; stateless, unknown and private are distinct exclusive states. No passport number.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "location",
+      "stage": "core",
+      "en": "Where are you currently?",
+      "ru": "Где вы сейчас находитесь?",
+      "type": "single",
+      "options": [
+        {
+          "id": "ru",
+          "en": "In Russia",
+          "ru": "В России"
+        },
+        {
+          "id": "abroad",
+          "en": "Outside Russia",
+          "ru": "За пределами России"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "always",
+      "notes": "Actual location, not nationality or permanent residence.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "currentCountry",
+      "stage": "clarify",
+      "en": "Which country are you currently in?",
+      "ru": "В какой стране вы сейчас находитесь?",
+      "type": "country_single",
+      "options": [],
+      "when": "location=abroad AND country matters",
+      "notes": "Do not equate physical presence with residence rights.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "permanentResidence",
+      "stage": "core",
+      "en": "Do you have the right to live permanently in another country?",
+      "ru": "Есть ли у вас право постоянного проживания в другой стране?",
+      "type": "country_multi_optional",
+      "options": [],
+      "when": "residence routes or entry/document checks relevant",
+      "notes": "All foreign permanent residence rights; distinguish none, unknown and private; current country not auto-filled as permanent residence.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "ageBand",
+      "stage": "core",
+      "en": "What is your age group?",
+      "ru": "К какой возрастной группе вы относитесь?",
+      "type": "single",
+      "options": [
+        {
+          "id": "under14",
+          "en": "Under 14",
+          "ru": "До 14 лет"
+        },
+        {
+          "id": "14_17",
+          "en": "14–17",
+          "ru": "14–17 лет"
+        },
+        {
+          "id": "18_64",
+          "en": "18–64",
+          "ru": "18–64 года"
+        },
+        {
+          "id": "65",
+          "en": "65",
+          "ru": "65 лет"
+        },
+        {
+          "id": "66_69",
+          "en": "66–69",
+          "ru": "66–69 лет"
+        },
+        {
+          "id": "70plus",
+          "en": "70 or older",
+          "ru": "70 лет и старше"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "age-sensitive route relevant",
+      "notes": "Age of applicant, not respondent. No exact birth date unless private legal review. 65 kept separate to avoid boundary assumption.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "russiaHistory",
+      "stage": "core",
+      "en": "Have you ever been to Russia or applied for a Russian immigration status?",
+      "ru": "Бывали ли вы в России или подавали заявления на российский миграционный статус?",
+      "type": "single",
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes",
+          "ru": "Да"
+        },
+        {
+          "id": "no",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "location!=ru AND not already established",
+      "notes": "Yes includes prior applications from abroad; no does not exclude official restrictions.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "riskScreen",
+      "stage": "core",
+      "en": "Have you had any immigration problems in Russia?",
+      "ru": "Были ли у вас проблемы с миграционным статусом в России?",
+      "type": "single",
+      "options": [
+        {
+          "id": "current",
+          "en": "Yes, I have a current problem",
+          "ru": "Да, есть проблема сейчас"
+        },
+        {
+          "id": "past",
+          "en": "Yes, in the past",
+          "ru": "Да, были раньше"
+        },
+        {
+          "id": "no_known",
+          "en": "No, as far as I know",
+          "ru": "Нет, насколько мне известно"
+        },
+        {
+          "id": "unknown",
+          "en": "I am not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "current or past Russia connection OR status goal OR known problem",
+      "notes": "Unknown/private retained. Urgent known issue takes precedence even if other answers incomplete.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "riskTypes",
+      "stage": "clarify",
+      "en": "What kind of problem?",
+      "ru": "С какой проблемой вы столкнулись?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "detained",
+          "en": "Detention",
+          "ru": "Задержание"
+        },
+        {
+          "id": "removal",
+          "en": "Expulsion or deportation",
+          "ru": "Выдворение или депортация"
+        },
+        {
+          "id": "ban",
+          "en": "Entry ban or undesirability decision",
+          "ru": "Запрет на въезд или нежелательность пребывания"
+        },
+        {
+          "id": "register",
+          "en": "Register of controlled persons",
+          "ru": "Реестр контролируемых лиц"
+        },
+        {
+          "id": "expiry",
+          "en": "Expired or shortened stay / documents",
+          "ru": "Истечение или сокращение срока пребывания / документов"
+        },
+        {
+          "id": "refusal",
+          "en": "Refusal or cancellation",
+          "ru": "Отказ или аннулирование"
+        },
+        {
+          "id": "registration",
+          "en": "Registration issue",
+          "ru": "Миграционный учёт"
+        },
+        {
+          "id": "medical",
+          "en": "Medical examination issue",
+          "ru": "Медосвидетельствование"
+        },
+        {
+          "id": "other",
+          "en": "Other issue",
+          "ru": "Другая проблема"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "riskScreen=current OR past OR known problem",
+      "notes": "Multi-select; do not collect diagnoses or criminal details. No payment gate on urgent guidance.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "riskNotice",
+      "stage": "clarify",
+      "en": "Have you received a written decision or notice?",
+      "ru": "Получали ли вы письменное решение или уведомление?",
+      "type": "single",
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes",
+          "ru": "Да"
+        },
+        {
+          "id": "no",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "riskTypes includes decision or removal or ban",
+      "notes": "Do not infer legal deadline from answer alone; request documents privately.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "currentStatus",
+      "stage": "core",
+      "en": "What is your current Russian immigration status?",
+      "ru": "Какой у вас сейчас миграционный статус в России?",
+      "type": "single",
+      "options": [
+        {
+          "id": "visa",
+          "en": "Visa",
+          "ru": "Виза"
+        },
+        {
+          "id": "visafree",
+          "en": "Visa-free stay",
+          "ru": "Безвизовое пребывание"
+        },
+        {
+          "id": "rvp",
+          "en": "Temporary residence (RVP)",
+          "ru": "РВП"
+        },
+        {
+          "id": "rvpo",
+          "en": "Education residence (RVPO)",
+          "ru": "РВПО"
+        },
+        {
+          "id": "vnzh",
+          "en": "Permanent residence (VNZh)",
+          "ru": "ВНЖ"
+        },
+        {
+          "id": "protection",
+          "en": "Refugee or asylum status",
+          "ru": "Статус беженца или убежище"
+        },
+        {
+          "id": "citizen",
+          "en": "Russian citizen",
+          "ru": "Гражданин РФ"
+        },
+        {
+          "id": "other",
+          "en": "Other / pending application",
+          "ru": "Другой статус / заявление на рассмотрении"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "location=ru OR existing Russian status relevant",
+      "notes": "Unknown never equated to unlawful presence.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "pendingApplication",
+      "stage": "clarify",
+      "en": "Has an immigration application been officially accepted?",
+      "ru": "Принято ли ваше миграционное заявление официально?",
+      "type": "single",
+      "options": [
+        {
+          "id": "rvp",
+          "en": "RVP",
+          "ru": "РВП"
+        },
+        {
+          "id": "rvpo",
+          "en": "RVPO",
+          "ru": "РВПО"
+        },
+        {
+          "id": "vnzh",
+          "en": "VNZh",
+          "ru": "ВНЖ"
+        },
+        {
+          "id": "cit",
+          "en": "Citizenship",
+          "ru": "Гражданство"
+        },
+        {
+          "id": "other",
+          "en": "Other",
+          "ru": "Другое"
+        },
+        {
+          "id": "appointment",
+          "en": "Appointment only / not accepted yet",
+          "ru": "Только запись / ещё не принято"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "status goal OR currentStatus=other OR renewal relevant",
+      "notes": "Not same as appointment or completed draft.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "statusDates",
+      "stage": "clarify",
+      "en": "When does your current permission to stay expire?",
+      "ru": "Когда заканчивается ваш действующий срок пребывания или проживания?",
+      "type": "date_optional",
+      "options": [],
+      "when": "current status relevant AND date changes urgency or timeline",
+      "notes": "Permit expiry is not registration expiry; no automated legal deadlines before audit.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "familyConnections",
+      "stage": "core",
+      "en": "Do you have family members in Russia or moving with you?",
+      "ru": "Есть ли у вас родственники в России или члены семьи, переезжающие вместе с вами?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "spouse",
+          "en": "Spouse",
+          "ru": "Супруг или супруга"
+        },
+        {
+          "id": "parent",
+          "en": "Parent",
+          "ru": "Родитель"
+        },
+        {
+          "id": "child",
+          "en": "Child",
+          "ru": "Ребёнок"
+        },
+        {
+          "id": "grandparent",
+          "en": "Grandparent",
+          "ru": "Бабушка или дедушка"
+        },
+        {
+          "id": "grandchild",
+          "en": "Grandchild",
+          "ru": "Внук или внучка"
+        },
+        {
+          "id": "other",
+          "en": "Other family member or legal representative",
+          "ru": "Другой родственник или законный представитель"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "family, residence, citizenship or stay routes relevant",
+      "notes": "Multi-select; distinguish relatives already in Russia from moving together in follow-up; legal kinship not inferred.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "familyStatus",
+      "stage": "clarify",
+      "en": "What is their status in Russia?",
+      "ru": "Какой у них статус в России?",
+      "type": "per_selected_relation",
+      "options": [
+        {
+          "id": "russian",
+          "en": "Russian citizen",
+          "ru": "Гражданин РФ"
+        },
+        {
+          "id": "vnzh",
+          "en": "Permanent residence",
+          "ru": "ВНЖ"
+        },
+        {
+          "id": "rvp",
+          "en": "Temporary residence",
+          "ru": "РВП"
+        },
+        {
+          "id": "other",
+          "en": "Other or moving with me",
+          "ru": "Другой статус или переезжает со мной"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "familyConnections has specific relation",
+      "notes": "One record per relevant relationship; multiple people of same relation possible; retain separate location, citizenship and permit facts.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "familyResidence",
+      "stage": "clarify",
+      "en": "Does this family member live in Russia?",
+      "ru": "Проживает ли этот родственник в России?",
+      "type": "per_selected_relation",
+      "options": [
+        {
+          "id": "permanent",
+          "en": "Lives permanently in Russia",
+          "ru": "Постоянно проживает в России"
+        },
+        {
+          "id": "temporary",
+          "en": "Lives temporarily in Russia",
+          "ru": "Временно проживает в России"
+        },
+        {
+          "id": "abroad",
+          "en": "Lives abroad",
+          "ru": "Живёт за рубежом"
+        },
+        {
+          "id": "moving",
+          "en": "Moving together with me",
+          "ru": "Переезжает вместе со мной"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "familyStatus relevant",
+      "notes": "Reported residence, not legal confirmation.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "marriageDuration",
+      "stage": "clarify",
+      "en": "How long have you been married?",
+      "ru": "Как долго вы состоите в браке?",
+      "type": "single",
+      "options": [
+        {
+          "id": "under3",
+          "en": "Less than 3 years",
+          "ru": "Менее трёх лет"
+        },
+        {
+          "id": "3plus",
+          "en": "3 years or more",
+          "ru": "Три года и более"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "Russian spouse branch relevant",
+      "notes": "Do not ask if marriage duration already known or not material.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "commonChild",
+      "stage": "clarify",
+      "en": "Do you and your spouse have a child together?",
+      "ru": "Есть ли у вас с супругом общий ребёнок?",
+      "type": "single",
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes",
+          "ru": "Да"
+        },
+        {
+          "id": "no",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "Russian spouse branch relevant",
+      "notes": "Separate whether child born/adopted in this marriage, nationality and residence in targeted follow-up.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "familyDetail",
+      "stage": "clarify",
+      "en": "Which of these circumstances applies to your family?",
+      "ru": "Какие из этих обстоятельств относятся к вашей семье?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "child_in_marriage",
+          "en": "Child born or adopted during this marriage",
+          "ru": "Ребёнок рождён или усыновлён в этом браке"
+        },
+        {
+          "id": "adult_child",
+          "en": "Adult child",
+          "ru": "Совершеннолетний ребёнок"
+        },
+        {
+          "id": "sole_parent",
+          "en": "Only legal parent",
+          "ru": "Единственный законный родитель"
+        },
+        {
+          "id": "court",
+          "en": "Relevant court decision",
+          "ru": "Соответствующее судебное решение"
+        },
+        {
+          "id": "representative",
+          "en": "Legal representative or guardian",
+          "ru": "Законный представитель или опекун"
+        },
+        {
+          "id": "joint",
+          "en": "Applying together",
+          "ru": "Подаёмся вместе"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "specific family route remains material",
+      "notes": "Do not merge legal tests across route types; adjudication/guardianship documents only in review.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "russianRoots",
+      "stage": "core",
+      "en": "Were you, your parents or earlier ancestors connected with Russia or the former USSR?",
+      "ru": "Есть ли у вас, родителей или предков связь с Россией или бывшим СССР?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "self",
+          "en": "I was born or lived there",
+          "ru": "Я родился или жил там"
+        },
+        {
+          "id": "ancestor",
+          "en": "My parents or ancestors were born or lived there",
+          "ru": "Там родились или жили мои родители или предки"
+        },
+        {
+          "id": "formerCit",
+          "en": "I previously held Soviet or Russian citizenship",
+          "ru": "Ранее имел гражданство СССР или России"
+        },
+        {
+          "id": "documents",
+          "en": "I have or had Russian citizenship documents",
+          "ru": "Есть или были документы о российском гражданстве"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "residence or citizenship routes relevant",
+      "notes": "Broad screen does not imply qualifying territory or date.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "rootsDetail",
+      "stage": "clarify",
+      "en": "Which territory and family relationship are involved?",
+      "ru": "О какой территории и родственной связи идёт речь?",
+      "type": "structured_optional",
+      "options": [],
+      "when": "russianRoots has relevant selection",
+      "notes": "Country/territory, birth vs residence, self vs direct ancestor; no exact addresses or document numbers; historical law review.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "formerCitizenship",
+      "stage": "clarify",
+      "en": "Which citizenship did you previously hold?",
+      "ru": "Какое гражданство у вас было ранее?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "ussr",
+          "en": "USSR",
+          "ru": "СССР"
+        },
+        {
+          "id": "russian",
+          "en": "Russia",
+          "ru": "Россия"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "russianRoots includes formerCit or documents",
+      "notes": "Termination grounds, recognition, birth and historical dates only in legal review.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "educationFacts",
+      "stage": "core",
+      "en": "Have you studied in Russia?",
+      "ru": "Учились ли вы в России?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "current",
+          "en": "Currently studying",
+          "ru": "Учусь сейчас"
+        },
+        {
+          "id": "completed",
+          "en": "Completed education in Russia",
+          "ru": "Окончил обучение в России"
+        },
+        {
+          "id": "previous",
+          "en": "Studied but did not complete",
+          "ru": "Учился, но не окончил"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "education-related route relevant",
+      "notes": "Facts independent of willingness; completed and current may both apply.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "studyInterest",
+      "stage": "clarify",
+      "en": "Would you consider studying in Russia?",
+      "ru": "Готовы ли вы рассмотреть обучение в России?",
+      "type": "single",
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes",
+          "ru": "Да"
+        },
+        {
+          "id": "no",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "study route could be a future option AND interest not already established",
+      "notes": "Never use no to negate past education; future preferences are not eligibility.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "educationProgram",
+      "stage": "clarify",
+      "en": "What type of programme are you studying or did you complete?",
+      "ru": "По какой программе вы учитесь или окончили обучение?",
+      "type": "per_education_record",
+      "options": [
+        {
+          "id": "bachelor",
+          "en": "Bachelor's",
+          "ru": "Бакалавриат"
+        },
+        {
+          "id": "specialist",
+          "en": "Specialist",
+          "ru": "Специалитет"
+        },
+        {
+          "id": "master",
+          "en": "Master's",
+          "ru": "Магистратура"
+        },
+        {
+          "id": "residency",
+          "en": "Residency",
+          "ru": "Ординатура"
+        },
+        {
+          "id": "assistantship",
+          "en": "Assistantship",
+          "ru": "Ассистентура-стажировка"
+        },
+        {
+          "id": "postgraduate",
+          "en": "Postgraduate",
+          "ru": "Аспирантура / адъюнктура"
+        },
+        {
+          "id": "vocational",
+          "en": "Vocational education",
+          "ru": "Среднее профессиональное образование"
+        },
+        {
+          "id": "other",
+          "en": "Other / preparatory",
+          "ru": "Другое / подготовительное"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "educationFacts has current/completed",
+      "notes": "Multiple education records; completion and current enrolment not conflated.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "educationConditions",
+      "stage": "clarify",
+      "en": "Which of these apply to the programme?",
+      "ru": "Какие условия относятся к программе?",
+      "type": "per_education_record_multi",
+      "options": [
+        {
+          "id": "fullTime",
+          "en": "Full-time study",
+          "ru": "Очная форма"
+        },
+        {
+          "id": "state",
+          "en": "State institution",
+          "ru": "Государственная организация"
+        },
+        {
+          "id": "accredited",
+          "en": "State-accredited programme",
+          "ru": "Государственная аккредитация программы"
+        },
+        {
+          "id": "honours",
+          "en": "Diploma with honours",
+          "ru": "Диплом с отличием"
+        },
+        {
+          "id": "rvpo",
+          "en": "RVPO was granted for this programme",
+          "ru": "По этой программе было получено РВПО"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "specific education route relevant",
+      "notes": "Selection records positive reported facts; unselected facts remain unknown unless explicitly confirmed no. Do not apply irrelevant conditions to all programmes.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "graduationDate",
+      "stage": "clarify",
+      "en": "When did you complete this programme?",
+      "ru": "Когда вы окончили эту программу?",
+      "type": "date_optional",
+      "options": [],
+      "when": "completed programme AND time window material",
+      "notes": "Per education record, no date needed if not relevant.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "workFacts",
+      "stage": "core",
+      "en": "What is your connection to work in Russia?",
+      "ru": "Какова ваша ситуация с работой в России?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "employed",
+          "en": "I work in Russia",
+          "ru": "Работаю в России"
+        },
+        {
+          "id": "past",
+          "en": "I have worked in Russia",
+          "ru": "Ранее работал в России"
+        },
+        {
+          "id": "offer",
+          "en": "I have a job offer",
+          "ru": "Есть предложение о работе"
+        },
+        {
+          "id": "looking",
+          "en": "I would consider working in Russia",
+          "ru": "Готов рассмотреть работу в России"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "work or professional routes relevant",
+      "notes": "Past facts distinct from preference; no employment assumption from job title.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "occupation",
+      "stage": "clarify",
+      "en": "What is your profession or area of expertise?",
+      "ru": "Какая у вас профессия или специализация?",
+      "type": "short_text_optional",
+      "options": [],
+      "when": "workFacts relevant OR professional candidate",
+      "notes": "No employer name, no CV upload; text is orientation only, list match verified later.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "workConditions",
+      "stage": "clarify",
+      "en": "Which of these describe your work situation?",
+      "ru": "Что из перечисленного относится к вашей работе?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "hqs",
+          "en": "Already have HQS status",
+          "ru": "Уже есть статус ВКС"
+        },
+        {
+          "id": "it",
+          "en": "Work for an accredited IT company",
+          "ru": "Работаю в аккредитованной IT-компании"
+        },
+        {
+          "id": "patent",
+          "en": "Have a work patent",
+          "ru": "Есть патент"
+        },
+        {
+          "id": "permit",
+          "en": "Have a work permit",
+          "ru": "Есть разрешение на работу"
+        },
+        {
+          "id": "contract",
+          "en": "Have an employment or service contract",
+          "ru": "Есть трудовой или гражданско-правовой договор"
+        },
+        {
+          "id": "sameField",
+          "en": "Worked in field of Russian education",
+          "ru": "Работал по специальности российского образования"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "specific work candidate relevant",
+      "notes": "Contract type, dates, continuity, actual payments/region remain separate and may require review.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "workDuration",
+      "stage": "clarify",
+      "en": "How long have you worked in the relevant profession in Russia?",
+      "ru": "Как долго вы работали в России по соответствующей профессии?",
+      "type": "structured_optional",
+      "options": [],
+      "when": "work duration material",
+      "notes": "Ask total and uninterrupted periods separately only if each needed; not interchangeable.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "investmentFacts",
+      "stage": "core",
+      "en": "Are you interested in business or investment in Russia, or do you already have assets there?",
+      "ru": "Интересуют ли вас бизнес или инвестиции в России, либо у вас уже есть активы в России?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "existing",
+          "en": "Already have business or investments",
+          "ru": "Уже есть бизнес или инвестиции"
+        },
+        {
+          "id": "own",
+          "en": "Would develop my own business",
+          "ru": "Готов развивать собственный бизнес"
+        },
+        {
+          "id": "invest",
+          "en": "Would consider investing",
+          "ru": "Готов рассмотреть инвестиции"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "business, long-term or other investment candidate relevant",
+      "notes": "Existing assets separate from future interest; no fixed wealth assumption.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "investmentType",
+      "stage": "clarify",
+      "en": "Which options would you consider or already have?",
+      "ru": "Какие варианты рассматриваете или уже реализовали?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "property",
+          "en": "Property",
+          "ru": "Недвижимость"
+        },
+        {
+          "id": "company",
+          "en": "Investment in existing business",
+          "ru": "Инвестиции в действующий бизнес"
+        },
+        {
+          "id": "founder",
+          "en": "My own company",
+          "ru": "Собственная компания"
+        },
+        {
+          "id": "social",
+          "en": "Socially significant project",
+          "ru": "Социально значимый проект"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "investmentFacts positive",
+      "notes": "Existing and prospective tracked separately per option; no asset details.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "investmentBudget",
+      "stage": "clarify",
+      "en": "What approximate amount might be available for investment?",
+      "ru": "Какую приблизительную сумму вы готовы инвестировать?",
+      "type": "single",
+      "options": [
+        {
+          "id": "under15",
+          "en": "Under RUB 15 million",
+          "ru": "Менее 15 млн ₽"
+        },
+        {
+          "id": "15_20",
+          "en": "RUB 15–20 million",
+          "ru": "15–20 млн ₽"
+        },
+        {
+          "id": "20_25",
+          "en": "RUB 20–25 million",
+          "ru": "20–25 млн ₽"
+        },
+        {
+          "id": "25_30",
+          "en": "RUB 25–30 million",
+          "ru": "25–30 млн ₽"
+        },
+        {
+          "id": "30_50",
+          "en": "RUB 30–50 million",
+          "ru": "30–50 млн ₽"
+        },
+        {
+          "id": "50plus",
+          "en": "RUB 50 million or more",
+          "ru": "50 млн ₽ и более"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "future investment budget relevant",
+      "notes": "Optional orientation, not a financial or legal test; no route exclusion by budget alone, especially own-business or existing property.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "specialStatus",
+      "stage": "core",
+      "en": "Do you already have any special immigration or resettlement status?",
+      "ru": "Есть ли у вас специальный миграционный статус или статус участника программы переселения?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "compatriot",
+          "en": "Compatriot resettlement / repatriation programme",
+          "ru": "Программа переселения соотечественников / репатриация"
+        },
+        {
+          "id": "883",
+          "en": "Official recognition as a person of interest to Russia",
+          "ru": "Официальное признание представляющим интерес для России"
+        },
+        {
+          "id": "protection",
+          "en": "Refugee, asylum or stateless identity document",
+          "ru": "Беженец, убежище или удостоверение лица без гражданства"
+        },
+        {
+          "id": "treaty",
+          "en": "Resettlement under an international agreement",
+          "ru": "Переселение по международному соглашению"
+        },
+        {
+          "id": "other",
+          "en": "Other special status",
+          "ru": "Другой специальный статус"
+        },
+        {
+          "id": "none",
+          "en": "None of these",
+          "ru": "Ничего из перечисленного"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "special route relevant AND status not already established",
+      "notes": "Do not ask about military plans; existing special facts may be discussed privately.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "achievements",
+      "stage": "clarify",
+      "en": "Do you have significant professional, scientific, business or other achievements?",
+      "ru": "Есть ли у вас существенные профессиональные, научные, предпринимательские или иные достижения?",
+      "type": "single",
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes",
+          "ru": "Да"
+        },
+        {
+          "id": "no",
+          "en": "No",
+          "ru": "Нет"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "professional/883/exceptional route could be relevant",
+      "notes": "Optional; not a recognition or citizenship decision.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "recognitionDate",
+      "stage": "clarify",
+      "en": "When was the official recognition document issued or received?",
+      "ru": "Когда выдан или получен документ об официальном признании?",
+      "type": "date_optional",
+      "options": [],
+      "when": "specialStatus includes 883",
+      "notes": "Distinguish issue and receipt dates in private verification.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "targetRegion",
+      "stage": "clarify",
+      "en": "Where in Russia are you planning to live or work?",
+      "ru": "Где в России планируете жить или работать?",
+      "type": "region_optional",
+      "options": [],
+      "when": "region changes relevant route or employment/property facts",
+      "notes": "Not exact address; unknown possible.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "filingDate",
+      "stage": "clarify",
+      "en": "When are you planning to apply or move?",
+      "ru": "Когда планируете подать заявление или переехать?",
+      "type": "date_optional",
+      "options": [],
+      "when": "date materially changes applicable rule",
+      "notes": "Separate filing from moving/travel dates; month or approximate interval allowed.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    }
+  ],
+  "factMappings": {
+    "acceptedBeforeStayExpires": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "pendingApplication"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "accreditationWhereRequired": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "accreditedProgrammeOrSpecifiedPostgraduateProgramme": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "admission": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "adultCapable": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "ageBand"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "adultCapableOrQualifyingRepresentedPerson": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "ageBand"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "adultChildOfQualifying2002Person": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "age18Plus": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "ageBand"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "allRelevantEntryExitDates": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "alreadyEnteredMilitaryService": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "applicableExceptions": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "applicableHistoricalLaw": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "applicablePaymentRules": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "applicableRegionalAndOccupationRestrictions": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "targetRegion"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "applicableTreatyOrConstitutionalLaw": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "applicableTreatyResettlementConfirmed": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "applicableVisaFreeTreatyOrRule": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "applicableWorkTimeAndProgram": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationProgram"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "applicationAndRequiredDocumentsOfficiallyAccepted": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "pendingApplication"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "applicationWithinThreeYearsAfterCompletion": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "graduationDate"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "article8p2Eligible": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "authorizedInitiator": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "belarusianCitizenship": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "birthDate": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "birthPlace": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "bornAndPermanentlyResidedSpecifiedTerritory": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "bornInRSFSR": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "bornOrPermanentlyResidedRSFSR": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "bornRSFSR": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "businessPlan": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "investmentFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "businessVisit": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "citizenOfBY_KZ_KG": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "citizenshipAM_BY_KZ_KG": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "citizenshipKZ_MD_UA": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "citizenshipNotAcquiredLawfully": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "citizenshipTerminatedAtRepresentativesRequest": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "citizenshipTerminatedUnder138Article22Part1Items1Or4": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "commonChildIncludingAdopted": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "commonChild"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "completedQualifyingEducation": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "completedQualifyingProgramAtStateInstitution": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "consularConditions": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "consularDecision": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "consularProcedureConfirmed": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "continuousRussianEmploymentAtLeastOneYear": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workDuration"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "courtConfirmedStatutoryCohabitationAndSupportOrJointHousehold": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "currentlyEnrolledInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "decree702MotivesConfirmed": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "departedBefore2014_03_18": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "dependencyWhereRequired": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "dependentChild": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "directAscendingRelativeBornOrPermanentlyResidedWithinStatutoryTerritory": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "educationInvitation": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "eligibleCheckpoint": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "eligibleHigherEducationProgram": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationProgram"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "eligiblePurpose": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "eligibleTravelDocumentNationality": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "eligibleVisaFreeWorker": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "employerAccruedSocialInsuranceContributions": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "employerAndWorkPermitConditions": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "employerInvitation": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "employmentAtFiling": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "enrollmentDocument": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "entryDates": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "existingQualifyingServiceOrFamilyStatus": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "existingQualifyingStatusOrFamily": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "existingStatutoryStatus": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "existingVeteranStatus": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "existingWWIIVeteran": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "extensionPetition": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "familyRelationshipUnderDecree883": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "familyWhereApplicable": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "filingWindow8MonthsAfterStartTo4MonthsBeforeExpiry": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "fiveYearsSinceVnzhDecision": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "foreignCitizen": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "foreignLawIncapacityOrLimitedCapacity": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "foreignLegalRepresentativeHasRvp": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "foreignLegalRepresentativeJointRvp": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "foreignRepresentativeJointVnzh": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "foreignRepresentativePermanentResident": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "formerUSSRCitizen": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "formerUSSRStateCitizenship": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "formerlyUSSRCitizen": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "fullTime": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "graduationDate": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "graduationDate"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "higherEducationCompletedInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "honoursDiploma": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "honoursEducationAndQualificationDocument": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "hqsEmploymentAtLeastTwoYears": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workDuration"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "hqsPermit": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "hqsStatusUnderArticle13_2OrEligibleFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "inRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "location"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "incapacitated": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "individualDecision": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "individualLegalReview": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "institutionInvitation": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "institutionPetition": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "intendsNextQualifyingEducationLevel": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "studyInterest"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "invitationOrDecision": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "itSpecialistQualifyingContractAndAccreditedEmployerOrEligibleFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "kazakhOrMoldovanCitizenship": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "languageHistoryLaw": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "lawfulStay": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "listedCitizenshipOrPermanentResidence": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "permanentResidence"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "listedOccupationAtFiling": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "occupation"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "marriageAtLeast3YearsOrCommonChildBornOrAdoptedInMarriage": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "commonChild"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "marriedToRussianPermanentResident": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "marriedToRussianResidingInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "minor": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "ageBand"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "movesToRussiaForResidenceFromRelevantCountry": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "noForeignResidenceDocument": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "permanentResidence"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "officialCompatriotParticipantOrFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "officialRecognition883Valid": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "officialRepatriateFamilyMemberStatus": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "officialRepatriateParticipantStatus": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "one2573CriterionConfirmedOrEligibleInvestorFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "investmentFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "oneYearResidenceForIssuance": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "orQualifyingFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "ordinaryRvp": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "otherParentRussian": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "parentOrSoleParentRussianOrAcquiring": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "parentsCitizenshipsAtBirth": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "passportValidity": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "patentIssuedAndPaid": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "permanentRelocation": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "permanentResidenceOn2026_05_15": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "permanentResidence"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "permanentResidenceOneYear": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "permittedStayDays": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "statusDates"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "previousPermanentResidenceUkraine": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "permanentResidence"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "previouslyGrantedRvpo": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "principalOfficialRecognition883Valid": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "priorPermanentResidenceUkraine": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "permanentResidence"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "privateVisit": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "proofOfFinalistOrWinner": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "achievements"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "purpose": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifiesUnder138Article16Part4Or44Part1Or3": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingAsylumProcedure": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingAuthorityPetition": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingChangedCircumstances": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingCitizenshipOn2008_08_26AndAtFiling": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingCloseRelativeRussian": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingDeportationOrFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingDeportationOrRelationship": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingDirectAscendingRelative": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingEmployer": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingEmployerInvitation": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingEmploymentOrCivilContract": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingEnrollmentOrTransfer": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationFacts"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingFamilyRussianOrForeignPermanentResidentWithResidenceInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingHistoricalResidenceAndStatus": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingHqsOrListedProfession": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingHumanitarianPurpose": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingInterest": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "achievements"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingInvitationOrConsularDecision": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingInvitationOrDecision": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingMvdDecision": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingNationality": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingOrphanInstitutionPlacement": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingPassportStatelessHistoryOrChild": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingProtectionOrIdentityProcedure": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRussiaLandOfOpportunityContest": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "achievements"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRussianFamilyRelationshipAndResidence": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRussianInstitutionSupervision": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRussianOrNaturalizingGuardian": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRussianProfessionalEducation": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationProgram"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRussianStayDocumentOrProgram": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingRvpDecisionOrProcedure": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "pendingApplication"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingSalaryAndCategory": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingSovietHistoryOrRussianCloseRelative": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingSovietResidenceOrReturnOrHistoricalServiceFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingStayAndRepresentation": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingStudentCategory": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationProgram"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingStudentInstitutionProgramAndFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingStudentProgramInstitution": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationProgram"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingTouristConfirmation": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "qualifyingUkraineCitizenOrStateless": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingUkraineCitizenshipWithoutOtherOrStateless": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingUkraineOrStatelessHistory": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "qualifyingWorkExemption": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "quotaGrantedForRegionYear": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "recognitionDocumentReceivedLessThanOneYearBeforeFiling": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "recognitionDate"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "recognizedCompatriotParticipantOrFamily": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "recognizedOrProspective883Applicant": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "recognizedRefugeeOrPoliticalAsylum": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "recognizedRefugeeOrTemporaryAsylumInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "regionalAndOccupationConditions": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "targetRegion"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "registeredRussiaOn2002_11_01": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "rootsDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "rehabilitationCertificate": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "requiredTaxesCalculatedWithheldPaid": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "residenceOnHqsVnzh": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "roleAndWorkAuthorization": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianAccreditedFullTimeHigherEducation": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianAccreditedFullTimeHigherEducationCompleted": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianChildPermanentlyResident": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianLanguageUnlessExempt": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "russianParentOrAdopterResidingInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianPassportOrDocumentBeforeLawEffective": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianSonOrDaughterResidingInRussia": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianStateProfessionalEducationCompleted": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "russianTemporaryStatelessIdentityDocument": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "rvp.decree702": {
+      "mode": "route_dependency",
+      "routeId": "rvp.decree702"
+    },
+    "rvpo.to_vnzh": {
+      "mode": "route_dependency",
+      "routeId": "rvpo.to_vnzh"
+    },
+    "soleParentOrAdopter": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyDetail"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "specialEntryPurposeOrPassport": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "specialMerit": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "achievements"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "specificStatutoryExemptionOrSpecialPermit": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "specificTreatyConfirmed": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "spouseResidenceRegion": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "targetRegion"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "stateAccreditedProgram": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "stateEducationalOrScientificInstitution": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "educationConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "stateless": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "tourismPurpose": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "primaryGoal"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "travelDocumentCitizenship": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "citizenships"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "treatyAllowsEmployment": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "under18": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "ageBand"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validCertificate": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "specialStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validContract": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validHqsPermitOrQualifyingAcceptedPetition": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "pendingApplication"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validParentPatent": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "familyStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validPatentAndTimelyPayments": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validRecognizedRefugeeOrTemporaryAsylumStatus": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validResidenceStatus": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "validVisa": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "visaFreeEntry": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "visaRequiredWorkRoute": {
+      "mode": "manual_review",
+      "reason": "Document, legal interpretation, external list, historical or sensitive fact; do not ask as a universal question."
+    },
+    "vnzh": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "currentStatus"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "withinFiveYearsAfter18": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "formerCitizenship"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "workAuthorizationOrExemption": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workConditions"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    },
+    "workInCorrespondingSpecialtyAggregateOneYearBeforeFiling": {
+      "mode": "screen_then_verify",
+      "questionIds": [
+        "workDuration"
+      ],
+      "note": "Reported answer informs relevance only; exact legal predicate remains unknown until independently verified."
+    }
+  },
+  "routeCoverage": [
+    {
+      "registry": "rvp",
+      "id": "rvp.quota",
+      "facts": [
+        "quotaGrantedForRegionYear"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.direct_vnzh",
+      "facts": [
+        "article8p2Eligible"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.child_parent_rvp",
+      "facts": [
+        "under18",
+        "foreignLegalRepresentativeHasRvp"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.child_joint",
+      "facts": [
+        "under18",
+        "foreignLegalRepresentativeJointRvp"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.marriage",
+      "facts": [
+        "marriedToRussianPermanentResident",
+        "marriageAtLeast3YearsOrCommonChildBornOrAdoptedInMarriage",
+        "spouseResidenceRegion"
+      ],
+      "screenQuestionIds": [
+        "familyStatus",
+        "commonChild",
+        "targetRegion"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.adult_joint",
+      "facts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignLegalRepresentativeJointRvp"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.adult_rep_rvp",
+      "facts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignLegalRepresentativeHasRvp"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.military_existing",
+      "facts": [
+        "alreadyEnteredMilitaryService"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.compatriot",
+      "facts": [
+        "recognizedCompatriotParticipantOrFamily"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.ex_ussr_education",
+      "facts": [
+        "formerUSSRStateCitizenship",
+        "russianStateProfessionalEducationCompleted",
+        "accreditedProgrammeOrSpecifiedPostgraduateProgramme"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "educationConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.kzmdua",
+      "facts": [
+        "citizenshipKZ_MD_UA"
+      ],
+      "screenQuestionIds": [
+        "citizenships"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.treaty_resettlement",
+      "facts": [
+        "applicableTreatyResettlementConfirmed"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.stateless_id",
+      "facts": [
+        "stateless",
+        "russianTemporaryStatelessIdentityDocument"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "currentStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.stateless_ua_protection",
+      "facts": [
+        "stateless",
+        "previousPermanentResidenceUkraine",
+        "recognizedRefugeeOrTemporaryAsylumInRussia"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "permanentResidence",
+        "currentStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.decree702",
+      "facts": [
+        "listedCitizenshipOrPermanentResidence",
+        "movesToRussiaForResidenceFromRelevantCountry",
+        "decree702MotivesConfirmed"
+      ],
+      "screenQuestionIds": [
+        "permanentResidence",
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.decree883_principal",
+      "facts": [
+        "officialRecognition883Valid",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "screenQuestionIds": [
+        "specialStatus",
+        "recognitionDate"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.decree883_family",
+      "facts": [
+        "principalOfficialRecognition883Valid",
+        "familyRelationshipUnderDecree883",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "screenQuestionIds": [
+        "familyStatus",
+        "recognitionDate"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvpo",
+      "id": "rvpo.initial",
+      "facts": [
+        "currentlyEnrolledInRussia",
+        "fullTime",
+        "stateEducationalOrScientificInstitution",
+        "eligibleHigherEducationProgram",
+        "accreditationWhereRequired",
+        "enrollmentDocument"
+      ],
+      "screenQuestionIds": [
+        "educationFacts",
+        "educationConditions",
+        "educationProgram"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvpo",
+      "id": "rvpo.to_vnzh",
+      "facts": [
+        "previouslyGrantedRvpo",
+        "completedQualifyingProgramAtStateInstitution",
+        "graduationDate",
+        "applicationWithinThreeYearsAfterCompletion"
+      ],
+      "screenQuestionIds": [
+        "educationConditions",
+        "graduationDate"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "rvpo",
+      "id": "vnzh.honours_degree",
+      "facts": [
+        "higherEducationCompletedInRussia",
+        "fullTime",
+        "stateAccreditedProgram",
+        "honoursEducationAndQualificationDocument"
+      ],
+      "screenQuestionIds": [
+        "educationFacts",
+        "educationConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.rsfsr",
+      "facts": [
+        "bornInRSFSR",
+        "formerlyUSSRCitizen"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail",
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.child_parent_vnzh",
+      "facts": [
+        "under18",
+        "foreignRepresentativePermanentResident"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.child_joint",
+      "facts": [
+        "under18",
+        "foreignRepresentativeJointVnzh"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.russian_family",
+      "facts": [
+        "qualifyingRussianFamilyRelationshipAndResidence"
+      ],
+      "screenQuestionIds": [
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.adult_joint",
+      "facts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignRepresentativeJointVnzh"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.adult_rep_vnzh",
+      "facts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignRepresentativePermanentResident"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.ancestry",
+      "facts": [
+        "directAscendingRelativeBornOrPermanentlyResidedWithinStatutoryTerritory"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.rehabilitation",
+      "facts": [
+        "qualifyingDeportationOrRelationship",
+        "rehabilitationCertificate"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.hqs",
+      "facts": [
+        "hqsStatusUnderArticle13_2OrEligibleFamily"
+      ],
+      "screenQuestionIds": [
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.qualified_profession",
+      "facts": [
+        "listedOccupationAtFiling",
+        "continuousRussianEmploymentAtLeastOneYear",
+        "employmentAtFiling",
+        "employerAccruedSocialInsuranceContributions"
+      ],
+      "screenQuestionIds": [
+        "occupation",
+        "workDuration",
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.honours_degree",
+      "facts": [
+        "russianAccreditedFullTimeHigherEducationCompleted",
+        "honoursDiploma"
+      ],
+      "screenQuestionIds": [
+        "educationConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.former_citizen",
+      "facts": [
+        "inRussia",
+        "citizenshipTerminatedUnder138Article22Part1Items1Or4"
+      ],
+      "screenQuestionIds": [
+        "location",
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.citizenship_transition",
+      "facts": [
+        "qualifiesUnder138Article16Part4Or44Part1Or3"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.contest",
+      "facts": [
+        "qualifyingRussiaLandOfOpportunityContest",
+        "proofOfFinalistOrWinner"
+      ],
+      "screenQuestionIds": [
+        "achievements"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.it",
+      "facts": [
+        "itSpecialistQualifyingContractAndAccreditedEmployerOrEligibleFamily"
+      ],
+      "screenQuestionIds": [
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.investor",
+      "facts": [
+        "one2573CriterionConfirmedOrEligibleInvestorFamily"
+      ],
+      "screenQuestionIds": [
+        "investmentFacts"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.kzmdua",
+      "facts": [
+        "citizenshipKZ_MD_UA"
+      ],
+      "screenQuestionIds": [
+        "citizenships"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.treaty",
+      "facts": [
+        "applicableTreatyResettlementConfirmed"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.existing_service",
+      "facts": [
+        "existingQualifyingServiceOrFamilyStatus"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.repatriate",
+      "facts": [
+        "officialRepatriateParticipantStatus"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.repatriate_family",
+      "facts": [
+        "officialRepatriateFamilyMemberStatus"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.russian_child_court",
+      "facts": [
+        "russianChildPermanentlyResident",
+        "otherParentRussian",
+        "courtConfirmedStatutoryCohabitationAndSupportOrJointHousehold"
+      ],
+      "screenQuestionIds": [
+        "familyStatus",
+        "familyDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.sole_parent",
+      "facts": [
+        "soleParentOrAdopter",
+        "russianChildPermanentlyResident"
+      ],
+      "screenQuestionIds": [
+        "familyDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.general_rvp",
+      "facts": [
+        "ordinaryRvp",
+        "oneYearResidenceForIssuance",
+        "filingWindow8MonthsAfterStartTo4MonthsBeforeExpiry"
+      ],
+      "screenQuestionIds": [
+        "currentStatus",
+        "statusDates"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.after_rvpo",
+      "facts": [
+        "rvpo.to_vnzh"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.belarus",
+      "facts": [
+        "belarusianCitizenship"
+      ],
+      "screenQuestionIds": [
+        "citizenships"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree883_principal",
+      "facts": [
+        "officialRecognition883Valid",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "screenQuestionIds": [
+        "specialStatus",
+        "recognitionDate"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree883_family",
+      "facts": [
+        "principalOfficialRecognition883Valid",
+        "familyRelationshipUnderDecree883",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "screenQuestionIds": [
+        "familyStatus",
+        "recognitionDate"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.hqs_indefinite",
+      "facts": [
+        "hqsEmploymentAtLeastTwoYears",
+        "residenceOnHqsVnzh",
+        "requiredTaxesCalculatedWithheldPaid"
+      ],
+      "screenQuestionIds": [
+        "workDuration",
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree307_review",
+      "facts": [
+        "qualifyingHistoricalResidenceAndStatus",
+        "individualLegalReview"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree821_existing_review",
+      "facts": [
+        "existingQualifyingStatusOrFamily",
+        "individualLegalReview"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.general",
+      "facts": [
+        "adultCapable",
+        "fiveYearsSinceVnzhDecision",
+        "languageHistoryLaw"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "statusDates"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.existing_service",
+      "facts": [
+        "existingStatutoryStatus"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.refugee",
+      "facts": [
+        "permanentResidenceOneYear",
+        "recognizedRefugeeOrPoliticalAsylum"
+      ],
+      "screenQuestionIds": [
+        "statusDates",
+        "currentStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.rsfsr",
+      "facts": [
+        "bornOrPermanentlyResidedRSFSR",
+        "formerUSSRCitizen"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail",
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.ancestry",
+      "facts": [
+        "qualifyingDirectAscendingRelative"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.parent",
+      "facts": [
+        "russianParentOrAdopterResidingInRussia"
+      ],
+      "screenQuestionIds": [
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.child",
+      "facts": [
+        "russianSonOrDaughterResidingInRussia"
+      ],
+      "screenQuestionIds": [
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.marriage_child",
+      "facts": [
+        "marriedToRussianResidingInRussia",
+        "commonChildIncludingAdopted"
+      ],
+      "screenQuestionIds": [
+        "familyStatus",
+        "commonChild"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.honours",
+      "facts": [
+        "russianAccreditedFullTimeHigherEducation",
+        "honoursDiploma"
+      ],
+      "screenQuestionIds": [
+        "educationConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.education_work",
+      "facts": [
+        "qualifyingRussianProfessionalEducation",
+        "workInCorrespondingSpecialtyAggregateOneYearBeforeFiling"
+      ],
+      "screenQuestionIds": [
+        "educationProgram",
+        "workDuration"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.stateless_ussr",
+      "facts": [
+        "stateless",
+        "formerUSSRCitizen"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.compatriot",
+      "facts": [
+        "officialCompatriotParticipantOrFamily"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.stateless_2002",
+      "facts": [
+        "stateless",
+        "formerUSSRCitizen",
+        "registeredRussiaOn2002_11_01"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "formerCitizenship",
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.stateless_child_2002",
+      "facts": [
+        "stateless",
+        "adultChildOfQualifying2002Person",
+        "noForeignResidenceDocument"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "rootsDetail",
+        "permanentResidence"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.minor_parent",
+      "facts": [
+        "minor",
+        "parentOrSoleParentRussianOrAcquiring"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.minor_guardian",
+      "facts": [
+        "minor",
+        "qualifyingRussianOrNaturalizingGuardian"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.minor_institution",
+      "facts": [
+        "minor",
+        "qualifyingOrphanInstitutionPlacement"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.incapable_guardian",
+      "facts": [
+        "incapacitated",
+        "qualifyingRussianOrNaturalizingGuardian"
+      ],
+      "screenQuestionIds": [
+        "familyDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.incapable_institution",
+      "facts": [
+        "incapacitated",
+        "qualifyingRussianInstitutionSupervision"
+      ],
+      "screenQuestionIds": [
+        "familyDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.former_minor",
+      "facts": [
+        "citizenshipTerminatedAtRepresentativesRequest",
+        "withinFiveYearsAfter18"
+      ],
+      "screenQuestionIds": [
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.wwii_veteran",
+      "facts": [
+        "existingWWIIVeteran",
+        "formerUSSRCitizen"
+      ],
+      "screenQuestionIds": [
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.veteran_petition",
+      "facts": [
+        "existingVeteranStatus",
+        "qualifyingAuthorityPetition"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.exceptional_merit",
+      "facts": [
+        "specialMerit",
+        "authorizedInitiator"
+      ],
+      "screenQuestionIds": [
+        "achievements"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.exceptional_interest",
+      "facts": [
+        "qualifyingInterest",
+        "authorizedInitiator"
+      ],
+      "screenQuestionIds": [
+        "achievements"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d962_by",
+      "facts": [
+        "belarusianCitizenship",
+        "vnzh"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "currentStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d962_kz_md",
+      "facts": [
+        "kazakhOrMoldovanCitizenship",
+        "vnzh",
+        "russianLanguageUnlessExempt"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "currentStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.treaty1999",
+      "facts": [
+        "citizenOfBY_KZ_KG",
+        "permanentRelocation",
+        "qualifyingSovietHistoryOrRussianCloseRelative"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "primaryGoal",
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_crimea",
+      "facts": [
+        "qualifyingUkraineCitizenshipWithoutOtherOrStateless",
+        "bornAndPermanentlyResidedSpecifiedTerritory",
+        "departedBefore2014_03_18",
+        "orQualifyingFamily"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "rootsDetail",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_ukraine",
+      "facts": [
+        "qualifyingUkraineCitizenOrStateless",
+        "priorPermanentResidenceUkraine",
+        "qualifyingRussianStayDocumentOrProgram",
+        "orQualifyingFamily"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "permanentResidence",
+        "currentStatus",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_deportation",
+      "facts": [
+        "qualifyingDeportationOrFamily"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_four",
+      "facts": [
+        "qualifyingNationality",
+        "bornRSFSR",
+        "formerUSSRCitizen",
+        "orQualifyingFamily"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "rootsDetail",
+        "formerCitizenship",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_protected",
+      "facts": [
+        "qualifyingUkraineOrStatelessHistory",
+        "qualifyingStayAndRepresentation"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail",
+        "familyDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d328",
+      "facts": [
+        "qualifyingCitizenshipOn2008_08_26AndAtFiling",
+        "adultCapable"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail",
+        "ageBand"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d330",
+      "facts": [
+        "permanentResidenceOn2026_05_15",
+        "adultCapableOrQualifyingRepresentedPerson"
+      ],
+      "screenQuestionIds": [
+        "permanentResidence",
+        "ageBand"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d821_existing",
+      "facts": [
+        "existingQualifyingStatusOrFamily"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.birth",
+      "facts": [
+        "birthDate",
+        "birthPlace",
+        "parentsCitizenshipsAtBirth",
+        "applicableHistoricalLaw"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.recognition",
+      "facts": [
+        "qualifyingSovietResidenceOrReturnOrHistoricalServiceFamily"
+      ],
+      "screenQuestionIds": [
+        "rootsDetail"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.passport_admission",
+      "facts": [
+        "foreignCitizen",
+        "russianPassportOrDocumentBeforeLawEffective",
+        "citizenshipNotAcquiredLawfully"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.passport_recognition",
+      "facts": [
+        "qualifyingPassportStatelessHistoryOrChild"
+      ],
+      "screenQuestionIds": [
+        "formerCitizenship"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.option",
+      "facts": [
+        "applicableTreatyOrConstitutionalLaw"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.other_treaty",
+      "facts": [
+        "specificTreatyConfirmed"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.visafree",
+      "facts": [
+        "travelDocumentCitizenship",
+        "purpose",
+        "applicableVisaFreeTreatyOrRule"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.evisa",
+      "facts": [
+        "eligibleTravelDocumentNationality",
+        "eligiblePurpose",
+        "eligibleCheckpoint",
+        "passportValidity"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.tourist",
+      "facts": [
+        "tourismPurpose",
+        "qualifyingTouristConfirmation"
+      ],
+      "screenQuestionIds": [
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.private",
+      "facts": [
+        "privateVisit",
+        "qualifyingInvitationOrConsularDecision"
+      ],
+      "screenQuestionIds": [
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.private_family",
+      "facts": [
+        "qualifyingCloseRelativeRussian",
+        "consularDecision"
+      ],
+      "screenQuestionIds": [
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.private_compatriot",
+      "facts": [
+        "officialCompatriotParticipantOrFamily",
+        "qualifyingMvdDecision"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.business",
+      "facts": [
+        "businessVisit",
+        "qualifyingInvitationOrDecision"
+      ],
+      "screenQuestionIds": [
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.study",
+      "facts": [
+        "admission",
+        "educationInvitation"
+      ],
+      "screenQuestionIds": [
+        "educationFacts"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.study_family",
+      "facts": [
+        "qualifyingStudentProgramInstitution",
+        "qualifyingFamily",
+        "institutionInvitation"
+      ],
+      "screenQuestionIds": [
+        "educationProgram",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.work",
+      "facts": [
+        "qualifyingEmployerInvitation",
+        "workAuthorizationOrExemption"
+      ],
+      "screenQuestionIds": [
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.work_family",
+      "facts": [
+        "qualifyingHqsOrListedProfession",
+        "qualifyingFamily",
+        "employerInvitation"
+      ],
+      "screenQuestionIds": [
+        "workConditions",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.humanitarian",
+      "facts": [
+        "qualifyingHumanitarianPurpose",
+        "invitationOrDecision"
+      ],
+      "screenQuestionIds": [
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.rvp",
+      "facts": [
+        "qualifyingRvpDecisionOrProcedure"
+      ],
+      "screenQuestionIds": [
+        "pendingApplication"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.702",
+      "facts": [
+        "rvp.decree702",
+        "consularConditions"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.transit_special",
+      "facts": [
+        "specialEntryPurposeOrPassport"
+      ],
+      "screenQuestionIds": [
+        "primaryGoal"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.asylum",
+      "facts": [
+        "qualifyingAsylumProcedure"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.883_review",
+      "facts": [
+        "recognizedOrProspective883Applicant",
+        "consularProcedureConfirmed"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.permit",
+      "facts": [
+        "visaRequiredWorkRoute",
+        "employerAndWorkPermitConditions"
+      ],
+      "screenQuestionIds": [
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.patent",
+      "facts": [
+        "eligibleVisaFreeWorker",
+        "age18Plus",
+        "patentIssuedAndPaid",
+        "regionalAndOccupationConditions"
+      ],
+      "screenQuestionIds": [
+        "workConditions",
+        "ageBand",
+        "targetRegion"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.eaeu",
+      "facts": [
+        "citizenshipAM_BY_KZ_KG",
+        "qualifyingEmploymentOrCivilContract"
+      ],
+      "screenQuestionIds": [
+        "citizenships",
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.hqs",
+      "facts": [
+        "qualifyingEmployer",
+        "qualifyingSalaryAndCategory",
+        "hqsPermit"
+      ],
+      "screenQuestionIds": [
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.resident",
+      "facts": [
+        "validResidenceStatus",
+        "applicableRegionalAndOccupationRestrictions"
+      ],
+      "screenQuestionIds": [
+        "currentStatus",
+        "targetRegion"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.student",
+      "facts": [
+        "qualifyingStudentCategory",
+        "applicableWorkTimeAndProgram"
+      ],
+      "screenQuestionIds": [
+        "educationProgram"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.refugee",
+      "facts": [
+        "validRecognizedRefugeeOrTemporaryAsylumStatus"
+      ],
+      "screenQuestionIds": [
+        "currentStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.special",
+      "facts": [
+        "specificStatutoryExemptionOrSpecialPermit"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.visa",
+      "facts": [
+        "validVisa",
+        "permittedStayDays",
+        "entryDates"
+      ],
+      "screenQuestionIds": [
+        "currentStatus",
+        "statusDates"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.visafree",
+      "facts": [
+        "visaFreeEntry",
+        "allRelevantEntryExitDates",
+        "applicableExceptions"
+      ],
+      "screenQuestionIds": [
+        "currentStatus",
+        "statusDates"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.pending_residence",
+      "facts": [
+        "applicationAndRequiredDocumentsOfficiallyAccepted",
+        "acceptedBeforeStayExpires"
+      ],
+      "screenQuestionIds": [
+        "pendingApplication"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.study",
+      "facts": [
+        "qualifyingEnrollmentOrTransfer",
+        "institutionPetition"
+      ],
+      "screenQuestionIds": [
+        "educationFacts"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.study_bridge",
+      "facts": [
+        "completedQualifyingEducation",
+        "intendsNextQualifyingEducationLevel",
+        "extensionPetition"
+      ],
+      "screenQuestionIds": [
+        "educationFacts",
+        "studyInterest"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.study_family",
+      "facts": [
+        "qualifyingStudentInstitutionProgramAndFamily",
+        "dependencyWhereRequired"
+      ],
+      "screenQuestionIds": [
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.patent",
+      "facts": [
+        "validPatentAndTimelyPayments",
+        "treatyAllowsEmployment"
+      ],
+      "screenQuestionIds": [
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.patent_child",
+      "facts": [
+        "under18",
+        "dependentChild",
+        "validParentPatent",
+        "applicablePaymentRules"
+      ],
+      "screenQuestionIds": [
+        "ageBand",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.work_contract",
+      "facts": [
+        "qualifyingWorkExemption",
+        "validContract",
+        "familyWhereApplicable"
+      ],
+      "screenQuestionIds": [
+        "workConditions",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.family",
+      "facts": [
+        "visaFreeEntry",
+        "qualifyingFamilyRussianOrForeignPermanentResidentWithResidenceInRussia"
+      ],
+      "screenQuestionIds": [
+        "currentStatus",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.compatriot",
+      "facts": [
+        "officialCompatriotParticipantOrFamily",
+        "validCertificate"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.hqs",
+      "facts": [
+        "validHqsPermitOrQualifyingAcceptedPetition",
+        "familyWhereApplicable"
+      ],
+      "screenQuestionIds": [
+        "pendingApplication",
+        "familyStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.changed_circumstances",
+      "facts": [
+        "qualifyingChangedCircumstances",
+        "individualDecision"
+      ],
+      "screenQuestionIds": [],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.protection_identity",
+      "facts": [
+        "qualifyingProtectionOrIdentityProcedure"
+      ],
+      "screenQuestionIds": [
+        "specialStatus"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "business.ownership",
+      "facts": [
+        "businessPlan",
+        "lawfulStay",
+        "roleAndWorkAuthorization"
+      ],
+      "screenQuestionIds": [
+        "investmentFacts",
+        "statusDates",
+        "workConditions"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.detained",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.expulsion_order",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.deportation",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.stay_shortened",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.permit_annulled",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.rkl",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.expired_stay",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.entry_ban",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.permit_refusal",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.cit_refusal",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.medical_issue",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.expiry_soon",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.registration",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.study_end",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.job_end",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.prior_offences",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.criminal_issue",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.absences",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.family_change",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.documents",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.income_notice",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.security",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.special821",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    },
+    {
+      "registry": "risk",
+      "id": "risk.missing_info",
+      "facts": [],
+      "screenQuestionIds": [
+        "riskScreen",
+        "riskTypes"
+      ],
+      "reviewOnly": true
+    }
+  ],
+  "answerStates": {
+    "unanswered": "not asked / no answer",
+    "unknown": "user unsure",
+    "prefer_not": "private / declined",
+    "none": "explicitly none in the scope of the question",
+    "reported": "user-reported fact",
+    "verified": "reserved for authorized legal verification, never self-assigned by UI"
+  },
+  "multiSelectPolicy": "None, unknown, prefer_not exclusive with positive choices. Positive selection does not turn other options into false unless explicit exhaustive confirmation. Per-person and per-education records remain separate.",
+  "privacy": "No names, passport numbers, exact addresses, medical diagnoses, criminal details, political beliefs, uploaded documents or persistence in free prototype. Sensitive details deferred to private review. No telemetry.",
+  "selectionPolicy": "Goal and risk triage first; reuse known answers, ask high-value broad screens only when route relevance changes, then minimal follow-ups. Never exclude legally plausible grounds based on preferences or skipped questions. When no material questions remain, stop and show conditional pathways. No fixed count guarantee; measure after task 14/28.",
+  "special702": "Use all citizenships and permanent residence rights for candidate screen; legal motives and context are manual review, not a public questionnaire about political beliefs. Future repeat filing window retained in legal registry; no automatic six-year guarantee.",
+  "releaseGate": false,
+  "structuralChecks": [
+    {
+      "name": "156 route/flag records accounted for",
+      "pass": true
+    },
+    {
+      "name": "unique question ids",
+      "pass": true
+    },
+    {
+      "name": "every required fact mapped",
+      "pass": true
+    },
+    {
+      "name": "all question references valid",
+      "pass": true
+    },
+    {
+      "name": "route dependencies resolve",
+      "pass": true
+    },
+    {
+      "name": "all questions bilingual",
+      "pass": true
+    },
+    {
+      "name": "risk flags covered",
+      "pass": true
+    },
+    {
+      "name": "manual facts explicit",
+      "pass": true
+    },
+    {
+      "name": "facts and preferences distinct",
+      "pass": true
+    },
+    {
+      "name": "current vs permanent residence distinct",
+      "pass": true
+    },
+    {
+      "name": "no legal eligibility enabled",
+      "pass": true
+    },
+    {
+      "name": "unique option IDs",
+      "pass": true
+    },
+    {
+      "name": "all stored only in session",
+      "pass": true
+    },
+    {
+      "name": "no executable predicates",
+      "pass": true
+    }
+  ]
+}
