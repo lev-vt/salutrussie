@@ -1,0 +1,110 @@
+"use strict";
+function makeRouteEngine(data){
+ const arr=(a,k)=>Array.isArray(a[k])?a[k]:[];
+ const has=(a,k,...vs)=>arr(a,k).some(v=>vs.includes(v));
+ const norm=s=>String(s||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
+ const countryNames={FR:["France","Франция"],DE:["Germany","Deutschland","Германия"],GB:["United Kingdom","UK","Great Britain","Великобритания"],US:["United States","United States of America","USA","США"],BY:["Belarus","Беларусь","Белоруссия"],KZ:["Kazakhstan","Казахстан"],MD:["Moldova","Молдова","Молдавия"],UA:["Ukraine","Украина"],AM:["Armenia","Армения"],KG:["Kyrgyzstan","Кыргызстан","Киргизия"],NG:["Nigeria","Нигерия"],CA:["Canada","Канада"],AU:["Australia","Австралия"],IT:["Italy","Италия"],ES:["Spain","Испания"],JP:["Japan","Япония"],IE:["Ireland","Ирландия"],NL:["Netherlands","Нидерланды"],NZ:["New Zealand","Новая Зеландия"],RU:["Russia","Russian Federation","Россия","Российская Федерация"],CN:["China","Китай"],IN:["India","Индия"],BR:["Brazil","Бразилия"],ZA:["South Africa","ЮАР"]};
+ const codes=new Set([...data.sharedValuesCodes,...Object.keys(countryNames)]);
+ const lookup=new Map();
+ for(const code of codes){
+  lookup.set(norm(code),code);
+  for(const name of countryNames[code]||[])lookup.set(norm(name),code);
+  if(typeof Intl!=="undefined"&&Intl.DisplayNames){for(const lang of ["en","ru","fr","de","es","zh"]){try{let n=new Intl.DisplayNames([lang],{type:"region",fallback:"none"}).of(code);if(n)lookup.set(norm(n),code)}catch{}}}
+ }
+ function countryScreen(value){
+  if(typeof value!=="string"||["unknown","prefer_not","none",""].includes(norm(value)))return {codes:[],unresolved:[],state:norm(value)==="none"?"reported_none":"unknown"};
+  const items=value.split(/[,;\n]+/).map(norm).filter(Boolean);
+  return {codes:[...new Set(items.map(x=>lookup.get(x)).filter(Boolean))],unresolved:items.filter(x=>!lookup.has(x)),state:"reported"};
+ }
+ const any=(c,vs)=>c.codes.some(x=>vs.includes(x));
+ const family=(a,...states)=>Object.keys(a).some(k=>k.startsWith("familyStatus:")&&has(a,k,...states));
+ const goalLong=a=>["settle","citizenship","unsure"].includes(a.primaryGoal)||["multi","settle","citizenship","unknown"].includes(a.horizon)||["rvp","vnzh"].includes(a.goalDetail);
+ const goalCit=a=>a.primaryGoal==="citizenship"||a.horizon==="citizenship";
+ const goalWork=a=>a.primaryGoal==="workStudy"&&["work","both",undefined].includes(a.goalDetail)||has(a,"workFacts","employed","past","offer","looking");
+ const goalStudy=a=>a.primaryGoal==="workStudy"&&["study","both",undefined].includes(a.goalDetail)||a.studyInterest==="yes"||has(a,"educationFacts","current","completed");
+ const goalInvest=a=>a.primaryGoal==="businessInvestment"||has(a,"investmentFacts","existing","own","invest");
+ const urgent=a=>a.riskScreen==="current"||a.primaryGoal==="status";
+ const riskUnclear=a=>["unknown","prefer_not"].includes(a.riskScreen)||a.riskScreen==="past";
+ const R={
+ "rvp.decree702":{test:(a,c,p)=>any(c,data.sharedValuesCodes)||any(p,data.sharedValuesCodes),reason:"A reported citizenship or permanent residence matches the screening list.",pending:"Verify nationality/residence documents, the country connection, programme conditions and admissibility.",priority:90},
+ "rvp.kzmdua":{test:(a,c)=>any(c,["KZ","MD","UA"]),reason:"Reported citizenship matches a nationality-based screening ground.",pending:"Check the relevant law and documents; compare direct permanent residence.",priority:65},
+ "vnzh.kzmdua":{test:(a,c)=>any(c,["KZ","MD","UA"]),reason:"Reported citizenship matches a direct residence screening ground.",pending:"Verify citizenship and all applicable conditions.",priority:95},
+ "vnzh.belarus":{test:(a,c)=>any(c,["BY"]),reason:"Reported Belarusian citizenship.",pending:"Verify treaty applicability and documents.",priority:95},
+ "cit.d962_by":{test:(a,c)=>any(c,["BY"]),reason:"Reported Belarusian citizenship may be relevant to the special citizenship procedure.",pending:"Check permanent residence and other conditions.",priority:97},
+ "cit.d962_kz_md":{test:(a,c)=>any(c,["KZ","MD"]),reason:"Reported citizenship may be relevant to the special citizenship procedure.",pending:"Verify permanent residence, language requirements and other conditions.",priority:97},
+ "cit.treaty1999":{test:(a,c)=>any(c,["BY","KZ","KG"]),reason:"Reported citizenship suggests checking the international agreement.",pending:"Verify additional historical or family grounds, permanent relocation and documents.",priority:83},
+ "work.eaeu":{test:(a,c)=>any(c,["AM","BY","KZ","KG"]),reason:"Reported EAEU citizenship is relevant to employment screening.",pending:"Verify the contract, applicable treaty and stay conditions.",priority:89},
+ "rvp.marriage":{test:a=>has(a,"familyStatus:spouse","russian"),reason:"You reported a Russian spouse.",pending:"Check permanent residence of the spouse, marriage duration, common child born/adopted in the marriage and region.",priority:84},
+ "vnzh.russian_family":{test:a=>has(a,"familyStatus:parent","russian")||has(a,"familyStatus:child","russian"),reason:"You reported a Russian parent or child.",pending:"Verify the precise relationship, applicable legal conditions and residence of the relative.",priority:94},
+ "cit.parent":{test:a=>has(a,"familyStatus:parent","russian"),reason:"You reported a Russian parent.",pending:"Check their residence, your status and applicable exceptions.",priority:95},
+ "cit.child":{test:a=>has(a,"familyStatus:child","russian"),reason:"You reported a Russian child.",pending:"Check their residence, your status and applicable exceptions.",priority:95},
+ "cit.marriage_child":{test:a=>has(a,"familyStatus:spouse","russian")&&a.commonChild==="yes",reason:"You reported a Russian spouse and common child.",pending:"Verify both facts, residence and all relevant restrictions.",priority:95},
+ "entry.private_family":{test:a=>family(a,"russian"),reason:"You reported a Russian family member.",pending:"Check statutory family definition, documents and consular procedure.",priority:83},
+ "stay.family":{test:a=>family(a,"russian","vnzh"),reason:"You reported a Russian or permanent-resident family member.",pending:"Check visa-free entry, statutory family definition and residence.",priority:83},
+ "rvpo.initial":{test:a=>has(a,"educationFacts","current"),reason:"You reported current study in Russia.",pending:"Verify programme, institution, study form and other requirements.",priority:88},
+ "rvpo.to_vnzh":{test:a=>has(a,"educationFacts","completed")&&has(a,"educationConditions:completed","rvpo"),reason:"You reported completed education and prior RVPO.",pending:"Verify qualifying programme, graduation date and application window.",priority:96},
+ "vnzh.honours_degree":{test:a=>has(a,"educationFacts","completed")&&has(a,"educationConditions:completed","honours"),reason:"You reported a Russian diploma with honours.",pending:"Verify qualifying programme, full-time study, accreditation and document.",priority:96},
+ "cit.honours":{test:a=>has(a,"educationFacts","completed")&&has(a,"educationConditions:completed","honours"),reason:"You reported a Russian diploma with honours.",pending:"Verify programme, residence and citizenship requirements.",priority:95},
+ "cit.education_work":{test:a=>has(a,"educationFacts","completed")&&has(a,"workConditions","sameField"),reason:"You reported Russian education and work in the same field.",pending:"Check programme, qualifying work duration and residence status.",priority:94},
+ "vnzh.it":{test:a=>has(a,"workConditions","it"),reason:"You reported employment in an accredited IT company.",pending:"Verify employer accreditation, contract and other conditions.",priority:94},
+ "vnzh.hqs":{test:a=>has(a,"workConditions","hqs"),reason:"You reported existing HQS status.",pending:"Verify permit and route-specific requirements.",priority:93},
+ "work.hqs":{test:a=>has(a,"workConditions","hqs"),reason:"You reported existing HQS status.",pending:"Check the salary rule for the relevant date and employer conditions.",priority:87},
+ "work.patent":{test:a=>has(a,"workConditions","patent"),reason:"You reported an existing work patent.",pending:"Verify validity, payments, region and legal stay.",priority:87},
+ "vnzh.qualified_profession":{test:a=>has(a,"workFacts","employed","past")&&typeof a.occupation==="string"&&!["unknown","prefer_not"].includes(a.occupation),reason:"You reported Russian work experience and a profession.",pending:"Check the operative occupation list, employment continuity, contributions and employment at filing.",priority:76},
+ "vnzh.investor":{test:a=>has(a,"investmentFacts","existing"),reason:"You reported existing business or investments.",pending:"Verify which statutory investment criterion, if any, is met; assets or budget alone are insufficient.",priority:88},
+ "rvp.decree883_principal":{test:a=>has(a,"specialStatus","883"),reason:"You reported official recognition under the programme.",pending:"Verify recognition document, dates and applicable conditions.",priority:91},
+ "vnzh.decree883_principal":{test:a=>has(a,"specialStatus","883"),reason:"You reported official recognition under the programme.",pending:"Verify recognition document and direct residence requirements.",priority:96},
+ "rvp.compatriot":{test:a=>has(a,"specialStatus","compatriot"),reason:"You reported participation in a resettlement programme.",pending:"Verify participant or family status and the applicable programme.",priority:86},
+ "cit.compatriot":{test:a=>has(a,"specialStatus","compatriot"),reason:"You reported participation in a resettlement programme.",pending:"Check programme documents, residence and citizenship requirements.",priority:90},
+ "vnzh.ancestry":{test:a=>has(a,"russianRoots","ancestor"),reason:"You reported ancestors connected to Russia or the former USSR.",pending:"Verify direct lineage, historical territory and evidence.",priority:88},
+ "cit.ancestry":{test:a=>has(a,"russianRoots","ancestor"),reason:"You reported ancestors connected to Russia or the former USSR.",pending:"Verify direct lineage, relevant territory and permanent residence.",priority:89},
+ "vnzh.general_rvp":{test:a=>a.currentStatus==="rvp",reason:"You reported an existing temporary residence permit.",pending:"Verify residence period, filing window and applicable restrictions.",priority:88},
+ "cit.general":{test:a=>a.currentStatus==="vnzh",reason:"You reported an existing permanent residence permit.",pending:"Verify residence period, language requirements and restrictions.",priority:83},
+ "stay.pending_residence":{test:a=>["rvp","vnzh"].includes(a.pendingApplication),reason:"You reported an accepted residence application.",pending:"Verify formal acceptance, timing and documentation of lawful stay.",priority:90},
+ "work.resident":{test:a=>["rvp","rvpo","vnzh"].includes(a.currentStatus),reason:"You reported a Russian residence permit.",pending:"Verify validity and work/region restrictions.",priority:86},
+ "stay.visa":{test:a=>a.currentStatus==="visa",reason:"You reported a current visa.",pending:"Verify validity and authorized days of stay.",priority:85},
+ "stay.visafree":{test:a=>a.currentStatus==="visafree",reason:"You reported visa-free stay.",pending:"Verify entry/exit history and exceptions.",priority:85}
+ };
+ const future={
+ "rvpo.initial":a=>goalStudy(a),
+ "entry.study":a=>goalStudy(a),
+ "stay.study":a=>goalStudy(a),
+ "entry.work":a=>goalWork(a),
+ "work.permit":a=>goalWork(a),
+ "work.hqs":a=>goalWork(a),
+ "vnzh.investor":a=>goalInvest(a),
+ "business.ownership":a=>goalInvest(a),
+ "rvp.decree883_principal":a=>a.achievements==="yes",
+ "vnzh.decree883_principal":a=>a.achievements==="yes",
+ "cit.exceptional_interest":a=>a.achievements==="yes"&&goalCit(a),
+ "entry.tourist":a=>a.goalDetail==="visit",
+ "entry.business":a=>a.primaryGoal==="businessInvestment",
+ "entry.private":a=>a.goalDetail==="family",
+ "rvp.quota":a=>goalLong(a),
+ "vnzh.general_rvp":a=>goalLong(a),
+ "cit.general":a=>goalCit(a)
+ };
+ function reviewOnly(r){return /military|existing_service|existing_status|veteran|d821_existing|decree821_existing|d11_|d328|d330|decree307|recognition$|passport_|stateless_2002|stateless_child_2002|treaty_resettlement|transit_special|asylum|other_treaty|\.option$|incapable_|minor_institution/.test(r.id)}
+ function evaluate(a){
+  const c=countryScreen(a.citizenships),p=countryScreen(a.permanentResidence);
+  const items=data.routes.map(r=>{
+   const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r);
+   let state=manual?"individual_review":match?"reported_match":prospect?"future_option":"unassessed";
+   let relevance=match?rule.priority:prospect?40:0;
+   if(r.registry==="citizenship")relevance+=goalCit(a)?15:goalLong(a)?-15:-30;
+   if(r.id.startsWith("vnzh.")||r.id.startsWith("rvp.")||r.id.startsWith("rvpo."))relevance+=goalLong(a)?8:-12;
+   if(r.id.startsWith("work."))relevance+=goalWork(a)?8:-8;
+   if(r.id.startsWith("entry.")||r.id.startsWith("stay."))relevance+=goalLong(a)?-5:12;
+   if(r.id==="rvp.decree702"&&match&&goalLong(a))relevance+=8;
+   if(manual)relevance=0;
+   const pending=rule?.pending||"Verify the applicable provision, facts, documents and exceptions.";
+   return {...r,state,relevance,reason:match?rule.reason:prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
+  }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
+  const candidates=items.filter(x=>["reported_match","future_option"].includes(x.state));
+  const top=urgent(a)?[]:candidates.slice(0,4);
+  return {releaseEnabled:false,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
+ }
+ return {evaluate,countryScreen};
+}
+const NavigatorRouteEngine=makeRouteEngine(typeof module!=="undefined"&&module.exports?require("./route-data.js"):NavigatorRouteData);
+if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorRouteEngine;

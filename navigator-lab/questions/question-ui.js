@@ -4,7 +4,23 @@ const $=id=>document.getElementById(id);
 let answers={},cursor=0,draft=null;
 const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
 function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):q.options.find(x=>x.id===v)?.en||({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||v);}
-function topics(){const t=E.topics(answers);$("topics").replaceChildren(...t.map(([name,desc])=>{let d=el("div",undefined,"topic");d.append(el("b",name),el("p",desc));return d}));}
+function renderRoutes(target){
+ const result=NavigatorRouteEngine.evaluate(answers);
+ const dest=$(target);dest.replaceChildren();
+ const intro=el("p","Development screening only. No route is confirmed or ruled out. Order reflects reported facts and plans, not probability of approval.","small");dest.append(intro);
+ if(result.urgent)dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));
+ if(result.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
+ const card=r=>{const d=el("div",undefined,"topic");d.append(el("b",r.en),el("p",r.state==="reported_match"?"Reported fact to check":r.state==="future_option"?"Possible future option":r.state==="individual_review"?"Individual review":"Not assessed","route-state"),el("p",r.reason),el("p",r.pending));if(r.repeatNote)d.append(el("p",r.repeatNote));return d};
+ for(const r of result.top)dest.append(card(r));
+ for(const [name,list] of [["Other options to check",result.remaining],["Not assessed",result.unassessed],["Individual legal review",result.individualReview]]){
+  if(!list.length)continue;
+  const details=el("details",undefined,"route-details");details.append(el("summary",name+" ("+list.length+")"));
+  // Render on opening to avoid 130 cards being recreated at every question.
+  details.addEventListener("toggle",()=>{if(details.open&&details.children.length===1)for(const r of list)details.append(card(r));});
+  dest.append(details);
+ }
+}
+function topics(){renderRoutes("topics");}
 function status(){const urgent=E.potentialUrgent(answers);$("urgent").hidden=!urgent;$("resultUrgent").hidden=!urgent;}
 function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  $("landing").hidden=true;$("wizard").hidden=false;$("result").hidden=true;
@@ -24,7 +40,7 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  }
  status();topics();$("question").focus();
 }
-function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));$("resultTopics").replaceChildren(...E.topics(answers).map(([name,desc])=>{const d=el("div",undefined,"topic");d.append(el("b",name),el("p",desc));return d}));$("resultHeading").focus();}
+function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderRoutes("resultTopics");$("resultHeading").focus();}
 $("start").addEventListener("click",()=>{answers={};cursor=0;render()});
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").textContent=r.reason;return}answers=r.answers;cursor++;render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").focus()}});
