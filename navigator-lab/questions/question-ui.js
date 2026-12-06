@@ -60,3 +60,6 @@ $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answe
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
 $("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;$("result").hidden=true;$("landing").hidden=false;$("start").focus()});
+
+// Enable the single launch action only after the questionnaire handlers are installed.
+$("start").disabled=false;

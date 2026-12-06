@@ -1,6 +1,6 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.15 contextual material links, conditional roadmap prototype, preliminary route screening, adaptive questionnaire prototype, shared question registry, partial source audit, risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
+Status: 0.16 launch screen, contextual material links, conditional roadmap prototype, preliminary route screening, adaptive questionnaire prototype, shared question registry, partial source audit, risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
@@ -29,7 +29,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [ ] 15 Implement rule-based filtering and ranking (preliminary screening implemented; legal eligibility filtering blocked by task 12).
 - [x] 16 Build conditional roadmap and alternative routes (prototype; full legal and browser QA pending).
 - [x] 17 Connect explanations and site materials (source preview; live links and legal content audit pending).
-- [ ] 18 Implement final launch screen and CTA (scaffold in 0.1).
+- [x] 18 Implement launch screen and CTA (prototype; browser/mobile QA pending).
 - [ ] 19 Implement sequential questions (scaffold in 0.1).
 - [ ] 20 Implement dynamic route cards (topic preview only in 0.1).
 - [ ] 21 Implement final personalized result (scaffold in 0.1).
@@ -48,5 +48,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 18: refine launch screen and CTA. Task 17: questions/MATERIALS.md, material-data.js, materials-engine.js and materials-engine.test.js. Source links only; task 12/15 release blockers remain, live URL and browser QA pending.
-0.15 includes contextual site links, conditional roadmaps, preliminary route screening, adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 19: refine sequential question interface. Task 18: LAUNCH.md and index.html. Task 12/15 release blockers remain; live URL, localization and browser QA pending.
+0.16 includes refined launch screen and CTA, contextual site links, conditional roadmaps, preliminary route screening, adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
