@@ -9,21 +9,33 @@ function appendMaterials(target,items,heading="Related resources"){
  const box=el("div",undefined,"material-links");box.append(el("p",heading+" — general information, not a legal eligibility finding.","small"));
  const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",m.label+" (opens in a new tab)");a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
 }
+const routeSnapshots={topics:{},resultTopics:{}};
 function renderRoutes(target){
- const result=NavigatorRouteEngine.evaluate(E.activeAnswers(answers));
+ const active=E.activeAnswers(answers),result=NavigatorRouteEngine.evaluate(active);
+ const view=NavigatorCardView.build(result,active,routeSnapshots[target]);routeSnapshots[target]=view.snapshot;
  const dest=$(target);dest.replaceChildren();
- const intro=el("p","Development screening only. No route is confirmed or ruled out. Order reflects reported facts and plans, not probability of approval.","small");dest.append(intro);
- if(result.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(E.activeAnswers(answers)),"Urgent legal review resources");}
- if(result.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
- const card=r=>{const d=el("div",undefined,"topic");d.append(el("b",r.en),el("p",r.state==="reported_match"?"Reported fact to check":r.state==="future_option"?"Possible future option":r.state==="individual_review"?"Individual review":"Not assessed","route-state"),el("p",r.reason),el("p",r.pending));if(r.repeatNote)d.append(el("p",r.repeatNote));const m=NavigatorMaterialsEngine.forRoute(r.id);appendMaterials(d,m.items,m.level==="specific"?"Related resources":"General guidance / service");return d};
- for(const r of result.top)dest.append(card(r));
- for(const [name,list] of [["Other options to check",result.remaining],["Not assessed",result.unassessed],["Individual legal review",result.individualReview]]){
-  if(!list.length)continue;
-  const details=el("details",undefined,"route-details");details.append(el("summary",name+" ("+list.length+")"));
-  // Render on opening to avoid 130 cards being recreated at every question.
-  details.addEventListener("toggle",()=>{if(details.open&&details.children.length===1)for(const r of list)details.append(card(r));});
-  dest.append(details);
- }
+ const isPreview=target==="topics";
+ const live=$(isPreview?"pathwayAnnouncement":"resultPathwayAnnouncement");live.textContent=view.message;
+ if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active),"Urgent legal review resources");}
+ if(view.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
+ const card=r=>{
+  const d=el("article",undefined,"path-card path-"+r.tone);
+  d.append(el("p",r.category,"path-category"),el("h4",r.title),el("p",r.status,"path-state"));
+  if(r.state==="reported_match"||r.state==="future_option")d.append(el("p",r.reason,"path-reason"));
+  const details=el("details",undefined,"path-more");details.append(el("summary","What to check"));
+  details.append(el("p",r.pending));if(r.note)details.append(el("p",r.note));
+  const m=NavigatorMaterialsEngine.forRoute(r.id);appendMaterials(details,m.items,m.level==="specific"?"Related resources":"General guidance / service");
+  d.append(details);return d;
+ };
+ const grid=el("div",undefined,"path-list");
+ for(const r of view.items)grid.append(card(r));dest.append(grid);
+ if(!view.hasContext&&!view.urgent)dest.append(el("p","Your potential options will appear here as you answer. No route has been excluded.","path-empty"));
+ // During questions collapse all non-highlighted records behind one disclosure.
+ // On result screen retain every group and its count.
+ const groups=el("div",undefined,"path-groups");
+ for(const g of view.groups){const d=el("details",undefined,"route-details");d.append(el("summary",g.label+" ("+g.items.length+")"));d.addEventListener("toggle",()=>{if(d.open&&d.children.length===1){const list=el("div",undefined,"path-list");list.append(...g.items.map(card));d.append(list);}});groups.append(d);}
+ if(isPreview){const more=el("details",undefined,"route-details");more.append(el("summary","Explore all other records ("+(view.total-view.items.length)+")"),groups);dest.append(more);}
+ else dest.append(groups);
 }
 function topics(){renderRoutes("topics");}
 function status(){const urgent=E.potentialUrgent(E.activeAnswers(answers));$("urgent").hidden=!urgent;$("resultUrgent").hidden=!urgent;}
@@ -59,7 +71,7 @@ $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ";$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
+$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
 
 // Enable the single launch action only after the questionnaire handlers are installed.
 $("start").disabled=false;

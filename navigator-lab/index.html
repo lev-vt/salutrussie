@@ -42,6 +42,23 @@
 #error{background:#fff3ef;padding:10px;border-left:3px solid var(--seal);margin:10px 0}
 #form .actions{align-items:stretch}#next{min-width:132px}
 @media(max-width:720px){#wizard .panel{padding:18px}#wizard #question{font-size:clamp(26px,7vw,34px)}#wizard .option{padding:12px;min-height:54px}#wizard .actions{gap:8px}#wizard .actions button{min-height:52px}#wizard #next{flex:1;min-width:0}#wizard .options{margin:16px 0}}
+
+/* Pathway cards: status is text-first, color only reinforces it. */
+.path-announcement{font-size:13px;font-weight:650;color:var(--ink);margin:12px 0}
+.path-list{display:grid;gap:10px;min-width:0}
+.path-card{padding:14px;border:1px solid var(--line);border-left:3px solid #aeb1b5;border-radius:9px;background:#fffdf9;min-width:0;overflow-wrap:anywhere}
+.path-match{border-left-color:var(--green)}.path-future{border-left-color:var(--gold)}.path-review{border-left-color:var(--seal)}
+.path-card h4{font-family:var(--font-display,Georgia,serif);font-size:19px;line-height:1.25;margin:5px 0}
+.path-card p{font-size:13px;line-height:1.5;margin:6px 0;color:var(--muted)}
+.path-card .path-category{font-size:11px;letter-spacing:.04em;color:var(--muted);margin:0}
+.path-card .path-state{font-size:12px;font-weight:700;color:var(--ink)}
+.path-match .path-state{color:var(--green)}
+.path-more{margin-top:8px}.path-more summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--green);font-weight:650;font-size:13px}
+.path-more summary:focus-visible,.route-details summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.path-empty{font-size:14px;color:var(--muted);padding:10px 0}
+.path-groups{margin-top:12px}.path-groups .path-list{margin:8px 0}
+@media(min-width:950px){#resultTopics>.path-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.path-card{padding:12px}#wizard aside.panel{padding:16px}.path-card h4{font-size:18px}}
 </style></head><body><a class="sr-lab-skip" href="#mainContent">Skip to main content</a><header class="nav"><span class="brand">SalutRussie</span><span class="tag">Immigration Navigator · Lab</span></header>
 <main id="mainContent" tabindex="-1"><section class="hero launch" id="landing" aria-labelledby="launchHeading">
   <div class="launch-copy">
@@ -63,9 +80,9 @@
     <p class="launch-caveat">The navigator is an initial orientation tool, not a decision on legal eligibility.</p>
   </div>
 </section>
-<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.17.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
-<div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h2 id="question" tabindex="-1"></h2><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h3 id="topicsTitle">Pathways to explore</h3><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><div id="topics" aria-live="polite"></div></aside></div>
-<section class="panel" id="result" hidden><span class="kicker">Prototype summary</span><h2 id="resultHeading" tabindex="-1">Your starting profile</h2><p>A conditional roadmap is assembled from your reported circumstances. Legal eligibility has not been verified.</p><div id="resultUrgent" class="urgent" hidden>Prompt individual legal review may be needed. Other immigration options remain unassessed. Do not rely on this preview for deadlines.</div><h3>Your conditional roadmap</h3><div id="roadmap"></div><details class="route-details"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details><h3>All pathways to explore</h3><div id="resultTopics"></div><div class="actions"><button class="secondary" id="edit" type="button">← Edit answers</button><button class="primary" id="restart" type="button">Start again</button></div></section><noscript><p>JavaScript is required to start the interactive navigator. Enable JavaScript and reload this page.</p></noscript></main><footer>SalutRussie · Isolated interface preview · Not for public use</footer>
+<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.18.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
+<div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h2 id="question" tabindex="-1"></h2><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h3 id="topicsTitle">Pathways to explore</h3><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><p id="pathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="topics"></div></aside></div>
+<section class="panel" id="result" hidden><span class="kicker">Prototype summary</span><h2 id="resultHeading" tabindex="-1">Your starting profile</h2><p>A conditional roadmap is assembled from your reported circumstances. Legal eligibility has not been verified.</p><div id="resultUrgent" class="urgent" hidden>Prompt individual legal review may be needed. Other immigration options remain unassessed. Do not rely on this preview for deadlines.</div><h3>Your conditional roadmap</h3><div id="roadmap"></div><details class="route-details"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details><h3>All pathways to explore</h3><p id="resultPathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultTopics"></div><div class="actions"><button class="secondary" id="edit" type="button">← Edit answers</button><button class="primary" id="restart" type="button">Start again</button></div></section><noscript><p>JavaScript is required to start the interactive navigator. Enable JavaScript and reload this page.</p></noscript></main><footer>SalutRussie · Isolated interface preview · Not for public use</footer>
 <script src="goals.js"></script>
 <script src="questions/question-data.js"></script>
 <script src="questions/answer-reuse.js"></script>
@@ -75,4 +92,5 @@
 <script src="questions/roadmap-engine.js"></script>
 <script src="questions/material-data.js"></script>
 <script src="questions/materials-engine.js"></script>
+<script src="questions/card-view.js"></script>
 <script src="questions/question-ui.js"></script></body></html>

@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),V=require("./card-view.js"),R=require("./route-engine.js");
+const a={primaryGoal:"settle",citizenships:"France"},s=R.evaluate(a),v=V.build(s,a);
+assert.equal(v.total,130);assert.ok(v.items.length<=4);assert.ok(v.items.some(r=>r.id==="rvp.decree702"&&r.tone==="match"));
+assert.equal(v.items.length+v.groups.reduce((n,g)=>n+g.items.length,0),130);
+assert.equal(V.build(R.evaluate({primaryGoal:"settle"}),{primaryGoal:"settle"}).items.length,0);
+const u={...a,riskScreen:"current"};assert.equal(V.build(R.evaluate(u),u).items.length,0);
+assert.ok(v.items.every(r=>r.legalConclusion==="not_assessed"));
+assert.ok(!V.build(s,a,v.snapshot).message.includes("updated"));
+console.log("Card view integration checks passed");
