@@ -128,15 +128,19 @@ def main(browser):
     check("no cookies written",context.cookies()==[])
     # Inspect rendered link values, without visiting external destinations or sending data.
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
-    check("no assessment in link query",all("?" not in x and "#" not in x for x in links if x))
+    check("no assessment in link query",all(("?" not in x and "#" not in x) or x=="guide/preview.html?lang=ru" for x in links if x))
     if args.lang=="ru":
         check("Russian result heading","миграционная стратегия" in page.locator("#resultHeading").inner_text().lower())
         check("Russian related service links",all("/ru/" in x for x in links if x and x.startswith("../v3/")))
         check("no unlocalized roadmap or service prose",page.locator("#roadmap [lang=en], #nextActions [lang=en], #serviceRecommendations [lang=en]").count()==0)
         check("Russian privacy link",page.locator("a[href='privacy/notice-ru.html']").count()==1)
-    page.goto(origin+"/navigator-lab/guide/preview.html",wait_until="networkidle")
+    page.goto(origin+"/navigator-lab/guide/preview.html"+("?lang=ru" if args.lang=="ru" else ""),wait_until="networkidle")
     expect(page.locator("#print")).to_be_enabled()
-    check("guide sample marked", "NOT FOR SALE" in page.locator("#document").inner_text())
+    check("guide sample marked", ("НЕ ДЛЯ ПРОДАЖИ" if args.lang=="ru" else "NOT FOR SALE") in page.locator("#document").inner_text())
+    check("guide language",page.locator("html").get_attribute("lang")==args.lang)
+    if args.lang=="ru":
+        check("Russian guide sections", "Пошаговый план" in page.locator("#document").inner_text() and "требуется проверка" in page.locator("#document").inner_text())
+        check("Russian guide back link",page.locator("a[href='../index.html?lang=ru']").count()==1)
     reflow(page,"guide")
     shot(page,"guide")
     if args.browser=="chromium":
@@ -144,7 +148,7 @@ def main(browser):
         check("PDF generated", (args.out/"synthetic-guide.pdf").read_bytes().startswith(b"%PDF-"))
     page.locator("#scenario").select_option("urgent")
     expect(page.locator("#print")).to_be_disabled()
-    check("urgent sample blocked","review" in page.locator("#document").inner_text().lower())
+    check("urgent sample blocked",("проверк" if args.lang=="ru" else "review") in page.locator("#document").inner_text().lower())
     check("guide no JS errors",not errors)
     check("guide no unexpected network",not external and not failed)
     context.close()

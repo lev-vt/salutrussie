@@ -12,6 +12,7 @@ if(LANG==="ru"){
  document.getElementById("languageNote").textContent="Смена языка начинает анкету заново.";
  document.getElementById("localeNotice").hidden=false;
  const privacy=document.querySelector('a[href="privacy/notice.html"]');privacy.href="privacy/notice-ru.html";
+ document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 
