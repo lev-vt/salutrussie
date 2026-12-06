@@ -52,6 +52,9 @@ jobs:
           trap 'kill $!' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/navigator-lab/index.html >/dev/null && break; sleep 1; done
           python navigator-lab/qa/browser_qa.py --browser ${{ matrix.browser }} --width ${{ matrix.width }} --height ${{ matrix.height }} --out navigator-qa-report
+          if [ "${{ matrix.width }}" = "390" ]; then
+            python navigator-lab/qa/browser_qa.py --lang ru --browser ${{ matrix.browser }} --width ${{ matrix.width }} --height ${{ matrix.height }} --out navigator-qa-report/ru
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -17,3 +17,6 @@ English remains default. Explicit English/Russian links on landing; language swi
 - privacy RU: PASS
 - partial locale explicit: PASS
 15 structural/dictionary checks in V8. Node regression supplied; RU browser test pending. English existing CI triggers on this branch. Dictionary keys use English copy as transitional keys; route names use stable IDs to avoid collisions. No legal approval.
+
+## Increment 2 — 0.28
+Completed Russian draft translations of all explicit route screening reasons/checks, roadmap stage explanations and all 16 service descriptions, plus contextual service reasons and review notices. 279 common strings; stable route IDs remain unchanged. V8 executed 5658 coverage assertions (repeated fields across 19 synthetic profiles, not independent legal scenarios); no missing Russian text detected in checked fields. This is coverage, not linguistic/legal approval. Added Russian browser runs at width 390 for Chromium, Firefox, WebKit alongside original English runs. CI results not yet verified. Sample PDF guide remains English and explicitly labeled. Other language versions pending. No legal engine changes. No production deployment.

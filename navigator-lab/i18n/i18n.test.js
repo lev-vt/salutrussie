@@ -1,3 +1,121 @@
 "use strict";
 const assert=require("node:assert/strict"),I=require("./i18n.js"),Q=require("../questions/question-data.js"),D=require("../questions/route-data.js");
 assert.equal(I.locale("fr"),"en");assert.equal(I.translate("en","Find your path to Russia"),"Find your path to Russia");assert.equal(I.translate("ru","Find your path to Russia"),"Найдите свой путь в Россию");assert.equal(I.translate("ru","Question 3"),"Вопрос 3");for(const q of Q){assert.ok(I.question("ru",q));assert.ok(I.hint("ru",q));}for(const r of D.routes)assert.equal(I.route("ru",r.id,r.en),r.id==="rvp.direct_vnzh"?"Проверить основания для прямого получения ВНЖ":r.ru);console.log("Russian localization dictionary checks passed");
+
+const R=require("../questions/route-engine.js"),M=require("../questions/roadmap-engine.js"),V=require("../questions/result-view.js"),C=require("../questions/card-view.js"),S=require("../commerce/service-engine.js"),SD=require("../commerce/service-data.js");
+const scenarios=[
+  {
+    "primaryGoal": "settle",
+    "citizenships": "Франция"
+  },
+  {
+    "primaryGoal": "settle",
+    "citizenships": "Казахстан"
+  },
+  {
+    "primaryGoal": "settle",
+    "citizenships": "Беларусь"
+  },
+  {
+    "primaryGoal": "settle",
+    "citizenships": "Нигерия",
+    "permanentResidence": "Германия"
+  },
+  {
+    "primaryGoal": "citizenship",
+    "currentStatus": "vnzh",
+    "citizenships": "Франция"
+  },
+  {
+    "primaryGoal": "settle",
+    "currentStatus": "rvp",
+    "citizenships": "Индия"
+  },
+  {
+    "primaryGoal": "settle",
+    "currentStatus": "rvpo",
+    "citizenships": "Нигерия"
+  },
+  {
+    "primaryGoal": "workStudy",
+    "goalDetail": "study",
+    "horizon": "citizenship",
+    "citizenships": "Нигерия"
+  },
+  {
+    "primaryGoal": "businessInvestment",
+    "goalDetail": "investment",
+    "horizon": "multi",
+    "investmentFacts": [
+      "invest"
+    ],
+    "citizenships": "Индия"
+  },
+  {
+    "primaryGoal": "businessInvestment",
+    "goalDetail": "business",
+    "investmentFacts": [
+      "own"
+    ]
+  },
+  {
+    "primaryGoal": "temporary",
+    "goalDetail": "visit",
+    "horizon": "short",
+    "citizenships": "Франция"
+  },
+  {
+    "primaryGoal": "settle",
+    "riskScreen": "current",
+    "citizenships": "Франция"
+  },
+  {
+    "primaryGoal": "settle",
+    "riskScreen": "past",
+    "citizenships": "Франция"
+  },
+  {
+    "primaryGoal": "settle",
+    "citizenships": "Россия, Франция",
+    "ageBand": "14_17"
+  },
+  {
+    "primaryGoal": "settle",
+    "citizenships": "Нигерия",
+    "educationFacts": [
+      "completed"
+    ],
+    "educationConditions:completed": [
+      "rvpo",
+      "honours"
+    ]
+  },
+  {
+    "primaryGoal": "settle",
+    "familyStatus:spouse": [
+      "russian"
+    ],
+    "commonChild": "yes"
+  },
+  {
+    "primaryGoal": "settle",
+    "familyStatus:parent": [
+      "russian"
+    ]
+  },
+  {
+    "primaryGoal": "settle",
+    "specialStatus": [
+      "883"
+    ],
+    "achievements": "yes"
+  },
+  {
+    "primaryGoal": "unsure",
+    "citizenships": "unknown"
+  }
+];
+function translated(s){if(s)assert.match(I.translate("ru",s),/[а-яё]/i,s);}
+for(const c of Object.values(SD.catalog))translated(c.description);
+for(const a of scenarios){const r=R.evaluate(a),m=M.build(a,r),v=V.build(a,r,m),c=C.build(r,a),s=S.build(a,r,m,"ru");for(const z of r.all){translated(z.reason);translated(z.pending);translated(z.repeatNote);}for(const z of [m.primary,...m.alternatives].filter(Boolean)){assert.ok(z.ru);for(const t of z.steps){assert.ok(t.ru);translated(t.detail)}}for(const t of m.nextActions)translated(t.detail);translated(v.heading);translated(v.notice);translated(c.message);for(const g of c.groups)translated(g.label);for(const x of s.cards){translated(x.description);translated(x.reason);assert.ok(x.href.startsWith("../v3/ru/"));}translated(s.notice);translated(s.contactLabel);}
+console.log("Russian detailed copy scenario checks passed");

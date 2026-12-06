@@ -10,11 +10,12 @@ parser.add_argument("--browser", choices=["chromium","webkit","firefox"], requir
 parser.add_argument("--width", type=int, required=True)
 parser.add_argument("--height", type=int, required=True)
 parser.add_argument("--out", type=Path, required=True)
+parser.add_argument("--lang", choices=["en","ru"], default="en")
 args = parser.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)
 origin = "http://127.0.0.1:8765"
-url = origin + "/navigator-lab/index.html"
-report = {"browser":args.browser,"width":args.width,"height":args.height,"checks":[],"errors":[]}
+url = origin + "/navigator-lab/index.html" + ("?lang=ru" if args.lang == "ru" else "")
+report = {"browser":args.browser,"width":args.width,"height":args.height,"lang":args.lang,"checks":[],"errors":[]}
 def check(name, passed):
     report["checks"].append({"name":name,"pass":bool(passed)})
     if not passed:
@@ -74,7 +75,8 @@ def main(browser):
     page.on("requestfailed",lambda req: failed.append(req.url))
     page.goto(url,wait_until="networkidle")
     expect(page.locator("#start")).to_be_enabled()
-    check("approved heading",page.locator("#launchHeading").inner_text()=="Find your path to Russia")
+    check("approved heading",page.locator("#launchHeading").inner_text()==("Найдите свой путь в Россию" if args.lang=="ru" else "Find your path to Russia"))
+    check("document language",page.locator("html").get_attribute("lang")==args.lang)
     reflow(page,"landing")
     shot(page,"landing")
     page.locator("#start").focus()
@@ -89,22 +91,22 @@ def main(browser):
     page.locator("#next").click()
     visible(page,"#error")
     check("identifier rejected",current(page)["id"]=="citizenships")
-    respond(page,current(page),"France")
+    respond(page,current(page),"Франция" if args.lang=="ru" else "France")
     page.locator("#back").click()
-    check("back restores citizenship",page.locator("#options .field").input_value()=="France")
+    check("back restores citizenship",page.locator("#options .field").input_value()==("Франция" if args.lang=="ru" else "France"))
     respond(page,current(page),"France")
     visitor={"location":"abroad","russiaHistory":"no","goalDetail":"visit","horizon":"short","currentCountry":"France","permanentResidence":"none","familyConnections":["none"]}
     walk(page,visitor)
     visible(page,"#result")
-    check("tourist result", "tourist" in page.locator("#roadmap").inner_text().lower())
+    check("tourist result", ("турист" if args.lang=="ru" else "tourist") in page.locator("#roadmap").inner_text().lower())
     reflow(page,"visitor result")
     shot(page,"visitor-result")
     page.locator("#summary").locator("..").locator("summary").click()
     page.locator("#summary li").nth(1).locator("button").click()
     check("summary edit field",current(page)["id"]=="citizenships")
-    respond(page,current(page),"Canada")
+    respond(page,current(page),"Канада" if args.lang=="ru" else "Canada")
     walk(page,visitor)
-    check("edited profile", "Canada" in page.locator("#profileFacts").inner_text())
+    check("edited profile", ("Канада" if args.lang=="ru" else "Canada") in page.locator("#profileFacts").inner_text())
     clean(page)
     start(page)
     urgent={"primaryGoal":"settle","citizenships":"France","location":"ru","riskScreen":"current","riskTypes":["removal"],"riskNotice":"yes","currentStatus":"visa","statusDates":"unknown"}
@@ -117,7 +119,7 @@ def main(browser):
     start(page)
     study={"primaryGoal":"workStudy","goalDetail":"study","horizon":"citizenship","citizenships":"Nigeria","location":"abroad","russiaHistory":"no","currentCountry":"Nigeria","permanentResidence":"none","ageBand":"18_64","familyConnections":["none"],"russianRoots":["none"],"educationFacts":["none"],"studyInterest":"yes","workFacts":["none"],"investmentFacts":["none"],"specialStatus":["none"],"achievements":"no","filingDate":"unknown"}
     walk(page,study)
-    check("study result", "education" in page.locator("#roadmap").inner_text().lower())
+    check("study result", ("образовательн" if args.lang=="ru" else "education") in page.locator("#roadmap").inner_text().lower())
     shot(page,"study-result")
     check("no external requests before navigation",not external)
     check("no failed resource requests",not failed)
@@ -127,6 +129,11 @@ def main(browser):
     # Inspect rendered link values, without visiting external destinations or sending data.
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     check("no assessment in link query",all("?" not in x and "#" not in x for x in links if x))
+    if args.lang=="ru":
+        check("Russian result heading","миграционная стратегия" in page.locator("#resultHeading").inner_text().lower())
+        check("Russian related service links",all("/ru/" in x for x in links if x and x.startswith("../v3/")))
+        check("no unlocalized roadmap or service prose",page.locator("#roadmap [lang=en], #nextActions [lang=en], #serviceRecommendations [lang=en]").count()==0)
+        check("Russian privacy link",page.locator("a[href='privacy/notice-ru.html']").count()==1)
     page.goto(origin+"/navigator-lab/guide/preview.html",wait_until="networkidle")
     expect(page.locator("#print")).to_be_enabled()
     check("guide sample marked", "NOT FOR SALE" in page.locator("#document").inner_text())
