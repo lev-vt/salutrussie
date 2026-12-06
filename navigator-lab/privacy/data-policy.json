@@ -1,0 +1,94 @@
+{
+  "version": "0.1",
+  "asOf": "2026-12-06",
+  "mode": "development_only",
+  "publicRelease": false,
+  "serverCollectionEnabled": false,
+  "analyticsEnabled": false,
+  "assessmentStorage": "transient_page_memory_only",
+  "noticeStatus": "draft_not_production_policy",
+  "dataClasses": [
+    {
+      "id": "free_answers",
+      "purpose": "conditional screening",
+      "retention": "current page; clear on request and pagehide best effort",
+      "location": "browser",
+      "allowed": "coarse facts, optional dates, no identifiers",
+      "basis": "production applicability and operator role require assessment"
+    },
+    {
+      "id": "technical_logs",
+      "purpose": "hosting/security",
+      "retention": null,
+      "location": null,
+      "required": "audit actual providers and minimization; no answer payloads"
+    },
+    {
+      "id": "paid_snapshot",
+      "purpose": "approved guide generation",
+      "retention": null,
+      "location": "Russian infrastructure proposed, not selected",
+      "enabled": false
+    },
+    {
+      "id": "order_records",
+      "purpose": "contract/payment/accounting",
+      "retention": null,
+      "enabled": false
+    },
+    {
+      "id": "case_documents",
+      "purpose": "separate legal engagement",
+      "retention": null,
+      "enabled": false
+    }
+  ],
+  "prohibitedFreeFields": [
+    "names",
+    "exact addresses",
+    "passport numbers",
+    "contacts",
+    "health or criminal details",
+    "political and religious beliefs",
+    "third party identifying details",
+    "uploads"
+  ],
+  "productionGates": [
+    "actual data flow and controller/processor inventory",
+    "approved notice and distinct consent where needed",
+    "152-FZ art 22 notification assessment and verification of existing registration",
+    "art 18(5) localization and art 12 separate transfer notification/restrictions",
+    "GDPR territorial scope, representatives and Chapter V analysis if applicable",
+    "lawful handling of minors/representatives and third-party data",
+    "approved retention and deletion evidence",
+    "security design, incident response, access control, provider due diligence",
+    "verify no answers in request logs, telemetry or URLs",
+    "browser and independent security tests"
+  ],
+  "sources": [
+    {
+      "title": "152-FZ art 9",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61801/6c94959bc017ac80140621762d2ac59f6006b08c/"
+    },
+    {
+      "title": "152-FZ art 18",
+      "url": "https://www.consultant.ru/document/Cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/"
+    },
+    {
+      "title": "152-FZ art 10",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61801/26edb2934b899bf9c74c3a8f7e574651c6565e6d/"
+    },
+    {
+      "title": "152-FZ art 12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61801/e4ebbe1780de623c7cf32a59ca82a7bb523a25dd/"
+    },
+    {
+      "title": "152-FZ general provisions and incident response",
+      "url": "https://mintrud.gov.ru/docs/laws/130"
+    },
+    {
+      "title": "GDPR",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/"
+    }
+  ]
+}

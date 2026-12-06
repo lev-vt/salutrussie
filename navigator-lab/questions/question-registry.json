@@ -275,11 +275,6 @@
           "ru": "Миграционный учёт"
         },
         {
-          "id": "medical",
-          "en": "Medical examination issue",
-          "ru": "Медосвидетельствование"
-        },
-        {
           "id": "other",
           "en": "Other issue",
           "ru": "Другая проблема"
@@ -296,7 +291,7 @@
         }
       ],
       "when": "riskScreen=current OR past OR known problem",
-      "notes": "Multi-select; do not collect diagnoses or criminal details. No payment gate on urgent guidance.",
+      "notes": "Multi-select. For medical, criminal-record or other sensitive matters choose Other or Prefer to discuss privately; no details requested. Legal risk inventory unchanged. No payment gate on urgent guidance.",
       "storage": "session_memory_only",
       "whenIsExecutable": false
     },
@@ -4787,7 +4782,7 @@
     "verified": "reserved for authorized legal verification, never self-assigned by UI"
   },
   "multiSelectPolicy": "None, unknown, prefer_not exclusive with positive choices. Positive selection does not turn other options into false unless explicit exhaustive confirmation. Per-person and per-education records remain separate.",
-  "privacy": "No names, passport numbers, exact addresses, medical diagnoses, criminal details, political beliefs, uploaded documents or persistence in free prototype. Sensitive details deferred to private review. No telemetry.",
+  "privacy": "Transient answers in the current page; no identifying details, exact addresses, medical/criminal or political details, uploads or persistence. Free text remains potentially identifying and is not anonymized; use optional/private choices. Reset on pagehide where supported, and manual clear. No telemetry in this lab; host request logs separate.",
   "selectionPolicy": "Goal and risk triage first; reuse known answers, ask high-value broad screens only when route relevance changes, then minimal follow-ups. Never exclude legally plausible grounds based on preferences or skipped questions. When no material questions remain, stop and show conditional pathways. No fixed count guarantee; measure after task 14/28.",
   "special702": "Use all citizenships and permanent residence rights for candidate screen; legal motives and context are manual review, not a public questionnaire about political beliefs. Future repeat filing window retained in legal registry; no automatic six-year guarantee.",
   "releaseGate": false,

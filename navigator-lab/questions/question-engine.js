@@ -1,5 +1,6 @@
 "use strict";
 function makeQuestionEngine(G,data){
+ const privacy=typeof module!=="undefined"&&module.exports?require("../privacy/privacy-guard.js"):NavigatorPrivacyGuard;
  const byId=Object.fromEntries(data.map(q=>[q.id,q]));
  const own=(a,k)=>Object.prototype.hasOwnProperty.call(a,k);
  const arr=(a,k)=>Array.isArray(a[k])?a[k]:[];
@@ -120,6 +121,7 @@ function makeQuestionEngine(G,data){
    return {ok:true,value:v};
   }
   if(q.type==="date_optional"&&!/^\d{4}-\d{2}-\d{2}$/.test(v))return {ok:false,reason:"Choose a date or Not sure."};
+  if(!privacy.checkText(q,v))return {ok:false,reason:"Please use only the requested general information, without contact details or document numbers, or choose the private option."};
   return {ok:true,value:v};
  }
  const reuse=(typeof module!=="undefined"&&module.exports?require("./answer-reuse.js"):makeAnswerReuse)(steps,validate);

@@ -273,11 +273,6 @@ const NavigatorQuestionData=[
         "ru": "Миграционный учёт"
       },
       {
-        "id": "medical",
-        "en": "Medical examination issue",
-        "ru": "Медосвидетельствование"
-      },
-      {
         "id": "other",
         "en": "Other issue",
         "ru": "Другая проблема"
@@ -294,7 +289,7 @@ const NavigatorQuestionData=[
       }
     ],
     "when": "riskScreen=current OR past OR known problem",
-    "notes": "Multi-select; do not collect diagnoses or criminal details. No payment gate on urgent guidance.",
+    "notes": "Multi-select. For medical, criminal-record or other sensitive matters choose Other or Prefer to discuss privately; no details requested. Legal risk inventory unchanged. No payment gate on urgent guidance.",
     "storage": "session_memory_only",
     "whenIsExecutable": false
   },

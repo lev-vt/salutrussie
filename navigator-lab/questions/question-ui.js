@@ -42,7 +42,7 @@ function status(){const urgent=E.potentialUrgent(E.activeAnswers(answers));$("ur
 function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  $("landing").hidden=true;$("wizard").hidden=false;$("result").hidden=true;
  const progress=E.progress(answers,cursor);$("step").textContent="Question "+progress.number;$("answeredCount").textContent=progress.answered+" answered";$("phase").textContent=progress.phase===1?"Starting point":"Your plans and circumstances";$("phaseStart").classList.toggle("current",progress.phase===1);$("phaseStart").classList.toggle("done",progress.phase===2);$("phaseDetails").classList.toggle("current",progress.phase===2);$("back").textContent=cursor===0?"← Home":"← Back";$("next").textContent=E.present(answers,q.id)?"Continue →":"Continue →";
- $("question").textContent=q.en;$("hint").textContent=q.notes||"";$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
+ $("question").textContent=q.en;$("hint").textContent=(q.notes||"")+(!["single","multi","date_optional"].includes(q.type)?" Enter only the requested general information. Do not enter names, contact details, addresses or document numbers.":"");$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
  draft=Array.isArray(answers[q.id])?[...answers[q.id]]:answers[q.id]??null;
  if(q.type==="single"||q.type==="multi"){
   const multi=q.type==="multi";const group=el("div",undefined,"options");group.setAttribute("role",multi?"group":"radiogroup");group.setAttribute("aria-labelledby","question");group.setAttribute("aria-describedby","hint error");
@@ -50,7 +50,7 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
    i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",o.en));group.append(l);}
   $("options").append(group);
  }else{
-  const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",q.en);field.setAttribute("aria-describedby","hint error");field.autocomplete="off";field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";
+  const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",q.en);field.setAttribute("aria-describedby","hint error");field.autocomplete="off";field.spellcheck=false;field.setAttribute("autocapitalize","off");field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";
   field.addEventListener("input",()=>{$("error").hidden=true;$("error").textContent="";field.removeAttribute("aria-invalid");draft=field.value;for(const node of group.querySelectorAll("input"))node.checked=false;});
   const group=el("div",undefined,"options");for(const v of (q.sourceId==="permanentResidence"?["none","unknown","prefer_not"]:["unknown","prefer_not"])){const l=el("label",undefined,"option"),i=el("input");i.type="radio";i.name="alternative";i.value=v;i.checked=draft===v;i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";field.removeAttribute("aria-invalid");draft=v;field.value=""});l.append(i,el("span",label(q,v)));group.append(l);}
   $("options").append(field,group);
@@ -86,8 +86,12 @@ $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;const field=$("options").querySelector(".field");if(field)field.setAttribute("aria-invalid","true");$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ";$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
+function clearAssessment(focus=true){answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("wizard").hidden=true;$("urgent").hidden=true;$("resultUrgent").hidden=true;$("question").textContent="";$("hint").textContent="";$("resultNotice").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";if(focus)$("start").focus()}
+$("restart").addEventListener("click",()=>clearAssessment());
+$("clearAssessment").addEventListener("click",()=>clearAssessment());
+window.addEventListener("pagehide",()=>clearAssessment(false));
+window.addEventListener("pageshow",e=>{if(e.persisted)clearAssessment(false)});
 
 $("jumpPreview").addEventListener("click",e=>{e.preventDefault();$("topicsTitle").focus();});
 // Enable the single launch action only after the questionnaire handlers are installed.
-$("start").disabled=false;
+$("start").disabled=false;$("clearAssessment").disabled=false;
