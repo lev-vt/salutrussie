@@ -1,6 +1,6 @@
 "use strict";
 const requested=new URLSearchParams(location.search).get("lang");
-const LANG=["ru","fr"].includes(requested)?requested:"en";
+const LANG=["ru","fr","de"].includes(requested)?requested:"en";
 const T=s=>NavigatorGuideI18n.text(LANG,s);
 document.documentElement.lang=LANG;
 if(LANG!=="en"){
@@ -25,7 +25,7 @@ function render(){
  doc.append(el("h2","4. Alternative strategies"));if(!g.alternatives.length)doc.append(el("p","No composed alternatives in this sample. Further grounds remain unassessed."));else for(const a of g.alternatives)doc.append(el("h3",a.title),el("p",a.objective+" · "+a.basis,"muted"),el("p",a.pending));
  doc.append(el("h2","5. Cost and timing summary"),el("p","Not calculated: verified fees, procedural periods, translations, legalization, travel and professional expenses must be assessed separately. No zero-value or estimated total is implied."));
  doc.append(el("h2","6. Restrictions and ongoing obligations"),list(g.risks),el("p",T("Unassessed route records: ")+g.unassessedCount+T(". These are not excluded.")));
- doc.append(el("h2","7. Legal references requiring verification"));for(const s of g.sources)doc.append(el("h3",s.title),el("p",s.provision?(LANG==="fr"?"Référence originale du registre (non traduite) : "+s.provision:s.provision):"Provision to verify"),el("p",T("Internal registry reference: ")+s.routeId+T(" · not legally approved."),"muted"));
+ doc.append(el("h2","7. Legal references requiring verification"));for(const s of g.sources)doc.append(el("h3",s.title),el("p",s.provision?(LANG==="fr"?"Référence originale du registre (non traduite) : "+s.provision:LANG==="de"?"Originalverweis des Registers (nicht übersetzt): "+s.provision:s.provision):"Provision to verify"),el("p",T("Internal registry reference: ")+s.routeId+T(" · not legally approved."),"muted"));
  doc.append(el("h2","8. Before this guide can be issued"),list(g.releaseBlockers),el("footer",g.watermark+T(" · No purchase, no personal data, no legal advice.")));
 }
 $("scenario").addEventListener("change",render);$("print").addEventListener("click",()=>{if(!$("print").disabled)window.print()});render();

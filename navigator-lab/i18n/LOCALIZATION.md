@@ -38,3 +38,6 @@ German partial preview: 41 question definitions and hints, all 136 distinct ques
 
 ## Increment 8 — 0.34
 Previous run 47693850075 completed successfully. German detailed screening explanations, roadmap stages, dynamic warnings, plan titles and service prose translated. 338 common strings; 5693 coverage checks across 19 synthetic profiles and source fields in V8. No missing tested text; these are repeated checks, not independent legal scenarios. Full German questionnaire-to-result Chromium test added; new CI results pending. German privacy and synthetic guide remain English and explicitly labeled. No legal predicates modified or legal approval. German guide/privacy next; then Spanish.
+
+## Increment 9 — 0.35
+Previous run 47694716836 completed successfully including German questionnaire-to-result. German printable sample and draft privacy notice translated; 112 guide strings and 406 executed coverage/gate checks in V8 across six samples. Original legal provisions retained, explicitly labeled untranslated. German browser test extended to privacy navigation, four printable sample scenarios and two blocked scenarios, A4 PDF generation and JavaScript error checks. New CI result pending. No new legal rules, no production release, no actual client PDF issuance or legal review. Spanish next.

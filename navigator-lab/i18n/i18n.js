@@ -18,7 +18,7 @@ const NavigatorRussianStrings={
   "Explore your pathways": "Изучите возможные маршруты",
   "Compare conditional strategies, next steps and related resources.": "Сравните предварительные стратегии, следующие шаги и полезные материалы.",
   "The navigator is an initial orientation tool, not a decision on legal eligibility.": "Навигатор предназначен для предварительной ориентации, а не для подтверждения юридического права.",
-  "DEVELOPMENT PROTOTYPE 0.34.": "ПРОТОТИП 0.34.",
+  "DEVELOPMENT PROTOTYPE 0.35.": "ПРОТОТИП 0.35.",
   "This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. The navigator does not store or transmit your answers. Hosting and external services may process technical connection data.": "Это тестовый интерфейс с адаптивной анкетой, предварительным подбором маршрутов и ссылками на материалы. Он не подтверждает наличие юридического права. Навигатор не сохраняет и не передаёт ответы. Хостинг и внешние сервисы могут обрабатывать технические данные соединения.",
   "Clear my assessment": "Очистить анкету",
   "Privacy information for this preview (new tab)": "Конфиденциальность прототипа (новая вкладка)",

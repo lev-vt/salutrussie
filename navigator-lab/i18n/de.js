@@ -336,7 +336,7 @@ const NavigatorGerman={
     "DEVELOPMENT PROTOTYPE 0.30.": "ENTWICKLUNGSPROTOTYP 0.30.",
     "This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. The navigator does not store or transmit your answers. Hosting and external services may process technical connection data.": "Diese Vorschau testet adaptive Fragen, eine vorläufige Auswahl von Wegen, bedingte Strategien und weiterführende Links. Sie stellt keinen rechtlichen Anspruch fest. Der Navigator speichert oder übermittelt Ihre Antworten nicht. Hosting und externe Dienste können technische Verbindungsdaten verarbeiten.",
     "Clear my assessment": "Meine Antworten löschen",
-    "Privacy information for this preview (new tab)": "Datenschutzhinweise zum Prototyp (Englisch, neuer Tab)",
+    "Privacy information for this preview (new tab)": "Datenschutzhinweise zum Prototyp (neuer Tab)",
     "Adaptive assessment": "Adaptiver Fragebogen",
     "Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.": "Eine zeitnahe individuelle rechtliche Prüfung kann erforderlich sein. Warten Sie bei einer dringenden Frist nicht auf den Abschluss des Fragebogens.",
     "← Back": "← Zurück",
@@ -357,7 +357,7 @@ const NavigatorGerman={
     "Personalized PDF guide": "Persönlicher PDF-Leitfaden",
     "A planned optional paid guide with a more detailed document checklist, procedural steps and individual considerations.": "Ein optionaler kostenpflichtiger Leitfaden mit einer detaillierteren Dokumentenliste, Verfahrensschritten und individuellen Hinweisen ist geplant.",
     "In development — not available for purchase yet. Your free result is above.": "In Entwicklung – noch nicht käuflich. Ihr kostenloses Ergebnis steht oben.",
-    "View synthetic guide sample (new tab)": "Fiktiven Musterleitfaden ansehen (Englisch, neuer Tab)",
+    "View synthetic guide sample (new tab)": "Fiktiven Musterleitfaden ansehen (neuer Tab)",
     "All pathways to explore": "Alle möglichen Migrationswege",
     "Your answers — review or edit": "Ihre Antworten – prüfen oder ändern",
     "← Edit answers": "← Antworten ändern",
@@ -652,7 +652,7 @@ const NavigatorGerman={
     "Check a special citizenship pathway": "Besonderen Weg zur Staatsangehörigkeit prüfen",
     "Establish the required residence or special status": "Erforderlichen Aufenthalts- oder Sonderstatus feststellen",
     "Check the specific entry, stay or work conditions": "Konkrete Einreise-, Aufenthalts- oder Beschäftigungsvoraussetzungen prüfen",
-    "DEVELOPMENT PROTOTYPE 0.34.": "ENTWICKLUNGSPROTOTYP 0.34."
+    "DEVELOPMENT PROTOTYPE 0.35.": "ENTWICKLUNGSPROTOTYP 0.35."
   },
   "notes": {
     "primaryGoal": "Wählen Sie das Ziel, das Ihren Plänen am besten entspricht.",

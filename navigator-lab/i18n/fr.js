@@ -651,7 +651,7 @@ const NavigatorFrench={
     "Check a special citizenship pathway": "Examiner un parcours particulier d’acquisition de la nationalité",
     "Establish the required residence or special status": "Établir le statut de résidence ou le statut particulier requis",
     "Check the specific entry, stay or work conditions": "Vérifier les conditions précises d’entrée, de séjour ou de travail",
-    "DEVELOPMENT PROTOTYPE 0.34.": "PROTOTYPE EN DÉVELOPPEMENT 0.34."
+    "DEVELOPMENT PROTOTYPE 0.35.": "PROTOTYPE EN DÉVELOPPEMENT 0.35."
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",
