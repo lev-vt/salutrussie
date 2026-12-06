@@ -1,0 +1,3 @@
+"use strict";
+const assert=require("node:assert/strict"),I=require("./i18n.js"),Q=require("../questions/question-data.js"),D=require("../questions/route-data.js");
+assert.equal(I.locale("fr"),"en");assert.equal(I.translate("en","Find your path to Russia"),"Find your path to Russia");assert.equal(I.translate("ru","Find your path to Russia"),"Найдите свой путь в Россию");assert.equal(I.translate("ru","Question 3"),"Вопрос 3");for(const q of Q){assert.ok(I.question("ru",q));assert.ok(I.hint("ru",q));}for(const r of D.routes)assert.equal(I.route("ru",r.id,r.en),r.id==="rvp.direct_vnzh"?"Проверить основания для прямого получения ВНЖ":r.ru);console.log("Russian localization dictionary checks passed");

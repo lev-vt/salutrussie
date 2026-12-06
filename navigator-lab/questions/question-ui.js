@@ -1,13 +1,28 @@
 "use strict";
 const E=NavigatorQuestionEngine;
+const LANG=NavigatorI18n.locale(new URLSearchParams(location.search).get("lang"));
+const T=s=>NavigatorI18n.translate(LANG,s);
+const QL=q=>NavigatorI18n.question(LANG,q);
+const H=q=>NavigatorI18n.hint(LANG,q);
+document.documentElement.lang=LANG;
+if(LANG==="ru"){
+ document.title="Найдите свой путь в Россию · SalutRussie — Прототип";
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.lab-languages a")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
+ document.getElementById("languageNote").textContent="Смена языка начинает анкету заново.";
+ document.getElementById("localeNotice").hidden=false;
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');privacy.href="privacy/notice-ru.html";
+}
+document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
+
 const $=id=>document.getElementById(id);
 let answers={},cursor=0,draft=null;
-const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
-function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):q.options.find(x=>x.id===v)?.en||({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||v);}
+const el=(tag,txt,cls,raw=false)=>{let n=document.createElement(tag);if(txt!==undefined){n.textContent=raw?txt:T(txt);if(!raw&&LANG==="ru"&&n.textContent===txt&&/[a-z]{3}/i.test(txt)&&!/[а-яё]/i.test(txt))n.lang="en";}if(cls)n.className=cls;return n};
+function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):(q.options.find(x=>x.id===v)?(LANG==="ru"?q.options.find(x=>x.id===v).ru:q.options.find(x=>x.id===v).en):T({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||"")||v);}
 function appendMaterials(target,items,heading="Related resources"){
  if(!items.length)return;
- const box=el("div",undefined,"material-links");box.append(el("p",heading+" — general information, not a legal eligibility finding.","small"));
- const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",m.label+" (opens in a new tab)");a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
+ const box=el("div",undefined,"material-links");box.append(el("p",T(heading)+T(" — general information, not a legal eligibility finding."),"small",true));
+ const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",T(m.label)+T(" (opens in a new tab)"),undefined,true);a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
 }
 const routeSnapshots={topics:{},resultTopics:{}};
 function renderRoutes(target){
@@ -15,17 +30,17 @@ function renderRoutes(target){
  const view=NavigatorCardView.build(result,active,routeSnapshots[target]);routeSnapshots[target]=view.snapshot;
  const dest=$(target);dest.replaceChildren();
  const isPreview=target==="topics";
- const live=$(isPreview?"pathwayAnnouncement":"resultPathwayAnnouncement");live.textContent=view.message;
- if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active),"Urgent legal review resources");}
- if(result.reviewRequired&&!view.urgent)dest.append(el("p",(result.reviewReasons||[]).join(" "),"small"));
+ const live=$(isPreview?"pathwayAnnouncement":"resultPathwayAnnouncement");live.textContent=T(view.message);
+ if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active,LANG),"Urgent legal review resources");}
+ if(result.reviewRequired&&!view.urgent)dest.append(el("p",(result.reviewReasons||[]).map(T).join(" "),"small"));
  if(view.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
  const card=r=>{
   const d=el("article",undefined,"path-card path-"+r.tone);
-  d.append(el("p",r.category,"path-category"),el("h3",r.title),el("p",r.status,"path-state"));
+  d.append(el("p",r.category,"path-category"),el("h3",NavigatorI18n.route(LANG,r.id,r.title)),el("p",r.status,"path-state"));
   if(r.state==="reported_match"||r.state==="future_option")d.append(el("p",r.reason,"path-reason"));
   const details=el("details",undefined,"path-more");details.append(el("summary","What to check"));
   details.append(el("p",r.pending));if(r.note)details.append(el("p",r.note));
-  const m=NavigatorMaterialsEngine.forRoute(r.id);appendMaterials(details,m.items,m.level==="specific"?"Related resources":"General guidance / service");
+  const m=NavigatorMaterialsEngine.forRoute(r.id,LANG);appendMaterials(details,m.items,m.level==="specific"?"Related resources":"General guidance / service");
   d.append(details);return d;
  };
  const grid=el("div",undefined,"path-list");
@@ -42,16 +57,16 @@ function topics(){renderRoutes("topics");}
 function status(){const urgent=E.potentialUrgent(E.activeAnswers(answers));$("urgent").hidden=!urgent;$("resultUrgent").hidden=!urgent;}
 function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  $("landing").hidden=true;$("wizard").hidden=false;$("result").hidden=true;
- const progress=E.progress(answers,cursor);$("step").textContent="Question "+progress.number;$("answeredCount").textContent=progress.answered+" answered";$("phase").textContent=progress.phase===1?"Starting point":"Your plans and circumstances";$("phaseStart").classList.toggle("current",progress.phase===1);$("phaseStart").classList.toggle("done",progress.phase===2);$("phaseDetails").classList.toggle("current",progress.phase===2);$("back").textContent=cursor===0?"← Home":"← Back";$("next").textContent=E.present(answers,q.id)?"Continue →":"Continue →";
- $("question").textContent=q.en;$("hint").textContent=(q.notes||"")+(!["single","multi","date_optional"].includes(q.type)?" Enter only the requested general information. Do not enter names, contact details, addresses or document numbers.":"");$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
+ const progress=E.progress(answers,cursor);$("step").textContent=T("Question "+progress.number);$("answeredCount").textContent=T(progress.answered+" answered");$("phase").textContent=T(progress.phase===1?"Starting point":"Your plans and circumstances");$("phaseStart").classList.toggle("current",progress.phase===1);$("phaseStart").classList.toggle("done",progress.phase===2);$("phaseDetails").classList.toggle("current",progress.phase===2);$("back").textContent=T(cursor===0?"← Home":"← Back");$("next").textContent=T("Continue →");
+ $("question").textContent=QL(q);$("hint").textContent=H(q)+(!["single","multi","date_optional"].includes(q.type)?(LANG==="ru"?" Указывайте только общие сведения, без имён, контактов, адресов и номеров документов.":" Enter only the requested general information. Do not enter names, contact details, addresses or document numbers."):"");$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
  draft=Array.isArray(answers[q.id])?[...answers[q.id]]:answers[q.id]??null;
  if(q.type==="single"||q.type==="multi"){
   const multi=q.type==="multi";const group=el("div",undefined,"options");group.setAttribute("role",multi?"group":"radiogroup");group.setAttribute("aria-labelledby","question");group.setAttribute("aria-describedby","hint error");
   for(const o of q.options){const l=el("label",undefined,"option"),i=el("input");i.type=multi?"checkbox":"radio";i.name="answer";i.value=o.id;i.checked=multi?Array.isArray(draft)&&draft.includes(o.id):draft===o.id;
-   i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",o.en));group.append(l);}
+   i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",LANG==="ru"?o.ru||T(o.en):o.en,undefined,true));group.append(l);}
   $("options").append(group);
  }else{
-  const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",q.en);field.setAttribute("aria-describedby","hint error");field.autocomplete="off";field.spellcheck=false;field.setAttribute("autocapitalize","off");field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";
+  const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",QL(q));field.setAttribute("aria-describedby","hint error");field.autocomplete="off";field.spellcheck=false;field.setAttribute("autocapitalize","off");field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";
   field.addEventListener("input",()=>{$("error").hidden=true;$("error").textContent="";field.removeAttribute("aria-invalid");draft=field.value;for(const node of group.querySelectorAll("input"))node.checked=false;});
   const group=el("div",undefined,"options");for(const v of (q.sourceId==="permanentResidence"?["none","unknown","prefer_not"]:["unknown","prefer_not"])){const l=el("label",undefined,"option"),i=el("input");i.type="radio";i.name="alternative";i.value=v;i.checked=draft===v;i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";field.removeAttribute("aria-invalid");draft=v;field.value=""});l.append(i,el("span",label(q,v)));group.append(l);}
   $("options").append(field,group);
@@ -59,35 +74,35 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  status();topics();$("question").focus();
 }
 function renderServices(active,screen,road){
- const v=NavigatorServiceEngine.build(active,screen,road),dest=$("serviceRecommendations");dest.replaceChildren();
+ const v=NavigatorServiceEngine.build(active,screen,road,LANG),dest=$("serviceRecommendations");dest.replaceChildren();
  const heading=el("h3",v.mode==="urgent"?"Individual legal review":"Services relevant to your plans");dest.append(heading);
  for(const c of v.cards){const card=el("article",undefined,"support-option");card.append(el("h3",c.title),el("p",c.reason,"small"),el("p",c.description));const link=el("a","Explore service (new tab)","support-link");link.href=c.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);dest.append(card);}
- const contact=el("a",v.contactLabel+" (Telegram, new tab)","service-contact");contact.href=v.contactUrl;contact.target="_blank";contact.rel="noopener noreferrer";dest.append(contact,el("p",v.notice,"small"),el("p","Opening Telegram does not send your questionnaire answers. You choose what to share.","small"));
+ const contact=el("a",T(v.contactLabel)+T(" (Telegram, new tab)"),"service-contact");contact.href=v.contactUrl;contact.target="_blank";contact.rel="noopener noreferrer";dest.append(contact,el("p",v.notice,"small"),el("p","Opening Telegram does not send your questionnaire answers. You choose what to share.","small"));
 }
 function renderResult(){
  const active=E.activeAnswers(answers),screen=NavigatorRouteEngine.evaluate(active),road=NavigatorRoadmapEngine.build(active,screen),view=NavigatorResultView.build(active,screen,road);
  renderServices(active,screen,road);
- $("resultHeading").textContent=view.heading;$("resultNotice").textContent=view.notice;
+ $("resultHeading").textContent=T(view.heading);$("resultNotice").textContent=T(view.notice);
  $("resultUrgent").hidden=!view.urgent;$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent;
- $("profileFacts").replaceChildren(...view.profile.flatMap(([k,v])=>[el("dt",k),el("dd",v)]));
+ $("profileFacts").replaceChildren(...view.profile.flatMap(([k,v])=>[el("dt",k),el("dd",v,undefined,["Citizenship(s)","Permanent residence abroad"].includes(k)&&!["None reported","Not specified"].includes(v))]));
  const uncertainty=[];if(view.unresolved.length)uncertainty.push("Some country names could not be recognized. Review your country answers.");if(view.riskUnclear)uncertainty.push("Previous or uncertain immigration issues may require individual review.");
- $("resultUncertainty").hidden=!uncertainty.length;$("resultUncertainty").textContent=uncertainty.join(" ");
- const stage=s=>{const li=el("li");li.append(el("b",s.en),el("p",s.detail));appendMaterials(li,NavigatorMaterialsEngine.forStage(s));return li};
+ $("resultUncertainty").hidden=!uncertainty.length;$("resultUncertainty").textContent=uncertainty.map(T).join(" ");
+ const stage=s=>{const li=el("li");li.append(el("b",LANG==="ru"?s.ru||T(s.en):s.en),el("p",s.detail));appendMaterials(li,NavigatorMaterialsEngine.forStage(s,LANG));return li};
  const list=steps=>{const ol=el("ol",undefined,"roadmap-steps");ol.append(...steps.map(stage));return ol};
  $("nextActions").replaceChildren(list(view.next));
  const dest=$("roadmap");dest.replaceChildren();
- const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h3",p.title),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
+ const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h3",LANG==="ru"?[road.primary,...road.alternatives].find(x=>x?.id===p.id)?.ru||T(p.title):p.title),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
  if(view.primary)dest.append(plan(view.primary,true));
  else if(!view.urgent)dest.append(el("p",view.mode==="compare"?"Compare these conditional options before choosing a strategy.":"More individual information is needed before a strategy can be suggested.","small"));
  if(view.alternatives.length){const d=el("details",undefined,"route-details");d.open=!view.primary;d.append(el("summary","Alternative strategies ("+view.alternatives.length+")"));const grid=el("div",undefined,"result-alternatives");grid.append(...view.alternatives.map(p=>plan(p)));d.append(grid);dest.append(d);}
  if(view.unplannedCount&&!view.urgent)dest.append(el("p","Other pathways without a composed strategy: "+view.unplannedCount+". See the full list below.","small"));
 }
-function finish(){ $("landing").hidden=true;$("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderResult();renderRoutes("resultTopics");$("resultHeading").focus();}
+function finish(){ $("landing").hidden=true;$("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",QL(q)),el("span",label(q,answers[q.id]),undefined,true),edit);return li}));renderResult();renderRoutes("resultTopics");$("resultHeading").focus();}
 $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()});
-$("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;const field=$("options").querySelector(".field");if(field)field.setAttribute("aria-invalid","true");$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
-$("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ";$("start").focus()}});
+$("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=T(r.reason);const field=$("options").querySelector(".field");if(field)field.setAttribute("aria-invalid","true");$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
+$("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=T(Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ");$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-function clearAssessment(focus=true){answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("wizard").hidden=true;$("urgent").hidden=true;$("resultUrgent").hidden=true;$("question").textContent="";$("hint").textContent="";$("resultNotice").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";if(focus)$("start").focus()}
+function clearAssessment(focus=true){answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("wizard").hidden=true;$("urgent").hidden=true;$("resultUrgent").hidden=true;$("question").textContent="";$("hint").textContent="";$("resultNotice").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=T("Find my immigration pathway ");if(focus)$("start").focus()}
 $("restart").addEventListener("click",()=>clearAssessment());
 $("clearAssessment").addEventListener("click",()=>clearAssessment());
 window.addEventListener("pagehide",()=>clearAssessment(false));
