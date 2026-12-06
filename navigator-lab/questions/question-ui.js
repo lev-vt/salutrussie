@@ -57,21 +57,29 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  }
  status();topics();$("question").focus();
 }
-function renderRoadmap(){
- const result=NavigatorRoadmapEngine.build(E.activeAnswers(answers),NavigatorRouteEngine.evaluate(E.activeAnswers(answers))),dest=$("roadmap");dest.replaceChildren();
- dest.append(el("p",result.notice,"small"));
+function renderResult(){
+ const active=E.activeAnswers(answers),screen=NavigatorRouteEngine.evaluate(active),road=NavigatorRoadmapEngine.build(active,screen),view=NavigatorResultView.build(active,screen,road);
+ $("resultHeading").textContent=view.heading;$("resultNotice").textContent=view.notice;
+ $("resultUrgent").hidden=!view.urgent;$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent;
+ $("profileFacts").replaceChildren(...view.profile.flatMap(([k,v])=>[el("dt",k),el("dd",v)]));
+ const uncertainty=[];if(view.unresolved.length)uncertainty.push("Some country names could not be recognized. Review your country answers.");if(view.riskUnclear)uncertainty.push("Previous or uncertain immigration issues may require individual review.");
+ $("resultUncertainty").hidden=!uncertainty.length;$("resultUncertainty").textContent=uncertainty.join(" ");
  const stage=s=>{const li=el("li");li.append(el("b",s.en),el("p",s.detail));appendMaterials(li,NavigatorMaterialsEngine.forStage(s));return li};
- const plan=p=>{const d=el("div",undefined,"roadmap-plan");d.append(el("h3",p.en),el("p",p.alternativeGoal?"Alternative objective — not a complete route to your stated goal.":"Conditional sequence — subject to legal review.","small"));const ol=el("ol",undefined,"roadmap-steps");ol.append(...p.steps.map(stage));d.append(ol);return d};
- if(result.primary)dest.append(plan(result.primary));else{const ol=el("ol",undefined,"roadmap-steps");ol.append(...result.nextActions.map(stage));dest.append(ol);}
- if(result.alternatives.length){const d=el("details",undefined,"route-details");d.append(el("summary","Alternative strategies ("+result.alternatives.length+")"));for(const p of result.alternatives)d.append(plan(p));dest.append(d);}
- if(result.unplanned.length)dest.append(el("p","Additional pathways without a composed strategy: "+result.unplanned.length+". See the full pathway list below.","small"));
+ const list=steps=>{const ol=el("ol",undefined,"roadmap-steps");ol.append(...steps.map(stage));return ol};
+ $("nextActions").replaceChildren(list(view.next));
+ const dest=$("roadmap");dest.replaceChildren();
+ const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h4",p.title),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
+ if(view.primary)dest.append(plan(view.primary,true));
+ else if(!view.urgent)dest.append(el("p",view.mode==="compare"?"Compare these conditional options before choosing a strategy.":"More individual information is needed before a strategy can be suggested.","small"));
+ if(view.alternatives.length){const d=el("details",undefined,"route-details");d.open=!view.primary;d.append(el("summary","Alternative strategies ("+view.alternatives.length+")"));const grid=el("div",undefined,"result-alternatives");grid.append(...view.alternatives.map(p=>plan(p)));d.append(grid);dest.append(d);}
+ if(view.unplannedCount&&!view.urgent)dest.append(el("p","Other pathways without a composed strategy: "+view.unplannedCount+". See the full list below.","small"));
 }
-function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderRoadmap();renderRoutes("resultTopics");$("resultHeading").focus();}
+function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderResult();renderRoutes("resultTopics");$("resultHeading").focus();}
 $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()});
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ";$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
+$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
 
 // Enable the single launch action only after the questionnaire handlers are installed.
 $("start").disabled=false;

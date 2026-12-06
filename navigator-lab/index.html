@@ -59,6 +59,19 @@
 .path-groups{margin-top:12px}.path-groups .path-list{margin:8px 0}
 @media(min-width:950px){#resultTopics>.path-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.path-card{padding:12px}#wizard aside.panel{padding:16px}.path-card h4{font-size:18px}}
+
+.result-shell{padding:clamp(18px,4vw,36px)}.result-header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.result-header h2{max-width:24ch}.result-notice{max-width:76ch;color:var(--muted);font-size:14px;margin-bottom:0}
+.result-block{padding:20px 0;border-bottom:1px solid var(--line)}.result-block h3{margin:0 0 14px}
+.profile-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;margin:0}
+.profile-facts dt{color:var(--muted);font-size:13px}.profile-facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.result-plan,.support-option{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fffdf9;min-width:0}
+.result-primary{border-top:3px solid var(--green);background:var(--paper)}.result-plan h4,.support-option h4{font-family:var(--font-display,Georgia,serif);font-size:20px;line-height:1.3;margin:6px 0 10px}
+.result-plan p,.support-option p{font-size:14px;margin:8px 0;color:var(--muted)}.result-plan .path-category{font-size:12px;font-weight:650;color:var(--green)}
+.result-alternatives,.result-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-support .support-link{color:var(--green);font-weight:650;text-decoration:underline;display:inline-block;min-height:44px;padding:10px 0}
+.result-disclosure{margin-top:12px}.result-shell #nextActions .roadmap-steps{margin-bottom:0}
+@media(max-width:720px){.result-alternatives,.result-support{grid-template-columns:minmax(0,1fr)}.result-shell{padding:18px}.profile-facts{gap:7px 10px}.result-plan,.support-option{padding:14px}}
 </style></head><body><a class="sr-lab-skip" href="#mainContent">Skip to main content</a><header class="nav"><span class="brand">SalutRussie</span><span class="tag">Immigration Navigator · Lab</span></header>
 <main id="mainContent" tabindex="-1"><section class="hero launch" id="landing" aria-labelledby="launchHeading">
   <div class="launch-copy">
@@ -80,9 +93,22 @@
     <p class="launch-caveat">The navigator is an initial orientation tool, not a decision on legal eligibility.</p>
   </div>
 </section>
-<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.18.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
+<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.19.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
 <div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h2 id="question" tabindex="-1"></h2><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h3 id="topicsTitle">Pathways to explore</h3><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><p id="pathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="topics"></div></aside></div>
-<section class="panel" id="result" hidden><span class="kicker">Prototype summary</span><h2 id="resultHeading" tabindex="-1">Your starting profile</h2><p>A conditional roadmap is assembled from your reported circumstances. Legal eligibility has not been verified.</p><div id="resultUrgent" class="urgent" hidden>Prompt individual legal review may be needed. Other immigration options remain unassessed. Do not rely on this preview for deadlines.</div><h3>Your conditional roadmap</h3><div id="roadmap"></div><details class="route-details"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details><h3>All pathways to explore</h3><p id="resultPathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultTopics"></div><div class="actions"><button class="secondary" id="edit" type="button">← Edit answers</button><button class="primary" id="restart" type="button">Start again</button></div></section><noscript><p>JavaScript is required to start the interactive navigator. Enable JavaScript and reload this page.</p></noscript></main><footer>SalutRussie · Isolated interface preview · Not for public use</footer>
+<section class="panel result-shell" id="result" hidden aria-labelledby="resultHeading">
+ <div class="result-header"><span class="kicker">Your assessment · Free result</span><h2 id="resultHeading" tabindex="-1">Your personal immigration roadmap</h2><p id="resultNotice" class="result-notice"></p></div>
+ <div id="resultUrgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not rely on this preview for appeal or departure deadlines.</div>
+ <section class="result-block" aria-labelledby="profileHeading"><h3 id="profileHeading">Your starting profile</h3><dl id="profileFacts" class="profile-facts"></dl><p id="resultUncertainty" class="small" hidden></p></section>
+ <section class="result-block" aria-labelledby="nextHeading"><h3 id="nextHeading">What to do next</h3><div id="nextActions"></div></section>
+ <section id="strategyBlock" class="result-block" aria-labelledby="strategyHeading"><h3 id="strategyHeading">Your strategies to explore</h3><div id="roadmap"></div></section>
+ <section class="result-block" aria-labelledby="supportHeading"><h3 id="supportHeading">Further help</h3><div class="result-support">
+  <article id="guideOffer" class="support-option"><h4>Personalized PDF guide</h4><p>A planned optional paid guide with a more detailed document checklist, procedural steps and individual considerations.</p><p class="small">In development — not available for purchase yet. Your free result is above.</p></article>
+  <article class="support-option"><h4>Individual legal consultation</h4><p>Discuss your circumstances with an immigration lawyer and verify the applicable legal requirements.</p><a id="consultLink" class="support-link" href="../v3/en/consultations/index.html" target="_blank" rel="noopener noreferrer">Explore legal consultations (new tab)</a></article>
+ </div></section>
+ <details class="route-details result-disclosure"><summary>All pathways to explore</summary><p id="resultPathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultTopics"></div></details>
+ <details class="route-details result-disclosure"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details>
+ <div class="actions"><button class="secondary" id="edit" type="button">← Edit answers</button><button class="secondary" id="restart" type="button">Start again</button></div>
+</section><noscript><p>JavaScript is required to start the interactive navigator. Enable JavaScript and reload this page.</p></noscript></main><footer>SalutRussie · Isolated interface preview · Not for public use</footer>
 <script src="goals.js"></script>
 <script src="questions/question-data.js"></script>
 <script src="questions/answer-reuse.js"></script>
@@ -93,4 +119,5 @@
 <script src="questions/material-data.js"></script>
 <script src="questions/materials-engine.js"></script>
 <script src="questions/card-view.js"></script>
+<script src="questions/result-view.js"></script>
 <script src="questions/question-ui.js"></script></body></html>
