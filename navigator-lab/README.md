@@ -1,6 +1,6 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.20 responsive/accessibility refinements, final result prototype, dynamic pathway cards, sequential question UI and selective reuse, launch screen, contextual material links, conditional roadmap prototype, preliminary route screening, adaptive questionnaire prototype, shared question registry, partial source audit, risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
+Status: 0.21 guide design and printable sample, responsive/accessibility refinements, final result prototype, dynamic pathway cards, sequential question UI and selective reuse, launch screen, contextual material links, conditional roadmap prototype, preliminary route screening, adaptive questionnaire prototype, shared question registry, partial source audit, risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
@@ -34,7 +34,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [x] 20 Implement dynamic route cards (prototype; full browser and legal QA pending).
 - [x] 21 Implement final personalized result (prototype; commercial implementation and full QA pending).
 - [x] 22 Responsive and accessibility refinements (source changes; browser and assistive technology QA pending).
-- [ ] 23 Design paid individual PDF guide.
+- [x] 23 Design paid individual PDF guide (printable synthetic prototype; verified content and production rendering pending).
 - [ ] 24 Integrate payment with server-side verification.
 - [ ] 25 Connect consultation and service packages.
 - [ ] 26 Review personal data, consent, storage and security.
@@ -48,5 +48,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 23: design paid individual PDF guide. Task 22: ACCESSIBILITY.md; all seven saved regression suites pass across two V8 runs (268 assertions, adapted filesystem); browser QA pending. Task 12/15 release blockers remain.
-0.20 includes responsive/accessibility refinements, final result prototype, dynamic pathway cards, sequential question UI and selective reuse, refined launch screen and CTA, contextual site links, conditional roadmaps, preliminary route screening, adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 24: payment architecture and server-side verification, no live checkout before legal, pricing, delivery and privacy gates. Task 23: guide/GUIDE-DESIGN.md, guide-engine.js and preview.html. Task 12/15 remain open; browser QA pending.
+0.21 includes guide design and printable sample, responsive/accessibility refinements, final result prototype, dynamic pathway cards, sequential question UI and selective reuse, refined launch screen and CTA, contextual site links, conditional roadmaps, preliminary route screening, adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
