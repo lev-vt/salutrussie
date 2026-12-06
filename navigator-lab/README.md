@@ -1,6 +1,6 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.11 shared question registry, partial source audit, risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
+Status: 0.12 adaptive questionnaire prototype, shared question registry, partial source audit, risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
@@ -25,7 +25,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [x] 11 Model core exceptions, restrictions and urgency flags (draft; detailed legal audit tasks 12, 27).
 - [ ] 12 Verify official legal sources, effective dates and amendments (partial audit milestone; release blockers tracked in legal/source-audit.json).
 - [x] 13 Define shared question and answer registry (design only; legal approval pending).
-- [ ] 14 Implement adaptive questioning with reversible answers.
+- [x] 14 Implement adaptive questioning with reversible answers (prototype; browser QA and detailed record handling pending).
 - [ ] 15 Implement rule-based filtering and ranking.
 - [ ] 16 Build personalized roadmap and alternative routes.
 - [ ] 17 Connect explanations and site materials.
@@ -48,5 +48,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 14: implement adaptive questioning and reversible answers using questions/question-registry.json. Task 12 partial source audit remains open, public eligibility disabled. Country-specific visa table and task 05 regression execution pending.
-0.11 includes shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 15: rule-based screening and ranking behind legal release gate. Task 14: questions/ADAPTIVE.md, question-engine.js, question-ui.js and question-engine.test.js. Task 12 audit remains open; no public eligibility, country data or full browser QA.
+0.12 includes adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
