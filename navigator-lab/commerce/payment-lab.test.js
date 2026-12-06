@@ -1,0 +1,42 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {makePaymentLab}=require("./payment-lab.js");
+function runChecks(){
+ const l=makePaymentLab(),f=l.fixture,owner="fixture-alice",other="fixture-bob";
+ const req={productId:"synthetic-guide",assessmentId:"synthetic-approved-assessment",idempotencyKey:"a"};
+ const checks=[];const c=(n,v)=>checks.push([n,!!v]);
+ c("default deny",l.createOrder(owner,req).code==="sales_disabled");f.enable();
+ c("reject unapproved assessment",l.createOrder(owner,{...req,assessmentId:"other"}).code==="assessment_not_approved");
+ c("reject client price",l.createOrder(owner,{...req,amountMinor:1}).code==="invalid_request");
+ c("reject client paid state",l.createOrder(owner,{...req,state:"paid"}).code==="invalid_request");
+ c("reject nonfixture principal",l.createOrder("real-user",req).code==="invalid_request");
+ const a=l.createOrder(owner,req);
+ c("server fixture price",a.ok&&a.amountMinor===12345&&a.currency==="RUB");
+ c("idempotency",l.createOrder(owner,req).id===a.id&&f.stats().orders===1);
+ const b=l.createOrder(other,req);c("owner-scoped idempotency",b.id!==a.id);
+ c("unpaid issuance rejected",l.issue(a.id).code==="not_paid");
+ c("unpaid download rejected",l.download(owner,a.id).code==="download_unavailable");
+ c("forged event not payment",l.event({orderId:a.id,status:"succeeded"}).state==="awaiting_payment");
+ f.payment(a.id,{status:"succeeded",amountMinor:1});c("amount mismatch",l.refresh(owner,a.id).code==="provider_mismatch");
+ f.payment(a.id,{amountMinor:12345,currency:"USD"});c("currency mismatch",l.refresh(owner,a.id).code==="provider_mismatch");
+ f.payment(a.id,{currency:"RUB",merchantOrderId:b.id});c("order binding mismatch",l.refresh(owner,a.id).code==="provider_mismatch");
+ f.payment(a.id,{merchantOrderId:a.id,merchant:"wrong"});c("merchant mismatch",l.refresh(owner,a.id).code==="provider_mismatch");
+ f.payment(a.id,{merchant:"synthetic-merchant"});c("verified payment",l.refresh(owner,a.id).state==="paid");
+ c("cross owner denied",l.refresh(other,a.id).code==="not_found"&&l.download(other,a.id).code==="not_found");
+ c("paid not yet issued",l.download(owner,a.id).code==="download_unavailable");
+ c("generation failure",l.issue(a.id,{simulateFailure:true}).code==="generation_failed"&&f.stats().generations===0);
+ c("retry successful",l.issue(a.id).state==="issued"&&f.stats().generations===1);
+ c("duplicate fulfillment idempotent",l.issue(a.id).state==="issued"&&l.event({orderId:a.id}).state==="issued"&&f.stats().generations===1);
+ c("authorized placeholder",l.download(owner,a.id).artifact.type==="synthetic-placeholder");
+ f.payment(a.id,{status:"refunded"});c("refund revokes access",l.refresh(owner,a.id).state==="refunded"&&l.download(owner,a.id).code==="download_unavailable");
+ f.payment(a.id,{status:"succeeded"});c("stale success cannot revive refund",l.event({orderId:a.id}).state==="refunded");
+ f.payment(b.id,{status:"succeeded"});f.setApproved(false);
+ c("legal gate blocks after payment",l.refresh(other,b.id).state==="paid_review"&&l.issue(b.id).code==="issuance_disabled");
+ c("legal gate blocks order",l.createOrder(owner,{...req,idempotencyKey:"b"}).code==="sales_disabled");
+ f.setApproved(true);c("resume only after gate restored",l.issue(b.id).state==="issued");
+ f.disable();c("global switch revokes download",l.download(other,b.id).code==="download_unavailable");
+ f.enable();f.payment(b.id,{status:"disputed"});c("dispute revokes access",l.refresh(other,b.id).state==="disputed"&&l.download(other,b.id).code==="download_unavailable");
+ c("unknown order rejected",l.event({orderId:"not-an-order"}).code==="not_found");
+ return checks;
+}
+for(const [name,pass] of runChecks()){assert.ok(pass,name);console.log("PASS",name)}

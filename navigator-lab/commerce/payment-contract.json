@@ -1,0 +1,65 @@
+{
+  "version": "0.1",
+  "mode": "synthetic_lab_only",
+  "liveCheckoutEnabled": false,
+  "legalGateEnabled": false,
+  "productionPrice": null,
+  "productionCurrency": null,
+  "provider": null,
+  "providerCredentials": null,
+  "defaultDeny": true,
+  "states": [
+    "awaiting_payment",
+    "paid",
+    "paid_review",
+    "fulfillment_failed",
+    "issued",
+    "cancelled",
+    "refunded",
+    "disputed"
+  ],
+  "futureEndpoints": [
+    {
+      "method": "POST",
+      "path": "/orders",
+      "auth": "authenticated principal or securely bound guest session",
+      "body": [
+        "productId",
+        "assessmentId",
+        "idempotencyKey"
+      ],
+      "notes": "Server recomputes approved assessment and price, checks consent and release gates, creates provider payment idempotently; no client-supplied amount."
+    },
+    {
+      "method": "GET",
+      "path": "/orders/:id",
+      "auth": "owner",
+      "notes": "Read status; success redirect not proof."
+    },
+    {
+      "method": "POST",
+      "path": "/provider/webhook",
+      "auth": "provider-specific authenticity validation",
+      "notes": "Verify authenticity per chosen provider; enqueue reconciliation, independently fetch payment using server credential; deduplicate events."
+    },
+    {
+      "method": "GET",
+      "path": "/orders/:id/download",
+      "auth": "owner and current entitlement",
+      "notes": "No raw client data in URL; private storage, short-lived authorized delivery; validate refund/dispute state before access."
+    }
+  ],
+  "requiredProduction": [
+    "approved legal content and reviewer gate",
+    "approved offer, price and currency",
+    "provider contract and merchant onboarding",
+    "supported countries/cards/currencies verified with provider",
+    "server runtime, transactional durable storage and unique constraints",
+    "auth, authorization, CSRF, rate limits, privacy and consent",
+    "provider authentication and reconciliation, retry and monitoring",
+    "fiscal receipt/tax/refund/consumer terms review",
+    "secure PDF generation and private delivery",
+    "secrets management, logging redaction and security audit"
+  ],
+  "noLiveEndpoints": true
+}
