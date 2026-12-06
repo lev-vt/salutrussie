@@ -499,7 +499,7 @@ const NavigatorGermanI18n=(()=>{
  return {...base,locale:v=>v==="de"?"de":base.locale(v),translate,question,hint:(lang,q)=>lang==="de"?(DE.notes[q.sourceId||q.id.split(":")[0]]||""):base.hint(lang,q),route:(lang,id,en)=>lang==="de"?DE.titles[id]||en:base.route(lang,id,en),option:(lang,o)=>lang==="de"?DE.options[o.en]||o.en:base.option(lang,o),plan:(lang,p,raw)=>{if(lang!=="de")return base.plan(lang,p,raw);for(const [prefix,label] of [["Direct permanent residence — ","Direkter Daueraufenthalt — "],["Temporary residence — ","Befristeter Aufenthalt — "],["Entry, stay or work — ","Einreise, Aufenthalt oder Beschäftigung — "]])if(p.title.startsWith(prefix)&&raw?.anchor&&DE.titles[raw.anchor])return label+DE.titles[raw.anchor];return translate(lang,p.title);}};
 })();
 const ES=typeof module!=="undefined"&&module.exports?require("./es.js"):NavigatorSpanish;
-const NavigatorI18n=(()=>{
+const NavigatorSpanishI18n=(()=>{
  const base=NavigatorGermanI18n;
  const d={...ES.options,...ES.strings};
  const translate=(lang,s)=>{
@@ -520,5 +520,28 @@ const NavigatorI18n=(()=>{
  };
  const question=(lang,q)=>{if(lang!=="es")return base.question(lang,q);const id=q.sourceId||q.id.split(":")[0];if(q.id.includes(":")){const [key,rel]=q.id.split(":");const labels={spouse:"Cónyuge",parent:"Padre o madre",child:"Hijo o hija",grandparent:"Abuelo o abuela",grandchild:"Nieto o nieta",other:"Otro familiar o representante legal"};if(key==="familyStatus")return labels[rel]+": ¿qué estatus migratorio tiene esta persona?";if(key==="familyResidence")return labels[rel]+": ¿dónde vive esta persona?";if(["educationProgram","educationConditions"].includes(key))return (rel==="current"?"Estudios en curso":"Estudios finalizados")+(key==="educationProgram"?": ¿qué tipo de estudios?":": ¿qué condiciones se aplican?");}return ES.questions[id]||q.en;};
  return {...base,locale:v=>v==="es"?"es":base.locale(v),translate,question,hint:(lang,q)=>lang==="es"?(ES.notes[q.sourceId||q.id.split(":")[0]]||""):base.hint(lang,q),route:(lang,id,en)=>lang==="es"?ES.titles[id]||en:base.route(lang,id,en),option:(lang,o)=>lang==="es"?ES.options[o.en]||o.en:base.option(lang,o),plan:(lang,p,raw)=>{if(lang!=="es")return base.plan(lang,p,raw);for(const [prefix,label] of [["Direct permanent residence — ","Residencia permanente directa — "],["Temporary residence — ","Residencia temporal — "],["Entry, stay or work — ","Entrada, estancia o trabajo — "]])if(p.title.startsWith(prefix)&&raw?.anchor&&ES.titles[raw.anchor])return label+ES.titles[raw.anchor];return translate(lang,p.title);}};
+})();
+const ZH=typeof module!=="undefined"&&module.exports?require("./zh.js"):NavigatorChinese;
+const NavigatorI18n=(()=>{
+ const base=NavigatorSpanishI18n;
+ const d={...ZH.options,...ZH.strings};
+ const translate=(lang,s)=>{
+  if(typeof s!=="string"||!s.trim())return s;
+  const t=s.trim();
+  if(lang!=="zh"){
+   if(t==="DEVELOPMENT PROTOTYPE 0.39."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.39.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.39.",de:"ENTWICKLUNGSPROTOTYP 0.39.",es:"PROTOTIPO EN DESARROLLO 0.39."};
+    if(labels[lang])return s.replace(t,labels[lang]);
+   }
+   return base.translate(lang,s);
+  }
+  if(Object.hasOwn(d,s))return d[s];if(Object.hasOwn(d,t))return s.replace(t,d[t]);
+  for(const [re,sub] of [[/^Question (\d+)$/,"第 $1 题"],[/^(\d+) answered$/,"已回答 $1 题"],[/^(\d+) pathways highlighted for further checking\.$/,"已列出 $1 条待进一步核查的路径。"],[/^Explore all other records \((\d+)\)$/,"查看其他全部记录（$1）"],[/^Alternative strategies \((\d+)\)$/,"备选方案（$1）"],[/^Other pathways without a composed strategy: (\d+)\. See the full list below\.$/,"尚未形成具体方案的其他路径：$1 条。请查看下方完整列表。"]])if(re.test(t))return s.replace(t,t.replace(re,sub));
+  if(t.endsWith(" Pathway suggestions updated."))return translate(lang,t.slice(0,-" Pathway suggestions updated.".length))+" "+d["Pathway suggestions updated."];
+  if(t===["Reported Russian citizenship: verify status before any foreign-national route.","Minor applicant: verify representative and age-specific procedure."].join(" "))return translate(lang,"Reported Russian citizenship: verify status before any foreign-national route.")+" "+translate(lang,"Minor applicant: verify representative and age-specific procedure.");
+  const group=t.match(/^(.*?) \((\d+)\)$/);if(group&&d[group[1]])return d[group[1]]+"（"+group[2]+"）";return s;
+ };
+ const question=(lang,q)=>{if(lang!=="zh")return base.question(lang,q);const id=q.sourceId||q.id.split(":")[0];if(q.id.includes(":")){const [key,rel]=q.id.split(":");const labels={spouse:"配偶",parent:"父母",child:"子女",grandparent:"祖父母或外祖父母",grandchild:"孙子女或外孙子女",other:"其他亲属或法定代理人"};if(key==="familyStatus")return labels[rel]+"：该亲属持有什么移民身份？";if(key==="familyResidence")return labels[rel]+"：该亲属居住在哪里？";if(["educationProgram","educationConditions"].includes(key))return (rel==="current"?"正在进行的学业":"已完成的学业")+(key==="educationProgram"?"：属于哪类教育项目？":"：哪些条件适用？");}return ZH.questions[id]||q.en;};
+ return {...base,locale:v=>v==="zh"?"zh":base.locale(v),translate,question,hint:(lang,q)=>lang==="zh"?(ZH.notes[q.sourceId||q.id.split(":")[0]]||""):base.hint(lang,q),route:(lang,id,en)=>lang==="zh"?ZH.titles[id]||en:base.route(lang,id,en),option:(lang,o)=>lang==="zh"?ZH.options[o.en]||o.en:base.option(lang,o),plan:(lang,p,raw)=>{if(lang!=="zh")return base.plan(lang,p,raw);for(const [prefix,label] of [["Direct permanent residence — ","直接申请永久居留——"],["Temporary residence — ","临时居留——"],["Entry, stay or work — ","入境、停留或工作——"]])if(p.title.startsWith(prefix)&&raw?.anchor&&ZH.titles[raw.anchor])return label+ZH.titles[raw.anchor];return translate(lang,p.title);}};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorI18n;
