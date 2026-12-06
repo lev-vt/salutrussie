@@ -37,6 +37,7 @@ function runChecks(){
  f.disable();c("global switch revokes download",l.download(other,b.id).code==="download_unavailable");
  f.enable();f.payment(b.id,{status:"disputed"});c("dispute revokes access",l.refresh(other,b.id).state==="disputed"&&l.download(other,b.id).code==="download_unavailable");
  c("unknown order rejected",l.event({orderId:"not-an-order"}).code==="not_found");
+ const x=l.createOrder(owner,{...req,idempotencyKey:"pending-test"});f.payment(x.id,{status:"succeeded"});l.issue(x.id);f.payment(x.id,{status:"pending"});c("pending after issuance blocks download",l.download(owner,x.id).code==="download_unavailable"&&l.refresh(owner,x.id).state==="paid_review");
  return checks;
 }
 for(const [name,pass] of runChecks()){assert.ok(pass,name);console.log("PASS",name)}

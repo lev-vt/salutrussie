@@ -37,7 +37,7 @@ function makePaymentLab(){
    o.state=pay.status==="cancelled"&&["paid","issued","paid_review","fulfillment_failed"].includes(o.state)?"disputed":pay.status;
    artifacts.delete(o.id);return view(o);
   }
-  if(pay.status!=="succeeded")return view(o);
+  if(pay.status!=="succeeded"){if(["paid","issued","fulfillment_failed"].includes(o.state)){o.state="paid_review";artifacts.delete(o.id);}return view(o);}
   if(!gate()){o.state="paid_review";artifacts.delete(o.id);return view(o);}
   if(o.state==="issued"&&artifacts.has(o.id))return view(o);
   o.state="paid";return view(o);

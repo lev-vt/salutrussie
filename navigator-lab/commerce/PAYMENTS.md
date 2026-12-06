@@ -41,4 +41,7 @@ The prototype is synchronous and in memory; no concurrent or crash-safety guaran
 - global switch revokes download: PASS
 - dispute revokes access: PASS
 - unknown order rejected: PASS
-30 synthetic checks executed against exact generated factory in V8. Node suite included but not executed here. No actual provider API, webhook signatures, HTTP auth, concurrency, storage or delivery tested. Task 24 remains partial; task 25 may proceed with consultation/service routing without activating payments. Task 12/15 and legal/commercial gates remain open.
+- pending after issuance blocks download: PASS
+31 synthetic checks executed against exact generated factory in V8. Node suite included but not executed here. No actual provider API, webhook signatures, HTTP auth, concurrency, storage or delivery tested. Task 24 remains partial; task 25 may proceed with consultation/service routing without activating payments. Task 12/15 and legal/commercial gates remain open.
+
+Final saved test source rerun in V8 with CommonJS/assertion adapters: 31 assertions passed. A previously confirmed payment that becomes pending/unknown now blocks delivery and enters manual review. This remains a synthetic model only.
