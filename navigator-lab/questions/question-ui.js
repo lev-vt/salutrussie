@@ -4,13 +4,18 @@ const $=id=>document.getElementById(id);
 let answers={},cursor=0,draft=null;
 const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
 function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):q.options.find(x=>x.id===v)?.en||({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||v);}
+function appendMaterials(target,items,heading="Related resources"){
+ if(!items.length)return;
+ const box=el("div",undefined,"material-links");box.append(el("p",heading+" — general information, not a legal eligibility finding.","small"));
+ const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",m.label+" (opens in a new tab)");a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
+}
 function renderRoutes(target){
  const result=NavigatorRouteEngine.evaluate(answers);
  const dest=$(target);dest.replaceChildren();
  const intro=el("p","Development screening only. No route is confirmed or ruled out. Order reflects reported facts and plans, not probability of approval.","small");dest.append(intro);
- if(result.urgent)dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));
+ if(result.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(answers),"Urgent legal review resources");}
  if(result.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
- const card=r=>{const d=el("div",undefined,"topic");d.append(el("b",r.en),el("p",r.state==="reported_match"?"Reported fact to check":r.state==="future_option"?"Possible future option":r.state==="individual_review"?"Individual review":"Not assessed","route-state"),el("p",r.reason),el("p",r.pending));if(r.repeatNote)d.append(el("p",r.repeatNote));return d};
+ const card=r=>{const d=el("div",undefined,"topic");d.append(el("b",r.en),el("p",r.state==="reported_match"?"Reported fact to check":r.state==="future_option"?"Possible future option":r.state==="individual_review"?"Individual review":"Not assessed","route-state"),el("p",r.reason),el("p",r.pending));if(r.repeatNote)d.append(el("p",r.repeatNote));const m=NavigatorMaterialsEngine.forRoute(r.id);appendMaterials(d,m.items,m.level==="specific"?"Related resources":"General guidance / service");return d};
  for(const r of result.top)dest.append(card(r));
  for(const [name,list] of [["Other options to check",result.remaining],["Not assessed",result.unassessed],["Individual legal review",result.individualReview]]){
   if(!list.length)continue;
@@ -43,7 +48,7 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
 function renderRoadmap(){
  const result=NavigatorRoadmapEngine.build(answers,NavigatorRouteEngine.evaluate(answers)),dest=$("roadmap");dest.replaceChildren();
  dest.append(el("p",result.notice,"small"));
- const stage=s=>{const li=el("li");li.append(el("b",s.en),el("p",s.detail));return li};
+ const stage=s=>{const li=el("li");li.append(el("b",s.en),el("p",s.detail));appendMaterials(li,NavigatorMaterialsEngine.forStage(s));return li};
  const plan=p=>{const d=el("div",undefined,"roadmap-plan");d.append(el("h3",p.en),el("p",p.alternativeGoal?"Alternative objective — not a complete route to your stated goal.":"Conditional sequence — subject to legal review.","small"));const ol=el("ol",undefined,"roadmap-steps");ol.append(...p.steps.map(stage));d.append(ol);return d};
  if(result.primary)dest.append(plan(result.primary));else{const ol=el("ol",undefined,"roadmap-steps");ol.append(...result.nextActions.map(stage));dest.append(ol);}
  if(result.alternatives.length){const d=el("details",undefined,"route-details");d.append(el("summary","Alternative strategies ("+result.alternatives.length+")"));for(const p of result.alternatives)d.append(plan(p));dest.append(d);}

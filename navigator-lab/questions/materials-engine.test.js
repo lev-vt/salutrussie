@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict"),E=require("./materials-engine.js"),D=require("./material-data.js");
+const fs=require("node:fs"),path=require("node:path");
+for(const m of Object.values(D.materials))for(const p of Object.values(m.languagePaths))assert.ok(fs.existsSync(path.resolve(__dirname,"../..",p)),p);
+assert.equal(Object.keys(D.routeMap).length,130);
+assert.equal(E.forRoute("rvp.decree702").items[0].id,"702article");
+assert.equal(E.forRoute("vnzh.honours_degree").items[0].id,"honours");
+assert.equal(E.forRisk({riskScreen:"current",riskTypes:["registration"]})[0].id,"disputes");
+assert.equal(E.forRoute("rvp.military_existing").level,"general_review");
+assert.equal(E.forRoute("missing").items.length,0);
+assert.ok(E.forStage({id:"repeat702",refs:["rvp.decree702"]}).some(x=>x.id==="702article"));
+assert.ok(E.forRoute("rvp.decree702","es").items.every(x=>x.href.startsWith("../v3/es/")));
+console.log("Material mapping checks passed");
