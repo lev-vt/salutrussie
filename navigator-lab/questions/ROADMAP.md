@@ -21,3 +21,6 @@ Draft prototype, not a legal opinion. Compose stage sequences from reported fact
 - no candidate lost from route list: PASS
 - unknown no invented plan: PASS
 19 pure-function checks executed with synthetic screening fixtures and actual route IDs. Five additional integration cases supplied in roadmap-engine.test.js; not executed in Node here. Browser and prior suites pending. The questionnaire result shows roadmap before the expandable answers and complete pathway list. Task 12/15 release blockers remain; roadmap templates cover common paths, not all special grounds. Task 16 prototype completed. Next: task 17 connect explanations and site materials.
+
+## Refinement
+Added a possible 702-to-VNZh alternative for long-term goals and prevented plans marked as serving a different objective from being promoted as the primary route. Two additional regression cases supplied; not executed here. The exact combined engine suite and browser QA remain pending.

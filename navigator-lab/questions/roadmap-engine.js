@@ -44,6 +44,7 @@ function makeRoadmapEngine(data){
      const steps=[verify(),entry("entry702"),rvp("rvp.decree702")];
      steps[1].refs=["entry.702"];steps[1].detail="Verify whether the special private visa is appropriate or whether another lawful entry/stay procedure applies. It is not mandatory in every case.";
      add("shared_values","Shared Values pathway — Decree 702","Программа разделения ценностей — Указ № 702","rvp.decree702",cit(a)||a.goalDetail==="vnzh"?finish([...steps,permanent()],a):steps,{priority:score("rvp.decree702")});
+     if(long(a)&&!cit(a)&&a.goalDetail!=="vnzh")add("shared_values_vnzh","Decree 702 with possible transition to VNZh","Указ № 702 с возможным переходом на ВНЖ","rvp.decree702",[...steps,permanent()],{priority:score("rvp.decree702")-5});
      if(long(a)&&a.goalDetail!=="vnzh")add("shared_values_repeat","Multi-year stay through Decree 702","Многолетнее проживание по Указу № 702","rvp.decree702",[...steps,step("repeat702","Check a subsequent RVP application","Проверить повторное получение РВП","Enacted rule recorded from "+data.repeat702+". Verify filing-date law and the six-to-four-month window before expiry. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed.",["rvp.decree702"])],{priority:score("rvp.decree702")+(cit(a)?-18:3),alternativeGoal:cit(a)});
     }
     for(const id of ["rvp.marriage","rvp.compatriot","rvp.kzmdua","rvp.decree883_principal","rvp.quota"]){
@@ -76,10 +77,11 @@ function makeRoadmapEngine(data){
    }
   }
   plans.sort((x,y)=>y.priority-x.priority||x.id.localeCompare(y.id));
-  const selected=plans.slice(0,4);
+  const selected=plans.filter(x=>!x.alternativeGoal);
+  const primary=undecided?null:selected[0]||null;
   const represented=new Set(plans.flatMap(x=>[x.anchor,...x.steps.flatMap(s=>s.refs)].filter(Boolean)));
   const unplanned=candidates.filter(r=>!represented.has(r.id)).map(r=>r.id);
-  return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary:undecided?null:selected[0]||null,alternatives:undecided?plans:plans.slice(1),nextActions:[verify()],unplanned,notice:undecided?"Your final goal is not yet fixed; compare options rather than choosing a single strategy.":"All steps are conditional. The order is a product heuristic, not a legal decision. Other routes remain accessible in the pathway list."};
+  return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary,alternatives:plans.filter(x=>x.id!==primary?.id),nextActions:[verify()],unplanned,notice:undecided?"Your final goal is not yet fixed; compare options rather than choosing a single strategy.":"All steps are conditional. The order is a product heuristic, not a legal decision. Other routes remain accessible in the pathway list."};
  }
  return {build,routeIds};
 }
