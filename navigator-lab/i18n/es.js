@@ -654,7 +654,8 @@ const NavigatorSpanish={
     "Check a special citizenship pathway": "Compruebe una vía especial de ciudadanía",
     "Establish the required residence or special status": "Obtenga la residencia o el estatus especial exigido",
     "Check the specific entry, stay or work conditions": "Compruebe el procedimiento concreto de entrada, estancia o empleo",
-    "DEVELOPMENT PROTOTYPE 0.37.": "PROTOTIPO EN DESARROLLO 0.37."
+    "DEVELOPMENT PROTOTYPE 0.37.": "PROTOTIPO EN DESARROLLO 0.37.",
+    "DEVELOPMENT PROTOTYPE 0.38.": "PROTOTIPO EN DESARROLLO 0.38."
   },
   "notes": {
     "primaryGoal": "Seleccione el objetivo que mejor se ajuste a sus planes.",
