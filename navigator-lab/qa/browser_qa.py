@@ -1,0 +1,155 @@
+"""Browser QA for the isolated navigator. Synthetic input only."""
+import argparse
+import json
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright, expect
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--browser", choices=["chromium","webkit","firefox"], required=True)
+parser.add_argument("--width", type=int, required=True)
+parser.add_argument("--height", type=int, required=True)
+parser.add_argument("--out", type=Path, required=True)
+args = parser.parse_args()
+args.out.mkdir(parents=True, exist_ok=True)
+origin = "http://127.0.0.1:8765"
+url = origin + "/navigator-lab/index.html"
+report = {"browser":args.browser,"width":args.width,"height":args.height,"checks":[],"errors":[]}
+def check(name, passed):
+    report["checks"].append({"name":name,"pass":bool(passed)})
+    if not passed:
+        raise AssertionError(name)
+def visible(page, selector):
+    expect(page.locator(selector)).to_be_visible(timeout=5000)
+def reflow(page, label):
+    check(label+" no horizontal overflow", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+def shot(page,name):
+    page.screenshot(path=str(args.out/(name+".png")), full_page=False, animations="disabled")
+def start(page):
+    page.locator("#start").click()
+    visible(page,"#wizard")
+def current(page):
+    return page.evaluate("(()=>{const q=E.steps(answers)[cursor];return q?{id:q.id,type:q.type,options:q.options.map(o=>o.id)}:null})()")
+def respond(page,q,v):
+    if q["type"] in ("multi","single"):
+        for value in (v if isinstance(v,list) else [v]):
+            page.locator('#options input[value="'+value+'"]').check()
+    elif v in ("unknown","prefer_not","none"):
+        page.locator('#options input[value="'+v+'"]').check()
+    else:
+        page.locator("#options .field").fill(v)
+    page.locator("#next").click()
+    expect(page.locator("#error")).to_be_hidden()
+def walk(page,preset):
+    seq=[]
+    for _ in range(90):
+        if page.locator("#result").is_visible():
+            return seq
+        q=current(page)
+        if q is None:
+            raise AssertionError("no question or result")
+        seq.append(q["id"])
+        v=preset.get(q["id"])
+        if v is None:
+            if q["type"]=="multi": v=["none" if "none" in q["options"] else "unknown"]
+            elif q["type"]=="single": v="unknown" if "unknown" in q["options"] else q["options"][0]
+            else: v="unknown"
+        respond(page,q,v)
+        reflow(page,"question "+q["id"])
+    raise AssertionError("question loop")
+def clean(page):
+    page.locator("#clearAssessment").click()
+    visible(page,"#landing")
+    check("answers and draft cleared",page.evaluate("Object.keys(answers).length===0 && draft===null"))
+    check("rendered profile cleared",page.locator("#profileFacts").inner_text()=="")
+    check("wizard hidden after reset",not page.locator("#wizard").is_visible())
+def main(browser):
+    context=browser.new_context(viewport={"width":args.width,"height":args.height},device_scale_factor=1)
+    page=context.new_page()
+    errors=[]
+    external=[]
+    failed=[]
+    context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(origin+"/") else (external.append(route.request.url),route.abort()))
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.on("requestfailed",lambda req: failed.append(req.url))
+    page.goto(url,wait_until="networkidle")
+    expect(page.locator("#start")).to_be_enabled()
+    check("approved heading",page.locator("#launchHeading").inner_text()=="Find your path to Russia")
+    reflow(page,"landing")
+    shot(page,"landing")
+    page.locator("#start").focus()
+    page.keyboard.press("Enter")
+    visible(page,"#wizard")
+    check("keyboard focus question",page.evaluate("document.activeElement.id === 'question'"))
+    page.locator("#next").click()
+    visible(page,"#error")
+    check("invalid answer does not advance",current(page)["id"]=="primaryGoal")
+    respond(page,current(page),"temporary")
+    page.locator("#options .field").fill("test@example.com")
+    page.locator("#next").click()
+    visible(page,"#error")
+    check("identifier rejected",current(page)["id"]=="citizenships")
+    respond(page,current(page),"France")
+    page.locator("#back").click()
+    check("back restores citizenship",page.locator("#options .field").input_value()=="France")
+    respond(page,current(page),"France")
+    visitor={"location":"abroad","russiaHistory":"no","goalDetail":"visit","horizon":"short","currentCountry":"France","permanentResidence":"none","familyConnections":["none"]}
+    walk(page,visitor)
+    visible(page,"#result")
+    check("tourist result", "tourist" in page.locator("#roadmap").inner_text().lower())
+    reflow(page,"visitor result")
+    shot(page,"visitor-result")
+    page.locator("#summary").locator("..").locator("summary").click()
+    page.locator("#summary li").nth(1).locator("button").click()
+    check("summary edit field",current(page)["id"]=="citizenships")
+    respond(page,current(page),"Canada")
+    walk(page,visitor)
+    check("edited profile", "Canada" in page.locator("#profileFacts").inner_text())
+    clean(page)
+    start(page)
+    urgent={"primaryGoal":"settle","citizenships":"France","location":"ru","riskScreen":"current","riskTypes":["removal"],"riskNotice":"yes","currentStatus":"visa","statusDates":"unknown"}
+    walk(page,urgent)
+    visible(page,"#resultUrgent")
+    check("urgent guide hidden",not page.locator("#guideOffer").is_visible())
+    check("urgent strategy hidden",not page.locator("#strategyBlock").is_visible())
+    shot(page,"urgent-result")
+    clean(page)
+    start(page)
+    study={"primaryGoal":"workStudy","goalDetail":"study","horizon":"citizenship","citizenships":"Nigeria","location":"abroad","russiaHistory":"no","currentCountry":"Nigeria","permanentResidence":"none","ageBand":"18_64","familyConnections":["none"],"russianRoots":["none"],"educationFacts":["none"],"studyInterest":"yes","workFacts":["none"],"investmentFacts":["none"],"specialStatus":["none"],"achievements":"no","filingDate":"unknown"}
+    walk(page,study)
+    check("study result", "education" in page.locator("#roadmap").inner_text().lower())
+    shot(page,"study-result")
+    check("no external requests before navigation",not external)
+    check("no failed resource requests",not failed)
+    check("no JS errors",not errors)
+    check("no browser storage written",page.evaluate("localStorage.length===0 && sessionStorage.length===0"))
+    check("no cookies written",context.cookies()==[])
+    # Inspect rendered link values, without visiting external destinations or sending data.
+    links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
+    check("no assessment in link query",all("?" not in x and "#" not in x for x in links if x))
+    page.goto(origin+"/navigator-lab/guide/preview.html",wait_until="networkidle")
+    expect(page.locator("#print")).to_be_enabled()
+    check("guide sample marked", "NOT FOR SALE" in page.locator("#document").inner_text())
+    reflow(page,"guide")
+    shot(page,"guide")
+    if args.browser=="chromium":
+        page.pdf(path=str(args.out/"synthetic-guide.pdf"),format="A4",prefer_css_page_size=True)
+        check("PDF generated", (args.out/"synthetic-guide.pdf").read_bytes().startswith(b"%PDF-"))
+    page.locator("#scenario").select_option("urgent")
+    expect(page.locator("#print")).to_be_disabled()
+    check("urgent sample blocked","review" in page.locator("#document").inner_text().lower())
+    check("guide no JS errors",not errors)
+    check("guide no unexpected network",not external and not failed)
+    context.close()
+
+try:
+    with sync_playwright() as pw:
+        browser=getattr(pw,args.browser).launch()
+        main(browser)
+        browser.close()
+except Exception as exc:
+    report["errors"].append(str(exc))
+    raise
+finally:
+    (args.out/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    print(json.dumps(report,ensure_ascii=False))

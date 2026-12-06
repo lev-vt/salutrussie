@@ -1,0 +1,61 @@
+name: Navigator isolated browser QA
+on:
+  push:
+    branches: ['feature/immigration-navigator']
+    paths:
+      - 'navigator-lab/**'
+      - '.github/workflows/navigator-lab-qa.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    if: github.ref == 'refs/heads/feature/immigration-navigator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run existing Node tests
+        run: find navigator-lab -name '*.test.js' -print0 | xargs -0 node --test
+  browser:
+    if: github.ref == 'refs/heads/feature/immigration-navigator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {browser: chromium, width: 320, height: 568}
+          - {browser: chromium, width: 390, height: 844}
+          - {browser: chromium, width: 768, height: 1024}
+          - {browser: chromium, width: 1440, height: 900}
+          - {browser: webkit, width: 390, height: 844}
+          - {browser: webkit, width: 1440, height: 900}
+          - {browser: firefox, width: 390, height: 844}
+          - {browser: firefox, width: 1440, height: 900}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Run isolated browser test
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/navigator-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/navigator-lab/index.html >/dev/null && break; sleep 1; done
+          python navigator-lab/qa/browser_qa.py --browser ${{ matrix.browser }} --width ${{ matrix.width }} --height ${{ matrix.height }} --out navigator-qa-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: navigator-qa-${{ matrix.browser }}-${{ matrix.width }}
+          path: navigator-qa-report/
+          if-no-files-found: warn
+          retention-days: 7
