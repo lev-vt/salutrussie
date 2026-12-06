@@ -39,7 +39,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [x] 25 Connect consultation and service referrals (prototype; package terms and booking pending).
 - [ ] 26 Review personal data, consent, storage and security (source hardening and draft governance; production audit pending).
 - [ ] 27 Legal scenario QA including adverse/unknown cases (targeted scenario tests and spot-checks; full legal approval pending).
-- [ ] 28 Browser and mobile QA (branch-only CI test harness; actual execution and results review pending).
+- [x] 28 Browser and mobile QA (automated matrix passed; manual visual and device review pending).
 - [ ] 29 Localize RU/EN/FR/DE/ES, later ZH as appropriate.
 - [ ] 30 User approval and isolated integration/release planning.
 
@@ -48,5 +48,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 28: inspect browser QA run and fix failures; then task 29 localization. See qa/BROWSER-QA.md. Tasks 12/15/24/26/27 remain open.
-0.26 includes browser QA harness, targeted legal scenario QA, privacy hardening and governance draft, contextual service referrals, synthetic payment domain, guide design and printable sample, responsive/accessibility refinements, final result prototype, dynamic pathway cards, sequential question UI and selective reuse, refined launch screen and CTA, contextual site links, conditional roadmaps, preliminary route screening, adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 29: localization; automated browser matrix completed. See qa/BROWSER-QA.md. Tasks 12/15/24/26/27 remain open.
+0.26 includes browser QA harness, targeted legal scenario QA, privacy hardening and governance draft, contextual service referrals, synthetic payment domain, guide design and printable sample, responsive/accessibility refinements, final result prototype, dynamic pathway cards, sequential question UI and selective reuse, refined launch screen and CTA, contextual site links, conditional roadmaps, preliminary route screening, adaptive questionnaire and shared question registry, partial source audit and draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA: 8/8 automated configurations verified; manual review pending.
