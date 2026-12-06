@@ -1,0 +1,26 @@
+from playwright.sync_api import sync_playwright, expect
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    page=browser.new_page(viewport={"width":390,"height":844})
+    errors=[]
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.goto("http://127.0.0.1:8765/navigator-lab/index.html?lang=zh")
+    expect(page.locator("html")).to_have_attribute("lang","zh-Hans")
+    expect(page.locator("#launchHeading")).to_have_text("寻找适合您的俄罗斯移民路径")
+    expect(page.locator("#localeNotice")).to_contain_text("简体中文部分预览")
+    expect(page.locator('.lab-languages a[lang="zh"]')).to_have_attribute("aria-current","page")
+    expect(page.locator("a[href='privacy/notice.html']")).to_contain_text("英文")
+    page.locator("#start").click()
+    expect(page.locator("#question")).to_have_text("您的主要目标是什么？")
+    expect(page.locator("#options")).to_contain_text("长期迁居俄罗斯或与家人团聚")
+    page.locator('#options input[value="settle"]').check()
+    page.locator("#next").click()
+    expect(page.locator("#question")).to_have_text("您拥有哪些国籍？")
+    page.locator("#options .field").fill("中国")
+    page.locator("#next").click()
+    expect(page.locator("#question")).to_have_text("您目前在哪里？")
+    assert page.evaluate("NavigatorRouteEngine.countryScreen('中国').codes.includes('CN')")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    assert page.evaluate("NavigatorMaterialsEngine.forRoute('rvp.decree702','zh').items.every(x=>x.href.includes('/en/'))")
+    assert not errors,errors
+    browser.close()
