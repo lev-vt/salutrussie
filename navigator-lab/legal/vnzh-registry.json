@@ -1,0 +1,828 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-06",
+  "status": "draft_inventory_not_approved_for_eligibility",
+  "sources": {
+    "law8": {
+      "title": "115-ФЗ ст. 8, редакция с 25.10.2026",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/8/"
+    },
+    "law8second": {
+      "title": "115-ФЗ ст. 8, КонсультантПлюс",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+    },
+    "invest": {
+      "title": "Постановление Правительства РФ № 2573, ред. 23.08.2023",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_436862/5e248cd027bb5d749ef36dc57154555743cb8ea8/"
+    },
+    "investProcedure": {
+      "title": "Постановление № 2573 и порядок оценки",
+      "url": "https://base.garant.ru/406067851/"
+    },
+    "belarus": {
+      "title": "Соглашение РФ–Беларусь 24.01.2006, ст. 4",
+      "url": "https://base.garant.ru/1157097/1b93c134b90c6071b4dc3f495464b753/"
+    },
+    "decree883": {
+      "title": "Указ № 883 от 02.12.2025",
+      "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/"
+    },
+    "decree821": {
+      "title": "Указ № 821 от 05.11.2025",
+      "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
+    },
+    "decree307": {
+      "title": "Указ № 307, редакция с 04.03.2026",
+      "url": "https://openlex.ru/lex/ukaz-605444198"
+    },
+    "professions": {
+      "title": "Приказ Минтруда № 172н от 03.04.2025, с изменениями",
+      "url": "https://base.garant.ru/411881278/"
+    },
+    "law138": {
+      "title": "138-ФЗ о гражданстве РФ",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/"
+    },
+    "future": {
+      "title": "115-ФЗ ст. 8, будущая редакция с 01.02.2027",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20270201/"
+    },
+    "law9": {
+      "title": "115-ФЗ ст. 9",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/"
+    }
+  },
+  "scope": "23 active article 8(2) subparagraphs, 8 linked/general/special records, four investment alternatives; completeness of exceptional regimes pending.",
+  "routes": [
+    {
+      "id": "vnzh.rsfsr",
+      "ru": "Рождение в РСФСР и бывшее гражданство СССР",
+      "en": "Birth in RSFSR and former USSR citizenship",
+      "group": "origin",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 1",
+      "subparagraph": "1",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "bornInRSFSR",
+        "formerlyUSSRCitizen"
+      ],
+      "notes": "Оба факта обязательны.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.child_parent_vnzh",
+      "ru": "Ребёнок иностранца, постоянно проживающего в РФ",
+      "en": "Child of a foreign permanent resident",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 2",
+      "subparagraph": "2",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "under18",
+        "foreignRepresentativePermanentResident"
+      ],
+      "notes": "Родитель/усыновитель/опекун/попечитель.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.child_joint",
+      "ru": "Ребёнок, получающий ВНЖ совместно с представителем",
+      "en": "Child applying jointly",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 3",
+      "subparagraph": "3",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "under18",
+        "foreignRepresentativeJointVnzh"
+      ],
+      "notes": "",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.russian_family",
+      "ru": "Российские родители или дети",
+      "en": "Russian parent or child",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 4",
+      "subparagraph": "4",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "decree821"
+      ],
+      "requiredFacts": [
+        "qualifyingRussianFamilyRelationshipAndResidence"
+      ],
+      "notes": "Альтернативы: родитель/усыновитель/опекун/попечитель — гражданин РФ, постоянно проживает в РФ; ребёнок, рождённый/усыновлённый в браке с постоянно проживающим в РФ гражданином РФ, с соблюдением текста подпункта; совершеннолетний ребёнок — гражданин РФ, постоянно проживает в РФ. Не считать сам брак основанием ВНЖ. Указ 821 требует отдельной проверки.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.adult_joint",
+      "ru": "Совершеннолетний под представительством — совместная подача",
+      "en": "Adult with legal incapacity applying jointly",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 5",
+      "subparagraph": "5",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignRepresentativeJointVnzh"
+      ],
+      "notes": "",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.adult_rep_vnzh",
+      "ru": "Совершеннолетний под представительством — представитель с ВНЖ",
+      "en": "Adult with legal incapacity and permanent-resident representative",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 6",
+      "subparagraph": "6",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignRepresentativePermanentResident"
+      ],
+      "notes": "",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.ancestry",
+      "ru": "Предки, родившиеся или постоянно проживавшие на соответствующей территории",
+      "en": "Direct-line ancestry",
+      "group": "origin",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 7.1",
+      "subparagraph": "7.1",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "directAscendingRelativeBornOrPermanentlyResidedWithinStatutoryTerritory"
+      ],
+      "notes": "РСФСР либо территория Российской империи/СССР в пределах государственной границы РФ. Не весь бывший СССР; проверить архивные доказательства и территорию.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.rehabilitation",
+      "ru": "Реабилитация после незаконной депортации из Крымской АССР",
+      "en": "Rehabilitation after unlawful deportation from Crimean ASSR",
+      "group": "origin",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 8",
+      "subparagraph": "8",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "qualifyingDeportationOrRelationship",
+        "rehabilitationCertificate"
+      ],
+      "notes": "Состав родственников сверять по подпункту; ручная проверка.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.hqs",
+      "ru": "Высококвалифицированный специалист и семья",
+      "en": "Highly qualified specialist and family",
+      "group": "work",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 9",
+      "subparagraph": "9",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "hqsStatusUnderArticle13_2OrEligibleFamily"
+      ],
+      "notes": "Первоначальный ВНЖ связан со сроком разрешения на работу. Отдельный переход к бессрочному по п. 3 после двух лет работы ВКС, проживания по ВНЖ ВКС и выполнения налоговых условий.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.qualified_profession",
+      "ru": "Квалифицированный специалист по перечню",
+      "en": "Listed qualified professional",
+      "group": "work",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 10",
+      "subparagraph": "10",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "professions",
+        "future"
+      ],
+      "requiredFacts": [
+        "listedOccupationAtFiling",
+        "continuousRussianEmploymentAtLeastOneYear",
+        "employmentAtFiling",
+        "employerAccruedSocialInsuranceContributions"
+      ],
+      "notes": "Перечень № 172н, не список квотных профессий. С 23.01.2027 компетенция по утверждению перечня переходит МВД по согласованию с Минтрудом; проверить актуальный акт.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.honours_degree",
+      "ru": "Диплом с отличием",
+      "en": "Honours degree",
+      "group": "education",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 11",
+      "subparagraph": "11",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "russianAccreditedFullTimeHigherEducationCompleted",
+        "honoursDiploma"
+      ],
+      "notes": "Ссылка на rvpo-registry.json; предыдущее РВПО не обязательно.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.former_citizen",
+      "ru": "Прекращение гражданства РФ по указанным основаниям",
+      "en": "Former Russian citizen",
+      "group": "special",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 12",
+      "subparagraph": "12",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "law138",
+        "decree821"
+      ],
+      "requiredFacts": [
+        "inRussia",
+        "citizenshipTerminatedUnder138Article22Part1Items1Or4"
+      ],
+      "notes": "Ручная проверка основания прекращения, Указ 821.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.citizenship_transition",
+      "ru": "Особые категории по закону о гражданстве",
+      "en": "Special citizenship-law categories",
+      "group": "special",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 14",
+      "subparagraph": "14",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "law138"
+      ],
+      "requiredFacts": [
+        "qualifiesUnder138Article16Part4Or44Part1Or3"
+      ],
+      "notes": "Перекрёстная ссылка на будущий реестр гражданства, ручная проверка; не расширять категорию.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.contest",
+      "ru": "Финалист или победитель конкурса",
+      "en": "National competition finalist or winner",
+      "group": "achievement",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 15",
+      "subparagraph": "15",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "qualifyingRussiaLandOfOpportunityContest",
+        "proofOfFinalistOrWinner"
+      ],
+      "notes": "",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.it",
+      "ru": "IT-специалист и семья",
+      "en": "IT specialist and family",
+      "group": "work",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 16",
+      "subparagraph": "16",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "itSpecialistQualifyingContractAndAccreditedEmployerOrEligibleFamily"
+      ],
+      "notes": "Трудовой или ГПД на работы/услуги; аккредитованная организация, исключение для резидентов технико-внедренческой ОЭЗ. Проверить особые условия сохранения статуса; круг семьи как в подпункте.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.investor",
+      "ru": "Инвестор и семья",
+      "en": "Investor and family",
+      "group": "investment",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 17",
+      "subparagraph": "17",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "invest",
+        "investProcedure"
+      ],
+      "requiredFacts": [
+        "one2573CriterionConfirmedOrEligibleInvestorFamily"
+      ],
+      "notes": "Четыре альтернативы ниже. Оценка Минэкономразвития. Семья: супруг, дети включая усыновлённых, супруги детей, родители включая приёмных, супруги родителей, бабушки, дедушки, внуки.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.kzmdua",
+      "ru": "Гражданство Казахстана, Молдовы или Украины",
+      "en": "Kazakhstan, Moldova or Ukraine citizenship",
+      "group": "citizenship",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 18",
+      "subparagraph": "18",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "citizenshipKZ_MD_UA"
+      ],
+      "notes": "Проверить все гражданства. Прямой ВНЖ может быть предпочтительнее РВП.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.treaty",
+      "ru": "Переселение по международному договору",
+      "en": "Treaty-based permanent resettlement",
+      "group": "special",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 19",
+      "subparagraph": "19",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "applicableTreatyResettlementConfirmed"
+      ],
+      "notes": "Проверить конкретное соглашение и статус, не только гражданство.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.existing_service",
+      "ru": "Уже имеющийся специальный статус военнослужащего или семьи",
+      "en": "Existing special service or family status",
+      "group": "special",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 20",
+      "subparagraph": "20",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "existingQualifyingServiceOrFamilyStatus"
+      ],
+      "notes": "Только индивидуальная правовая проверка существующего статуса; не рекомендация поступления на службу.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.repatriate",
+      "ru": "Участник программы переселения в качестве репатрианта",
+      "en": "Recognized repatriate",
+      "group": "origin",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 21",
+      "subparagraph": "21",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "officialRepatriateParticipantStatus"
+      ],
+      "notes": "Не путать с любым участником программы. Особый порядок п. 5.2, возможна подача через консульство в государстве подачи заявления на участие.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.repatriate_family",
+      "ru": "Член семьи участника-репатрианта",
+      "en": "Recognized repatriate family member",
+      "group": "origin",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 22",
+      "subparagraph": "22",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "officialRepatriateFamilyMemberStatus"
+      ],
+      "notes": "П. 5.2.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.russian_child_court",
+      "ru": "Российский ребёнок и судебно подтверждённые обстоятельства",
+      "en": "Russian child with court-confirmed circumstances",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 23",
+      "subparagraph": "23",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "decree821"
+      ],
+      "requiredFacts": [
+        "russianChildPermanentlyResident",
+        "otherParentRussian",
+        "courtConfirmedStatutoryCohabitationAndSupportOrJointHousehold"
+      ],
+      "notes": "Требуется судебное подтверждение предусмотренных законом фактов; трёхлетний критерий сверять с конкретной альтернативой, ручная проверка. Указ 821.",
+      "manualReview": true,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.sole_parent",
+      "ru": "Единственный родитель российского ребёнка",
+      "en": "Sole parent of Russian child",
+      "group": "family",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 24",
+      "subparagraph": "24",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "requiredFacts": [
+        "soleParentOrAdopter",
+        "russianChildPermanentlyResident"
+      ],
+      "notes": "Проверить юридический статус единственного родителя, не просто раздельное проживание.",
+      "manualReview": false,
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.general_rvp",
+      "ru": "ВНЖ после обычного РВП",
+      "en": "Permanent residence after RVP",
+      "group": "general",
+      "provision": "ст. 8 п. 1, 5",
+      "sourceIds": [
+        "law8",
+        "decree821"
+      ],
+      "requiredFacts": [
+        "ordinaryRvp",
+        "oneYearResidenceForIssuance",
+        "filingWindow8MonthsAfterStartTo4MonthsBeforeExpiry"
+      ],
+      "notes": "Подача после 8 месяцев первого года проживания, выдача при годе проживания; не позже 4 месяцев до истечения РВП. Указ 821.",
+      "ordinaryRvpRequired": true,
+      "approved": false,
+      "executable": false,
+      "manualReview": false
+    },
+    {
+      "id": "vnzh.after_rvpo",
+      "ru": "ВНЖ после обучения с РВПО",
+      "en": "Permanent residence after RVPO and graduation",
+      "group": "education",
+      "provision": "ст. 8 п. 1.1, 2.1",
+      "sourceIds": [
+        "law8"
+      ],
+      "requiredFacts": [
+        "rvpo.to_vnzh"
+      ],
+      "notes": "Ссылка на образовательный реестр. Не требовать обычное РВП.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": false
+    },
+    {
+      "id": "vnzh.belarus",
+      "ru": "Гражданство Беларуси",
+      "en": "Belarusian citizenship",
+      "group": "citizenship",
+      "provision": "Соглашение 24.01.2006 ст. 4",
+      "sourceIds": [
+        "belarus"
+      ],
+      "requiredFacts": [
+        "belarusianCitizenship"
+      ],
+      "notes": "Без РВП и учёта срока временного пребывания. Проверить изменения соглашения на дату подачи.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": false
+    },
+    {
+      "id": "vnzh.decree883_principal",
+      "ru": "Указ 883 — признанный представляющим интерес",
+      "en": "Decree 883 recognized applicant",
+      "group": "achievement",
+      "provision": "Указ 883 п. 4б, 5, 7–9",
+      "sourceIds": [
+        "decree883"
+      ],
+      "requiredFacts": [
+        "officialRecognition883Valid",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "notes": "Прямой ВНЖ; решение до 30 дней с возможным продлением до 30 дней. Освобождение от языкового документа в п. 4а касается РВП, не переносить автоматически на ВНЖ.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": false
+    },
+    {
+      "id": "vnzh.decree883_family",
+      "ru": "Указ 883 — член семьи",
+      "en": "Decree 883 family member",
+      "group": "family",
+      "provision": "Указ 883 п. 4б, 5–9, 12",
+      "sourceIds": [
+        "decree883"
+      ],
+      "requiredFacts": [
+        "principalOfficialRecognition883Valid",
+        "familyRelationshipUnderDecree883",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "notes": "Состав семьи по п. 6; зависимость от статуса основного заявителя.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": false
+    },
+    {
+      "id": "vnzh.hqs_indefinite",
+      "ru": "Бессрочный ВНЖ после статуса ВКС",
+      "en": "Indefinite permanent residence after HQS status",
+      "group": "work",
+      "provision": "ст. 8 п. 3",
+      "sourceIds": [
+        "law8"
+      ],
+      "requiredFacts": [
+        "hqsEmploymentAtLeastTwoYears",
+        "residenceOnHqsVnzh",
+        "requiredTaxesCalculatedWithheldPaid"
+      ],
+      "notes": "Для специалиста и соответствующих членов семьи; не считать два года работы сами по себе достаточными.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": false
+    },
+    {
+      "id": "vnzh.decree307_review",
+      "ru": "Особый режим по Указу 307",
+      "en": "Decree 307 special status review",
+      "group": "special",
+      "provision": "Указ 307 п. 1, 5, 7–8",
+      "sourceIds": [
+        "decree307"
+      ],
+      "requiredFacts": [
+        "qualifyingHistoricalResidenceAndStatus",
+        "individualLegalReview"
+      ],
+      "notes": "Проверить конкретные переходные нормы, документы, территорию и даты; не распространять на всех граждан Украины. Истекшие льготы не применять.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": true
+    },
+    {
+      "id": "vnzh.decree821_existing_review",
+      "ru": "Особый порядок Указа 821 — существующий статус",
+      "en": "Decree 821 existing status review",
+      "group": "special",
+      "provision": "Указ 821, Положение о ВНЖ п. 6–8",
+      "sourceIds": [
+        "decree821"
+      ],
+      "requiredFacts": [
+        "existingQualifyingStatusOrFamily",
+        "individualLegalReview"
+      ],
+      "notes": "Только проверка уже существующих обстоятельств; не предлагать поступление на службу как способ миграции.",
+      "ordinaryRvpRequired": false,
+      "approved": false,
+      "executable": false,
+      "manualReview": true
+    }
+  ],
+  "investment": {
+    "parentRoute": "vnzh.investor",
+    "sourceIds": [
+      "invest",
+      "investProcedure"
+    ],
+    "criteria": [
+      {
+        "id": "invest.social",
+        "provision": "2573 п. а",
+        "minRub": 15000000,
+        "lookbackYears": 3,
+        "facts": [
+          "qualifyingRegionalSocialProject",
+          "documentedInvestmentWithinLookback"
+        ]
+      },
+      {
+        "id": "invest.founder",
+        "provision": "2573 п. б",
+        "priorCalendarYears": 2,
+        "activityInFilingYear": true,
+        "minAnnualTaxesFeesContributionsRub": 4000000,
+        "facts": [
+          "registeredEligibleRussianEntity",
+          "qualifyingActivityPeriod",
+          "annualNetTaxFeeContributionThreshold",
+          "soleParticipantAtDecisionForLLCOrJSC"
+        ],
+        "notes": "Исключить госпошлины, учитывать возвраты по тексту постановления. Не обещать ВНЖ от регистрации ИП/ООО."
+      },
+      {
+        "id": "invest.company",
+        "provision": "2573 п. в",
+        "minRub": 30000000,
+        "minCompanyOperatingYears": 3,
+        "minPriorCalendarYearTaxesFeesContributionsRub": 6000000,
+        "facts": [
+          "eligibleRussianEntity",
+          "documentedInvestment",
+          "activityPeriod",
+          "netTaxFeeContributionThreshold"
+        ]
+      },
+      {
+        "id": "invest.property",
+        "provision": "2573 п. г",
+        "minCadastralRub": {
+          "Moscow": 50000000,
+          "FarEast": 20000000,
+          "Other": 25000000
+        },
+        "acquisitionWithinYearsAfterCommissioning": 2,
+        "minContinuousOwnershipYears": 1,
+        "facts": [
+          "acquiredDuringConstructionOrWithinTwoYearsOfCommissioning",
+          "qualifyingOwnership",
+          "aggregateCadastralThreshold",
+          "noRightsRestrictionsOrEncumbrancesThroughoutOwnershipPeriod"
+        ],
+        "notes": "Не рыночная цена; проверить смешанные регионы, доли и ЕГРН, не обещать соответствие любой квартире."
+      }
+    ],
+    "assessment": "Минэкономразвития оценивает соответствие; отдельный этап от заявления в МВД.",
+    "unknownPolicy": "Готовность и бюджет означают перспективу, а не соответствие."
+  },
+  "overlays": [
+    {
+      "id": "decree821",
+      "sourceIds": [
+        "decree821"
+      ],
+      "appliesTo": [
+        "vnzh.general_rvp",
+        "vnzh.russian_family",
+        "vnzh.former_citizen",
+        "vnzh.russian_child_court"
+      ],
+      "screen": [
+        "legallyCapableMaleAge18To65",
+        "belarusianCitizenshipException",
+        "individualLegalReview"
+      ],
+      "notes": "П. 2–3 Положения: специальное условие для дееспособных мужчин 18–65 лет, кроме граждан Беларуси; проверить существующие предусмотренные документы/обстоятельства. Не применять ко всем основаниям. Не рекомендовать вступление на службу."
+    },
+    {
+      "id": "future.tax_notification",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "future"
+      ],
+      "notes": "Ст. 8 п. 5.3, 11, 13: межведомственная проверка налогового учёта, изменение уведомлений и подтверждения дохода; детальная сверка и исключения в задачах 11–12."
+    },
+    {
+      "id": "future.occupation_authority",
+      "effectiveFrom": "2027-01-23",
+      "sourceIds": [
+        "future"
+      ],
+      "notes": "Ст. 8 п. 2 подп. 10: изменение органа, утверждающего перечень, проверить переход и действующий список."
+    }
+  ],
+  "excludedSubparagraphs": [
+    "7",
+    "13"
+  ],
+  "general": {
+    "defaultDuration": "indefinite",
+    "exceptions": [
+      "stateless10Years",
+      "electronicCard10Years",
+      "hqsPermitDurationUnlessIndefiniteCriteria"
+    ],
+    "sharedChecks": [
+      "article9RefusalAndAnnulment",
+      "decree821WhereApplicable",
+      "lawfulStay",
+      "medical",
+      "languageRequirementsAndExemptions",
+      "documentation",
+      "incomeWhereRequired"
+    ],
+    "rule": "Do not infer eligibility or rank by goal alone. Direct VNZh candidates remain visible; RVP 702 repeat future rule remains separate."
+  },
+  "pending": [
+    "Audit latest special and transitional measures, treaties and 821 application practice.",
+    "Verify full 172н list/version at filing, HQS and IT implementing details, family predicates, investment evidence, current procedures and fees.",
+    "Recheck 2027 changes and post-issue obligations, official publication sources, general refusal and exemptions tasks 11–12.",
+    "Article 8(2) reference for RVP must be limited to statutory subparagraphs, not all special VNZh or RVPO routes. No executable legal predicates before reviewer sign-off."
+  ]
+}

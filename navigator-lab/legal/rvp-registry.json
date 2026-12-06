@@ -176,7 +176,7 @@
       "requiredFacts": [
         "article8p2Eligible"
       ],
-      "notes": "Ссылка на будущий модуль всех действующих оснований ст. 8 п. 2. Сравнить с прямым ВНЖ, не заставлять получать РВП.",
+      "notes": "Ссылка на будущий модуль всех действующих оснований ст. 8 п. 2. Сравнить с прямым ВНЖ, не заставлять получать РВП. Task 08 inventory: vnzh-registry.json; cross-reference only active Article 8(2) subparagraphs, not the general/RVPO/special records. Dependency inventory complete, executable review pending.",
       "duration": "general",
       "review": "dependency_pending",
       "approved": false,
