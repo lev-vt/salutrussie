@@ -18,7 +18,7 @@ const NavigatorRussianStrings={
   "Explore your pathways": "Изучите возможные маршруты",
   "Compare conditional strategies, next steps and related resources.": "Сравните предварительные стратегии, следующие шаги и полезные материалы.",
   "The navigator is an initial orientation tool, not a decision on legal eligibility.": "Навигатор предназначен для предварительной ориентации, а не для подтверждения юридического права.",
-  "DEVELOPMENT PROTOTYPE 0.32.": "ПРОТОТИП 0.32.",
+  "DEVELOPMENT PROTOTYPE 0.33.": "ПРОТОТИП 0.33.",
   "This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. The navigator does not store or transmit your answers. Hosting and external services may process technical connection data.": "Это тестовый интерфейс с адаптивной анкетой, предварительным подбором маршрутов и ссылками на материалы. Он не подтверждает наличие юридического права. Навигатор не сохраняет и не передаёт ответы. Хостинг и внешние сервисы могут обрабатывать технические данные соединения.",
   "Clear my assessment": "Очистить анкету",
   "Privacy information for this preview (new tab)": "Конфиденциальность прототипа (новая вкладка)",
@@ -470,7 +470,7 @@ function makeI18n(dict,notes,titles){
 }
 const NavigatorBaseI18n=makeI18n(NavigatorRussianStrings,NavigatorRussianNotes,NavigatorRussianRouteTitles);
 const FR=typeof module!=="undefined"&&module.exports?require("./fr.js"):NavigatorFrench;
-const NavigatorI18n=(()=>{
+const NavigatorFrenchI18n=(()=>{
  const base=NavigatorBaseI18n;
  const translate=(lang,s)=>{if(lang!=="fr")return base.translate(lang,s);if(typeof s!=="string"||!s.trim())return s;
  const t=s.trim(),d={...FR.options,...FR.strings};if(Object.hasOwn(d,s))return d[s];if(Object.hasOwn(d,t))return s.replace(t,d[t]);
@@ -482,5 +482,18 @@ const NavigatorI18n=(()=>{
  const question=(lang,q)=>{if(lang!=="fr")return base.question(lang,q);const id=q.sourceId||q.id.split(":")[0];if(q.id.includes(":")){const [key,rel]=q.id.split(":");const labels={spouse:"Conjoint(e)",parent:"Parent",child:"Enfant",grandparent:"Grand-parent",grandchild:"Petit-enfant",other:"Autre proche ou représentant"};if(key==="familyStatus")return labels[rel]+" : quel est son statut migratoire ?";if(key==="familyResidence")return labels[rel]+" : où réside cette personne ?";if(["educationProgram","educationConditions"].includes(key))return (rel==="current"?"Études en cours":"Études terminées")+(key==="educationProgram"?" : quel type de formation ?":" : quelles conditions s’appliquent ?");}return FR.questions[id]||q.en;};
  const plan=(lang,p,raw)=>{if(lang!=="fr")return lang==="ru"?raw?.ru||base.translate(lang,p.title):p.title;const en=p.title;for(const [prefix,label] of [["Direct permanent residence — ","Obtention directe du VNZh — "],["Temporary residence — ","Séjour temporaire — "],["Entry, stay or work — ","Entrée, séjour ou travail — "]])if(en.startsWith(prefix)&&raw?.anchor&&FR.titles[raw.anchor])return label+FR.titles[raw.anchor];return translate(lang,en);};
  return {...base,plan,locale:v=>v==="fr"?"fr":base.locale(v),translate,question,hint:(lang,q)=>lang==="fr"?(FR.notes[q.sourceId||q.id.split(":")[0]]||""):base.hint(lang,q),route:(lang,id,en)=>lang==="fr"?FR.titles[id]||en:base.route(lang,id,en),option:(lang,o)=>lang==="fr"?FR.options[o.en]||o.en:lang==="ru"?o.ru||o.en:o.en};
+})();
+
+const DE=typeof module!=="undefined"&&module.exports?require("./de.js"):NavigatorGerman;
+const NavigatorI18n=(()=>{
+ const base=NavigatorFrenchI18n;
+ const d={...DE.options,...DE.strings};
+ const translate=(lang,s)=>{if(lang!=="de")return base.translate(lang,s);if(typeof s!=="string"||!s.trim())return s;
+ const t=s.trim();if(Object.hasOwn(d,s))return d[s];if(Object.hasOwn(d,t))return s.replace(t,d[t]);
+ for(const [re,rep] of [[/^Question (\d+)$/,"Frage $1"],[/^(\d+) answered$/,"Beantwortet: $1"],[/^(\d+) pathways highlighted for further checking\.$/,"$1 Wege zur weiteren Prüfung."],[/^Explore all other records \((\d+)\)$/,"Weitere Einträge ($1)"],[/^Alternative strategies \((\d+)\)$/,"Alternative Strategien ($1)"],[/^Other pathways without a composed strategy: (\d+)\. See the full list below\.$/,"Weitere Wege ohne ausgearbeitete Strategie: $1. Siehe Liste unten."]])if(re.test(t))return s.replace(t,t.replace(re,rep));
+ if(t.endsWith(" Pathway suggestions updated."))return translate(lang,t.slice(0,-" Pathway suggestions updated.".length))+" "+d["Pathway suggestions updated."];
+ const group=t.match(/^(.*?) \((\d+)\)$/);if(group&&d[group[1]])return d[group[1]]+" ("+group[2]+")";return s;};
+ const question=(lang,q)=>{if(lang!=="de")return base.question(lang,q);const id=q.sourceId||q.id.split(":")[0];if(q.id.includes(":")){const [key,rel]=q.id.split(":");const labels={spouse:"Ehepartner",parent:"Elternteil",child:"Kind",grandparent:"Großelternteil",grandchild:"Enkelkind",other:"Sonstige Angehörige oder gesetzliche Vertretung"};if(key==="familyStatus")return labels[rel]+": Welchen Aufenthaltsstatus hat diese Person?";if(key==="familyResidence")return labels[rel]+": Wo lebt diese Person?";if(["educationProgram","educationConditions"].includes(key))return (rel==="current"?"Laufende Ausbildung":"Abgeschlossene Ausbildung")+(key==="educationProgram"?": Welche Art von Ausbildung?":": Welche Voraussetzungen treffen zu?");}return DE.questions[id]||q.en;};
+ return {...base,locale:v=>v==="de"?"de":base.locale(v),translate,question,hint:(lang,q)=>lang==="de"?(DE.notes[q.sourceId||q.id.split(":")[0]]||""):base.hint(lang,q),route:(lang,id,en)=>lang==="de"?DE.titles[id]||en:base.route(lang,id,en),option:(lang,o)=>lang==="de"?DE.options[o.en]||o.en:base.option(lang,o),plan:(lang,p,raw)=>lang==="de"?translate(lang,p.title):base.plan(lang,p,raw)};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorI18n;

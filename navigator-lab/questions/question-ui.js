@@ -6,12 +6,12 @@ const QL=q=>NavigatorI18n.question(LANG,q);
 const H=q=>NavigatorI18n.hint(LANG,q);
 document.documentElement.lang=LANG;
 if(LANG!=="en"){
- document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":"Trouvez votre voie vers la Russie · SalutRussie — Prototype";
+ document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":LANG==="fr"?"Trouvez votre voie vers la Russie · SalutRussie — Prototype":"Finden Sie Ihren Weg nach Russland · SalutRussie — Prototyp";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.lab-languages a")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
  document.getElementById("languageNote").textContent=LANG==="ru"?"Смена языка начинает анкету заново.":T("Language change starts a new assessment.");
  document.getElementById("localeNotice").hidden=false;
- const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else {privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else if(LANG==="fr"){privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}else document.getElementById("localeNotice").textContent="Deutscher Teilprototyp: Detaillierte rechtliche Erläuterungen, Strategien, Datenschutz und PDF-Leitfaden sind noch auf Englisch. Ein rechtlicher Anspruch wird nicht festgestellt.";
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 
