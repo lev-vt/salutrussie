@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-06",
+  "status": "draft_inventory_not_approved_for_eligibility",
+  "jurisdiction": "RU",
+  "scope": "Ordinary RVP, article 6 and identified special presidential programmes; RVPO and direct VNZh detailed grounds are separate dependencies.",
+  "sources": {
+    "law6": {
+      "title": "115-ФЗ от 25.07.2002, ст. 6",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/",
+      "asOf": "2026-12-06"
+    },
+    "law6date": {
+      "title": "Ст. 6 в редакции, действующей с 25.10.2026",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/6/date20261025/",
+      "asOf": "2026-12-06"
+    },
+    "decree702": {
+      "title": "Указ Президента РФ 19.08.2024 № 702",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_483573/",
+      "asOf": "2026-12-06"
+    },
+    "list702": {
+      "title": "Распоряжение Правительства РФ 17.09.2024 № 2560-р, перечень",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_486303/7790c4f02063a3c80b383c093380a2309464a6fb/",
+      "asOf": "2026-12-06"
+    },
+    "consular702": {
+      "title": "Консульский отдел Посольства РФ в Ирландии, визы по Указу 702",
+      "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/",
+      "asOf": "2026-12-06"
+    },
+    "decree883": {
+      "title": "Указ Президента РФ 02.12.2025 № 883 и Положение",
+      "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/",
+      "asOf": "2026-12-06"
+    },
+    "order202": {
+      "title": "Приказ МВД РФ 10.04.2026 № 202",
+      "url": "https://base.garant.ru/414067093/",
+      "asOf": "2026-12-06"
+    },
+    "treatyTM": {
+      "title": "МИД РФ: нормативная база отношений с Туркменистаном",
+      "url": "https://www.kdmid.ru/docs/turkmenistan/regulatory-framework-for-bilateral-consular-relations/",
+      "asOf": "2026-12-06"
+    },
+    "treatyGuide": {
+      "title": "Миграционный справочник: переселение по соглашениям",
+      "url": "https://xn--d1akihbcvh6f.xn--p1ai/handbook/pereselenie-po-soglasheniyu/pereezd-po-soglasheniyu",
+      "asOf": "2026-12-06"
+    },
+    "quota2027": {
+      "title": "Распоряжение Правительства РФ 07.10.2026 № 2807-р (2027)",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_546462/",
+      "asOf": "2026-12-06"
+    }
+  },
+  "common": {
+    "defaultDurationYears": 3,
+    "defaultDurationSource": "law6",
+    "eligibilityEngineEnabled": false,
+    "sharedChecks": [
+      "legalStatusAndEntry",
+      "article7RefusalAndAnnulment",
+      "article6p6RepeatApplication",
+      "documentation",
+      "medicalExamination",
+      "languageRequirementsAndExemptions",
+      "regionalRestrictions"
+    ],
+    "unknownPolicy": "Unknown is not false. Keep candidate pending review. Goal and preference never disqualify a legal ground by themselves.",
+    "priorityPolicy": "Show promising routes first, preserve other potentially available grounds; quota requires allocation; no scores representing approval probability."
+  },
+  "decree702CountryList": {
+    "source": "list702",
+    "codes": [
+      "AU",
+      "AT",
+      "AL",
+      "AD",
+      "BS",
+      "BE",
+      "BG",
+      "GB",
+      "DE",
+      "GR",
+      "DK",
+      "IE",
+      "IS",
+      "ES",
+      "IT",
+      "CA",
+      "CY",
+      "LV",
+      "LT",
+      "LI",
+      "LU",
+      "MT",
+      "FM",
+      "MC",
+      "NL",
+      "NZ",
+      "NO",
+      "PL",
+      "PT",
+      "KR",
+      "RO",
+      "SM",
+      "MK",
+      "SG",
+      "SI",
+      "US",
+      "TW",
+      "UA",
+      "FI",
+      "FR",
+      "HR",
+      "ME",
+      "CZ",
+      "CH",
+      "SE",
+      "EE",
+      "JP"
+    ],
+    "ukNote": "GB includes Crown Dependencies and British Overseas Territories under the order; map territory codes separately in task 13; do not silently classify them as excluded.",
+    "taiwanNote": "TW corresponds to the entry Taiwan (China) in the order.",
+    "rule": "Country match is a screening condition, not eligibility. Statelessness and residence require separate handling."
+  },
+  "routes": [
+    {
+      "id": "rvp.quota",
+      "ru": "Квота",
+      "en": "Quota route",
+      "group": "quota",
+      "provision": "ст. 6 п. 1–2",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "quotaGrantedForRegionYear"
+      ],
+      "notes": "Требуется выделение квоты в нужном субъекте; наличие общей квоты не гарантирует её выделения заявителю.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.direct_vnzh",
+      "ru": "Основание для ВНЖ без РВП",
+      "en": "Eligible for direct permanent residence",
+      "group": "direct_vnzh",
+      "provision": "ст. 6 п. 3 подп. 1",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "article8p2Eligible"
+      ],
+      "notes": "Ссылка на будущий модуль всех действующих оснований ст. 8 п. 2. Сравнить с прямым ВНЖ, не заставлять получать РВП.",
+      "duration": "general",
+      "review": "dependency_pending",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.child_parent_rvp",
+      "ru": "Ребёнок иностранца с РВП",
+      "en": "Child of an RVP holder",
+      "group": "family",
+      "provision": "ст. 6 п. 3 подп. 2",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "under18",
+        "foreignLegalRepresentativeHasRvp"
+      ],
+      "notes": "Родитель, усыновитель, опекун или попечитель; срок соответствует сроку временного проживания представителя.",
+      "duration": "linked",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.child_joint",
+      "ru": "Ребёнок, получающий РВП совместно",
+      "en": "Child applying with a representative",
+      "group": "family",
+      "provision": "ст. 6 п. 3 подп. 3",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "under18",
+        "foreignLegalRepresentativeJointRvp"
+      ],
+      "notes": "Совместное получение с иностранным родителем, усыновителем, опекуном или попечителем.",
+      "duration": "general_subject_to_review",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.marriage",
+      "ru": "Брак с гражданином России",
+      "en": "Marriage to a Russian citizen",
+      "group": "family",
+      "provision": "ст. 6 п. 3 подп. 4",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "marriedToRussianPermanentResident",
+        "marriageAtLeast3YearsOrCommonChildBornOrAdoptedInMarriage",
+        "spouseResidenceRegion"
+      ],
+      "notes": "Действующий брак: минимум три года до обращения ИЛИ общий ребёнок, рождённый/усыновлённый в этом браке. Регион места жительства супруга.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.adult_joint",
+      "ru": "Совершеннолетний под законным представительством — совместная подача",
+      "en": "Adult with legal incapacity applying jointly",
+      "group": "family",
+      "provision": "ст. 6 п. 3 подп. 5",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignLegalRepresentativeJointRvp"
+      ],
+      "notes": "Признание недееспособности или ограниченной дееспособности по иностранному законодательству; совместное получение с законным представителем.",
+      "duration": "general_subject_to_review",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.adult_rep_rvp",
+      "ru": "Совершеннолетний под законным представительством — представитель с РВП",
+      "en": "Adult with legal incapacity and RVP-holding representative",
+      "group": "family",
+      "provision": "ст. 6 п. 3 подп. 6",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "age18Plus",
+        "foreignLawIncapacityOrLimitedCapacity",
+        "foreignLegalRepresentativeHasRvp"
+      ],
+      "notes": "Срок временного проживания представителя.",
+      "duration": "linked",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.military_existing",
+      "ru": "Поступивший на военную службу",
+      "en": "Existing military service status",
+      "group": "special",
+      "provision": "ст. 6 п. 3 подп. 8",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "alreadyEnteredMilitaryService"
+      ],
+      "notes": "Только нейтральная фиксация уже имеющегося статуса, без предложения поступить на службу. Индивидуальная проверка; срок службы.",
+      "duration": "service_term",
+      "review": "manual_review",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.compatriot",
+      "ru": "Участник программы переселения соотечественников или член семьи",
+      "en": "Compatriot resettlement programme",
+      "group": "special",
+      "provision": "ст. 6 п. 3 подп. 9",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "recognizedCompatriotParticipantOrFamily"
+      ],
+      "notes": "Нужен официальный статус участника или члена семьи; происхождение само по себе недостаточно.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.ex_ussr_education",
+      "ru": "Образование в России для граждан бывшего СССР",
+      "en": "Russian education for former-USSR nationals",
+      "group": "education",
+      "provision": "ст. 6 п. 3 подп. 10",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "formerUSSRStateCitizenship",
+        "russianStateProfessionalEducationCompleted",
+        "accreditedProgrammeOrSpecifiedPostgraduateProgramme"
+      ],
+      "notes": "Государственный вуз, государственная профессиональная образовательная либо научная организация в РФ; аккредитованная программа или указанная законом аспирантура/адъюнктура. Не любое обучение.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.kzmdua",
+      "ru": "Гражданство Казахстана, Молдовы или Украины",
+      "en": "Kazakhstan, Moldova or Ukraine citizenship",
+      "group": "citizenship",
+      "provision": "ст. 6 п. 3 подп. 11",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "citizenshipKZ_MD_UA"
+      ],
+      "notes": "Проверить все гражданства. Отдельно сравнить прямой ВНЖ и специальные режимы.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.treaty_resettlement",
+      "ru": "Переселение по международному договору",
+      "en": "Treaty-based permanent resettlement",
+      "group": "special",
+      "provision": "ст. 6 п. 3 подп. 12",
+      "sourceIds": [
+        "law6",
+        "treatyTM",
+        "treatyGuide"
+      ],
+      "requiredFacts": [
+        "applicableTreatyResettlementConfirmed"
+      ],
+      "notes": "Проверка применимого соглашения и статуса переселенца; Латвия и Туркменистан — кандидаты для отдельной сверки. Гражданство само по себе недостаточно.",
+      "duration": "general",
+      "review": "manual_review",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.stateless_id",
+      "ru": "Временное удостоверение личности апатрида в РФ",
+      "en": "Russian temporary identity document for stateless person",
+      "group": "special",
+      "provision": "ст. 6 п. 3.1",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "stateless",
+        "russianTemporaryStatelessIdentityDocument"
+      ],
+      "notes": "Проверить действительность документа.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.stateless_ua_protection",
+      "ru": "Апатрид, ранее постоянно проживавший на Украине, с защитой в РФ",
+      "en": "Stateless former permanent resident of Ukraine with protection",
+      "group": "special",
+      "provision": "ст. 6 п. 3.1",
+      "sourceIds": [
+        "law6"
+      ],
+      "requiredFacts": [
+        "stateless",
+        "previousPermanentResidenceUkraine",
+        "recognizedRefugeeOrTemporaryAsylumInRussia"
+      ],
+      "notes": "Все три условия обязательны; не распространить на любого беженца или гражданина Украины.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.decree702",
+      "ru": "Указ 702 — программа разделения ценностей",
+      "en": "Decree 702 – Shared Values",
+      "group": "special",
+      "provision": "Указ № 702 п. 1–4; распоряжение № 2560-р",
+      "sourceIds": [
+        "decree702",
+        "list702",
+        "consular702"
+      ],
+      "requiredFacts": [
+        "listedCitizenshipOrPermanentResidence",
+        "movesToRussiaForResidenceFromRelevantCountry",
+        "decree702MotivesConfirmed"
+      ],
+      "notes": "Внеквотное РВП без документа о знании языка, истории, законодательства. Проверить связь страны переезда, гражданства/постоянного проживания и мотивов; не делать вывод только по паспорту. Не хранить политические взгляды в профиле.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.decree883_principal",
+      "ru": "Указ 883 — признанный представляющим интерес",
+      "en": "Decree 883 – recognized applicant",
+      "group": "special",
+      "provision": "Указ № 883 п. 1, 4–5, 8; Положение",
+      "sourceIds": [
+        "decree883",
+        "order202"
+      ],
+      "requiredFacts": [
+        "officialRecognition883Valid",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "notes": "Предварительно проверить достижения/квалификацию как перспективу признания, не равную признанию. Сравнить прямой ВНЖ. Без квоты и языкового документа для РВП.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvp.decree883_family",
+      "ru": "Указ 883 — член семьи признанного иностранца",
+      "en": "Decree 883 – eligible family member",
+      "group": "family",
+      "provision": "Указ № 883 п. 4–6, 8, 12",
+      "sourceIds": [
+        "decree883",
+        "order202"
+      ],
+      "requiredFacts": [
+        "principalOfficialRecognition883Valid",
+        "familyRelationshipUnderDecree883",
+        "recognitionDocumentReceivedLessThanOneYearBeforeFiling"
+      ],
+      "notes": "Супруг, родители/усыновители, дети, включая усыновлённых/подопечных, дети супруга, включая усыновлённых/подопечных. Учитывать зависимость статуса от основного заявителя; сравнить прямой ВНЖ.",
+      "duration": "general",
+      "review": "verified_text",
+      "approved": false,
+      "executable": false
+    }
+  ],
+  "excluded": [
+    {
+      "provision": "ст. 6 п. 3 подп. 7",
+      "reason": "Утратил силу; прежнее инвестиционное основание РВП не применять. Проверить инвестиционные основания прямого ВНЖ отдельно."
+    }
+  ],
+  "pending": [
+    "Cross-check completeness of extraordinary and transitional presidential measures and treaty status; no blanket nationality-based assumptions.",
+    "Article 8(2) dependency in task 08; article 6.2 in task 07; refusal/exclusions in task 11; official publication links and effective-date audit in task 12.",
+    "Validate nationality and residence codes, UK territories, dual nationality and statelessness before execution.",
+    "Review upcoming amendments effective 2027-01-01 and 2027-02-01; no future rules applied early.",
+    "Decree 883 detailed recognition criteria and procedural prerequisites; treaty eligibility and documentation; quota region/year availability."
+  ]
+}
