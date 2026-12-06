@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-06",
+  "status": "draft_inventory_not_approved_for_eligibility",
+  "sources": {
+    "law": {
+      "title": "138-ФЗ, ред. 26.06.2026",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/"
+    },
+    "a15": {
+      "title": "138-ФЗ ст. 15",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/e18ce69fce5689aa6c3adaf317fab6fb0a85ab49/"
+    },
+    "a16": {
+      "title": "138-ФЗ ст. 16",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+    },
+    "a17": {
+      "title": "138-ФЗ ст. 17",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/4301d51e853da1ac1d9c2d7c80f99a3576e01398/"
+    },
+    "a18": {
+      "title": "138-ФЗ ст. 18",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5522e4ef868ea5d0186b287038ac4a38d04bdb31/"
+    },
+    "a13": {
+      "title": "138-ФЗ ст. 13",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/8d0a8bfc2562a8bf2eafff542453f1c3da111160/"
+    },
+    "a19": {
+      "title": "138-ФЗ ст. 19",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/dee80b00e4f8b4ee763cd777b57208de90d95f7a/"
+    },
+    "a44": {
+      "title": "138-ФЗ ст. 44",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/a8b0a20534ccb90efe078b99d26005ba0f16d954/"
+    },
+    "a43": {
+      "title": "138-ФЗ ст. 43",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/0c29791e38a78f62fd1bd9bb85ef1694bc1d6a3c/"
+    },
+    "d889": {
+      "title": "Указ 889, редакция 24.11.2026",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_462531/0b46424cde96ea7d9427d2c3d28d0bac40dd8cb4/"
+    },
+    "d867": {
+      "title": "Указ 867 от 24.11.2026",
+      "url": "https://base.garant.ru/415337613/"
+    },
+    "d821": {
+      "title": "Указ 821 от 05.11.2025",
+      "url": "https://meganorm.ru/mega_doc/dop1/0/federalnyy_zakon_ot_25_07_2002_N_115-fz_red_ot_31_07_2025_o_megainfo/0/ukaz_prezidenta_rf_ot_05_11_2025_N_821_o_vremennom_poryadke.html"
+    },
+    "d962": {
+      "title": "Указ 962 от 18.12.2023",
+      "url": "https://base.garant.ru/408224221/"
+    },
+    "d11": {
+      "title": "Указ 11 от 04.01.2024, ред. 23.10.2025",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_466794/942772dce30cfa36b671bcf19ca928e4d698a928/"
+    },
+    "d328": {
+      "title": "Указ 328 от 17.05.2025",
+      "url": "https://base.garant.ru/483410425/"
+    },
+    "d330": {
+      "title": "Указ 330 от 15.05.2026",
+      "url": "https://base.garant.ru/414222703/"
+    },
+    "treaty": {
+      "title": "Соглашение 26.02.1999",
+      "url": "https://base.garant.ru/1155105/"
+    },
+    "mid": {
+      "title": "МИД РФ: вопросы гражданства",
+      "url": "https://www.kdmid.ru/cons/issues-of-citizenship/"
+    }
+  },
+  "routes": [
+    {
+      "id": "cit.general",
+      "ru": "Общий порядок",
+      "en": "General naturalization",
+      "provision": "ст. 15 ч. 1",
+      "sourceIds": [
+        "a15"
+      ],
+      "residence": "fiveYearsVnzh",
+      "waivedArticle15Items": [],
+      "requiredFacts": [
+        "adultCapable",
+        "fiveYearsSinceVnzhDecision",
+        "languageHistoryLaw"
+      ],
+      "notes": "Возраст 70+ либо инвалидность I группы освобождают от п. 2–3; не от пятилетнего срока.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.existing_service",
+      "ru": "Существующий специальный статус",
+      "en": "Existing service status",
+      "provision": "ст. 16 ч. 1 п. 1",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "noFiveYearRequirement",
+      "waivedArticle15Items": [
+        1
+      ],
+      "requiredFacts": [
+        "existingStatutoryStatus"
+      ],
+      "notes": "Только ручная проверка уже имеющегося статуса, не способ поступления на службу.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.refugee",
+      "ru": "Беженец или политическое убежище",
+      "en": "Refugee or political asylum",
+      "provision": "ст. 16 ч. 1 п. 2",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "oneYearPermanent",
+      "waivedArticle15Items": [
+        1
+      ],
+      "requiredFacts": [
+        "permanentResidenceOneYear",
+        "recognizedRefugeeOrPoliticalAsylum"
+      ],
+      "notes": "Не путать с временным убежищем.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.rsfsr",
+      "ru": "РСФСР и гражданство СССР",
+      "en": "RSFSR and USSR citizenship",
+      "provision": "ст. 16 ч. 2 п. 1",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "bornOrPermanentlyResidedRSFSR",
+        "formerUSSRCitizen"
+      ],
+      "notes": "",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.ancestry",
+      "ru": "Предки по прямой восходящей линии",
+      "en": "Direct-line ancestry",
+      "provision": "ст. 16 ч. 2 п. 2",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingDirectAscendingRelative"
+      ],
+      "notes": "РСФСР либо соответствующие территории империи/СССР в современных границах РФ; не любой предок из СССР.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.parent",
+      "ru": "Российский родитель",
+      "en": "Russian parent",
+      "provision": "ст. 16 ч. 2 п. 3",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "russianParentOrAdopterResidingInRussia"
+      ],
+      "notes": "Указ 821.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.child",
+      "ru": "Российский сын или дочь",
+      "en": "Russian son or daughter",
+      "provision": "ст. 16 ч. 2 п. 4",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "russianSonOrDaughterResidingInRussia"
+      ],
+      "notes": "Указ 821; условия ВНЖ не тождественны условиям гражданства.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.marriage_child",
+      "ru": "Брак и общий ребёнок",
+      "en": "Marriage and common child",
+      "provision": "ст. 16 ч. 2 п. 5",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "marriedToRussianResidingInRussia",
+        "commonChildIncludingAdopted"
+      ],
+      "notes": "Не простой брак; Указ 821. Не переносить трехлетнее условие РВП.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.honours",
+      "ru": "Высшее образование с отличием",
+      "en": "Honours degree",
+      "provision": "ст. 16 ч. 2 п. 6",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "russianAccreditedFullTimeHigherEducation",
+        "honoursDiploma"
+      ],
+      "notes": "Связать с vnzh.honours_degree.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.education_work",
+      "ru": "Профессиональное образование и работа",
+      "en": "Russian education and work",
+      "provision": "ст. 16 ч. 2 п. 7",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingRussianProfessionalEducation",
+        "workInCorrespondingSpecialtyAggregateOneYearBeforeFiling"
+      ],
+      "notes": "Включает СПО и перечисленные законом программы высшего/послевузовского образования; год в совокупности, не обязательно непрерывный; не требовать красный диплом или специальный перечень профессий.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.stateless_ussr",
+      "ru": "Апатрид, ранее гражданин СССР",
+      "en": "Stateless former USSR citizen",
+      "provision": "ст. 16 ч. 2 п. 8",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "stateless",
+        "formerUSSRCitizen"
+      ],
+      "notes": "",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.compatriot",
+      "ru": "Участник программы переселения или член семьи",
+      "en": "Compatriot resettlement",
+      "provision": "ст. 16 ч. 3",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "residesInRussia",
+      "waivedArticle15Items": [
+        1
+      ],
+      "requiredFacts": [
+        "officialCompatriotParticipantOrFamily"
+      ],
+      "notes": "Не требовать ВНЖ автоматически; проверить статус и доказательства проживания, требования языка/истории остаются при отсутствии отдельной льготы.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.stateless_2002",
+      "ru": "Апатрид, зарегистрированный на 01.11.2002",
+      "en": "Stateless registered in Russia in 2002",
+      "provision": "ст. 16 ч. 4 п. 1",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "residesInRussia",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "stateless",
+        "formerUSSRCitizen",
+        "registeredRussiaOn2002_11_01"
+      ],
+      "notes": "",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.stateless_child_2002",
+      "ru": "Совершеннолетний ребёнок указанного апатрида",
+      "en": "Adult child of qualifying stateless person",
+      "provision": "ст. 16 ч. 4 п. 2",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "residesInRussia",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "stateless",
+        "adultChildOfQualifying2002Person",
+        "noForeignResidenceDocument"
+      ],
+      "notes": "",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.minor_parent",
+      "ru": "Ребёнок российского или приобретающего гражданство родителя",
+      "en": "Child of Russian or naturalizing parent",
+      "provision": "ст. 16 ч. 5 п. 1–2",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "specialChild",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "minor",
+        "parentOrSoleParentRussianOrAcquiring"
+      ],
+      "notes": "Проверить сначала гражданство по рождению; согласие и документы по Указу 889.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.minor_guardian",
+      "ru": "Ребёнок под опекой",
+      "en": "Child under guardianship",
+      "provision": "ст. 16 ч. 5 п. 3",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "specialChild",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "minor",
+        "qualifyingRussianOrNaturalizingGuardian"
+      ],
+      "notes": "Исключения 48-ФЗ.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.minor_institution",
+      "ru": "Ребёнок в российской организации",
+      "en": "Child in qualifying Russian institution",
+      "provision": "ст. 16 ч. 5 п. 4",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "specialChild",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "minor",
+        "qualifyingOrphanInstitutionPlacement"
+      ],
+      "notes": "Исключение СК РФ ст. 155.1 п. 2; ручная проверка.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.incapable_guardian",
+      "ru": "Недееспособное лицо под опекой",
+      "en": "Incapacitated person under guardianship",
+      "provision": "ст. 16 ч. 6 п. 1",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "specialRepresentative",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "incapacitated",
+        "qualifyingRussianOrNaturalizingGuardian"
+      ],
+      "notes": "Исключения 48-ФЗ.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.incapable_institution",
+      "ru": "Недееспособное лицо под надзором",
+      "en": "Incapacitated person in qualifying institution",
+      "provision": "ст. 16 ч. 6 п. 2",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "specialRepresentative",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "incapacitated",
+        "qualifyingRussianInstitutionSupervision"
+      ],
+      "notes": "Исключение 48-ФЗ ст. 11 ч. 4.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.former_minor",
+      "ru": "Ранее прекращённое по заявлению представителей гражданство",
+      "en": "Citizenship terminated during minority",
+      "provision": "ст. 16 ч. 7",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "noFiveYearRequirement",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "citizenshipTerminatedAtRepresentativesRequest",
+        "withinFiveYearsAfter18"
+      ],
+      "notes": "Указ 821; отдельная проверка срока.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.wwii_veteran",
+      "ru": "Ветеран ВОВ, ранее гражданин СССР",
+      "en": "Existing WWII veteran status",
+      "provision": "ст. 16 ч. 8 п. 1",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "noFiveYearRequirement",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "existingWWIIVeteran",
+        "formerUSSRCitizen"
+      ],
+      "notes": "Ручная проверка.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.veteran_petition",
+      "ru": "Ветеран боевых действий с ходатайством органа",
+      "en": "Existing veteran status with authority petition",
+      "provision": "ст. 16 ч. 8 п. 2",
+      "sourceIds": [
+        "a16"
+      ],
+      "residence": "noFiveYearRequirement",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "existingVeteranStatus",
+        "qualifyingAuthorityPetition"
+      ],
+      "notes": "Только существующий статус; ручная проверка.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.exceptional_merit",
+      "ru": "Особые заслуги",
+      "en": "Exceptional merit",
+      "provision": "ст. 17 п. 1",
+      "sourceIds": [
+        "a17"
+      ],
+      "residence": "noFiveYearRequirement",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "specialMerit",
+        "authorizedInitiator"
+      ],
+      "notes": "Решение Президента; процедура ст. 14 и Указа 889.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.exceptional_interest",
+      "ru": "Профессия, квалификация или иной интерес России",
+      "en": "Exceptional interest",
+      "provision": "ст. 17 п. 2",
+      "sourceIds": [
+        "a17"
+      ],
+      "residence": "noFiveYearRequirement",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingInterest",
+        "authorizedInitiator"
+      ],
+      "notes": "Не автоматическое следствие Указа 883, инвестиций или ВКС.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d962_by",
+      "ru": "Гражданство Беларуси",
+      "en": "Belarusian citizenship",
+      "provision": "Указ 962 п. 1–2",
+      "sourceIds": [
+        "d962"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "belarusianCitizenship",
+        "vnzh"
+      ],
+      "notes": "Указ 821 исключает граждан Беларуси.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d962_kz_md",
+      "ru": "Гражданство Казахстана или Молдовы",
+      "en": "Kazakhstan or Moldova citizenship",
+      "provision": "Указ 962 п. 1–3",
+      "sourceIds": [
+        "d962"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": [
+        1,
+        3
+      ],
+      "requiredFacts": [
+        "kazakhOrMoldovanCitizenship",
+        "vnzh",
+        "russianLanguageUnlessExempt"
+      ],
+      "notes": "Язык требуется при отсутствии отдельной льготы; история и право не требуются.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.treaty1999",
+      "ru": "Соглашение Беларуси, Казахстана, Кыргызстана и РФ",
+      "en": "1999 citizenship agreement",
+      "provision": "Соглашение ст. 1–2",
+      "sourceIds": [
+        "treaty"
+      ],
+      "residence": "permanentAnyDuration",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "citizenOfBY_KZ_KG",
+        "permanentRelocation",
+        "qualifyingSovietHistoryOrRussianCloseRelative"
+      ],
+      "notes": "Проверить документы, применимость договора и последствия для прежнего гражданства; не объединять с Указом 962.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d11_crimea",
+      "ru": "Специальные исторические обстоятельства Крыма",
+      "en": "Special historical Crimea circumstances",
+      "provision": "Указ 11 п. 1 а–б",
+      "sourceIds": [
+        "d11"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingUkraineCitizenshipWithoutOtherOrStateless",
+        "bornAndPermanentlyResidedSpecifiedTerritory",
+        "departedBefore2014_03_18",
+        "orQualifyingFamily"
+      ],
+      "notes": "Ручная проверка по российскому акту; территория международно признана частью Украины.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d11_ukraine",
+      "ru": "Украина: прежнее постоянное проживание и статус в РФ",
+      "en": "Ukraine former residence and Russian stay status",
+      "provision": "Указ 11 п. 1 в",
+      "sourceIds": [
+        "d11"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingUkraineCitizenOrStateless",
+        "priorPermanentResidenceUkraine",
+        "qualifyingRussianStayDocumentOrProgram",
+        "orQualifyingFamily"
+      ],
+      "notes": "Семья в пределах указа; не автоматически любой гражданин Украины.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d11_deportation",
+      "ru": "Незаконная депортация из Крымской АССР",
+      "en": "Historical unlawful deportation",
+      "provision": "Указ 11 п. 1 г",
+      "sourceIds": [
+        "d11"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingDeportationOrFamily"
+      ],
+      "notes": "Ручная проверка.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d11_four",
+      "ru": "Афганистан, Ирак, Йемен, Сирия — историческая связь",
+      "en": "Four nationalities with historical ties",
+      "provision": "Указ 11 п. 1 д",
+      "sourceIds": [
+        "d11"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingNationality",
+        "bornRSFSR",
+        "formerUSSRCitizen",
+        "orQualifyingFamily"
+      ],
+      "notes": "Семья по тексту указа.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d11_protected",
+      "ru": "Дети и недееспособные лица специальной категории",
+      "en": "Special child or incapacitated category",
+      "provision": "Указ 11 п. 2–3",
+      "sourceIds": [
+        "d11"
+      ],
+      "residence": "specialRepresentative",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "qualifyingUkraineOrStatelessHistory",
+        "qualifyingStayAndRepresentation"
+      ],
+      "notes": "Обязательная индивидуальная проверка документов, согласия и прав ребёнка.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d328",
+      "ru": "Абхазия и Южная Осетия",
+      "en": "Abkhazia and South Ossetia special procedure",
+      "provision": "Указ 328 п. 1",
+      "sourceIds": [
+        "d328"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "qualifyingCitizenshipOn2008_08_26AndAtFiling",
+        "adultCapable"
+      ],
+      "notes": "Проверка применимости и членов семьи; территории международно признаны частью Грузии.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d330",
+      "ru": "Жители Приднестровья",
+      "en": "Transnistria residents",
+      "provision": "Указ 330 п. 1–4",
+      "sourceIds": [
+        "d330"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "permanentResidenceOn2026_05_15",
+        "adultCapableOrQualifyingRepresentedPerson"
+      ],
+      "notes": "Консульская процедура по перечню МИД, особые правила для детей/недееспособных; регион международно признан частью Молдовы.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.d821_existing",
+      "ru": "Особый порядок для существующих статусов и семьи",
+      "en": "Decree 821 existing status or family review",
+      "provision": "Указ 821, Положение о гражданстве",
+      "sourceIds": [
+        "d821"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "existingQualifyingStatusOrFamily"
+      ],
+      "notes": "Ручная проверка; не рекомендовать получение такого статуса как способ миграции.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.birth",
+      "ru": "Гражданство по рождению/усыновлению",
+      "en": "Citizenship by birth or adoption",
+      "provision": "ст. 13",
+      "sourceIds": [
+        "a13"
+      ],
+      "residence": "notNaturalization",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "birthDate",
+        "birthPlace",
+        "parentsCitizenshipsAtBirth",
+        "applicableHistoricalLaw"
+      ],
+      "notes": "Проверить все альтернативы, включая отсутствие иного гражданства, особые случаи и усыновление; не считать рождение в РФ достаточным.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.recognition",
+      "ru": "Признание гражданином",
+      "en": "Recognition as citizen",
+      "provision": "ст. 19 ч. 1 п. 1–3",
+      "sourceIds": [
+        "a19"
+      ],
+      "residence": "notNaturalization",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "qualifyingSovietResidenceOrReturnOrHistoricalServiceFamily"
+      ],
+      "notes": "Исторические даты и основания отказа ст. 19; отдельная процедура.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.passport_admission",
+      "ru": "Ранее выданный паспорт без приобретения гражданства",
+      "en": "Prior passport without lawful acquisition",
+      "provision": "ст. 44 ч. 1–2",
+      "sourceIds": [
+        "a44"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": [
+        1,
+        2,
+        3
+      ],
+      "requiredFacts": [
+        "foreignCitizen",
+        "russianPassportOrDocumentBeforeLawEffective",
+        "citizenshipNotAcquiredLawfully"
+      ],
+      "notes": "Не считать паспорт достаточным, проверить ограничения.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.passport_recognition",
+      "ru": "Признание после ранее выданного паспорта",
+      "en": "Recognition after prior passport",
+      "provision": "ст. 44 ч. 3–4",
+      "sourceIds": [
+        "a44"
+      ],
+      "residence": "notNaturalization",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "qualifyingPassportStatelessHistoryOrChild"
+      ],
+      "notes": "Отдельная проверка.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.option",
+      "ru": "Оптация при изменении границы",
+      "en": "Citizenship option",
+      "provision": "ст. 12 п. 4, ст. 20",
+      "sourceIds": [
+        "law"
+      ],
+      "residence": "notNaturalization",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "applicableTreatyOrConstitutionalLaw"
+      ],
+      "notes": "Ручная проверка конкретного акта, не общий маршрут.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "cit.other_treaty",
+      "ru": "Иные международные договоры",
+      "en": "Other treaty review",
+      "provision": "ст. 12 п. 5",
+      "sourceIds": [
+        "law"
+      ],
+      "residence": "special",
+      "waivedArticle15Items": null,
+      "requiredFacts": [
+        "specificTreatyConfirmed"
+      ],
+      "notes": "Не считать перечень договоров исчерпывающим; проверка актуальности.",
+      "manualReview": true,
+      "approved": false,
+      "executable": false
+    }
+  ],
+  "common": {
+    "adultAdmission": "Generally adult and capable; constitutional commitment, oath where applicable, Article 18 and documentary requirements subject to specific exceptions.",
+    "ageExemption": {
+      "sourceIds": [
+        "a15"
+      ],
+      "ageAtLeast": 70,
+      "orDisabilityGroup": 1,
+      "waivedArticle15Items": [
+        2,
+        3
+      ]
+    },
+    "sequence": "Check existing citizenship/birth/recognition before naturalization; then direct/special routes; then residence prerequisite; then ordinary five-year fallback. No RVP time credit by default. No automatic citizenship via 702, 883, investment or VNZh.",
+    "unknownPolicy": "Unknown is not false; no legal exclusion from preferences; avoid asking repeated facts."
+  },
+  "overlays": [
+    {
+      "id": "d821",
+      "sourceIds": [
+        "d821"
+      ],
+      "appliesTo": [
+        "cit.general",
+        "cit.parent",
+        "cit.child",
+        "cit.marriage_child",
+        "cit.former_minor"
+      ],
+      "condition": "Capable male 18–65 except Belarusian citizens",
+      "notes": "Individual legal review of applicable documents and exceptions. No recruitment or recommendation to enter service."
+    },
+    {
+      "id": "d867",
+      "effectiveFrom": "2026-11-24",
+      "sourceIds": [
+        "d867",
+        "d889"
+      ],
+      "notes": "Until 2028-01-01 inclusive qualifying Ukrainian citizens and foreign/stateless persons with permanent residence right in Ukraine exempt from Ukrainian criminal record document; not a blanket waiver of Article 18. Exceptional procedure amended, verify authorized initiator and steps."
+    },
+    {
+      "id": "future314",
+      "effectiveFrom": "2027-02-01",
+      "sourceIds": [
+        "a18"
+      ],
+      "notes": "Future amendment to Article 18(1)(и); audit operative wording and transition before activating."
+    }
+  ],
+  "expired": [
+    {
+      "id": "cit.art43_consular",
+      "sourceIds": [
+        "a43"
+      ],
+      "notes": "One-year transitional filing window following entry into force of 138-FZ; expired for new applications, check pending cases separately."
+    }
+  ],
+  "pending": [
+    "Full article 13 alternatives and historical applicable legislation; article 19 individual predicates; review existing citizenship before any admission.",
+    "Special decree 821 detailed existing-status categories and other exceptional instruments/treaties; territorial and documentation issues manual review.",
+    "Verify article 18 exclusions and 2027 amendment, oath/age rules, official publication URLs, consular venue, deadlines and original nationality consequences at task 11–12.",
+    "Article 17 decision by President, not automatic via decree 883; audit decree 867 procedural changes. No executable legal predicates before approval."
+  ]
+}
