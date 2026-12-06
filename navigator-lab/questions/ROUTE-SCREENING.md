@@ -27,3 +27,6 @@ Reported matches use narrowly defined signals (country list, family status, educ
 - family change recomputes: PASS
 - no top more than four: PASS
 23 checks executed on generated data and the same factory function in development tool. Node regression suite provided (22 checks; generation input-count check performed separately). Not browser tests. Rank tuning and all prior regression suites remain pending. Task 15 is partial because legal eligibility filtering cannot be enabled before source audit and review; proceed to roadmap prototype with conditional states.
+
+## Ordering refinement
+General quota / ordinary residence / five-year citizenship fallbacks receive lower prospective priority than a specifically stated educational, employment or investment goal. One targeted arithmetic ordering check executed; one new end-to-end Node regression case added, full saved suite still pending execution. The weights are UX decisions, not legal assessment. For a study-to-citizenship goal the educational option should precede general fallback; ranking still requires scenario QA.

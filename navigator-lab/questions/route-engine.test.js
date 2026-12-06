@@ -5,6 +5,7 @@ const D=require("./route-data.js");
 const ev=a=>E.evaluate(a);
 const get=(a,id)=>ev(a).all.find(r=>r.id===id);
 const cases=[
+["study before general fallback",()=>ev({primaryGoal:"workStudy",goalDetail:"study",horizon:"citizenship",citizenships:"Nigeria"}).top[0]?.id==="rvpo.initial"],
 ["canonical count",()=>D.routes.length===130 && new Set(D.routes.map(r=>r.key)).size===130],
 ["all accessible",()=>ev({}).all.length===130],
 ["inactive",()=>D.routes.every(r=>!r.approved&&!r.executable)&&!D.sourceAuditEnabled&&!ev({}).releaseEnabled],

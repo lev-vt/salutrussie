@@ -85,12 +85,19 @@ function makeRouteEngine(data){
  "cit.general":a=>goalCit(a)
  };
  function reviewOnly(r){return /military|existing_service|existing_status|veteran|d821_existing|decree821_existing|d11_|d328|d330|decree307|recognition$|passport_|stateless_2002|stateless_child_2002|treaty_resettlement|transit_special|asylum|other_treaty|\.option$|incapable_|minor_institution/.test(r.id)}
+ function prospectivePriority(id,a,goalLong,goalStudy,goalWork,goalInvest){
+ if(["rvp.quota","vnzh.general_rvp","cit.general"].includes(id))return 20;
+ if(goalStudy(a)&&["rvpo.initial","entry.study","stay.study"].includes(id))return id==="rvpo.initial"?(goalLong(a)?75:52):id==="entry.study"?65:60;
+ if(goalWork(a)&&["entry.work","work.permit","work.hqs"].includes(id))return id==="work.hqs"?48:65;
+ if(goalInvest(a)&&["vnzh.investor","business.ownership","entry.business"].includes(id))return id==="vnzh.investor"&&goalLong(a)?70:60;
+ return 40;
+}
  function evaluate(a){
   const c=countryScreen(a.citizenships),p=countryScreen(a.permanentResidence);
   const items=data.routes.map(r=>{
    const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r);
    let state=manual?"individual_review":match?"reported_match":prospect?"future_option":"unassessed";
-   let relevance=match?rule.priority:prospect?40:0;
+   let relevance=match?rule.priority:prospect?prospectivePriority(r.id,a,goalLong,goalStudy,goalWork,goalInvest):0;
    if(r.registry==="citizenship")relevance+=goalCit(a)?15:goalLong(a)?-15:-30;
    if(r.id.startsWith("vnzh.")||r.id.startsWith("rvp.")||r.id.startsWith("rvpo."))relevance+=goalLong(a)?8:-12;
    if(r.id.startsWith("work."))relevance+=goalWork(a)?8:-8;
