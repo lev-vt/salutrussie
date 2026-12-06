@@ -504,8 +504,8 @@ const NavigatorI18n=(()=>{
  const d={...ES.options,...ES.strings};
  const translate=(lang,s)=>{
   if(lang!=="es"){
-   if(typeof s==="string"&&s.trim()==="DEVELOPMENT PROTOTYPE 0.36."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.36.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.36.",de:"ENTWICKLUNGSPROTOTYP 0.36."};
+   if(typeof s==="string"&&s.trim()==="DEVELOPMENT PROTOTYPE 0.37."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.37.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.37.",de:"ENTWICKLUNGSPROTOTYP 0.37."};
     if(labels[lang])return s.replace(s.trim(),labels[lang]);
    }
    return base.translate(lang,s);
@@ -515,6 +515,7 @@ const NavigatorI18n=(()=>{
   for(const [re,rep] of [[/^Question (\d+)$/,"Pregunta $1"],[/^(\d+) answered$/,"Respondidas: $1"],[/^(\d+) pathways highlighted for further checking\.$/,"$1 vías destacadas para revisar."],[/^Explore all other records \((\d+)\)$/,"Explorar los demás registros ($1)"],[/^Alternative strategies \((\d+)\)$/,"Estrategias alternativas ($1)"],[/^Other pathways without a composed strategy: (\d+)\. See the full list below\.$/,"Otras vías sin estrategia elaborada: $1. Consulte la lista completa más abajo."]])if(re.test(t))return s.replace(t,t.replace(re,rep));
   if(t.endsWith(" Pathway suggestions updated."))return translate(lang,t.slice(0,-" Pathway suggestions updated.".length))+" "+d["Pathway suggestions updated."];
   if(t===["Reported Russian citizenship: verify status before any foreign-national route.","Minor applicant: verify representative and age-specific procedure."].join(" "))return translate(lang,"Reported Russian citizenship: verify status before any foreign-national route.")+" "+translate(lang,"Minor applicant: verify representative and age-specific procedure.");
+  for(const [re,rep] of [[/^A repeat-application rule is recorded from ([\d-]+); verify the filing date and conditions\. No guarantee of six years\.$/,"Se registra una norma sobre una nueva solicitud a partir del $1; verifique la fecha de presentación y las condiciones. No se garantizan seis años."],[/^Enacted rule recorded from ([\d-]+)\. Verify filing-date law and the six-to-four-month window before expiry\. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed\.$/,"Norma promulgada registrada a partir del $1. Verifique la legislación vigente en la fecha de presentación y el período de seis a cuatro meses antes del vencimiento. El permiso anterior termina al expedirse el nuevo; unos seis años es una estimación ilustrativa, no una garantía."]])if(re.test(t))return s.replace(t,t.replace(re,rep));
   const group=t.match(/^(.*?) \((\d+)\)$/);if(group&&d[group[1]])return d[group[1]]+" ("+group[2]+")";return s;
  };
  const question=(lang,q)=>{if(lang!=="es")return base.question(lang,q);const id=q.sourceId||q.id.split(":")[0];if(q.id.includes(":")){const [key,rel]=q.id.split(":");const labels={spouse:"Cónyuge",parent:"Padre o madre",child:"Hijo o hija",grandparent:"Abuelo o abuela",grandchild:"Nieto o nieta",other:"Otro familiar o representante legal"};if(key==="familyStatus")return labels[rel]+": ¿qué estatus migratorio tiene esta persona?";if(key==="familyResidence")return labels[rel]+": ¿dónde vive esta persona?";if(["educationProgram","educationConditions"].includes(key))return (rel==="current"?"Estudios en curso":"Estudios finalizados")+(key==="educationProgram"?": ¿qué tipo de estudios?":": ¿qué condiciones se aplican?");}return ES.questions[id]||q.en;};
