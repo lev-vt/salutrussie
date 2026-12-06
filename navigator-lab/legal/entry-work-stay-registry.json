@@ -1,0 +1,875 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-06",
+  "status": "draft_inventory_not_approved_for_eligibility",
+  "sources": {
+    "visa": {
+      "title": "114-ФЗ ст. 25.6",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+    },
+    "visaReg": {
+      "title": "Постановление 335, категории и виды виз",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+    },
+    "mid": {
+      "title": "МИД, условия въезда по гражданствам, ноябрь 2026",
+      "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+    },
+    "evisa": {
+      "title": "МИД, единая электронная виза",
+      "url": "https://evisa.kdmid.ru/Home/Instruction?culture=ru-RU"
+    },
+    "consular": {
+      "title": "МИД, оформление виз",
+      "url": "https://www.kdmid.ru/cons/visas/"
+    },
+    "d702": {
+      "title": "МИД, визы по Указу 702",
+      "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/"
+    },
+    "stay": {
+      "title": "115-ФЗ ст. 5, действующая редакция",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/5/date20261025/"
+    },
+    "work": {
+      "title": "115-ФЗ ст. 13",
+      "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+    },
+    "hqs": {
+      "title": "115-ФЗ ст. 13.2",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a605996320180cd7015eadeb1564de9768fffadd/"
+    },
+    "patent": {
+      "title": "115-ФЗ ст. 13.3",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/78903dca1f0ac1f3abc08d2f8cd1c0e2fddc826b/"
+    },
+    "eaeu": {
+      "title": "Договор о ЕАЭС ст. 97",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_163855/fcf2c38d3616dbe10077fe0638a3c0583855f5cd/"
+    },
+    "order926": {
+      "title": "Приказ МВД 926, порядок продления/сокращения",
+      "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+    },
+    "future241": {
+      "title": "241-ФЗ от 26.07.2026",
+      "url": "https://base.garant.ru/414652930/"
+    },
+    "future241a1": {
+      "title": "241-ФЗ ст. 1",
+      "url": "https://klerk.systems/docs/fz_241_2026/article/1/"
+    },
+    "future241a2": {
+      "title": "241-ФЗ ст. 2",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+    },
+    "hqs2027": {
+      "title": "ГКУ КК ММЦ: новые пороги ВКС",
+      "url": "https://mmc23.ru/news/novyj-zarplatnyj-porog-dlya-vysokokvalificzirovannyh-speczialistov-vks/"
+    }
+  },
+  "routes": [
+    {
+      "id": "entry.visafree",
+      "dimension": "entry",
+      "ru": "Безвизовый въезд",
+      "en": "Visa-free entry",
+      "provision": "115-ФЗ ст. 5; международный договор",
+      "sourceIds": [
+        "mid",
+        "stay"
+      ],
+      "requiredFacts": [
+        "travelDocumentCitizenship",
+        "purpose",
+        "applicableVisaFreeTreatyOrRule"
+      ],
+      "notes": "Общее правило 90 суток суммарно за календарный год и не более 90 непрерывно; проверить меньший срок, специальные режимы и исключения. Не сбрасывать счётчик выездом.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.evisa",
+      "dimension": "entry",
+      "ru": "Единая электронная виза",
+      "en": "Unified electronic visa",
+      "provision": "114-ФЗ; правила МИД",
+      "sourceIds": [
+        "evisa",
+        "mid"
+      ],
+      "requiredFacts": [
+        "eligibleTravelDocumentNationality",
+        "eligiblePurpose",
+        "eligibleCheckpoint",
+        "passportValidity"
+      ],
+      "notes": "Однократная; 120 суток действия, до 30 суток пребывания в пределах действия. Заявление от 86 до 4 дней до въезда; паспорт не менее 6 месяцев от заявления. Не рабочая виза.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.tourist",
+      "dimension": "entry",
+      "ru": "Туристическая виза",
+      "en": "Tourist visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "consular"
+      ],
+      "requiredFacts": [
+        "tourismPurpose",
+        "qualifyingTouristConfirmation"
+      ],
+      "notes": "До 3 месяцев одно/двукратная либо до 6 месяцев многократная; срок пребывания отдельно. Бронь гостиницы допустима только для соответствующего перечня.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.private",
+      "dimension": "entry",
+      "ru": "Частная виза",
+      "en": "Private visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "privateVisit",
+        "qualifyingInvitationOrConsularDecision"
+      ],
+      "notes": "Обычно до 3 месяцев, до года по взаимности; экстренное лечение и тяжёлая болезнь/смерть родственника отдельная ветка.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.private_family",
+      "dimension": "entry",
+      "ru": "Частная виза близкого родственника гражданина РФ",
+      "en": "Private visa for close relative",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "qualifyingCloseRelativeRussian",
+        "consularDecision"
+      ],
+      "notes": "До года с пребыванием в течение срока визы; возможно продление до года. Состав близких родственников проверить по норме, не переносить из ст. 5(10).",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.private_compatriot",
+      "dimension": "entry",
+      "ru": "Частная виза участника переселения",
+      "en": "Compatriot private visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa"
+      ],
+      "requiredFacts": [
+        "officialCompatriotParticipantOrFamily",
+        "qualifyingMvdDecision"
+      ],
+      "notes": "До года с последующим продлением на срок статуса.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.business",
+      "dimension": "entry",
+      "ru": "Деловая виза",
+      "en": "Business visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "businessVisit",
+        "qualifyingInvitationOrDecision"
+      ],
+      "notes": "Переговоры, конференции и другие допустимые цели. Не общее право на работу. Проверить конкретную кратность и срок пребывания, взаимность.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.study",
+      "dimension": "entry",
+      "ru": "Учебная виза",
+      "en": "Student visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "admission",
+        "educationInvitation"
+      ],
+      "notes": "Не тождественна РВПО. Продление по процедуре организации.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.study_family",
+      "dimension": "entry",
+      "ru": "Учебная виза члена семьи",
+      "en": "Student family visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "qualifyingStudentProgramInstitution",
+        "qualifyingFamily",
+        "institutionInvitation"
+      ],
+      "notes": "Супруг, несовершеннолетние и нетрудоспособные совершеннолетние дети в предусмотренных случаях; срок визы студента.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.work",
+      "dimension": "entry",
+      "ru": "Рабочая виза",
+      "en": "Work visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "qualifyingEmployerInvitation",
+        "workAuthorizationOrExemption"
+      ],
+      "notes": "Не считать приглашение разрешением на работу; отдельная процедура.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.work_family",
+      "dimension": "entry",
+      "ru": "Рабочая виза члена семьи специалиста",
+      "en": "Specialist family work visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg",
+        "hqs"
+      ],
+      "requiredFacts": [
+        "qualifyingHqsOrListedProfession",
+        "qualifyingFamily",
+        "employerInvitation"
+      ],
+      "notes": "Состав семьи и право работать проверять отдельно для ВКС и профессии из перечня.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.humanitarian",
+      "dimension": "entry",
+      "ru": "Гуманитарная виза",
+      "en": "Humanitarian visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "qualifyingHumanitarianPurpose",
+        "invitationOrDecision"
+      ],
+      "notes": "Научные, культурные и иные предусмотренные цели; не общее право на работу.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.rvp",
+      "dimension": "entry",
+      "ru": "Виза для получения РВП",
+      "en": "Entry visa for RVP",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "qualifyingRvpDecisionOrProcedure"
+      ],
+      "notes": "Отличать визу для получения РВП от визы временно проживающего.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.702",
+      "dimension": "entry",
+      "ru": "Частная виза по Указу 702",
+      "en": "Decree 702 entry visa",
+      "provision": "Указ 702; консульский порядок",
+      "sourceIds": [
+        "d702"
+      ],
+      "requiredFacts": [
+        "rvp.decree702",
+        "consularConditions"
+      ],
+      "notes": "Однократная до 90 дней; не сама выдача РВП. Не обязательна во всех ситуациях, например для уже законно находящихся в РФ; проверить применимость.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.transit_special",
+      "dimension": "entry",
+      "ru": "Транзит, дипломатические, служебные и иные специальные визы",
+      "en": "Transit and special visa review",
+      "provision": "114-ФЗ; постановление 335",
+      "sourceIds": [
+        "visaReg",
+        "mid"
+      ],
+      "requiredFacts": [
+        "specialEntryPurposeOrPassport"
+      ],
+      "notes": "Индивидуальная проверка; не маршрут проживания.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.asylum",
+      "dimension": "entry",
+      "ru": "Виза для получения убежища",
+      "en": "Asylum entry visa",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "qualifyingAsylumProcedure"
+      ],
+      "notes": "Индивидуальная проверка, не общая иммиграционная программа.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "entry.883_review",
+      "dimension": "entry",
+      "ru": "Въезд по специальному порядку Указа 883",
+      "en": "Decree 883 entry review",
+      "provision": "Указ 883; проверить консульские правила",
+      "sourceIds": [
+        "mid",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "recognizedOrProspective883Applicant",
+        "consularProcedureConfirmed"
+      ],
+      "notes": "Ссылка на реестр РВП/ВНЖ; конкретная виза и срок подлежат отдельной проверке, не утверждать автоматически.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.permit",
+      "dimension": "work",
+      "ru": "Обычное разрешение на работу",
+      "en": "Ordinary work permit",
+      "provision": "115-ФЗ ст. 13, 18",
+      "sourceIds": [
+        "work"
+      ],
+      "requiredFacts": [
+        "visaRequiredWorkRoute",
+        "employerAndWorkPermitConditions"
+      ],
+      "notes": "Квоты/исключения, регион, профессия, разрешение работодателя и виза отдельно.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.patent",
+      "dimension": "work",
+      "ru": "Патент",
+      "en": "Work patent",
+      "provision": "115-ФЗ ст. 13.3",
+      "sourceIds": [
+        "patent",
+        "stay"
+      ],
+      "requiredFacts": [
+        "eligibleVisaFreeWorker",
+        "age18Plus",
+        "patentIssuedAndPaid",
+        "regionalAndOccupationConditions"
+      ],
+      "notes": "Общий срок обращения 30 календарных дней от въезда, при пропуске отдельная проверка штрафа и статуса; уведомление работника в течение 2 месяцев от выдачи. Платежи НДФЛ и срок действия. Изменение цели при выдаче патента по п. 2.1 возможно при соблюдении условий.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.eaeu",
+      "dimension": "work",
+      "ru": "Работа граждан ЕАЭС",
+      "en": "EAEU employment",
+      "provision": "Договор ЕАЭС ст. 97",
+      "sourceIds": [
+        "eaeu",
+        "stay"
+      ],
+      "requiredFacts": [
+        "citizenshipAM_BY_KZ_KG",
+        "qualifyingEmploymentOrCivilContract"
+      ],
+      "notes": "Без патента и разрешения; срок пребывания работника/семьи связан с договором. При досрочном прекращении после 90 суток от въезда 15 дней для нового договора.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.hqs",
+      "dimension": "work",
+      "ru": "Высококвалифицированный специалист",
+      "en": "Highly qualified specialist",
+      "provision": "115-ФЗ ст. 13.2",
+      "sourceIds": [
+        "hqs",
+        "future241",
+        "future241a2",
+        "hqs2027"
+      ],
+      "requiredFacts": [
+        "qualifyingEmployer",
+        "qualifyingSalaryAndCategory",
+        "hqsPermit"
+      ],
+      "notes": "Общий порог до 01.03.2027: 750 тыс. руб. за квартал; исключения по категории. С 01.03.2027 новые требования; см. overlays. ВНЖ ВКС отдельно.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.resident",
+      "dimension": "work",
+      "ru": "Работа с РВП, РВПО или ВНЖ",
+      "en": "Employment with residence permit",
+      "provision": "115-ФЗ ст. 13 п. 4",
+      "sourceIds": [
+        "work"
+      ],
+      "requiredFacts": [
+        "validResidenceStatus",
+        "applicableRegionalAndOccupationRestrictions"
+      ],
+      "notes": "Патент/разрешение обычно не требуется; РВП/РВПО имеют территориальные ограничения и исключения; ВНЖ не равен гражданству.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.student",
+      "dimension": "work",
+      "ru": "Работа студента",
+      "en": "Student employment",
+      "provision": "115-ФЗ ст. 13 п. 4 подп. 6, 7, 7.1",
+      "sourceIds": [
+        "work"
+      ],
+      "requiredFacts": [
+        "qualifyingStudentCategory",
+        "applicableWorkTimeAndProgram"
+      ],
+      "notes": "Для соответствующей очной программы работа в свободное от учебы время без разрешения/патента. Отдельно каникулы и работы в предусмотренных организациях. Не всякая учебная виза даёт льготу.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.refugee",
+      "dimension": "work",
+      "ru": "Беженец или временное убежище",
+      "en": "Refugee or temporary asylum employment",
+      "provision": "115-ФЗ ст. 13 п. 4",
+      "sourceIds": [
+        "work"
+      ],
+      "requiredFacts": [
+        "validRecognizedRefugeeOrTemporaryAsylumStatus"
+      ],
+      "notes": "Проверить срок и сохранение статуса.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "work.special",
+      "dimension": "work",
+      "ru": "Иные исключения и специальные категории",
+      "en": "Other work exemptions",
+      "provision": "115-ФЗ ст. 13 п. 4, ст. 13.5",
+      "sourceIds": [
+        "work",
+        "stay"
+      ],
+      "requiredFacts": [
+        "specificStatutoryExemptionOrSpecialPermit"
+      ],
+      "notes": "Включая предусмотренные законом категории приглашенных специалистов, монтаж/сервис, дипломатические и иные особые случаи; ручная проверка полного перечня.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.visa",
+      "dimension": "stay",
+      "ru": "Пребывание по визе",
+      "en": "Stay under visa",
+      "provision": "115-ФЗ ст. 5 п. 1–2",
+      "sourceIds": [
+        "stay",
+        "visaReg"
+      ],
+      "requiredFacts": [
+        "validVisa",
+        "permittedStayDays",
+        "entryDates"
+      ],
+      "notes": "Срок действия визы и разрешённые дни отдельно.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.visafree",
+      "dimension": "stay",
+      "ru": "Пребывание без визы",
+      "en": "Visa-free stay",
+      "provision": "115-ФЗ ст. 5 п. 1–2",
+      "sourceIds": [
+        "stay",
+        "mid"
+      ],
+      "requiredFacts": [
+        "visaFreeEntry",
+        "allRelevantEntryExitDates",
+        "applicableExceptions"
+      ],
+      "notes": "90 суммарно за календарный год и 90 непрерывно по общему правилу. Проверить более строгий договорный срок.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.pending_residence",
+      "dimension": "stay",
+      "ru": "Принято заявление на РВП или ВНЖ",
+      "en": "Pending residence application",
+      "provision": "115-ФЗ ст. 5 п. 2; приказ 926",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "requiredFacts": [
+        "applicationAndRequiredDocumentsOfficiallyAccepted",
+        "acceptedBeforeStayExpires"
+      ],
+      "notes": "Не путать запись на прием/квоту/черновик с приемом заявления. Проверить фиксацию продления МВД, отдельно визу, учет и работу.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.study",
+      "dimension": "stay",
+      "ru": "Продление пребывания в связи с обучением",
+      "en": "Stay extension for study",
+      "provision": "115-ФЗ ст. 5 п. 7",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "requiredFacts": [
+        "qualifyingEnrollmentOrTransfer",
+        "institutionPetition"
+      ],
+      "notes": "Соответствующая очная/очно-заочная программа; организация обращается не позднее 20 дней до окончания срока. Подготовительное обучение и перевод — специальные условия.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.study_bridge",
+      "dimension": "stay",
+      "ru": "Переход между уровнями образования",
+      "en": "Education transition stay",
+      "provision": "115-ФЗ ст. 5 п. 7",
+      "sourceIds": [
+        "stay"
+      ],
+      "requiredFacts": [
+        "completedQualifyingEducation",
+        "intendsNextQualifyingEducationLevel",
+        "extensionPetition"
+      ],
+      "notes": "Возможно продление до 30 календарных дней после завершения обучения; не автоматически.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.study_family",
+      "dimension": "stay",
+      "ru": "Пребывание семьи студента",
+      "en": "Student family stay",
+      "provision": "115-ФЗ ст. 5 п. 7",
+      "sourceIds": [
+        "stay"
+      ],
+      "requiredFacts": [
+        "qualifyingStudentInstitutionProgramAndFamily",
+        "dependencyWhereRequired"
+      ],
+      "notes": "Проверить точный круг семьи и специальные случаи, не считать любую семью студента автоматически соответствующей.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.patent",
+      "dimension": "stay",
+      "ru": "Пребывание по патенту",
+      "en": "Stay under patent",
+      "provision": "115-ФЗ ст. 5 п. 5",
+      "sourceIds": [
+        "stay",
+        "patent"
+      ],
+      "requiredFacts": [
+        "validPatentAndTimelyPayments",
+        "treatyAllowsEmployment"
+      ],
+      "notes": "Отдельно проверять сроки учета, регион и прекращение патента.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.patent_child",
+      "dimension": "stay",
+      "ru": "Пребывание ребёнка обладателя патента",
+      "en": "Dependent child of patent holder",
+      "provision": "115-ФЗ ст. 5 п. 5",
+      "sourceIds": [
+        "stay",
+        "future241"
+      ],
+      "requiredFacts": [
+        "under18",
+        "dependentChild",
+        "validParentPatent",
+        "applicablePaymentRules"
+      ],
+      "notes": "Даты будущих требований проверять отдельно; не распространять на супруга. Индивидуальная проверка действующей редакции.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.work_contract",
+      "dimension": "stay",
+      "ru": "Пребывание при работе без разрешения",
+      "en": "Stay linked to exempt employment",
+      "provision": "115-ФЗ ст. 5 п. 9; ЕАЭС ст. 97",
+      "sourceIds": [
+        "stay",
+        "eaeu",
+        "order926"
+      ],
+      "requiredFacts": [
+        "qualifyingWorkExemption",
+        "validContract",
+        "familyWhereApplicable"
+      ],
+      "notes": "При бессрочном договоре в предусмотренных случаях продление до года от въезда с повторным продлением до года; проверить отдельное заявление.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.family",
+      "dimension": "stay",
+      "ru": "Продление по семье гражданина РФ или обладателя ВНЖ",
+      "en": "Family-based visa-free stay",
+      "provision": "115-ФЗ ст. 5 п. 10",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "requiredFacts": [
+        "visaFreeEntry",
+        "qualifyingFamilyRussianOrForeignPermanentResidentWithResidenceInRussia"
+      ],
+      "notes": "До года с даты въезда, повторно до года каждый раз; супруги, дети, родители, дедушки, бабушки, внуки по норме. Не даёт автоматически права работать.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.compatriot",
+      "dimension": "stay",
+      "ru": "Продление участнику переселения",
+      "en": "Compatriot stay extension",
+      "provision": "115-ФЗ ст. 5 п. 11",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "requiredFacts": [
+        "officialCompatriotParticipantOrFamily",
+        "validCertificate"
+      ],
+      "notes": "На срок действия свидетельства.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.hqs",
+      "dimension": "stay",
+      "ru": "Пребывание ВКС и семьи",
+      "en": "HQS stay extension",
+      "provision": "115-ФЗ ст. 5 п. 2, 5; ст. 13.2",
+      "sourceIds": [
+        "stay",
+        "hqs"
+      ],
+      "requiredFacts": [
+        "validHqsPermitOrQualifyingAcceptedPetition",
+        "familyWhereApplicable"
+      ],
+      "notes": "Проверить срок разрешения, визы, прекращение договора, переход 2027.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.changed_circumstances",
+      "dimension": "stay",
+      "ru": "Индивидуальное продление или сокращение",
+      "en": "Changed circumstances review",
+      "provision": "115-ФЗ ст. 5 п. 3; приказ 926",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "requiredFacts": [
+        "qualifyingChangedCircumstances",
+        "individualDecision"
+      ],
+      "notes": "Не обещать продление по одному заявлению. Срочно проверять сокращение, истечение и выезд.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "stay.protection_identity",
+      "dimension": "stay",
+      "ru": "Убежище, установление личности и специальные статусы",
+      "en": "Protection and identity status review",
+      "provision": "115-ФЗ; приказ 926",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "requiredFacts": [
+        "qualifyingProtectionOrIdentityProcedure"
+      ],
+      "notes": "Ручная проверка специального основания, документов и сроков; не общий маршрут.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "business.ownership",
+      "dimension": "business",
+      "ru": "Создание компании или владение долей",
+      "en": "Company ownership",
+      "provision": "Отдельно корпоративное и миграционное право",
+      "sourceIds": [
+        "work",
+        "visa"
+      ],
+      "requiredFacts": [
+        "businessPlan",
+        "lawfulStay",
+        "roleAndWorkAuthorization"
+      ],
+      "notes": "Регистрация ООО или владение долей само по себе не дает права пребывания или работы; отдельно проверить статус директора, право ИП, налоговые и банковские вопросы; инвестиционный ВНЖ — отдельный реестр.",
+      "approved": false,
+      "executable": false
+    }
+  ],
+  "countryData": {
+    "sourceIds": [
+      "mid",
+      "evisa"
+    ],
+    "asOf": "2026-11",
+    "strategy": "Use versioned verified country/passport/purpose/treaty data. Not yet imported, no citizenship-specific automated result. Check changes at travel date."
+  },
+  "overlays": [
+    {
+      "id": "work.hqs.future",
+      "effectiveFrom": "2027-03-01",
+      "sourceIds": [
+        "future241",
+        "future241a2",
+        "hqs2027"
+      ],
+      "generalMonthlyRub": 717000,
+      "specialMonthlyRub": 358500,
+      "notes": "Annual indexation; categories and exceptions require full review. Permits obtained before 01.03.2027 have statutory transition to patent/work permit without departure under art. 2 of 241-FZ; check individual timing, no automatic status loss conclusion."
+    },
+    {
+      "id": "work.income.future",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "future241",
+        "future241a1"
+      ],
+      "notes": "Income and dependent-minor requirements tied to regional subsistence minimum coefficient for covered labour migrants; tax data exchange and new refusal/annulment grounds. Verify categories, measurement periods and implementation before execution."
+    },
+    {
+      "id": "stay.2027",
+      "effectiveFrom": "2027-02-01",
+      "sourceIds": [
+        "stay"
+      ],
+      "notes": "Art. 5 future p. 4.1 and other changes require separate source/transition audit; do not activate from this placeholder."
+    }
+  ],
+  "questions": [
+    {
+      "id": "tripPurpose",
+      "reuse": "primaryGoal/goalDetail",
+      "note": "Only clarify if required; do not ask twice."
+    },
+    {
+      "id": "travelPassport",
+      "note": "Citizenship already collected; clarify actual travel document and all relevant citizenships only when necessary."
+    },
+    {
+      "id": "currentStay",
+      "note": "For persons in Russia ask current visa/status, entry/expiry dates and history only when relevant. Do not equate registration expiry with lawful stay expiry."
+    },
+    {
+      "id": "jobSituation",
+      "note": "Already working, offer, looking, no plans, unsure; expand contract/permit/region if needed."
+    },
+    {
+      "id": "family",
+      "reuse": "familyFacts",
+      "note": "Use same kinship facts across family visa, extension, RVP, VNZh; distinct legal definitions."
+    }
+  ],
+  "pending": [
+    "Country/passport-specific visa table and treaty data snapshot, evisa nationality/checkpoint lists, temporary bilateral visa-free regimes, travel date changes.",
+    "Complete detailed visa category exceptions, purpose changes and 883 entry procedure; special employment exceptions and work permit quotas, permit regional agreements and prohibitions.",
+    "Current migration registration law, fees, documentation, work income and medical changes 2027, RVP/VNZh filing procedural evidence and current status risks, tasks 11–12.",
+    "Executable rules, all regression tests, UI and legal reviewer sign-off pending."
+  ],
+  "invariants": [
+    "Entry permission != stay permission != employment authorization.",
+    "A registered address does not itself extend legal stay.",
+    "No business ownership implies stay or employment.",
+    "No assumed work right from visa type alone.",
+    "Unknown is not false; urgent status concerns take precedence.",
+    "Do not apply future laws before effective date."
+  ]
+}
