@@ -4,25 +4,25 @@ const LANG=NavigatorI18n.locale(new URLSearchParams(location.search).get("lang")
 const T=s=>NavigatorI18n.translate(LANG,s);
 const QL=q=>NavigatorI18n.question(LANG,q);
 const H=q=>NavigatorI18n.hint(LANG,q);
-document.documentElement.lang=LANG;
+document.documentElement.lang=LANG==="zh"?"zh-Hans":LANG;
 if(LANG!=="en"){
- document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":LANG==="fr"?"Trouvez votre voie vers la Russie · SalutRussie — Prototype":LANG==="es"?"Encuentre su camino hacia Rusia · SalutRussie — Prototipo":"Finden Sie Ihren Weg nach Russland · SalutRussie — Prototyp";
+ document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":LANG==="fr"?"Trouvez votre voie vers la Russie · SalutRussie — Prototype":LANG==="es"?"Encuentre su camino hacia Rusia · SalutRussie — Prototipo":LANG==="zh"?"寻找适合您的俄罗斯移民路径 · SalutRussie — 开发原型":"Finden Sie Ihren Weg nach Russland · SalutRussie — Prototyp";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.lab-languages a")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
  document.getElementById("languageNote").textContent=LANG==="ru"?"Смена языка начинает анкету заново.":T("Language change starts a new assessment.");
  document.getElementById("localeNotice").hidden=false;
- const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else if(LANG==="fr"){privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}else if(LANG==="es"){privacy.href="privacy/notice-es.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=es";document.getElementById("localeNotice").textContent="Prototipo en español. La revisión jurídica no ha concluido.";}else {privacy.href="privacy/notice-de.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=de";document.getElementById("localeNotice").textContent="Deutscher Prototyp. Die rechtliche Prüfung ist nicht abgeschlossen.";}
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else if(LANG==="fr"){privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}else if(LANG==="es"){privacy.href="privacy/notice-es.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=es";document.getElementById("localeNotice").textContent="Prototipo en español. La revisión jurídica no ha concluido.";}else if(LANG==="zh"){document.getElementById("localeNotice").textContent="简体中文部分预览。详细法律解释、PDF指南样本、隐私说明及相关网站资料暂为英文。法律审查尚未完成。";privacy.textContent="隐私说明（英文，新标签页）";document.querySelector('a[href="guide/preview.html"]').textContent="查看指南样本（英文，新标签页）";}else {privacy.href="privacy/notice-de.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=de";document.getElementById("localeNotice").textContent="Deutscher Prototyp. Die rechtliche Prüfung ist nicht abgeschlossen.";}
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 
 const $=id=>document.getElementById(id);
 let answers={},cursor=0,draft=null;
-const el=(tag,txt,cls,raw=false)=>{let n=document.createElement(tag);if(txt!==undefined){n.textContent=raw?txt:T(txt);if(!raw&&((LANG==="ru"&&n.textContent===txt&&/[a-z]{3}/i.test(txt)&&!/[а-яё]/i.test(txt))||(LANG==="es"&&n.textContent===txt&&/[a-z]{4}/i.test(txt))))n.lang="en";}if(cls)n.className=cls;return n};
+const el=(tag,txt,cls,raw=false)=>{let n=document.createElement(tag);if(txt!==undefined){n.textContent=raw?txt:T(txt);if(!raw&&((LANG==="ru"&&n.textContent===txt&&/[a-z]{3}/i.test(txt)&&!/[а-яё]/i.test(txt))||((LANG==="es"||LANG==="zh")&&n.textContent===txt&&/[a-z]{4}/i.test(txt))))n.lang="en";}if(cls)n.className=cls;return n};
 function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):(q.options.find(x=>x.id===v)?(NavigatorI18n.option(LANG,q.options.find(x=>x.id===v))):T({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||"")||v);}
 function appendMaterials(target,items,heading="Related resources"){
  if(!items.length)return;
  const box=el("div",undefined,"material-links");box.append(el("p",T(heading)+T(" — general information, not a legal eligibility finding."),"small",true));
- const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",T(m.label)+T(" (opens in a new tab)"),undefined,true);a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
+ const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",T(m.label)+(LANG==="zh"?T(" (English-language page)"):"")+T(" (opens in a new tab)"),undefined,true);a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
 }
 const routeSnapshots={topics:{},resultTopics:{}};
 function renderRoutes(target){
@@ -76,7 +76,7 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
 function renderServices(active,screen,road){
  const v=NavigatorServiceEngine.build(active,screen,road,LANG),dest=$("serviceRecommendations");dest.replaceChildren();
  const heading=el("h3",v.mode==="urgent"?"Individual legal review":"Services relevant to your plans");dest.append(heading);
- for(const c of v.cards){const card=el("article",undefined,"support-option");card.append(el("h3",c.title),el("p",c.reason,"small"),el("p",c.description));const link=el("a","Explore service (new tab)","support-link");link.href=c.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);dest.append(card);}
+ for(const c of v.cards){const card=el("article",undefined,"support-option");card.append(el("h3",c.title),el("p",c.reason,"small"),el("p",c.description));const link=el("a","Explore service (new tab)","support-link");if(LANG==="zh")link.textContent+=T(" (English-language page)");link.href=c.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);dest.append(card);}
  const contact=el("a",T(v.contactLabel)+T(" (Telegram, new tab)"),"service-contact");contact.href=v.contactUrl;contact.target="_blank";contact.rel="noopener noreferrer";dest.append(contact,el("p",v.notice,"small"),el("p","Opening Telegram does not send your questionnaire answers. You choose what to share.","small"));
 }
 function renderResult(){
