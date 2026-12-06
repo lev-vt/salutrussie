@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-06",
+  "status": "draft_risk_model_not_approved_for_eligibility",
+  "sources": {
+    "rvp": {
+      "title": "115-ФЗ ст. 7, ред. с 25.10.2026",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/7/date20261025/"
+    },
+    "rvpo": {
+      "title": "115-ФЗ ст. 7.1",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/8fcd18df0de836ea9d6ba7abc81463967c153f6a/"
+    },
+    "vnzh": {
+      "title": "115-ФЗ ст. 9",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/"
+    },
+    "cit": {
+      "title": "138-ФЗ ст. 18",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5522e4ef868ea5d0186b287038ac4a38d04bdb31/"
+    },
+    "repeatCit": {
+      "title": "138-ФЗ ст. 35",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/a4764c8ab7005b6b868178650119bf5ae481a52d/"
+    },
+    "ban26": {
+      "title": "114-ФЗ ст. 26",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/c8aca7e43e8fb1078239ace74f7a52e1952af57b/"
+    },
+    "ban27": {
+      "title": "114-ФЗ ст. 27",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/487ed23b6c4844a759ab5ed7121a4e7d4d950b12/"
+    },
+    "reg": {
+      "title": "115-ФЗ ст. 31.2",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/1c720e98b3d69e67537743977f2c923d8c27d66a/"
+    },
+    "expulsionMode": {
+      "title": "115-ФЗ ст. 9.1",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/1/507119-federalnyy-zakon-ot-25-07-2002-n-115-fz?rangeId=6708979"
+    },
+    "restrictions": {
+      "title": "115-ФЗ ст. 31.1",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/9fd31330c216a11f7173795046a63b06e8fb5fcc/"
+    },
+    "departure": {
+      "title": "115-ФЗ ст. 31",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/814484f631d1926e37920d01a482a86365ae97c5/"
+    },
+    "koapAppeal": {
+      "title": "КоАП ст. 30.3",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/9ae21ddd95d2541114102cce9c92efe6fc637266/"
+    },
+    "kas": {
+      "title": "КАС ст. 219",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_176147/2f5aa04da27c7bf6acfe37bf09ff8fda2d86f306/"
+    },
+    "proportion": {
+      "title": "КоАП ст. 4.1, редакция с 03.11.2026",
+      "url": "https://klerk.systems/docs/koap_rf/article/4.1/date20261103/"
+    },
+    "plenum": {
+      "title": "Постановление Пленума ВС № 5, ред. 09.12.2025",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_52681/"
+    },
+    "rvpFuture1": {
+      "title": "115-ФЗ ст. 7 с 01.01.2027",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/7/date20270101/"
+    },
+    "rvpFuture2": {
+      "title": "115-ФЗ ст. 7 с 01.02.2027",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/7/date20270301/"
+    },
+    "citFuture": {
+      "title": "138-ФЗ ст. 18 с 01.02.2027",
+      "url": "https://klerk.systems/docs/fz_138_2023/article/18/date20270201/"
+    },
+    "departureFuture": {
+      "title": "115-ФЗ ст. 31, будущий п. 1.1",
+      "url": "https://base.garant.ru/483426300/802464714d4d10a819efb803557e9689/"
+    }
+  },
+  "flags": [
+    {
+      "id": "risk.detained",
+      "severity": "critical",
+      "ru": "Задержание или помещение в специальное учреждение",
+      "en": "Detention or placement in a special facility",
+      "sourceIds": [
+        "departure",
+        "restrictions"
+      ],
+      "notes": "Уточнить местонахождение, доступ к адвокату/переводчику, орган и документы. Срочная помощь без ожидания покупки гайда.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.expulsion_order",
+      "severity": "critical",
+      "ru": "Постановление о выдворении",
+      "en": "Administrative expulsion order",
+      "sourceIds": [
+        "koapAppeal",
+        "proportion",
+        "plenum"
+      ],
+      "notes": "Получить копию, дату вручения, статью/часть, орган, форму исполнения и сведения об обжаловании. Не путать с депортацией.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.deportation",
+      "severity": "critical",
+      "ru": "Решение о депортации",
+      "en": "Deportation decision",
+      "sourceIds": [
+        "departure",
+        "kas"
+      ],
+      "notes": "Решение, орган, дата осведомленности, исполнение, предварительная защита. Не применять 10-дневный срок КоАП автоматически.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.stay_shortened",
+      "severity": "critical",
+      "ru": "Сокращение срока пребывания или проживания",
+      "en": "Shortened stay or residence",
+      "sourceIds": [
+        "departure"
+      ],
+      "notes": "Отдельно установить решение и момент начала срока выезда, возможность обжалования и приостановления.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.permit_annulled",
+      "severity": "critical",
+      "ru": "Аннулирование РВП, РВПО или ВНЖ",
+      "en": "Residence permit annulled",
+      "sourceIds": [
+        "departure",
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "notes": "Не смешивать отказ в выдаче и аннулирование. Установить дату и способ выдачи/направления уведомления; срочно проверить последствия обжалования.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.rkl",
+      "severity": "critical",
+      "ru": "Включение в реестр контролируемых лиц",
+      "en": "Listed in register of controlled persons",
+      "sourceIds": [
+        "reg",
+        "expulsionMode",
+        "restrictions"
+      ],
+      "notes": "Режим высылки с внесения; ограничения до исключения. Проверка официального сервиса самим человеком; не передавать паспортные данные через навигатор. Проверить основание и исправление ошибки.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.expired_stay",
+      "severity": "critical",
+      "ru": "Возможно истёк законный срок пребывания",
+      "en": "Possible expired lawful stay",
+      "sourceIds": [
+        "departure",
+        "reg"
+      ],
+      "notes": "Уточнить визу, статус, въезд/выезд, основания продления. Просроченный учет не равен просроченному законному пребыванию; не объявлять нарушение без проверки.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.entry_ban",
+      "severity": "urgent",
+      "ru": "Запрет на въезд или нежелательность пребывания",
+      "en": "Entry ban or undesirability decision",
+      "sourceIds": [
+        "ban26",
+        "ban27",
+        "rvp",
+        "vnzh",
+        "kas"
+      ],
+      "notes": "Решение, орган, основание, дата, срок действия, исполнение; если в РФ, срочность critical. Отрицательная справочная проверка не гарантирует въезд.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.permit_refusal",
+      "severity": "urgent",
+      "ru": "Отказ в РВП, РВПО или ВНЖ",
+      "en": "Residence application refused",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "notes": "Уточнить тип статуса, основания, получение уведомления и действующий законный статус; отдельный срок повторной подачи.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.cit_refusal",
+      "severity": "urgent",
+      "ru": "Отклонение заявления о гражданстве",
+      "en": "Citizenship application rejected",
+      "sourceIds": [
+        "cit",
+        "repeatCit",
+        "kas"
+      ],
+      "notes": "Проверить специальный порядок обжалования, орган, основание и уведомление. Не применять универсальный год ожидания.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.medical_issue",
+      "severity": "urgent",
+      "ru": "Проблема с медосвидетельствованием",
+      "en": "Medical examination issue",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "notes": "Не собирать диагнозы/результаты анализов в бесплатном навигаторе. Проверить документы и сроки, порядок оспаривания, применимые исключения; не считать предварительный анализ окончательным юридическим фактом.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.expiry_soon",
+      "severity": "urgent",
+      "ru": "Приближается истечение документов",
+      "en": "Documents or stay expiring soon",
+      "sourceIds": [
+        "departure"
+      ],
+      "notes": "Продуктовый порог предупреждения 30 дней, не юридический срок. Уточнить какое именно право истекает; отдельные сроки подачи могут быть раньше.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.registration",
+      "severity": "urgent",
+      "ru": "Проблема миграционного учёта",
+      "en": "Migration registration issue",
+      "sourceIds": [
+        "reg"
+      ],
+      "notes": "Срок учета отдельно от законного пребывания; определить принимающую сторону, регион/эксперимент, факт проживания. 109-ФЗ и КоАП 18.8/18.9 требуют полного аудита.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.study_end",
+      "severity": "urgent",
+      "ru": "Отчисление или изменение формы обучения",
+      "en": "Study ended or changed",
+      "sourceIds": [
+        "rvpo"
+      ],
+      "notes": "Проверить перевод, документ о зачислении, дату отчисления, действительность статуса. Отдельно в образовательном реестре.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.job_end",
+      "severity": "urgent",
+      "ru": "Прекращение трудового договора",
+      "en": "Employment ended",
+      "sourceIds": [
+        "vnzh"
+      ],
+      "notes": "Определить основание статуса; квалифицированная профессия/IT ВНЖ — 30 рабочих дней для нового соответствующего договора; ВКС, ЕАЭС и патент имеют разные правила.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.prior_offences",
+      "severity": "review",
+      "ru": "Предыдущие административные нарушения",
+      "en": "Past administrative offences",
+      "sourceIds": [
+        "ban26",
+        "ban27",
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "notes": "Не любое нарушение и не любые два штрафа автоматически влекут одинаковые последствия. Состав, даты, вступление в силу, период повторности и применимый статус.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.criminal_issue",
+      "severity": "review",
+      "ru": "Уголовно-правовые обстоятельства",
+      "en": "Criminal-law issue",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit"
+      ],
+      "notes": "Судимость, преследование и приговор различаются; категория преступления и дата существенны. Только приватная консультация, без сбора деталей на первом экране.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.absences",
+      "severity": "review",
+      "ru": "Длительное отсутствие в РФ",
+      "en": "Long absences from Russia",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "notes": "Более шести месяцев суммарно за календарный год по соответствующим основаниям; исключения, специальные статусы и сроки отдельно. Не переносить на все типы ВНЖ.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.family_change",
+      "severity": "review",
+      "ru": "Изменение семейных обстоятельств",
+      "en": "Change in family circumstances",
+      "sourceIds": [
+        "rvp",
+        "vnzh"
+      ],
+      "notes": "Развод, недействительность брака, лишение/ограничение родительских прав, отмена усыновления, изменение записи рождения. Проверить первоначальное основание и действующие нормы; не всякий развод отменяет любой статус.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.documents",
+      "severity": "review",
+      "ru": "Ошибки, недостоверные данные или недостающие документы",
+      "en": "Document or data issue",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit"
+      ],
+      "notes": "Техническая ошибка не тождественна заведомо ложным сведениям или подделке; запросить подтверждение, не советовать скрывать факты.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.income_notice",
+      "severity": "review",
+      "ru": "Доход, налоговый учет или ежегодное уведомление",
+      "en": "Income, tax or annual notice issue",
+      "sourceIds": [
+        "rvp",
+        "vnzh",
+        "rvpFuture1"
+      ],
+      "notes": "Требования зависят от статуса, категории и даты. Не распространять общие требования на льготные категории; RVPO без ежегодного уведомления.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.security",
+      "severity": "review",
+      "ru": "Иное официальное ограничение",
+      "en": "Other official restriction",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit",
+        "ban27"
+      ],
+      "notes": "Ручная оценка без подробного опроса о взглядах, убеждениях или уголовных обстоятельствах.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.special821",
+      "severity": "review",
+      "ru": "Применимость специального порядка Указа 821",
+      "en": "Decree 821 scope review",
+      "sourceIds": [
+        "vnzh",
+        "cit"
+      ],
+      "notes": "Ссылка на scoped overlays ВНЖ/гражданства. Не применять ко всем основаниям. Только существующие обстоятельства, без рекомендации поступать на службу.",
+      "manualReview": true,
+      "approved": false
+    },
+    {
+      "id": "risk.missing_info",
+      "severity": "review",
+      "ru": "Неясный статус или отсутствуют документы",
+      "en": "Unclear status or missing documents",
+      "sourceIds": [
+        "reg",
+        "departure"
+      ],
+      "notes": "Не считать ответ «не знаю» отрицательным. Если есть текущая угроза, повышать срочность.",
+      "manualReview": true,
+      "approved": false
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "appeal.expulsion",
+      "sourceIds": [
+        "koapAppeal"
+      ],
+      "amount": 10,
+      "unit": "days",
+      "trigger": "copyDeliveredOrReceived",
+      "scope": "KoAP expulsion order, ordinary appeal",
+      "notes": "Восстановление пропущенного срока и исчисление проверить; не считать автоматически истекшим."
+    },
+    {
+      "id": "appeal.rvp_vnzh_admin",
+      "sourceIds": [
+        "rvp",
+        "vnzh"
+      ],
+      "amount": 3,
+      "unit": "workingDays",
+      "trigger": "noticeReceived",
+      "scope": "RVP/VNZh refusal or annulment administrative appeal"
+    },
+    {
+      "id": "appeal.rvp_vnzh_court",
+      "sourceIds": [
+        "rvp",
+        "vnzh"
+      ],
+      "amount": 3,
+      "unit": "months",
+      "trigger": "noticeReceived",
+      "scope": "RVP/VNZh refusal or annulment court appeal"
+    },
+    {
+      "id": "departure.shortened",
+      "sourceIds": [
+        "departure"
+      ],
+      "amount": 3,
+      "unit": "days",
+      "trigger": "stayOrResidenceShortened",
+      "scope": "General article31(1)",
+      "notes": "Момент начала и исключения индивидуально; future art31(1.1) separately."
+    },
+    {
+      "id": "departure.annulment",
+      "sourceIds": [
+        "departure"
+      ],
+      "amount": 15,
+      "unit": "days",
+      "trigger": "noticeIssuedOrSentAsStatutorilySpecified",
+      "scope": "RVP/RVPO/VNZh annulment",
+      "notes": "Не считать от получения во всех случаях; проверить обжалование и приостановление."
+    },
+    {
+      "id": "appeal.kas_general",
+      "sourceIds": [
+        "kas"
+      ],
+      "amount": 3,
+      "unit": "months",
+      "trigger": "learnedOfRightsViolation",
+      "scope": "General CAS rule unless special term applies",
+      "notes": "Запрет/депортация: проверка специальной нормы и обстоятельств, не автоматический расчет."
+    },
+    {
+      "id": "vnzh.reemployment",
+      "sourceIds": [
+        "vnzh"
+      ],
+      "amount": 30,
+      "unit": "workingDays",
+      "trigger": "qualifyingContractTerminated",
+      "scope": "Listed professional and qualifying IT VNZh",
+      "notes": "Требования к новому договору различаются; аннулирование аккредитации IT отдельно."
+    }
+  ],
+  "banRules": [
+    {
+      "provision": "26.4",
+      "type": "discretionary",
+      "condition": "Repeated administrative liability within three years",
+      "years": 3,
+      "trigger": "lastDecisionEffective",
+      "notes": "Check statutory conditions and discretion",
+      "sourceIds": [
+        "ban26"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "26.8",
+      "type": "discretionary",
+      "condition": "Failed to leave within 30 days after lawful stay ended",
+      "years": 3,
+      "trigger": "departure",
+      "notes": "Medical/family emergency and force majeure exceptions",
+      "sourceIds": [
+        "ban26"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.2",
+      "type": "mandatory",
+      "condition": "Previous expulsion/deportation/readmission",
+      "years": 5,
+      "trigger": "expulsionDeportationReadmission",
+      "notes": "Verify actual enforcement and applicable decision",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.2.1",
+      "type": "mandatory",
+      "condition": "Repeated expulsion/deportation/readmission",
+      "years": 10,
+      "trigger": "lastExpulsionDeportationReadmission",
+      "notes": "Verify count and relevant events",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.10",
+      "type": "mandatory",
+      "condition": "Unpaid covered taxes, fines or removal expenses",
+      "years": null,
+      "trigger": "fullPayment",
+      "notes": "Until full payment; verify actual statutory avoidance and amounts",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.11",
+      "type": "mandatory",
+      "condition": "Repeated specified administrative offences in one year",
+      "years": 5,
+      "trigger": "lastDecisionEffective",
+      "notes": "Specific public order/security, migration or work offences",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.12",
+      "type": "mandatory",
+      "condition": "Exceeded 90-day annual stay limit",
+      "years": 3,
+      "trigger": "departure",
+      "notes": "Check valid exceptions, constitutional interpretation and applicable historical law",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.13",
+      "type": "mandatory",
+      "condition": "Continuous overstay >180 and <=270 days",
+      "years": 5,
+      "trigger": "departure",
+      "notes": "Check applicable stay end and actual dates",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    },
+    {
+      "provision": "27.1.14",
+      "type": "mandatory",
+      "condition": "Continuous overstay >270 days",
+      "years": 10,
+      "trigger": "departure",
+      "notes": "Check applicable stay end and actual dates",
+      "sourceIds": [
+        "ban27"
+      ],
+      "approved": false
+    }
+  ],
+  "screen": {
+    "id": "current_or_previous_migration_issue",
+    "en": "Have you had any immigration problems in Russia?",
+    "ru": "Были ли у вас проблемы с миграционным статусом в России?",
+    "choices": [
+      {
+        "id": "current",
+        "en": "Yes, I have a current problem",
+        "ru": "Да, есть проблема сейчас"
+      },
+      {
+        "id": "past",
+        "en": "Yes, in the past",
+        "ru": "Да, были раньше"
+      },
+      {
+        "id": "no_known",
+        "en": "No, as far as I know",
+        "ru": "Нет, насколько мне известно"
+      },
+      {
+        "id": "unknown",
+        "en": "I am not sure",
+        "ru": "Не уверен"
+      },
+      {
+        "id": "prefer_not",
+        "en": "Prefer to discuss privately",
+        "ru": "Предпочитаю обсудить лично"
+      }
+    ],
+    "note": "Ask early for anyone with current/past Russia connection, or known issue outside Russia. Skip if prior answers establish risk; do not skip relevant risk for a different primary goal. Follow up only on relevant issue types; no collection of identifying or medical/criminal details."
+  },
+  "triage": {
+    "levels": [
+      "standard",
+      "review",
+      "urgent",
+      "critical"
+    ],
+    "priority": "highest known flag wins; preserve simultaneous flags, do not erase candidate routes",
+    "unknown": "unknown/prefer_not never treated as no; show manual review if material; no automatic prohibition or admission",
+    "productWarningDays": 30,
+    "productWarningNotLaw": true,
+    "criticalAction": "Free visible prompt to promptly contact qualified lawyer; if detained, request access to legal counsel and interpreter. No payment gate on safety information.",
+    "deadlinePolicy": "No automatic date calculator before verification of triggers, procedural time counting, weekends, timezones, restoration, notice and special exceptions. No assumption appeal suspends execution or authorizes stay.",
+    "routePolicy": "Preserve ordinary candidates as conditional, do not present as available until risk reviewed. No legal ranking or probability score."
+  },
+  "substantiveOverlays": [
+    {
+      "id": "risk.refusal_by_status",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit"
+      ],
+      "note": "Maintain separate refusal and annulment grounds by exact status, issuance basis, applicable exceptions and date. No single global blacklist. Article 9 has subsets for special categories; article 7/7.1 have exceptions too."
+    },
+    {
+      "id": "risk.proportionality",
+      "sourceIds": [
+        "proportion",
+        "plenum"
+      ],
+      "note": "KoAP 4.1(3.8) proportionality review: family, duration, taxes, income, housing, profession, conduct, citizenship application and other circumstances. Statutory excluded offences/categories, exact edition and competence must be checked. Fine 40–50k or mandatory work only where statutory provision permits; no guarantee. Do not equate Russian family with immunity."
+    },
+    {
+      "id": "risk.rkl_exit",
+      "sourceIds": [
+        "reg",
+        "expulsionMode",
+        "restrictions"
+      ],
+      "note": "Art31.2(7): departure, acquisition of lawful grounds, revocation or court finding unlawful of underlying decision, death. Publication serves as notice. No guarantee that removal from register equals lifting entry ban; check restrictions and independent decisions."
+    },
+    {
+      "id": "risk.future_241_jan",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "rvpFuture1"
+      ],
+      "note": "Article7(1)(8), (1.9) income changes; audit applicable groups and exceptions; not active now."
+    },
+    {
+      "id": "risk.future_314_feb",
+      "effectiveFrom": "2027-02-01",
+      "sourceIds": [
+        "rvpFuture2",
+        "citFuture",
+        "vnzh",
+        "rvpo"
+      ],
+      "note": "Revisions criminal grounds and documentary requirements; verify 314-FZ, precise provisions and transitions before activating."
+    },
+    {
+      "id": "risk.future_241_mar",
+      "effectiveFrom": "2027-03-01",
+      "sourceIds": [
+        "departureFuture"
+      ],
+      "note": "Article31(1.1) departure within three days from entry into force of decision under art5(9.1). Separate future rule; audit full law."
+    }
+  ],
+  "pending": [
+    "Full line-by-line legal source audit of refusal/exemptions including exact provision mapping by status, 109-FZ, regional experiments, procedural rules, language/medical exceptions, criminal-law classification and current special decrees.",
+    "Full ban grounds including security, visa, document, undesirability, treaty and constitutional exceptions; nine common patterns above are nonexhaustive.",
+    "Verify RVPO appeal-specific rule, citizenship appeal route, repeat filing restrictions, interim relief and court jurisdiction before calculator.",
+    "Audit official register access URL, no personal-data submission, consent and data minimization before launch.",
+    "No executable eligibility or automated deadlines; legal reviewer sign-off and adverse cases QA pending."
+  ]
+}

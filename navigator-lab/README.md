@@ -1,6 +1,6 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.8 core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
+Status: 0.9 risk model and core RVP/RVPO/VNZh/citizenship/entry/work/stay legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
@@ -22,7 +22,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [x] 08 Inventory core VNZh grounds (draft; follow-up audits in tasks 09, 11, 12, 27).
 - [x] 09 Inventory core citizenship grounds (draft; follow-up audits tasks 11, 12, 27).
 - [x] 10 Inventory core visa, work and temporary-stay routes (draft; follow-up audits tasks 11, 12, 27).
-- [ ] 11 Model exceptions, restrictions and urgency flags.
+- [x] 11 Model core exceptions, restrictions and urgency flags (draft; detailed legal audit tasks 12, 27).
 - [ ] 12 Verify official legal sources, effective dates and amendments.
 - [ ] 13 Define question and answer registry.
 - [ ] 14 Implement adaptive questioning with reversible answers.
@@ -48,5 +48,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 11: exceptions, restrictions and urgency flags. Task 10: legal/ENTRY-WORK-STAY.md and legal/entry-work-stay-registry.json. Country-specific visa table import pending. No executable legal predicates. Task 05 regression suite still pending execution.
-0.8 includes draft RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 12: verify official legal sources, effective dates and amendments. Task 11: legal/RISKS.md and legal/risk-registry.json. Country-specific visa table import pending. No executable legal predicates or deadline calculator. Task 05 regression suite still pending execution.
+0.9 includes draft risk model and RVP, RVPO, VNZh, citizenship and entry/work/stay legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
