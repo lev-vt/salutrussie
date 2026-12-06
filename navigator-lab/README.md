@@ -1,0 +1,51 @@
+# SalutRussie Immigration Navigator — isolated development lab
+
+Status: 0.1 UI scaffold only. NOT a legal assessment or production release.
+Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
+Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
+All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
+
+## Product
+First screen: Find your path to Russia / Find my immigration pathway / Free assessment · Personalized results.
+Start with goal, then adapt questions; show candidate routes progressively with explanations and reasons. Re-evaluate when a previous answer changes. The final free result should explain conditions, not promise status; optional paid individual guide, legal consultation and packages. Payment is not implemented and pricing is not approved.
+Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, light #FCFAF6, display/body fonts. Navigator-specific CTA green #24564B per approved concept. Mobile first; keyboard accessible.
+
+## Master plan (30 tasks)
+- [x] 01 Locate current five-language source and pin commit.
+- [x] 02 Review source homepage, CSS and responsive approach.
+- [x] 03 Create isolated development branch.
+- [x] 04 Initialize isolated technical scaffold and documentation.
+- [ ] 05 Define goals and user intents.
+- [ ] 06 Inventory RVP legal grounds.
+- [ ] 07 Inventory RVPO grounds.
+- [ ] 08 Inventory VNZh grounds.
+- [ ] 09 Inventory citizenship grounds.
+- [ ] 10 Inventory visa, work and temporary-stay routes.
+- [ ] 11 Model exceptions, restrictions and urgency flags.
+- [ ] 12 Verify official legal sources, effective dates and amendments.
+- [ ] 13 Define question and answer registry.
+- [ ] 14 Implement adaptive questioning with reversible answers.
+- [ ] 15 Implement rule-based filtering and ranking.
+- [ ] 16 Build personalized roadmap and alternative routes.
+- [ ] 17 Connect explanations and site materials.
+- [ ] 18 Implement final launch screen and CTA (scaffold in 0.1).
+- [ ] 19 Implement sequential questions (scaffold in 0.1).
+- [ ] 20 Implement dynamic route cards (topic preview only in 0.1).
+- [ ] 21 Implement final personalized result (scaffold in 0.1).
+- [ ] 22 Responsive and accessibility refinements.
+- [ ] 23 Design paid individual PDF guide.
+- [ ] 24 Integrate payment with server-side verification.
+- [ ] 25 Connect consultation and service packages.
+- [ ] 26 Review personal data, consent, storage and security.
+- [ ] 27 Legal scenario QA including adverse/unknown cases.
+- [ ] 28 Browser and mobile QA.
+- [ ] 29 Localize RU/EN/FR/DE/ES, later ZH as appropriate.
+- [ ] 30 User approval and isolated integration/release planning.
+
+## Engineering guardrails
+Separate legal rules, question definitions, translations, route output and UI in subsequent iterations. Each rule has stable id, jurisdiction, legal source URL, provision, effective date, reviewed date, conditions, exclusions, unknown-state behavior, and reviewer approval. Three-valued logic: true / false / unknown. Never infer eligibility solely from citizenship, financial willingness, age, or a single answer. Distinguish current eligibility, future prerequisites, excluded routes, and lawyer-review cases. Unknown answers must not silently eliminate potentially valid routes. No fabricated fees, deadlines, probabilities, citations or outcome guarantees. Urgent status and adverse cases need explicit review, not routine recommendations. No generative AI needed for eligibility decisions.
+Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
+
+## Next increment
+Task 05: define goals taxonomy and distinguish outcome (temporary stay, settlement, citizenship) from means (work, study, family, business, investment). Then task 06: verified RVP grounds, including Decree 702, without prematurely encoding unverified rules.
+0.1 includes only sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
