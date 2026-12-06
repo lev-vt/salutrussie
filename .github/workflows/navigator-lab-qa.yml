@@ -59,6 +59,7 @@ jobs:
             python navigator-lab/qa/fr_smoke.py
             python navigator-lab/qa/de_smoke.py
             python navigator-lab/qa/es_smoke.py
+            python navigator-lab/qa/zh_smoke.py
           fi
       - uses: actions/upload-artifact@v4
         if: always()
