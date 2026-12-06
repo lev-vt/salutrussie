@@ -11,7 +11,7 @@ if(LANG!=="en"){
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
  document.getElementById("languageNote").textContent=LANG==="ru"?"Смена языка начинает анкету заново.":T("Language change starts a new assessment.");
  document.getElementById("localeNotice").hidden=false;
- const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else document.getElementById("localeNotice").textContent="Prototype français partiel : les explications juridiques détaillées, certaines descriptions, la confidentialité et le guide PDF restent en anglais. Aucun droit n’est confirmé.";
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else document.getElementById("localeNotice").textContent="Prototype français : la confidentialité et le guide PDF restent en anglais. La vérification juridique n’est pas terminée.";
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 
@@ -91,7 +91,7 @@ function renderResult(){
  const list=steps=>{const ol=el("ol",undefined,"roadmap-steps");ol.append(...steps.map(stage));return ol};
  $("nextActions").replaceChildren(list(view.next));
  const dest=$("roadmap");dest.replaceChildren();
- const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h3",LANG==="ru"?[road.primary,...road.alternatives].find(x=>x?.id===p.id)?.ru||T(p.title):p.title),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
+ const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h3",NavigatorI18n.plan(LANG,p,[road.primary,...road.alternatives].find(x=>x?.id===p.id))),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
  if(view.primary)dest.append(plan(view.primary,true));
  else if(!view.urgent)dest.append(el("p",view.mode==="compare"?"Compare these conditional options before choosing a strategy.":"More individual information is needed before a strategy can be suggested.","small"));
  if(view.alternatives.length){const d=el("details",undefined,"route-details");d.open=!view.primary;d.append(el("summary","Alternative strategies ("+view.alternatives.length+")"));const grid=el("div",undefined,"result-alternatives");grid.append(...view.alternatives.map(p=>plan(p)));d.append(grid);dest.append(d);}
