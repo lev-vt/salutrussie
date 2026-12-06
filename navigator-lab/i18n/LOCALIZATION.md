@@ -35,3 +35,6 @@ Previous run 47691812620 completed successfully, including full French questionn
 
 ## Increment 7 — 0.33
 German partial preview: 41 question definitions and hints, all 136 distinct question/goal/horizon choice labels, 130 route titles keyed by ID, 184 common strings. 16 structural/coverage checks executed in V8. Added Chromium mobile smoke test, not yet run. German service and resource paths use existing language-aware engines. Detailed reasons and roadmap steps, service descriptions, privacy and guide remain English; explicit notice. No legal predicates modified. No production changes. French guide/privacy CI run 47693501778 was still in progress at initial check. Next: German detailed prose and full localization QA.
+
+## Increment 8 — 0.34
+Previous run 47693850075 completed successfully. German detailed screening explanations, roadmap stages, dynamic warnings, plan titles and service prose translated. 338 common strings; 5693 coverage checks across 19 synthetic profiles and source fields in V8. No missing tested text; these are repeated checks, not independent legal scenarios. Full German questionnaire-to-result Chromium test added; new CI results pending. German privacy and synthetic guide remain English and explicitly labeled. No legal predicates modified or legal approval. German guide/privacy next; then Spanish.
