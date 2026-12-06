@@ -6,18 +6,18 @@ const QL=q=>NavigatorI18n.question(LANG,q);
 const H=q=>NavigatorI18n.hint(LANG,q);
 document.documentElement.lang=LANG;
 if(LANG!=="en"){
- document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":LANG==="fr"?"Trouvez votre voie vers la Russie · SalutRussie — Prototype":"Finden Sie Ihren Weg nach Russland · SalutRussie — Prototyp";
+ document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":LANG==="fr"?"Trouvez votre voie vers la Russie · SalutRussie — Prototype":LANG==="es"?"Encuentre su camino hacia Rusia · SalutRussie — Prototipo":"Finden Sie Ihren Weg nach Russland · SalutRussie — Prototyp";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.lab-languages a")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
  document.getElementById("languageNote").textContent=LANG==="ru"?"Смена языка начинает анкету заново.":T("Language change starts a new assessment.");
  document.getElementById("localeNotice").hidden=false;
- const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else if(LANG==="fr"){privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}else {privacy.href="privacy/notice-de.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=de";document.getElementById("localeNotice").textContent="Deutscher Prototyp. Die rechtliche Prüfung ist nicht abgeschlossen.";}
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else if(LANG==="fr"){privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}else if(LANG==="es"){const notice=document.getElementById("localeNotice");notice.textContent="Prototipo parcial en español. Las explicaciones jurídicas detalladas, la guía PDF de ejemplo y el aviso de privacidad aún están en inglés. La revisión jurídica no ha concluido.";privacy.lang="es";privacy.textContent="Información de privacidad (en inglés, nueva pestaña)";const guide=document.querySelector('a[href="guide/preview.html"]');guide.textContent="Ver ejemplo de la guía (en inglés, nueva pestaña)";}else {privacy.href="privacy/notice-de.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=de";document.getElementById("localeNotice").textContent="Deutscher Prototyp. Die rechtliche Prüfung ist nicht abgeschlossen.";}
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 
 const $=id=>document.getElementById(id);
 let answers={},cursor=0,draft=null;
-const el=(tag,txt,cls,raw=false)=>{let n=document.createElement(tag);if(txt!==undefined){n.textContent=raw?txt:T(txt);if(!raw&&LANG==="ru"&&n.textContent===txt&&/[a-z]{3}/i.test(txt)&&!/[а-яё]/i.test(txt))n.lang="en";}if(cls)n.className=cls;return n};
+const el=(tag,txt,cls,raw=false)=>{let n=document.createElement(tag);if(txt!==undefined){n.textContent=raw?txt:T(txt);if(!raw&&((LANG==="ru"&&n.textContent===txt&&/[a-z]{3}/i.test(txt)&&!/[а-яё]/i.test(txt))||(LANG==="es"&&n.textContent===txt&&/[a-z]{4}/i.test(txt))))n.lang="en";}if(cls)n.className=cls;return n};
 function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):(q.options.find(x=>x.id===v)?(NavigatorI18n.option(LANG,q.options.find(x=>x.id===v))):T({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||"")||v);}
 function appendMaterials(target,items,heading="Related resources"){
  if(!items.length)return;
