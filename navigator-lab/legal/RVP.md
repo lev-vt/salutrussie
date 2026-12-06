@@ -31,3 +31,7 @@ See [rvp-registry.json](rvp-registry.json) for stable IDs, bilingual labels, fac
 - special decree family preserved: PASS
 
 10 structural checks executed on generated registry data in development tool. No executable legal predicates, no browser test, no production deployment. Task 05 regression suite still awaits execution. Task 06 core inventory completed; cross-instrument completeness, treaty details and reviewer approval are explicit open items at tasks 08, 11, 12, 27. Next: task 07 RVPO.
+
+## Update: 702 repeat application (2026-12-06)
+
+Federal Law 314-FZ of 04.08.2026, effective 01.02.2027, adds art. 6(5.2) and art. 6.1(9). Repeat application under Decree 702 from six to four months before current RVP expiration. Not automatic extension. Illustrative three plus three years if granted; exact duration depends on dates. No express repeat-count cap in the new text; no unlimited-renewal promise. Treat as future rule before effective date. Relevant to long-term and multi-year goals. Sources and conditions recorded in rvp-registry.json. No live eligibility logic.

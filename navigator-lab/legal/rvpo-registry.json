@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-06",
+  "status": "draft_inventory_not_approved_for_eligibility",
+  "sources": {
+    "law62": {
+      "title": "115-ФЗ ст. 6.2, редакция от 25.10.2026",
+      "url": "https://bnlegal.ru/normativka/fz-2002-07-25-115-fz/statya-6-2/"
+    },
+    "law71": {
+      "title": "115-ФЗ ст. 7.1",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/8fcd18df0de836ea9d6ba7abc81463967c153f6a/"
+    },
+    "law8": {
+      "title": "115-ФЗ ст. 8, редакция от 25.10.2026",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+    },
+    "letter": {
+      "title": "Письмо Минобрнауки 14.03.2025 № МН-12/696",
+      "url": "https://base.garant.ru/412210728/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+    },
+    "law151": {
+      "title": "115-ФЗ ст. 15.1",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/443b9d69fea13cc5f1b681847cd6c139a2002c63/"
+    },
+    "law314": {
+      "title": "Федеральный закон от 04.08.2026 № 314-ФЗ, ст. 1 п. 2, п. 3 подп. г; ст. 3",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+      "asOf": "2026-12-06",
+      "effectiveFrom": "2027-02-01"
+    }
+  },
+  "eligiblePrograms": [
+    "bachelor",
+    "specialist",
+    "master",
+    "residency",
+    "assistantship",
+    "postgraduate"
+  ],
+  "programRule": "Государственная образовательная или научная организация; очная форма; госаккредитация соответствующей программы, кроме отдельно указанной законом аспирантуры/адъюнктуры.",
+  "routes": [
+    {
+      "id": "rvpo.initial",
+      "ru": "РВПО при обучении",
+      "en": "Education-based temporary residence",
+      "provisions": [
+        "115-ФЗ ст. 6 п. 1",
+        "ст. 6.2 п. 1–6, 11"
+      ],
+      "sourceIds": [
+        "law62",
+        "letter"
+      ],
+      "requiredFacts": [
+        "currentlyEnrolledInRussia",
+        "fullTime",
+        "stateEducationalOrScientificInstitution",
+        "eligibleHigherEducationProgram",
+        "accreditationWhereRequired",
+        "enrollmentDocument"
+      ],
+      "duration": {
+        "basis": "programCompletionDate",
+        "additionalCalendarDays": 180
+      },
+      "decisionPeriodMonths": 2,
+      "quotaRequired": false,
+      "annualResidenceNoticeRequired": false,
+      "notes": "Подача в субъекте обучения; дактилоскопия, фото, медосвидетельствование. Готовность учиться — перспектива, не действующее основание. СПО, подготовительные курсы, заочная/очно-заочная форма и частная организация сами по себе не соответствуют ст. 6.2. Уточнить аккредитацию и государственный статус по документам. Отдельно проверять общие основания отказа и легальность пребывания.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "rvpo.to_vnzh",
+      "ru": "ВНЖ после завершения обучения с РВПО",
+      "en": "Permanent residence after graduation with RVPO",
+      "provisions": [
+        "115-ФЗ ст. 8 п. 1.1 и 2.1"
+      ],
+      "sourceIds": [
+        "law8",
+        "letter"
+      ],
+      "requiredFacts": [
+        "previouslyGrantedRvpo",
+        "completedQualifyingProgramAtStateInstitution",
+        "graduationDate",
+        "applicationWithinThreeYearsAfterCompletion"
+      ],
+      "filingWindowYears": 3,
+      "newOrdinaryRvpRequired": false,
+      "honoursRequired": false,
+      "notes": "Не требовать красный диплом или предварительный год проживания по обычному РВП. Три года для подачи не дают права оставаться в РФ без законного статуса; отдельно проверить срок РВПО, основания пребывания и процедуру подачи.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "vnzh.honours_degree",
+      "ru": "Прямой ВНЖ по диплому с отличием",
+      "en": "Direct permanent residence with honours degree",
+      "provisions": [
+        "115-ФЗ ст. 8 п. 2 подп. 11"
+      ],
+      "sourceIds": [
+        "law8",
+        "law151"
+      ],
+      "requiredFacts": [
+        "higherEducationCompletedInRussia",
+        "fullTime",
+        "stateAccreditedProgram",
+        "honoursEducationAndQualificationDocument"
+      ],
+      "previousRvpoRequired": false,
+      "notes": "Самостоятельное основание. Не переносить условие государственной организации из ст. 6.2: в подп. 11 оно отдельно не установлено. Проверить документы и общие условия; не путать языковой экзамен и возможность подтверждения образования документом по ст. 15.1.",
+      "approved": false,
+      "executable": false
+    }
+  ],
+  "relatedRoutes": [
+    "rvp.ex_ussr_education",
+    "student_visa_or_stay_pending_task10"
+  ],
+  "events": [
+    {
+      "id": "rvpo.transfer",
+      "provisions": [
+        "ст. 6.2 п. 9",
+        "ст. 7.1 п. 2"
+      ],
+      "sourceIds": [
+        "law62",
+        "law71"
+      ],
+      "deadlineDays": 30,
+      "trigger": "expulsionOrderForTransfer",
+      "notes": "При переводе в другую государственную образовательную/научную организацию на соответствующую очную программу представить документ о зачислении выдавшему РВПО органу МВД в течение 30 дней от распорядительного акта об отчислении; не считать перевод автоматически безопасным."
+    },
+    {
+      "id": "rvpo.early_end",
+      "provisions": [
+        "ст. 7.1 п. 1 подп. 12, п. 2"
+      ],
+      "sourceIds": [
+        "law71"
+      ],
+      "notes": "Досрочное прекращение или переход на очно-заочную/заочную форму — риск отказа/аннулирования; исключение для предусмотренного законом перевода. Срочная индивидуальная проверка, не обычный маршрут."
+    },
+    {
+      "id": "rvpo.future_changes",
+      "effectiveFrom": "2027-02-01",
+      "sourceIds": [
+        "law314"
+      ],
+      "notes": "Новые требования и основания отказа, включая документ о судимости в предусмотренных законом случаях, проверять по ст. 15.4 и переходным нормам ст. 3 закона 314-ФЗ; не применять заранее. Аудит задач 11–12."
+    }
+  ],
+  "questions": [
+    {
+      "id": "educationStage",
+      "choices": [
+        "currentlyStudyingInRussia",
+        "alreadyGraduatedInRussia",
+        "wouldConsiderStudy",
+        "notInterested",
+        "unknown"
+      ],
+      "note": "Ask only if facts not known; no preference may hide a completed qualification."
+    },
+    {
+      "id": "program",
+      "when": "currentOrCompletedRussianStudy",
+      "choices": [
+        "bachelor",
+        "specialist",
+        "master",
+        "residency",
+        "assistantship",
+        "postgraduate",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "id": "institutionAndForm",
+      "when": "currentOrCompletedRussianStudy",
+      "note": "Ask form, state status, accreditation only where they change the candidate ground; reuse answers."
+    },
+    {
+      "id": "previousRvpo",
+      "when": "completedQualifyingProgram",
+      "note": "Yes/no/unknown; graduation date for time window."
+    },
+    {
+      "id": "honours",
+      "when": "completedHigherEducationInRussia",
+      "note": "Independent of previous RVPO; ask only when useful."
+    }
+  ],
+  "unknownPolicy": "Unknown keeps candidate pending. A negative preference is not evidence that a past qualification is absent. No automatic decision.",
+  "pending": [
+    "Full admission/visa procedure, transition after graduation and application pending status: tasks 10–12.",
+    "General and special refusal provisions, 2027 requirements, transitional rules: tasks 11–12.",
+    "Review diploma-based language confirmation, official procedure and document list; no universal exam exemption claim for VNZh.",
+    "Reviewer approval and executable predicates: tasks 13–15 and 27."
+  ]
+}

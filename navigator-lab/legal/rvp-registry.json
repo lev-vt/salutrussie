@@ -54,6 +54,24 @@
       "title": "Распоряжение Правительства РФ 07.10.2026 № 2807-р (2027)",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_546462/",
       "asOf": "2026-12-06"
+    },
+    "law314": {
+      "title": "Федеральный закон от 04.08.2026 № 314-ФЗ, ст. 1 п. 2, п. 3 подп. г; ст. 3",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+      "asOf": "2026-12-06",
+      "effectiveFrom": "2027-02-01"
+    },
+    "law6future": {
+      "title": "115-ФЗ, ст. 6, редакция с 01.02.2027",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/6/date20270201/",
+      "asOf": "2026-12-06",
+      "effectiveFrom": "2027-02-01"
+    },
+    "law61future": {
+      "title": "115-ФЗ, ст. 6.1, редакция с 01.02.2027",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/6.1/date20270201/",
+      "asOf": "2026-12-06",
+      "effectiveFrom": "2027-02-01"
     }
   },
   "common": {
@@ -411,11 +429,43 @@
         "movesToRussiaForResidenceFromRelevantCountry",
         "decree702MotivesConfirmed"
       ],
-      "notes": "Внеквотное РВП без документа о знании языка, истории, законодательства. Проверить связь страны переезда, гражданства/постоянного проживания и мотивов; не делать вывод только по паспорту. Не хранить политические взгляды в профиле.",
+      "notes": "Внеквотное РВП без документа о знании языка, истории, законодательства. Проверить связь страны переезда, гражданства/постоянного проживания и мотивов; не делать вывод только по паспорту. Не хранить политические взгляды в профиле. С 01.02.2027 предусмотрено повторное обращение; см. futureChanges. Маршрут релевантен для многолетнего проживания, не только будущего ВНЖ.",
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "futureChanges": [
+        {
+          "id": "rvp.decree702.repeat",
+          "effectiveFrom": "2027-02-01",
+          "statusAsOf": "enacted_not_yet_effective",
+          "sourceIds": [
+            "law314",
+            "law6future",
+            "law61future"
+          ],
+          "provisions": [
+            "115-ФЗ ст. 6 п. 5.2",
+            "115-ФЗ ст. 6.1 п. 9"
+          ],
+          "requires": [
+            "previousRvpIssuedUnder702",
+            "applicationDateOnOrAfterEffectiveDate",
+            "filingWithinSixToFourMonthsBeforeExpiration",
+            "currentDecreeAndApplicableRequirementsConfirmed"
+          ],
+          "filingWindowMonthsBeforeExpiry": {
+            "earliest": 6,
+            "latest": 4
+          },
+          "initialAndRepeatPermitDefaultYears": 3,
+          "illustrativeTotalYears": 6,
+          "explicitRepeatCountLimit": null,
+          "notes": "Повторная выдача, не автоматическое продление. Ориентир около шести лет при успешной повторной выдаче; фактическая продолжительность зависит от дат. Прямой предел числа повторных обращений в новой норме не указан; не обещать бессрочность, отсутствие повторных проверок или непрерывность до проверки практики. До 01.02.2027 показывать как будущее правило. Не смешивать с правом повторного обращения после отказа/аннулирования. Переход на ВНЖ не обязателен для самого повторного обращения; сравнить альтернативы и риски.",
+          "approved": false,
+          "executable": false
+        }
+      ]
     },
     {
       "id": "rvp.decree883_principal",

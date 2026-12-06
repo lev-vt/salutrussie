@@ -1,6 +1,6 @@
 # SalutRussie Immigration Navigator — isolated development lab
 
-Status: 0.4 core RVP legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
+Status: 0.5 core RVP/RVPO legal inventory plus simplified UI scaffold. NOT a legal assessment or production release.
 Base: es-zh-development @ bcbdbda9565646e2f614045c2866bbc41064cbba (2026-11-29); verified five-language source code 51b7d72598c7bd6b1c5061c25efdf601f9003152.
 Branch: feature/immigration-navigator. Repository is public; no client or confidential data. No deployment, no merges, no changes to main, gh-pages, es-zh-development, v3, REG.RU, DNS, mail or SEO.
 All files of this lab live outside v3 in navigator-lab/. The existing production packaging is not extended. Open navigator-lab/index.html locally from a checkout. The HTML has no external service calls; font CSS is from the checked-out website. noindex is not access control.
@@ -18,7 +18,7 @@ Design: reuse site navy #131B2E, burgundy #79172B, gold #A9803E, cream #F7F0E4, 
 - [x] 04 Initialize isolated technical scaffold and documentation.
 - [x] 05 Define goals and user intents.
 - [x] 06 Inventory RVP core legal grounds (draft; follow-up audits in tasks 08, 11, 12, 27).
-- [ ] 07 Inventory RVPO grounds.
+- [x] 07 Inventory RVPO grounds (draft; follow-up audits in tasks 08, 10–12, 27).
 - [ ] 08 Inventory VNZh grounds.
 - [ ] 09 Inventory citizenship grounds.
 - [ ] 10 Inventory visa, work and temporary-stay routes.
@@ -48,5 +48,5 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
-Task 07: RVPO legal inventory. Task 06 draft: legal/RVP.md and legal/rvp-registry.json; no executable eligibility logic. Task 05 regression suite still pending execution.
-0.4 includes a draft RVP legal inventory and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
+Task 08: VNZh legal inventory. Task 07: legal/RVPO.md and legal/rvpo-registry.json. 702 repeat-application amendment effective 2027-02-01 recorded separately in RVP registry. No executable legal predicates. Task 05 regression suite still pending execution.
+0.5 includes draft RVP and RVPO legal inventories and simplified goal taxonomy, conditional horizon/status questions, sample onboarding and topic suggestions, explicitly not legal eligibility; no real advice, payment, submission, analytics, localization or deployment. Browser QA pending.
