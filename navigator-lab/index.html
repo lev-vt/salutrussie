@@ -96,6 +96,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .result-block h2{font-size:clamp(21px,3vw,27px);margin:0 0 14px}#topicsTitle{font-size:23px;margin:0 0 10px}.path-card h3,.result-plan h3,.support-option h3{font-size:19px;line-height:1.3;margin:6px 0 10px}
 
+.service-recommendations{min-width:0;display:grid;gap:12px}.service-recommendations .support-option{min-width:0}.service-contact{display:inline-block;min-height:44px;padding:12px 16px;border-radius:6px;background:var(--green);color:white;text-decoration:none;font-weight:650;overflow-wrap:anywhere}.service-recommendations .service-contact:focus-visible{outline:3px solid var(--seal);outline-offset:3px}.service-recommendations .small{margin:4px 0}
 </style></head><body><a class="sr-lab-skip" href="#mainContent">Skip to main content</a><header class="nav"><span class="brand">SalutRussie</span><span class="tag">Immigration Navigator · Lab</span></header>
 <main id="mainContent" tabindex="-1"><section class="hero launch" id="landing" aria-labelledby="launchHeading">
   <div class="launch-copy">
@@ -117,7 +118,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
     <p class="launch-caveat">The navigator is an initial orientation tool, not a decision on legal eligibility.</p>
   </div>
 </section>
-<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.21.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
+<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.23.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
 <div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h1 id="question" tabindex="-1"></h1><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form><a class="jump-preview" href="#topicsTitle" id="jumpPreview">View potential pathways ↓</a></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h2 id="topicsTitle" tabindex="-1">Pathways to explore</h2><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><p id="pathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="topics"></div></aside></div>
 <section class="panel result-shell" id="result" hidden aria-labelledby="resultHeading">
  <div class="result-header"><span class="kicker">Your assessment · Free result</span><h1 id="resultHeading" tabindex="-1">Your personal immigration roadmap</h1><p id="resultNotice" class="result-notice"></p></div>
@@ -127,7 +128,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
  <section id="strategyBlock" class="result-block" aria-labelledby="strategyHeading"><h2 id="strategyHeading">Your strategies to explore</h2><div id="roadmap"></div></section>
  <section class="result-block" aria-labelledby="supportHeading"><h2 id="supportHeading">Further help</h2><div class="result-support">
   <article id="guideOffer" class="support-option"><h3>Personalized PDF guide</h3><p>A planned optional paid guide with a more detailed document checklist, procedural steps and individual considerations.</p><p class="small">In development — not available for purchase yet. Your free result is above.</p><a class="support-link" href="guide/preview.html" target="_blank" rel="noopener noreferrer">View synthetic guide sample (new tab)</a></article>
-  <article class="support-option"><h3>Individual legal consultation</h3><p>Discuss your circumstances with an immigration lawyer and verify the applicable legal requirements.</p><a id="consultLink" class="support-link" href="../v3/en/consultations/index.html" target="_blank" rel="noopener noreferrer">Explore legal consultations (new tab)</a></article>
+  <div id="serviceRecommendations" class="service-recommendations"></div>
  </div></section>
  <details class="route-details result-disclosure"><summary>All pathways to explore</summary><p id="resultPathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultTopics"></div></details>
  <details class="route-details result-disclosure"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details>
@@ -144,4 +145,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 <script src="questions/materials-engine.js"></script>
 <script src="questions/card-view.js"></script>
 <script src="questions/result-view.js"></script>
+<script src="commerce/service-data.js"></script>
+<script src="commerce/service-engine.js"></script>
 <script src="questions/question-ui.js"></script></body></html>

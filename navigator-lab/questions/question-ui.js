@@ -57,8 +57,15 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  }
  status();topics();$("question").focus();
 }
+function renderServices(active,screen,road){
+ const v=NavigatorServiceEngine.build(active,screen,road),dest=$("serviceRecommendations");dest.replaceChildren();
+ const heading=el("h3",v.mode==="urgent"?"Individual legal review":"Services relevant to your plans");dest.append(heading);
+ for(const c of v.cards){const card=el("article",undefined,"support-option");card.append(el("h3",c.title),el("p",c.reason,"small"),el("p",c.description));const link=el("a","Explore service (new tab)","support-link");link.href=c.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);dest.append(card);}
+ const contact=el("a",v.contactLabel+" (Telegram, new tab)","service-contact");contact.href=v.contactUrl;contact.target="_blank";contact.rel="noopener noreferrer";dest.append(contact,el("p",v.notice,"small"),el("p","Opening Telegram does not send your questionnaire answers. You choose what to share.","small"));
+}
 function renderResult(){
  const active=E.activeAnswers(answers),screen=NavigatorRouteEngine.evaluate(active),road=NavigatorRoadmapEngine.build(active,screen),view=NavigatorResultView.build(active,screen,road);
+ renderServices(active,screen,road);
  $("resultHeading").textContent=view.heading;$("resultNotice").textContent=view.notice;
  $("resultUrgent").hidden=!view.urgent;$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent;
  $("profileFacts").replaceChildren(...view.profile.flatMap(([k,v])=>[el("dt",k),el("dd",v)]));
@@ -79,7 +86,7 @@ $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;const field=$("options").querySelector(".field");if(field)field.setAttribute("aria-invalid","true");$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ";$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
+$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
 
 $("jumpPreview").addEventListener("click",e=>{e.preventDefault();$("topicsTitle").focus();});
 // Enable the single launch action only after the questionnaire handlers are installed.
