@@ -72,6 +72,30 @@
 .result-support .support-link{color:var(--green);font-weight:650;text-decoration:underline;display:inline-block;min-height:44px;padding:10px 0}
 .result-disclosure{margin-top:12px}.result-shell #nextActions .roadmap-steps{margin-bottom:0}
 @media(max-width:720px){.result-alternatives,.result-support{grid-template-columns:minmax(0,1fr)}.result-shell{padding:18px}.profile-facts{gap:7px 10px}.result-plan,.support-option{padding:14px}}
+/* Task 22: reflow, touch, keyboard and forced-color improvements. */
+:root{--control-line:#777b83;--focus:#79172B}
+a,button,input,summary{scroll-margin-block:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.nav .brand,.nav .tag{min-width:0;overflow-wrap:anywhere}
+.option,.field,.secondary{border-color:var(--control-line)}
+.option:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.option span{min-width:0;overflow-wrap:anywhere}
+.field{min-width:0;max-width:100%;font-size:16px}
+.actions button{max-width:100%;min-height:48px}
+.summary li .secondary{min-height:44px}
+.path-more summary:focus-visible,.route-details summary:focus-visible,.material-links a:focus-visible{outline-color:var(--focus)}
+#question,#resultHeading{scroll-margin-block:16px;font-size:clamp(27px,4vw,40px);max-width:100%;margin:12px 0}
+.result-header #resultHeading{max-width:24ch}
+.material-links a{display:inline-block;min-height:44px;padding:8px 0}
+#topicsTitle{scroll-margin-top:16px}
+.jump-preview{display:none}
+.profile-facts dd,.profile-facts dt{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.jump-preview{display:inline-flex;min-height:44px;align-items:center;color:var(--green);font-size:14px;text-decoration:underline}}
+@media(max-width:420px){main{padding-inline:10px}.nav{padding-inline:12px;flex-wrap:wrap}.launch,.panel,#wizard .panel,.result-shell{padding:16px}.actions{gap:8px}.actions button{flex:1 1 112px;padding-inline:12px}.profile-facts{grid-template-columns:minmax(0,1fr);gap:3px}.profile-facts dd{margin-bottom:9px}.question-header,.question-phase{gap:6px}.launch h1{overflow-wrap:anywhere}.launch .launch-cta{flex-wrap:wrap}}
+@media(forced-colors:active){.option:has(input:checked){outline:2px solid Highlight;outline-offset:1px}.phase-progress .current{background:Highlight;forced-color-adjust:none}.path-card,.result-primary{border-color:CanvasText}.primary{border:2px solid ButtonText}.path-state{color:CanvasText}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.result-block h2{font-size:clamp(21px,3vw,27px);margin:0 0 14px}#topicsTitle{font-size:23px;margin:0 0 10px}.path-card h3,.result-plan h3,.support-option h3{font-size:19px;line-height:1.3;margin:6px 0 10px}
+
 </style></head><body><a class="sr-lab-skip" href="#mainContent">Skip to main content</a><header class="nav"><span class="brand">SalutRussie</span><span class="tag">Immigration Navigator · Lab</span></header>
 <main id="mainContent" tabindex="-1"><section class="hero launch" id="landing" aria-labelledby="launchHeading">
   <div class="launch-copy">
@@ -93,17 +117,17 @@
     <p class="launch-caveat">The navigator is an initial orientation tool, not a decision on legal eligibility.</p>
   </div>
 </section>
-<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.19.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
-<div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h2 id="question" tabindex="-1"></h2><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h3 id="topicsTitle">Pathways to explore</h3><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><p id="pathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="topics"></div></aside></div>
+<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.20.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. No answers are saved or sent.</p>
+<div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h1 id="question" tabindex="-1"></h1><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form><a class="jump-preview" href="#topicsTitle" id="jumpPreview">View potential pathways ↓</a></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h2 id="topicsTitle" tabindex="-1">Pathways to explore</h2><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><p id="pathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="topics"></div></aside></div>
 <section class="panel result-shell" id="result" hidden aria-labelledby="resultHeading">
- <div class="result-header"><span class="kicker">Your assessment · Free result</span><h2 id="resultHeading" tabindex="-1">Your personal immigration roadmap</h2><p id="resultNotice" class="result-notice"></p></div>
+ <div class="result-header"><span class="kicker">Your assessment · Free result</span><h1 id="resultHeading" tabindex="-1">Your personal immigration roadmap</h1><p id="resultNotice" class="result-notice"></p></div>
  <div id="resultUrgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not rely on this preview for appeal or departure deadlines.</div>
- <section class="result-block" aria-labelledby="profileHeading"><h3 id="profileHeading">Your starting profile</h3><dl id="profileFacts" class="profile-facts"></dl><p id="resultUncertainty" class="small" hidden></p></section>
- <section class="result-block" aria-labelledby="nextHeading"><h3 id="nextHeading">What to do next</h3><div id="nextActions"></div></section>
- <section id="strategyBlock" class="result-block" aria-labelledby="strategyHeading"><h3 id="strategyHeading">Your strategies to explore</h3><div id="roadmap"></div></section>
- <section class="result-block" aria-labelledby="supportHeading"><h3 id="supportHeading">Further help</h3><div class="result-support">
-  <article id="guideOffer" class="support-option"><h4>Personalized PDF guide</h4><p>A planned optional paid guide with a more detailed document checklist, procedural steps and individual considerations.</p><p class="small">In development — not available for purchase yet. Your free result is above.</p></article>
-  <article class="support-option"><h4>Individual legal consultation</h4><p>Discuss your circumstances with an immigration lawyer and verify the applicable legal requirements.</p><a id="consultLink" class="support-link" href="../v3/en/consultations/index.html" target="_blank" rel="noopener noreferrer">Explore legal consultations (new tab)</a></article>
+ <section class="result-block" aria-labelledby="profileHeading"><h2 id="profileHeading">Your starting profile</h2><dl id="profileFacts" class="profile-facts"></dl><p id="resultUncertainty" class="small" hidden></p></section>
+ <section class="result-block" aria-labelledby="nextHeading"><h2 id="nextHeading">What to do next</h2><div id="nextActions"></div></section>
+ <section id="strategyBlock" class="result-block" aria-labelledby="strategyHeading"><h2 id="strategyHeading">Your strategies to explore</h2><div id="roadmap"></div></section>
+ <section class="result-block" aria-labelledby="supportHeading"><h2 id="supportHeading">Further help</h2><div class="result-support">
+  <article id="guideOffer" class="support-option"><h3>Personalized PDF guide</h3><p>A planned optional paid guide with a more detailed document checklist, procedural steps and individual considerations.</p><p class="small">In development — not available for purchase yet. Your free result is above.</p></article>
+  <article class="support-option"><h3>Individual legal consultation</h3><p>Discuss your circumstances with an immigration lawyer and verify the applicable legal requirements.</p><a id="consultLink" class="support-link" href="../v3/en/consultations/index.html" target="_blank" rel="noopener noreferrer">Explore legal consultations (new tab)</a></article>
  </div></section>
  <details class="route-details result-disclosure"><summary>All pathways to explore</summary><p id="resultPathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultTopics"></div></details>
  <details class="route-details result-disclosure"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details>

@@ -3,7 +3,6 @@ const assert=require("node:assert/strict");
 const M=require("./roadmap-engine.js");
 const E=require("./route-engine.js");
 const scenarios=[
-[
   {
     "a": {
       "primaryGoal": "settle",
@@ -41,7 +40,7 @@ const scenarios=[
     },
     "id": null
   }
-]];
+];
 for(const {a,id} of scenarios){const p=M.build(a,E.evaluate(a));assert.equal(p.primary?.id||null,id);assert.equal(p.releaseEnabled,false);console.log("PASS",id)}
 
 const alt=M.build({primaryGoal:"settle",citizenships:"France"},E.evaluate({primaryGoal:"settle",citizenships:"France"}));assert.ok(alt.alternatives.some(p=>p.id==="shared_values_vnzh"));console.log("PASS 702 transition alternative");

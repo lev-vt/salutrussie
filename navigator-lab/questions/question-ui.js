@@ -20,7 +20,7 @@ function renderRoutes(target){
  if(view.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
  const card=r=>{
   const d=el("article",undefined,"path-card path-"+r.tone);
-  d.append(el("p",r.category,"path-category"),el("h4",r.title),el("p",r.status,"path-state"));
+  d.append(el("p",r.category,"path-category"),el("h3",r.title),el("p",r.status,"path-state"));
   if(r.state==="reported_match"||r.state==="future_option")d.append(el("p",r.reason,"path-reason"));
   const details=el("details",undefined,"path-more");details.append(el("summary","What to check"));
   details.append(el("p",r.pending));if(r.note)details.append(el("p",r.note));
@@ -45,14 +45,14 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  $("question").textContent=q.en;$("hint").textContent=q.notes||"";$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
  draft=Array.isArray(answers[q.id])?[...answers[q.id]]:answers[q.id]??null;
  if(q.type==="single"||q.type==="multi"){
-  const multi=q.type==="multi";const group=el("div",undefined,"options");group.setAttribute("role",multi?"group":"radiogroup");group.setAttribute("aria-labelledby","question");group.setAttribute("aria-describedby","hint");
+  const multi=q.type==="multi";const group=el("div",undefined,"options");group.setAttribute("role",multi?"group":"radiogroup");group.setAttribute("aria-labelledby","question");group.setAttribute("aria-describedby","hint error");
   for(const o of q.options){const l=el("label",undefined,"option"),i=el("input");i.type=multi?"checkbox":"radio";i.name="answer";i.value=o.id;i.checked=multi?Array.isArray(draft)&&draft.includes(o.id):draft===o.id;
-   i.addEventListener("change",()=>{if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",o.en));group.append(l);}
+   i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",o.en));group.append(l);}
   $("options").append(group);
  }else{
-  const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",q.en);field.setAttribute("aria-describedby","hint");field.autocomplete="off";field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";
-  field.addEventListener("input",()=>{draft=field.value;for(const node of group.querySelectorAll("input"))node.checked=false;});
-  const group=el("div",undefined,"options");for(const v of (q.sourceId==="permanentResidence"?["none","unknown","prefer_not"]:["unknown","prefer_not"])){const l=el("label",undefined,"option"),i=el("input");i.type="radio";i.name="alternative";i.value=v;i.checked=draft===v;i.addEventListener("change",()=>{draft=v;field.value=""});l.append(i,el("span",label(q,v)));group.append(l);}
+  const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",q.en);field.setAttribute("aria-describedby","hint error");field.autocomplete="off";field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";
+  field.addEventListener("input",()=>{$("error").hidden=true;$("error").textContent="";field.removeAttribute("aria-invalid");draft=field.value;for(const node of group.querySelectorAll("input"))node.checked=false;});
+  const group=el("div",undefined,"options");for(const v of (q.sourceId==="permanentResidence"?["none","unknown","prefer_not"]:["unknown","prefer_not"])){const l=el("label",undefined,"option"),i=el("input");i.type="radio";i.name="alternative";i.value=v;i.checked=draft===v;i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";field.removeAttribute("aria-invalid");draft=v;field.value=""});l.append(i,el("span",label(q,v)));group.append(l);}
   $("options").append(field,group);
  }
  status();topics();$("question").focus();
@@ -68,18 +68,19 @@ function renderResult(){
  const list=steps=>{const ol=el("ol",undefined,"roadmap-steps");ol.append(...steps.map(stage));return ol};
  $("nextActions").replaceChildren(list(view.next));
  const dest=$("roadmap");dest.replaceChildren();
- const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h4",p.title),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
+ const plan=(p,primary=false)=>{const d=el("article",undefined,"result-plan"+(primary?" result-primary":""));d.append(el("p",primary?"First strategy to investigate":p.objective,"path-category"),el("h3",p.title),el("p",p.basis,"path-state"),el("p",p.reason));const check=el("p",p.pending,"small");d.append(check);const steps=el("details",undefined,"path-more");steps.open=primary;steps.append(el("summary","Step-by-step roadmap"),list(p.steps));d.append(steps);return d};
  if(view.primary)dest.append(plan(view.primary,true));
  else if(!view.urgent)dest.append(el("p",view.mode==="compare"?"Compare these conditional options before choosing a strategy.":"More individual information is needed before a strategy can be suggested.","small"));
  if(view.alternatives.length){const d=el("details",undefined,"route-details");d.open=!view.primary;d.append(el("summary","Alternative strategies ("+view.alternatives.length+")"));const grid=el("div",undefined,"result-alternatives");grid.append(...view.alternatives.map(p=>plan(p)));d.append(grid);dest.append(d);}
  if(view.unplannedCount&&!view.urgent)dest.append(el("p","Other pathways without a composed strategy: "+view.unplannedCount+". See the full list below.","small"));
 }
-function finish(){ $("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderResult();renderRoutes("resultTopics");$("resultHeading").focus();}
+function finish(){ $("landing").hidden=true;$("wizard").hidden=true;$("result").hidden=false;status();$("summary").replaceChildren(...E.steps(answers).filter(q=>E.present(answers,q.id)).map((q,i)=>{const li=el("li"),edit=el("button","Edit","secondary");edit.type="button";edit.addEventListener("click",()=>{cursor=i;render()});li.append(el("strong",q.en),el("span",label(q,answers[q.id])),edit);return li}));renderResult();renderRoutes("resultTopics");$("resultHeading").focus();}
 $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()});
-$("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
+$("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=r.reason;const field=$("options").querySelector(".field");if(field)field.setAttribute("aria-invalid","true");$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ";$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
+$("restart").addEventListener("click",()=>{answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent="Find my immigration pathway ";$("start").focus()});
 
+$("jumpPreview").addEventListener("click",e=>{e.preventDefault();$("topicsTitle").focus();});
 // Enable the single launch action only after the questionnaire handlers are installed.
 $("start").disabled=false;
