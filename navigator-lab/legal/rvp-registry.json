@@ -143,7 +143,14 @@
     ],
     "ukNote": "GB includes Crown Dependencies and British Overseas Territories under the order; map territory codes separately in task 13; do not silently classify them as excluded.",
     "taiwanNote": "TW corresponds to the entry Taiwan (China) in the order.",
-    "rule": "Country match is a screening condition, not eligibility. Statelessness and residence require separate handling."
+    "rule": "Country match is a screening condition, not eligibility. Statelessness and residence require separate handling.",
+    "audit": {
+      "reviewedOn": "2026-12-06",
+      "matchingEntries": 47,
+      "sourceUrl": "https://meganorm.ru/mega_doc/dop1/103/ukaz_prezidenta_rf_ot_19_08_2024_N_702_ob_okazanii/0/rasporyazhenie_pravitelstva_rf_ot_17_09_2024_N_2560-r_ob.html",
+      "territoryMappingPending": true,
+      "candidateOnly": true
+    }
   },
   "routes": [
     {
@@ -461,9 +468,11 @@
           "initialAndRepeatPermitDefaultYears": 3,
           "illustrativeTotalYears": 6,
           "explicitRepeatCountLimit": null,
-          "notes": "Повторная выдача, не автоматическое продление. Ориентир около шести лет при успешной повторной выдаче; фактическая продолжительность зависит от дат. Прямой предел числа повторных обращений в новой норме не указан; не обещать бессрочность, отсутствие повторных проверок или непрерывность до проверки практики. До 01.02.2027 показывать как будущее правило. Не смешивать с правом повторного обращения после отказа/аннулирования. Переход на ВНЖ не обязателен для самого повторного обращения; сравнить альтернативы и риски.",
+          "notes": "Повторная выдача, не автоматическое продление. Ориентир около шести лет при успешной повторной выдаче; фактическая продолжительность зависит от дат. Прямой предел числа повторных обращений в новой норме не указан; не обещать бессрочность, отсутствие повторных проверок или непрерывность до проверки практики. До 01.02.2027 показывать как будущее правило. Не смешивать с правом повторного обращения после отказа/аннулирования. Переход на ВНЖ не обязателен для самого повторного обращения; сравнить альтернативы и риски. С 01.02.2027 прежнее РВП становится недействительным при выдаче нового РВП (ст. 7 п. 1.8); не суммировать периоды механически. Проверить фактическую дату выдачи и срок нового разрешения.",
           "approved": false,
-          "executable": false
+          "executable": false,
+          "previousPermitInvalidatedOnNewIssuance": true,
+          "transitionSource": "314-ФЗ ст. 1 п. 4 подп. б"
         }
       ]
     },

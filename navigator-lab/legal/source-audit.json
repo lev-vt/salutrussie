@@ -1,0 +1,1789 @@
+{
+  "asOf": "2026-12-06",
+  "status": "partial_substantive_audit_structural_pass_release_blocked",
+  "references": {
+    "8": {
+      "title": "115-ФЗ ст. 8",
+      "textUrl": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/",
+      "corroborationUrl": "https://base.garant.ru/483426298/31de5683116b8d79b08fa2d768e33df6/",
+      "review": "targeted_text_not_all_subparagraphs",
+      "officialTextOpened": false
+    },
+    "16": {
+      "title": "138-ФЗ ст. 16",
+      "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/",
+      "review": "targeted_text",
+      "officialTextOpened": false
+    },
+    "241": {
+      "title": "Федеральный закон от 26.07.2026 № 241-ФЗ",
+      "published": "2026-07-26",
+      "publicationNumber": "0001202607260001",
+      "officialTextOpened": false,
+      "publicationMetadataUrl": "https://ipbd.ru/doc/0001202607260001/",
+      "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/",
+      "effectiveDateUrl": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/",
+      "review": "targeted_provisions_and_effective_date_read"
+    },
+    "314": {
+      "title": "Федеральный закон от 04.08.2026 № 314-ФЗ",
+      "published": "2026-08-04",
+      "publicationNumber": "0001202608040017",
+      "officialTextOpened": false,
+      "publicationMetadataUrl": "https://base.garant.ru/414700655/",
+      "textUrl": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+      "review": "full_amending_text_read",
+      "effectiveFrom": "2027-02-01"
+    },
+    "702": {
+      "title": "Указ 702",
+      "published": "2024-08-19",
+      "publicationNumber": "0001202408190001",
+      "officialTextOpened": false,
+      "textUrl": "https://base.garant.ru/409548235/",
+      "review": "targeted_text",
+      "mainProgramEffectiveFrom": "2024-09-01"
+    },
+    "821": {
+      "title": "Указ 821",
+      "published": "2025-11-05",
+      "publicationNumber": "0001202511050039",
+      "effectiveFrom": "2025-11-05",
+      "textUrl": "https://base.garant.ru/412994303/",
+      "review": "targeted_text",
+      "officialTextOpened": false
+    },
+    "883": {
+      "title": "Указ 883",
+      "published": "2025-12-02",
+      "publicationNumber": "0001202512020025",
+      "effectiveFrom": "2025-12-02",
+      "petitionStart": "2026-04-15",
+      "textUrl": "https://base.garant.ru/413183551/",
+      "review": "targeted_text",
+      "officialTextOpened": false
+    },
+    "2560": {
+      "title": "Распоряжение 2560-р",
+      "published": "2024-09-20",
+      "effectiveFrom": "2024-09-20",
+      "textUrl": "https://meganorm.ru/mega_doc/dop1/103/ukaz_prezidenta_rf_ot_19_08_2024_N_702_ob_okazanii/0/rasporyazhenie_pravitelstva_rf_ot_17_09_2024_N_2560-r_ob.html",
+      "review": "full_list_read",
+      "officialTextOpened": false
+    },
+    "2573": {
+      "title": "Постановление 2573",
+      "textUrl": "https://sudact.ru/law/postanovlenie-pravitelstva-rf-ot-31122022-n-2573/",
+      "review": "four_criteria_read",
+      "officialTextOpened": false
+    },
+    "6.2": {
+      "title": "115-ФЗ ст. 6.2",
+      "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_37868/a5e94ef8da2b4889c86521be15c448d51f4f30c3/",
+      "review": "targeted_text",
+      "officialTextOpened": false
+    },
+    "evisa": {
+      "title": "МИД, электронная виза",
+      "textUrl": "https://evisa.kdmid.ru/Home/Instruction?culture=ru-RU",
+      "review": "official_service_targeted_text",
+      "officialTextOpened": true
+    }
+  },
+  "amendments": [
+    {
+      "id": "241.general",
+      "effectiveFrom": "2027-01-01",
+      "source": "241",
+      "scope": "general income, dependent family, reporting and tax checks; per-provision exceptions",
+      "rule": "Use regional coefficients and income period data; manual review until implementation validated."
+    },
+    {
+      "id": "241.professions_authority",
+      "effectiveFrom": "2027-01-23",
+      "source": "241",
+      "scope": "article 8(2)(10) list authority",
+      "rule": "Check list operative at filing; not automatically revoke old list."
+    },
+    {
+      "id": "314.repeat702",
+      "effectiveFrom": "2027-02-01",
+      "source": "314",
+      "scope": "art 6(5.2), 6.1(9), 7(1.8)",
+      "rule": "Repeat application window 6–4 months before expiry; previous permit invalid on issuance of new permit; six years illustrative, not exact guaranteed duration."
+    },
+    {
+      "id": "314.criminal_document",
+      "effectiveFrom": "2027-02-01",
+      "source": "314",
+      "scope": "art 15.4, RVP/RVPO/VNZh",
+      "facts": [
+        "allCitizenships",
+        "allForeignPermanentResidenceRights",
+        "ageBand",
+        "applicableExemption",
+        "documentIssueDate",
+        "filingDate"
+      ],
+      "maxDocumentAgeMonths": 3,
+      "format": "paper",
+      "rule": "Separate documents from each state of nationality and permanent residence rights; stateless identity document issuer; age under 14 and statutory exemptions. Do not collect criminal record content in navigator."
+    },
+    {
+      "id": "314.transitions",
+      "effectiveFrom": "2027-02-01",
+      "source": "314",
+      "scope": "article 3(2–5)",
+      "rule": "Pre-effective-date RVP/RVPO/VNZh filings and citizenship filings to territorial МВД considered under filing-date law; scope of consular citizenship filing needs separate check. Two-year exemption for Ukrainian-issued documents for qualifying Ukraine citizenship or permanent residence, not all other certificates. Existing residence permit holders at effective date: new conviction rule under specified subparagraphs applies to convictions after effective day as specified."
+    },
+    {
+      "id": "314.stay_online",
+      "effectiveFrom": "2027-02-01",
+      "source": "314",
+      "scope": "art 5(4.1)",
+      "rule": "E-government submission option for applications/petitions specified in article 5; practical availability pending."
+    },
+    {
+      "id": "241.hqs",
+      "effectiveFrom": "2027-03-01",
+      "source": "241",
+      "scope": "art 13.2, general 717000 RUB/month, qualifying categories 358500 RUB/month; annual indexation",
+      "rule": "Do not use the quarter threshold as monthly before effective date. Transition under art 2(6); no blanket loss-of-status claim."
+    },
+    {
+      "id": "241.other_march",
+      "effectiveFrom": "2027-03-01",
+      "source": "241",
+      "scope": "art 5(9.1), art 31(1.1), art 13.2",
+      "rule": "Detailed income-based shortening, departure and exemptions require exact predicates."
+    }
+  ],
+  "coverage": [
+    {
+      "registry": "rvp",
+      "id": "rvp.quota",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.direct_vnzh",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.child_parent_rvp",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.child_joint",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.marriage",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.adult_joint",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.adult_rep_rvp",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.military_existing",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.compatriot",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.ex_ussr_education",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.kzmdua",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.treaty_resettlement",
+      "sourceIds": [
+        "law6",
+        "treatyTM",
+        "treatyGuide"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.stateless_id",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.stateless_ua_protection",
+      "sourceIds": [
+        "law6"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.decree702",
+      "sourceIds": [
+        "decree702",
+        "list702",
+        "consular702"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.decree883_principal",
+      "sourceIds": [
+        "decree883",
+        "order202"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvp",
+      "id": "rvp.decree883_family",
+      "sourceIds": [
+        "decree883",
+        "order202"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvpo",
+      "id": "rvpo.initial",
+      "sourceIds": [
+        "law62",
+        "letter"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvpo",
+      "id": "rvpo.to_vnzh",
+      "sourceIds": [
+        "law8",
+        "letter"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "rvpo",
+      "id": "vnzh.honours_degree",
+      "sourceIds": [
+        "law8",
+        "law151"
+      ],
+      "canonicalRouteRef": "vnzh-registry.json#vnzh.honours_degree",
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.rsfsr",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.child_parent_vnzh",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.child_joint",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.russian_family",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "decree821"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.adult_joint",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.adult_rep_vnzh",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.ancestry",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.rehabilitation",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.hqs",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.qualified_profession",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "professions",
+        "future"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.honours_degree",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.former_citizen",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "law138",
+        "decree821"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.citizenship_transition",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "law138"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.contest",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.it",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.investor",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "invest",
+        "investProcedure"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.kzmdua",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.treaty",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.existing_service",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.repatriate",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.repatriate_family",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.russian_child_court",
+      "sourceIds": [
+        "law8",
+        "law8second",
+        "decree821"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.sole_parent",
+      "sourceIds": [
+        "law8",
+        "law8second"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.general_rvp",
+      "sourceIds": [
+        "law8",
+        "decree821"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.after_rvpo",
+      "sourceIds": [
+        "law8"
+      ],
+      "canonicalRouteRef": "rvpo-registry.json#rvpo.to_vnzh",
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.belarus",
+      "sourceIds": [
+        "belarus"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree883_principal",
+      "sourceIds": [
+        "decree883"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree883_family",
+      "sourceIds": [
+        "decree883"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.hqs_indefinite",
+      "sourceIds": [
+        "law8"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree307_review",
+      "sourceIds": [
+        "decree307"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "vnzh",
+      "id": "vnzh.decree821_existing_review",
+      "sourceIds": [
+        "decree821"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.general",
+      "sourceIds": [
+        "a15"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.existing_service",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.refugee",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.rsfsr",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.ancestry",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.parent",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.child",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.marriage_child",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.honours",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.education_work",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.stateless_ussr",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.compatriot",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.stateless_2002",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.stateless_child_2002",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.minor_parent",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.minor_guardian",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.minor_institution",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.incapable_guardian",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.incapable_institution",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.former_minor",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.wwii_veteran",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.veteran_petition",
+      "sourceIds": [
+        "a16"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.exceptional_merit",
+      "sourceIds": [
+        "a17"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.exceptional_interest",
+      "sourceIds": [
+        "a17"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d962_by",
+      "sourceIds": [
+        "d962"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d962_kz_md",
+      "sourceIds": [
+        "d962"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.treaty1999",
+      "sourceIds": [
+        "treaty"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_crimea",
+      "sourceIds": [
+        "d11"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_ukraine",
+      "sourceIds": [
+        "d11"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_deportation",
+      "sourceIds": [
+        "d11"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_four",
+      "sourceIds": [
+        "d11"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d11_protected",
+      "sourceIds": [
+        "d11"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d328",
+      "sourceIds": [
+        "d328"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d330",
+      "sourceIds": [
+        "d330"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.d821_existing",
+      "sourceIds": [
+        "d821"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.birth",
+      "sourceIds": [
+        "a13"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.recognition",
+      "sourceIds": [
+        "a19"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.passport_admission",
+      "sourceIds": [
+        "a44"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.passport_recognition",
+      "sourceIds": [
+        "a44"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.option",
+      "sourceIds": [
+        "law"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "citizenship",
+      "id": "cit.other_treaty",
+      "sourceIds": [
+        "law"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.visafree",
+      "sourceIds": [
+        "mid",
+        "stay"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.evisa",
+      "sourceIds": [
+        "evisa",
+        "mid"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.tourist",
+      "sourceIds": [
+        "visa",
+        "consular"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.private",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.private_family",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.private_compatriot",
+      "sourceIds": [
+        "visa"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.business",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.study",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.study_family",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.work",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.work_family",
+      "sourceIds": [
+        "visa",
+        "visaReg",
+        "hqs"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.humanitarian",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.rvp",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.702",
+      "sourceIds": [
+        "d702"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.transit_special",
+      "sourceIds": [
+        "visaReg",
+        "mid"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.asylum",
+      "sourceIds": [
+        "visa",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "entry.883_review",
+      "sourceIds": [
+        "mid",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.permit",
+      "sourceIds": [
+        "work"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.patent",
+      "sourceIds": [
+        "patent",
+        "stay"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.eaeu",
+      "sourceIds": [
+        "eaeu",
+        "stay"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.hqs",
+      "sourceIds": [
+        "hqs",
+        "future241",
+        "future241a2",
+        "hqs2027"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.resident",
+      "sourceIds": [
+        "work"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.student",
+      "sourceIds": [
+        "work"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.refugee",
+      "sourceIds": [
+        "work"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "work.special",
+      "sourceIds": [
+        "work",
+        "stay"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.visa",
+      "sourceIds": [
+        "stay",
+        "visaReg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.visafree",
+      "sourceIds": [
+        "stay",
+        "mid"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.pending_residence",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.study",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.study_bridge",
+      "sourceIds": [
+        "stay"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.study_family",
+      "sourceIds": [
+        "stay"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.patent",
+      "sourceIds": [
+        "stay",
+        "patent"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.patent_child",
+      "sourceIds": [
+        "stay",
+        "future241"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.work_contract",
+      "sourceIds": [
+        "stay",
+        "eaeu",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.family",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.compatriot",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.hqs",
+      "sourceIds": [
+        "stay",
+        "hqs"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.changed_circumstances",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "stay.protection_identity",
+      "sourceIds": [
+        "stay",
+        "order926"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "entry-work-stay",
+      "id": "business.ownership",
+      "sourceIds": [
+        "work",
+        "visa"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.detained",
+      "sourceIds": [
+        "departure",
+        "restrictions"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.expulsion_order",
+      "sourceIds": [
+        "koapAppeal",
+        "proportion",
+        "plenum"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.deportation",
+      "sourceIds": [
+        "departure",
+        "kas"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.stay_shortened",
+      "sourceIds": [
+        "departure"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.permit_annulled",
+      "sourceIds": [
+        "departure",
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.rkl",
+      "sourceIds": [
+        "reg",
+        "expulsionMode",
+        "restrictions"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.expired_stay",
+      "sourceIds": [
+        "departure",
+        "reg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.entry_ban",
+      "sourceIds": [
+        "ban26",
+        "ban27",
+        "rvp",
+        "vnzh",
+        "kas"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.permit_refusal",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.cit_refusal",
+      "sourceIds": [
+        "cit",
+        "repeatCit",
+        "kas"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.medical_issue",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.expiry_soon",
+      "sourceIds": [
+        "departure"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.registration",
+      "sourceIds": [
+        "reg"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.study_end",
+      "sourceIds": [
+        "rvpo"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.job_end",
+      "sourceIds": [
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.prior_offences",
+      "sourceIds": [
+        "ban26",
+        "ban27",
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.criminal_issue",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.absences",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.family_change",
+      "sourceIds": [
+        "rvp",
+        "vnzh"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.documents",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.income_notice",
+      "sourceIds": [
+        "rvp",
+        "vnzh",
+        "rvpFuture1"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.security",
+      "sourceIds": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit",
+        "ban27"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.special821",
+      "sourceIds": [
+        "vnzh",
+        "cit"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    },
+    {
+      "registry": "risk",
+      "id": "risk.missing_info",
+      "sourceIds": [
+        "reg",
+        "departure"
+      ],
+      "canonicalRouteRef": null,
+      "releaseState": "blocked_pending_legal_approval"
+    }
+  ],
+  "duplicateRouteIds": [
+    "vnzh.honours_degree"
+  ],
+  "canonicalAliases": [
+    {
+      "from": "rvpo:vnzh.honours_degree",
+      "to": "vnzh:vnzh.honours_degree"
+    },
+    {
+      "from": "vnzh:vnzh.after_rvpo",
+      "to": "rvpo:rvpo.to_vnzh"
+    }
+  ],
+  "releaseGate": {
+    "enabled": false,
+    "requires": [
+      "exact provision and operative date",
+      "authoritative text and official publication identifier when available",
+      "complete conditions and exceptions",
+      "resolved canonical route and source references",
+      "legal reviewer approval",
+      "adverse/unknown and effective-date tests"
+    ],
+    "unknownPolicy": "No automatic approval or exclusion; pending facts remain visible as conditional."
+  },
+  "openIssues": [
+    {
+      "id": "A01",
+      "priority": "release_blocker",
+      "detail": "Official publication portal pages inaccessible in this session; metadata recovered for several acts via legal databases. Need direct official texts and remaining publication identifiers."
+    },
+    {
+      "id": "A02",
+      "priority": "release_blocker",
+      "detail": "No line-by-line verification of every route, refusal ground, special treaty or decree. Source IDs resolved structurally only; older links not all fetched."
+    },
+    {
+      "id": "A03",
+      "priority": "release_blocker",
+      "detail": "Country visa/passport and treaty tables, territorial mapping including UK overseas territories, current regional rules/coefficients not imported."
+    },
+    {
+      "id": "A04",
+      "priority": "release_blocker",
+      "detail": "Legal approval and executable conditions not completed; actual browser and old regression tests not executed."
+    },
+    {
+      "id": "A05",
+      "priority": "release_blocker",
+      "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
+    }
+  ],
+  "next": "Task 13 questionnaire facts registry can proceed using non-executable draft routes; no public eligibility until release gates cleared.",
+  "structuralChecks": [
+    {
+      "name": "156 records",
+      "pass": true
+    },
+    {
+      "name": "all local source references resolve",
+      "pass": true
+    },
+    {
+      "name": "all routes inactive",
+      "pass": true
+    },
+    {
+      "name": "one known duplicate ID",
+      "pass": true
+    },
+    {
+      "name": "two canonical aliases",
+      "pass": true
+    },
+    {
+      "name": "47 list entries matched",
+      "pass": true
+    },
+    {
+      "name": "future dates after review date",
+      "pass": true
+    },
+    {
+      "name": "all amendment sources resolve",
+      "pass": true
+    },
+    {
+      "name": "repeat window retained",
+      "pass": true
+    },
+    {
+      "name": "previous permit invalidated on new issuance",
+      "pass": true
+    },
+    {
+      "name": "new document age 3 months",
+      "pass": true
+    },
+    {
+      "name": "release blocked",
+      "pass": true
+    }
+  ]
+}

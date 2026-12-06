@@ -57,7 +57,7 @@
     },
     "future241a1": {
       "title": "241-ФЗ ст. 1",
-      "url": "https://klerk.systems/docs/fz_241_2026/article/1/"
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/"
     },
     "future241a2": {
       "title": "241-ФЗ ст. 2",
@@ -66,6 +66,15 @@
     "hqs2027": {
       "title": "ГКУ КК ММЦ: новые пороги ВКС",
       "url": "https://mmc23.ru/news/novyj-zarplatnyj-porog-dlya-vysokokvalificzirovannyh-speczialistov-vks/"
+    },
+    "fnsHqs": {
+      "title": "ФНС: требования к доходам иностранных ВКС",
+      "url": "https://www.nalog.gov.ru/rn75/news/activities_fts/16653540/"
+    },
+    "law314": {
+      "title": "Федеральный закон от 04.08.2026 № 314-ФЗ",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+      "effectiveFrom": "2027-02-01"
     }
   },
   "routes": [
@@ -810,7 +819,8 @@
       "sourceIds": [
         "future241",
         "future241a2",
-        "hqs2027"
+        "hqs2027",
+        "fnsHqs"
       ],
       "generalMonthlyRub": 717000,
       "specialMonthlyRub": 358500,
@@ -823,15 +833,15 @@
         "future241",
         "future241a1"
       ],
-      "notes": "Income and dependent-minor requirements tied to regional subsistence minimum coefficient for covered labour migrants; tax data exchange and new refusal/annulment grounds. Verify categories, measurement periods and implementation before execution."
+      "notes": "Обязанность содержания себя и находящихся в РФ на иждивении членов семьи (не только несовершеннолетних), прожиточный минимум на душу населения × региональный коэффициент не ниже 1; при нескольких регионах работы берется наибольшая величина; ограничение верхней границей средней номинальной зарплаты по субъекту. Проверка применимости и отчетных периодов по ст. 2 ч. 5 241-ФЗ; не приравнивать к обязательному размеру оклада. Отдельно проверять исключения, местные коэффициенты и НДФЛ за детей обладателей патента."
     },
     {
       "id": "stay.2027",
       "effectiveFrom": "2027-02-01",
       "sourceIds": [
-        "stay"
+        "law314"
       ],
-      "notes": "Art. 5 future p. 4.1 and other changes require separate source/transition audit; do not activate from this placeholder."
+      "notes": "Ст. 5 п. 4.1 с 01.02.2027: непосредственно, электронно через ЕПГУ или через подведомственное предприятие/уполномоченную организацию; проверить процедуру и доступность услуги."
     }
   ],
   "questions": [

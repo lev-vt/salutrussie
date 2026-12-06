@@ -5,7 +5,7 @@
   "sources": {
     "law8": {
       "title": "115-ФЗ ст. 8, редакция с 25.10.2026",
-      "url": "https://klerk.systems/docs/fz_115_2002/article/8/"
+      "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
     },
     "law8second": {
       "title": "115-ФЗ ст. 8, КонсультантПлюс",
@@ -50,6 +50,11 @@
     "law9": {
       "title": "115-ФЗ ст. 9",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/"
+    },
+    "future241": {
+      "title": "241-ФЗ ст. 1, 2",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/",
+      "effectiveDateUrl": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
     }
   },
   "scope": "23 active article 8(2) subparagraphs, 8 linked/general/special records, four investment alternatives; completeness of exceptional regimes pending.",
@@ -577,7 +582,8 @@
       "ordinaryRvpRequired": false,
       "approved": false,
       "executable": false,
-      "manualReview": false
+      "manualReview": false,
+      "canonicalRouteRef": "rvpo-registry.json#rvpo.to_vnzh"
     },
     {
       "id": "vnzh.belarus",
@@ -784,7 +790,7 @@
       "id": "future.tax_notification",
       "effectiveFrom": "2027-01-01",
       "sourceIds": [
-        "future"
+        "future241"
       ],
       "notes": "Ст. 8 п. 5.3, 11, 13: межведомственная проверка налогового учёта, изменение уведомлений и подтверждения дохода; детальная сверка и исключения в задачах 11–12."
     },
@@ -792,7 +798,7 @@
       "id": "future.occupation_authority",
       "effectiveFrom": "2027-01-23",
       "sourceIds": [
-        "future"
+        "future241"
       ],
       "notes": "Ст. 8 п. 2 подп. 10: изменение органа, утверждающего перечень, проверить переход и действующий список."
     }

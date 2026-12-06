@@ -68,8 +68,9 @@
       "url": "https://klerk.systems/docs/fz_115_2002/article/7/date20270101/"
     },
     "rvpFuture2": {
-      "title": "115-ФЗ ст. 7 с 01.02.2027",
-      "url": "https://klerk.systems/docs/fz_115_2002/article/7/date20270301/"
+      "title": "314-ФЗ, ст. 1 п. 4–7, ст. 3",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+      "effectiveFrom": "2027-02-01"
     },
     "citFuture": {
       "title": "138-ФЗ ст. 18 с 01.02.2027",
@@ -693,7 +694,8 @@
         "vnzh",
         "rvpo"
       ],
-      "note": "Revisions criminal grounds and documentary requirements; verify 314-FZ, precise provisions and transitions before activating."
+      "note": "Revisions criminal grounds and documentary requirements; verify 314-FZ, precise provisions and transitions before activating.",
+      "notes": "С 01.02.2027 ст. 7, 7.1, 9 п. 1 подп. 6: непогашенная/неснятая судимость за преступление, признаваемое таковым по российскому праву; исключения для сохраняющих статус беженца, политического/временного убежища по соответствующим подп. 5 и 6. Ст. 3 ч. 5 защищает обладателей разрешений на дату вступления от применения новой редакции подп. 6 к осуждениям до даты, см. точную норму. Документ по ст. 15.4 отдельно, не равен основанию отказа."
     },
     {
       "id": "risk.future_241_mar",

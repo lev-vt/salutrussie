@@ -5,7 +5,7 @@
   "sources": {
     "law62": {
       "title": "115-ФЗ ст. 6.2, редакция от 25.10.2026",
-      "url": "https://bnlegal.ru/normativka/fz-2002-07-25-115-fz/statya-6-2/"
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a5e94ef8da2b4889c86521be15c448d51f4f30c3/"
     },
     "law71": {
       "title": "115-ФЗ ст. 7.1",
@@ -93,7 +93,8 @@
       "honoursRequired": false,
       "notes": "Не требовать красный диплом или предварительный год проживания по обычному РВП. Три года для подачи не дают права оставаться в РФ без законного статуса; отдельно проверить срок РВПО, основания пребывания и процедуру подачи.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "canonicalRoute": true
     },
     {
       "id": "vnzh.honours_degree",
@@ -115,7 +116,8 @@
       "previousRvpoRequired": false,
       "notes": "Самостоятельное основание. Не переносить условие государственной организации из ст. 6.2: в подп. 11 оно отдельно не установлено. Проверить документы и общие условия; не путать языковой экзамен и возможность подтверждения образования документом по ст. 15.1.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "canonicalRouteRef": "vnzh-registry.json#vnzh.honours_degree"
     }
   ],
   "relatedRoutes": [

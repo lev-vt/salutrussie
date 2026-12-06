@@ -1,0 +1,25 @@
+# Task 12 — source and effective-date audit (0.10)
+As of 2026-12-06. Partial substantive audit, complete structural review of 156 route/flag records; release blocked. See source-audit.json for evidence, amendments, coverage and open issues. Official portal direct fetch attempts for 314 and 702 failed; publication identifiers confirmed in secondary databases. Do not claim all official original texts checked. Targeted review of 702, 2560, 821, 883, 2573, 115-FZ arts 6.2/8, 138-FZ art 16, 241/314, official evisa page. No full line-by-line sign-off.
+
+## Corrections
+- 47 country entries for 702 match the published list; territory normalization pending. Repeat filing window 6–4 months from 01.02.2027; old RVP invalidated when new RVP issued, so 6 years not guaranteed. 
+- New art 15.4: each citizenship/permanent residence state, paper document issued within three months; exemptions and transition article 3 must be respected. Separate criminal record documentation from refusal grounds. 
+- 241-FZ general income covers dependent family in Russia, not only children. Regional coefficient, multi-region rule, ceiling and tax/period rules; do not equate income with salary. HQS dates checked against art 2 and FNS. 
+- Canonical aliases prevent double-counting honours and post-RVPO VNZh. Preserve related but distinct legal routes.
+- Fix mislabeled future-source URL in risk registry; use dated current Article 8 source and 241-FZ for future overlays.
+
+## Structural checks
+- 156 records: PASS
+- all local source references resolve: PASS
+- all routes inactive: PASS
+- one known duplicate ID: PASS
+- two canonical aliases: PASS
+- 47 list entries matched: PASS
+- future dates after review date: PASS
+- all amendment sources resolve: PASS
+- repeat window retained: PASS
+- previous permit invalidated on new issuance: PASS
+- new document age 3 months: PASS
+- release blocked: PASS
+
+Task 13 may proceed with a fact/question registry while remaining legal gates are tracked. Task 12 is a partial audit milestone, not complete source verification. No production, legal approval or public conclusions. Do not mark the overall task fully complete until outstanding blockers are addressed.
