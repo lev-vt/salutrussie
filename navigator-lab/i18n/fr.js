@@ -336,7 +336,7 @@ const NavigatorFrench={
     "DEVELOPMENT PROTOTYPE 0.30.": "PROTOTYPE EN DÉVELOPPEMENT 0.30.",
     "This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. The navigator does not store or transmit your answers. Hosting and external services may process technical connection data.": "Ce prototype teste le questionnaire adaptatif, la présélection des parcours, les stratégies conditionnelles et les liens utiles. Il ne confirme aucun droit. Le navigateur ne conserve ni ne transmet vos réponses. L’hébergement et les services externes peuvent traiter des données techniques de connexion.",
     "Clear my assessment": "Effacer mes réponses",
-    "Privacy information for this preview (new tab)": "Confidentialité du prototype (en anglais, nouvel onglet)",
+    "Privacy information for this preview (new tab)": "Confidentialité du prototype (nouvel onglet)",
     "Adaptive assessment": "Questionnaire adaptatif",
     "Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.": "Une consultation juridique rapide peut être nécessaire. En cas de délai urgent, n’attendez pas la fin du questionnaire.",
     "← Back": "← Précédent",
@@ -357,7 +357,7 @@ const NavigatorFrench={
     "Personalized PDF guide": "Guide PDF personnalisé",
     "A planned optional paid guide with a more detailed document checklist, procedural steps and individual considerations.": "Un guide payant facultatif est prévu, avec une liste détaillée de documents, les étapes de la procédure et les particularités individuelles.",
     "In development — not available for purchase yet. Your free result is above.": "En développement — pas encore disponible à l’achat. Votre résultat gratuit figure ci-dessus.",
-    "View synthetic guide sample (new tab)": "Voir l’exemple fictif du guide (en anglais, nouvel onglet)",
+    "View synthetic guide sample (new tab)": "Voir l’exemple fictif du guide (nouvel onglet)",
     "All pathways to explore": "Tous les parcours à examiner",
     "Your answers — review or edit": "Vos réponses — consulter ou modifier",
     "← Edit answers": "← Modifier les réponses",
@@ -651,7 +651,7 @@ const NavigatorFrench={
     "Check a special citizenship pathway": "Examiner un parcours particulier d’acquisition de la nationalité",
     "Establish the required residence or special status": "Établir le statut de résidence ou le statut particulier requis",
     "Check the specific entry, stay or work conditions": "Vérifier les conditions précises d’entrée, de séjour ou de travail",
-    "DEVELOPMENT PROTOTYPE 0.31.": "PROTOTYPE EN DÉVELOPPEMENT 0.31."
+    "DEVELOPMENT PROTOTYPE 0.32.": "PROTOTYPE EN DÉVELOPPEMENT 0.32."
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",

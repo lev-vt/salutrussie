@@ -11,7 +11,7 @@ if(LANG!=="en"){
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
  document.getElementById("languageNote").textContent=LANG==="ru"?"Смена языка начинает анкету заново.":T("Language change starts a new assessment.");
  document.getElementById("localeNotice").hidden=false;
- const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else document.getElementById("localeNotice").textContent="Prototype français : la confidentialité et le guide PDF restent en anglais. La vérification juridique n’est pas terminée.";
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else {privacy.href="privacy/notice-fr.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=fr";document.getElementById("localeNotice").textContent="Prototype français. La vérification juridique n’est pas terminée.";}
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 

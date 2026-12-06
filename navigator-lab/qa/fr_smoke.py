@@ -39,5 +39,31 @@ with sync_playwright() as pw:
     expect(page.locator("#serviceRecommendations")).to_contain_text("Accompagnement juridique — décret n° 702")
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert all("/fr/" in x for x in links if x and x.startswith("../v3/"))
+    assert "guide/preview.html?lang=fr" in links
+    expect(page.locator("a[href='privacy/notice-fr.html']")).to_have_count(1)
+    page.goto("http://127.0.0.1:8765/navigator-lab/privacy/notice-fr.html")
+    expect(page.locator("html")).to_have_attribute("lang","fr")
+    expect(page.locator("h1")).to_contain_text("confidentialité")
+    expect(page.locator("a[href='../index.html?lang=fr']")).to_have_count(1)
+    page.goto("http://127.0.0.1:8765/navigator-lab/guide/preview.html?lang=fr")
+    expect(page.locator("html")).to_have_attribute("lang","fr")
+    expect(page.locator("#document h1")).to_have_text("Guide d’immigration personnalisé")
+    expect(page.locator("#document")).to_contain_text("NON DESTINÉ À LA VENTE")
+    expect(page.locator("#document")).to_contain_text("vérification nécessaire")
+    expect(page.locator("#print")).to_be_enabled()
+    for scenario in ["study","kz","invest","fr"]:
+        page.locator("#scenario").select_option(scenario)
+        expect(page.locator("#print")).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    from pathlib import Path
+    out=Path("navigator-qa-report/fr")
+    out.mkdir(parents=True,exist_ok=True)
+    page.screenshot(path=str(out/"guide.png"))
+    page.pdf(path=str(out/"synthetic-guide.pdf"),format="A4",prefer_css_page_size=True)
+    assert (out/"synthetic-guide.pdf").read_bytes().startswith(b"%PDF-")
+    for scenario in ["urgent","unsure"]:
+        page.locator("#scenario").select_option(scenario)
+        expect(page.locator("#print")).to_be_disabled()
+        expect(page.locator("#document h1")).to_have_text("Examen individuel ou comparaison nécessaire")
     assert not errors,errors
     browser.close()
