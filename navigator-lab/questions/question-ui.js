@@ -5,21 +5,20 @@ const T=s=>NavigatorI18n.translate(LANG,s);
 const QL=q=>NavigatorI18n.question(LANG,q);
 const H=q=>NavigatorI18n.hint(LANG,q);
 document.documentElement.lang=LANG;
-if(LANG==="ru"){
- document.title="Найдите свой путь в Россию · SalutRussie — Прототип";
+if(LANG!=="en"){
+ document.title=LANG==="ru"?"Найдите свой путь в Россию · SalutRussie — Прототип":"Trouvez votre voie vers la Russie · SalutRussie — Prototype";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.lab-languages a")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  for(let n=walker.nextNode();n;n=walker.nextNode())n.nodeValue=T(n.nodeValue);
- document.getElementById("languageNote").textContent="Смена языка начинает анкету заново.";
+ document.getElementById("languageNote").textContent=LANG==="ru"?"Смена языка начинает анкету заново.":T("Language change starts a new assessment.");
  document.getElementById("localeNotice").hidden=false;
- const privacy=document.querySelector('a[href="privacy/notice.html"]');privacy.href="privacy/notice-ru.html";
- document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";
+ const privacy=document.querySelector('a[href="privacy/notice.html"]');if(LANG==="ru"){privacy.href="privacy/notice-ru.html";document.querySelector('a[href="guide/preview.html"]').href="guide/preview.html?lang=ru";}else document.getElementById("localeNotice").textContent="Prototype français partiel : les explications juridiques détaillées, certaines descriptions, la confidentialité et le guide PDF restent en anglais. Aucun droit n’est confirmé.";
 }
 document.querySelector('.lab-languages a[lang="'+LANG+'"]').setAttribute("aria-current","page");
 
 const $=id=>document.getElementById(id);
 let answers={},cursor=0,draft=null;
 const el=(tag,txt,cls,raw=false)=>{let n=document.createElement(tag);if(txt!==undefined){n.textContent=raw?txt:T(txt);if(!raw&&LANG==="ru"&&n.textContent===txt&&/[a-z]{3}/i.test(txt)&&!/[а-яё]/i.test(txt))n.lang="en";}if(cls)n.className=cls;return n};
-function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):(q.options.find(x=>x.id===v)?(LANG==="ru"?q.options.find(x=>x.id===v).ru:q.options.find(x=>x.id===v).en):T({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||"")||v);}
+function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):(q.options.find(x=>x.id===v)?(NavigatorI18n.option(LANG,q.options.find(x=>x.id===v))):T({unknown:"Not sure",prefer_not:"Prefer to discuss privately",none:"None"}[v]||"")||v);}
 function appendMaterials(target,items,heading="Related resources"){
  if(!items.length)return;
  const box=el("div",undefined,"material-links");box.append(el("p",T(heading)+T(" — general information, not a legal eligibility finding."),"small",true));
@@ -59,12 +58,12 @@ function status(){const urgent=E.potentialUrgent(E.activeAnswers(answers));$("ur
 function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
  $("landing").hidden=true;$("wizard").hidden=false;$("result").hidden=true;
  const progress=E.progress(answers,cursor);$("step").textContent=T("Question "+progress.number);$("answeredCount").textContent=T(progress.answered+" answered");$("phase").textContent=T(progress.phase===1?"Starting point":"Your plans and circumstances");$("phaseStart").classList.toggle("current",progress.phase===1);$("phaseStart").classList.toggle("done",progress.phase===2);$("phaseDetails").classList.toggle("current",progress.phase===2);$("back").textContent=T(cursor===0?"← Home":"← Back");$("next").textContent=T("Continue →");
- $("question").textContent=QL(q);$("hint").textContent=H(q)+(!["single","multi","date_optional"].includes(q.type)?(LANG==="ru"?" Указывайте только общие сведения, без имён, контактов, адресов и номеров документов.":" Enter only the requested general information. Do not enter names, contact details, addresses or document numbers."):"");$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
+ $("question").textContent=QL(q);$("hint").textContent=H(q)+(!["single","multi","date_optional"].includes(q.type)?(LANG==="ru"?" Указывайте только общие сведения, без имён, контактов, адресов и номеров документов.":" "+T("Enter only the requested general information. Do not enter names, contact details, addresses or document numbers.")):"");$("options").replaceChildren();$("error").textContent="";$("error").hidden=true;
  draft=Array.isArray(answers[q.id])?[...answers[q.id]]:answers[q.id]??null;
  if(q.type==="single"||q.type==="multi"){
   const multi=q.type==="multi";const group=el("div",undefined,"options");group.setAttribute("role",multi?"group":"radiogroup");group.setAttribute("aria-labelledby","question");group.setAttribute("aria-describedby","hint error");
   for(const o of q.options){const l=el("label",undefined,"option"),i=el("input");i.type=multi?"checkbox":"radio";i.name="answer";i.value=o.id;i.checked=multi?Array.isArray(draft)&&draft.includes(o.id):draft===o.id;
-   i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",LANG==="ru"?o.ru||T(o.en):o.en,undefined,true));group.append(l);}
+   i.addEventListener("change",()=>{$("error").hidden=true;$("error").textContent="";if(!multi){draft=o.id;return}const prior=Array.isArray(draft)?draft:[];draft=i.checked?(E.exclusive.includes(o.id)?[o.id]:[...prior.filter(x=>!E.exclusive.includes(x)&&x!==o.id),o.id]):prior.filter(x=>x!==o.id);for(const node of group.querySelectorAll("input"))node.checked=draft.includes(node.value);});l.append(i,el("span",NavigatorI18n.option(LANG,o),undefined,true));group.append(l);}
   $("options").append(group);
  }else{
   const field=el("input",undefined,"field");field.type=q.type==="date_optional"?"date":"text";field.maxLength=160;field.setAttribute("aria-label",QL(q));field.setAttribute("aria-describedby","hint error");field.autocomplete="off";field.spellcheck=false;field.setAttribute("autocapitalize","off");field.value=typeof draft==="string"&&!E.exclusive.includes(draft)?draft:"";

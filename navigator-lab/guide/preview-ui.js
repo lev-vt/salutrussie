@@ -1,5 +1,5 @@
 "use strict";
-const LANG=NavigatorI18n.locale(new URLSearchParams(location.search).get("lang"));
+const LANG=new URLSearchParams(location.search).get("lang")==="ru"?"ru":"en";
 const T=s=>NavigatorGuideI18n.text(LANG,s);
 document.documentElement.lang=LANG;
 if(LANG==="ru"){

@@ -55,6 +55,9 @@ jobs:
           if [ "${{ matrix.width }}" = "390" ]; then
             python navigator-lab/qa/browser_qa.py --lang ru --browser ${{ matrix.browser }} --width ${{ matrix.width }} --height ${{ matrix.height }} --out navigator-qa-report/ru
           fi
+          if [ "${{ matrix.browser }}" = "chromium" ] && [ "${{ matrix.width }}" = "390" ]; then
+            python navigator-lab/qa/fr_smoke.py
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
