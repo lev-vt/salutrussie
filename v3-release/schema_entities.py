@@ -1,11 +1,13 @@
 """Consistent identities for the existing multilingual JSON-LD at release time."""
 from urllib.parse import urljoin
+from language_config import language_tag
 
 
 def enrich_schema(data, base, route, languages=None):
     """Keep editorial claims intact; change only machine-readable relationships."""
     canonical = urljoin(base, route)
-    lang, suffix = route.split('/', 1)
+    key, suffix = route.split('/', 1)
+    lang = language_tag(key)
     org_id = urljoin(base, 'ru/#organization')
     person_id = urljoin(base, 'ru/about/#lev-vtiurin')
     website_id = urljoin(base, 'ru/#website')
@@ -26,7 +28,7 @@ def enrich_schema(data, base, route, languages=None):
         elif identity == website_id and result.get('@type') == 'WebSite':
             result['url'] = base
             if languages is not None:
-                result['inLanguage'] = list(languages)
+                result['inLanguage'] = [language_tag(key) for key in languages]
         kind = result.get('@type')
         if kind == 'Article':
             result['@id'] = canonical + '#article'
