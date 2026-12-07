@@ -87,4 +87,23 @@ function existingResidentTransition({residentOnEffectiveDate,judgmentFinalDate})
 for(const [residentOnEffectiveDate,judgmentFinalDate,expected] of [
  [true,"2027-01-31","previous_rule_review"],[true,"2027-02-01","boundary_review"],[true,"2027-02-02","new_subparagraph6_review"],[false,"2027-02-02","manual_review"],[true,null,"manual_review"],[null,"2027-02-02","manual_review"]
 ])assert.equal(existingResidentTransition({residentOnEffectiveDate,judgmentFinalDate}),expected);
+// Ordinary-day test fixtures, deliberately not a legal deadline calculator.
+function certificateAgeFixture(filing,issued,format){
+ if(!filing||!issued||!format)return "manual_review";
+ if(format!=="paper")return "format_review";
+ if(issued>filing)return "date_inconsistent_review";
+ const [y,m,d]=filing.split("-").map(Number),threshold=new Date(Date.UTC(y,m-1-3,d));
+ if(threshold.getUTCDate()!==d)return "calendar_edge_review";
+ return issued<threshold.toISOString().slice(0,10)?"age_review":"within_age_only";
+}
+for(const [filing,issued,format,expected] of [
+ ["2027-05-15","2027-02-14","paper","age_review"],
+ ["2027-05-15","2027-02-15","paper","within_age_only"],
+ ["2027-05-15","2027-02-16","paper","within_age_only"],
+ ["2027-05-15","2027-05-15","paper","within_age_only"],
+ ["2027-05-15","2027-05-16","paper","date_inconsistent_review"],
+ ["2027-05-15","2027-04-15","electronic_only","format_review"],
+ ["2027-05-15",null,"paper","manual_review"],
+ ["2027-05-31","2027-03-01","paper","calendar_edge_review"]
+])assert.equal(certificateAgeFixture(filing,issued,format),expected);
 console.log("314-FZ audit fixtures passed; no actual eligibility, criminal-law decision or certificate exemption approved");
