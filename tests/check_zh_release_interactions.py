@@ -173,12 +173,41 @@ def main():
                     expect(page.locator(".sr-ui-side summary")).to_have_text("目录")
                     assert page.locator(".sr-ui-author a").evaluate("(a)=>a.href")==origin+"zh/about/"
 
+            def decree_emphasis():
+                for lang in ("ru","en","fr","de","es","zh"):
+                    with context() as ctx:
+                        page = ctx.new_page()
+                        for width in (1440,390,320):
+                            page.set_viewport_size({"width":width,"height":900})
+                            page.goto(origin+lang+"/")
+                            nav = page.locator("#navLinks")
+                            item = nav.locator(f'a[href$="/{lang}/migration/decree-702/"]')
+                            expect(item).to_have_count(1)
+                            expect(nav.locator(".sr-nav-decree")).to_have_count(0 if lang=="zh" else 1)
+                            expect(page.locator(".sr-mobile-quick .sr-quick-decree")).to_have_count(0 if lang=="zh" else 1)
+                            assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
+                            if width<1280:
+                                expect(page.locator(".sr-quick-consult")).to_be_visible()
+                                if lang=="zh":
+                                    expect(page.locator(".sr-mobile-quick > a")).to_have_count(1)
+                                page.locator("#burger").click()
+                                expect(item).to_be_visible()
+                                first = nav.locator(":scope > li:visible").first
+                                if lang!="zh":
+                                    expect(first).to_have_class("sr-nav-decree")
+                                else:
+                                    assert "sr-nav-decree" not in (first.get_attribute("class") or "")
+                            item.click()
+                            page.wait_for_url(origin+lang+"/migration/decree-702/")
+                            expect(page.locator(f'#navLinks a[href$="/{lang}/migration/decree-702/"]')).to_have_attribute("aria-current","page")
+
             for name,fn in [("10 locale redirects including 4 Chinese locales",locale_redirects),
                             ("Six language choices, preference and direct URL",explicit_preference),
                             ("No-JavaScript language navigation",static_switch),
                             ("Contact dialog and 18 consultation links",contacts),
                             ("Chinese search and combined filters",search_and_filters),
-                            ("Mobile menu and article navigation",mobile)]:
+                            ("Mobile menu and article navigation",mobile),
+                            ("Decree 702 neutral Chinese navigation and unchanged five languages",decree_emphasis)]:
                 check(name,fn)
             browser.close()
     except Exception as exc:
@@ -186,11 +215,11 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
-        report={"browser":args.browser,"passed":passed,"expected":6,"errors":errors,
+        report={"browser":args.browser,"passed":passed,"expected":7,"errors":errors,
                 "scope":"Offline non-indexable release; no external messages sent"}
         args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(json.dumps(report,ensure_ascii=False,indent=2))
-    raise SystemExit(bool(errors) or len(passed)!=6)
+    raise SystemExit(bool(errors) or len(passed)!=7)
 
 
 if __name__=="__main__":

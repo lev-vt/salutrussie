@@ -114,15 +114,17 @@ if(header){
  L==='es'?{decree:'Decreto 702',all:'Todos los servicios',catalog:'Otros servicios',categories:['Bienes inmuebles','Negocios en Rusia','Inversiones','Asistencia jurídica','Traslado y adaptación']}:
  L==='zh'?{decree:'第702号总统令',all:'全部服务',catalog:'其他服务',categories:['房地产','在俄罗斯开展业务','投资','法律服务','搬迁与安居']}:
  {decree:'Decree 702',all:'All services',catalog:'Other services',categories:['Property','Business in Russia','Investments','Legal assistance','Relocation']};
+ // Locale-specific commercial emphasis only; the Decree 702 route remains available in all languages.
+ const promoteDecree=L!=='zh';
  const compact=matchMedia('(max-width:1279px)');
  const routes=['real-estate','business','investments','legal','relocation'];
  const item=(s,label,cls='')=>{const li=el('li',cls);const link=a(url(s),label);const active=s==='migration'?suffix==='migration'||(suffix.startsWith('migration/')&&!suffix.startsWith('migration/decree-702')):suffix===s||suffix.startsWith(s+'/');if(active){link.classList.add('active');if(suffix===s)link.setAttribute('aria-current','page')}li.append(link);return li};
  const service=el('li','has-drop sr-desktop-services');const button=el('button','sr-drop-button',d.nav[0]+' ▾');button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','service-drop');const drop=el('div','nav-drop');drop.id='service-drop';drop.append(a(url('services'),labels.all),...routes.map((s,i)=>a(url(s),labels.categories[i])));service.append(button,drop);
  const closeDrop=()=>{service.classList.remove('is-open');button.setAttribute('aria-expanded','false')};
  button.addEventListener('click',()=>{const on=service.classList.toggle('is-open');button.setAttribute('aria-expanded',String(on))});
- menu.replaceChildren(service,item('migration',d.nav[1]),item('migration/decree-702',labels.decree,'sr-nav-decree'),item('for-business',d.nav[2]),item('knowledge',d.nav[3]),item('about',d.nav[4]),item('contacts',d.nav[5]),item('consultations',d.consult,'sr-mobile-consult'));
+ menu.replaceChildren(service,item('migration',d.nav[1]),item('migration/decree-702',labels.decree,promoteDecree?'sr-nav-decree':''),item('for-business',d.nav[2]),item('knowledge',d.nav[3]),item('about',d.nav[4]),item('contacts',d.nav[5]),item('consultations',d.consult,'sr-mobile-consult'));
  const secondary=el('li','sr-mobile-services');secondary.append(el('span','sr-mobile-services-title',labels.catalog));const grid=el('div','sr-mobile-services-grid');grid.append(a(url('services'),labels.all),...routes.map((s,i)=>a(url(s),labels.categories[i])));secondary.append(grid);menu.append(secondary);
- const nav=header.querySelector('.nav');const quick=el('div','sr-mobile-quick');const decree=a(url('migration/decree-702'),labels.decree,'sr-quick-decree');const consultation=a(url('consultations'),d.consult,'sr-quick-consult');consultation.dataset.analyticsEvent='consultation_click';if(suffix==='migration/decree-702')decree.setAttribute('aria-current','page');quick.append(decree,consultation);nav?.after(quick);
+ const nav=header.querySelector('.nav');const quick=el('div',promoteDecree?'sr-mobile-quick':'sr-mobile-quick sr-mobile-quick--single');const decree=a(url('migration/decree-702'),labels.decree,'sr-quick-decree');const consultation=a(url('consultations'),d.consult,'sr-quick-consult');consultation.dataset.analyticsEvent='consultation_click';if(suffix==='migration/decree-702')decree.setAttribute('aria-current','page');if(promoteDecree)quick.append(decree);quick.append(consultation);nav?.after(quick);
  header.classList.add('sr-nav-v33');
  const closeMenu=()=>{menu.classList.remove('open');burger?.setAttribute('aria-expanded','false');closeDrop()};
  document.addEventListener('click',e=>{if(!header.contains(e.target))closeMenu();else if(!service.contains(e.target))closeDrop()});
