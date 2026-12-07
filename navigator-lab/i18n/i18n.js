@@ -1,5 +1,17 @@
 "use strict";
 const NavigatorRussianStrings={
+  "Verify the principal's recognition letter from the Ministry of Internal Affairs and its receipt date. Apply before one year expires; a recommendation or achievements alone do not suffice. The 30-day residence decision period starts after filing the required documents.": "Проверьте письмо МВД о признании основного заявителя и дату его получения. Подайте заявление до истечения года; рекомендации или достижений недостаточно. Срок рассмотрения заявления на РВП или ВНЖ в 30 дней отсчитывается после подачи необходимых документов.",
+  "Verify the family relationship under paragraph 6 of Decree 883 and the principal's valid recognition, receipt date and residence status. Annulment of the principal's permit may affect family permits.": "Проверьте родство по пункту 6 Указа № 883, действительность признания основного заявителя, дату получения письма и его статус проживания. Аннулирование разрешения основного заявителя может повлечь аннулирование разрешений семьи.",
+  "Verify official repatriate status, not merely ancestry or ordinary programme participation. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Проверьте официальный статус репатрианта, а не только происхождение или обычное участие в программе. Возможен прямой ВНЖ; уточните регион и порядок подачи по п. 5.2 ст. 8.",
+  "Verify official family member status of a repatriate. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Проверьте официальный статус члена семьи репатрианта. Возможен прямой ВНЖ; уточните регион и порядок подачи по п. 5.2 ст. 8.",
+  "Verify official participant or family status and residence in Russia. Article 16(3) does not automatically require VNZh; language and other conditions remain unless separately exempt.": "Проверьте официальный статус участника или члена семьи и проживание в России. Ч. 3 ст. 16 не требует ВНЖ автоматически; языковые и иные требования сохраняются, если нет отдельной льготы.",
+  "You reported a family connection to a recognized Decree 883 applicant.": "Вы указали родственную связь с признанным заявителем по Указу № 883.",
+  "You reported official repatriate participant status.": "Вы указали официальный статус участника-репатрианта.",
+  "You reported official family member status of a repatriate.": "Вы указали официальный статус члена семьи репатрианта.",
+  "Official repatriate participant status": "Официальный статус участника-репатрианта",
+  "Official family member status of a repatriate": "Официальный статус члена семьи репатрианта",
+  "Family member of a person officially recognized under Decree 883": "Член семьи лица, официально признанного по Указу № 883",
+  "DEVELOPMENT PROTOTYPE 0.49.": "ПРОТОТИП В РАЗРАБОТКЕ 0.49.",
   "Verify the HQS work permit and employer. The initial VNZh is linked to the permit. From 1 March 2027, the general remuneration threshold is RUB 717,000 per month; qualifying categories have a RUB 358,500 threshold. Check the applicable category, indexation and transition rules.": "Проверьте разрешение на работу ВКС и работодателя. Первоначальный ВНЖ связан со сроком разрешения. С 1 марта 2027 года общий порог вознаграждения — 717 000 ₽ в месяц; для отдельных категорий — 358 500 ₽. Уточните категорию, индексацию и переходные правила.",
   "Verify at least two years of work as HQS, residence under an HQS-based VNZh and statutory tax conditions. An existing VNZh and HQS status alone do not prove eligibility.": "Проверьте не менее двух лет работы в качестве ВКС, проживание по ВНЖ ВКС и выполнение налоговых условий. Наличие ВНЖ и статуса ВКС само по себе не подтверждает право.",
   "Verify the operative profession list, at least one year of continuous qualifying work immediately before filing, current employment and accrued insurance contributions. From 23 January 2027 the list authority changes under Law 255-FZ; the November 2026 draft is not an operative list.": "Проверьте действующий перечень профессий, не менее года непрерывной работы непосредственно до подачи, занятость на день подачи и начисление страховых взносов. С 23 января 2027 года полномочия по перечню меняются по закону № 255-ФЗ; проект ноября 2026 года не является действующим перечнем.",
@@ -8,7 +20,7 @@ const NavigatorRussianStrings={
   "You reported existing HQS status and VNZh.": "Вы указали наличие статуса ВКС и ВНЖ.",
   "Check indefinite VNZh after HQS status": "Проверить бессрочный ВНЖ после статуса ВКС",
   "Company registration or ownership alone does not grant a right to stay or work. Check the intended role, lawful stay and work authorization separately.": "Регистрация компании или владение ею сами по себе не дают права на пребывание или работу. Отдельно проверьте предполагаемую роль, законность пребывания и право на работу.",
-  "DEVELOPMENT PROTOTYPE 0.48.": "ПРОТОТИП В РАЗРАБОТКЕ 0.48.",
+  "DEVELOPMENT PROTOTYPE 0.49.": "ПРОТОТИП В РАЗРАБОТКЕ 0.49.",
   "You reported being the only legal parent of a Russian child.": "Вы указали, что являетесь единственным законным родителем ребёнка — гражданина РФ.",
   "Verify sole legal parent or adopter status and the child's permanent residence in Russia.": "Проверьте юридический статус единственного родителя или усыновителя и постоянное проживание ребёнка в России.",
   "You reported a Russian child and a relevant court decision.": "Вы указали ребёнка — гражданина РФ и соответствующее судебное решение.",
@@ -17,11 +29,11 @@ const NavigatorRussianStrings={
   "Verify birth in the RSFSR and former Soviet citizenship; residence alone is not sufficient for this VNZh ground.": "Проверьте рождение в РСФСР и прежнее гражданство СССР; одного проживания для этого основания ВНЖ недостаточно.",
   "Verify birth or permanent residence in the RSFSR, former Soviet citizenship and current permanent residence in Russia.": "Проверьте рождение или постоянное проживание в РСФСР, прежнее гражданство СССР и нынешнее постоянное проживание в России.",
   "Check whether Decree 821 applies: it sets additional requirements for certain applications by legally capable men aged 18–65, with an exception for Belarusian citizens. Individual review is required.": "Проверьте применимость Указа № 821: для отдельных заявлений дееспособных мужчин 18–65 лет установлены дополнительные требования, с исключением для граждан Беларуси. Необходима индивидуальная проверка.",
-  "DEVELOPMENT PROTOTYPE 0.48.": "ПРОТОТИП В РАЗРАБОТКЕ 0.48.",
+  "DEVELOPMENT PROTOTYPE 0.49.": "ПРОТОТИП В РАЗРАБОТКЕ 0.49.",
   "You reported citizenship of a former Soviet republic and completed Russian education.": "Вы указали гражданство бывшей республики СССР и завершённое обучение в России.",
   "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "Проверьте получение профессионального образования в российской государственной организации и соответствие программы; сравните основания для прямого ВНЖ.",
   "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "После завершения соответствующего обучения с РВПО проверьте трёхлетний период подачи заявления и обеспечьте самостоятельное законное основание пребывания. Истечение РВПО само по себе не препятствует этому маршруту; автоматического права на трёхлетнее пребывание нет.",
-  "DEVELOPMENT PROTOTYPE 0.48.": "ПРОТОТИП В РАЗРАБОТКЕ 0.48.",
+  "DEVELOPMENT PROTOTYPE 0.49.": "ПРОТОТИП В РАЗРАБОТКЕ 0.49.",
   "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "Указанная дата подачи предшествует вступлению новой нормы в силу либо приходится на день окончания РВП или более позднюю дату. Индивидуально проверьте даты и законность проживания, прежде чем рассчитывать на повторную выдачу.",
   "Check a subsequent RVP application":"Проверить повторное получение РВП",
   "Check your legal starting position":"Проверить исходный миграционный статус",
@@ -41,7 +53,7 @@ const NavigatorRussianStrings={
   "Current permit expiry": "Дата окончания действующего разрешения",
   "Preferred next step": "Предпочтительный следующий шаг",
   "Planned repeat application date": "Планируемая дата повторной подачи",
-  "DEVELOPMENT PROTOTYPE 0.48.": "ПРОТОТИП В РАЗРАБОТКЕ 0.48.",
+  "DEVELOPMENT PROTOTYPE 0.49.": "ПРОТОТИП В РАЗРАБОТКЕ 0.49.",
   "Skip to main content": "Перейти к основному содержанию",
   "Immigration Navigator · Lab": "Миграционный навигатор · Прототип",
   "SalutRussie Immigration Navigator": "Миграционный навигатор SalutRussie",
@@ -574,8 +586,8 @@ const NavigatorI18n=(()=>{
   if(typeof s!=="string"||!s.trim())return s;
   const t=s.trim();
   if(lang!=="zh"){
-   if(t==="DEVELOPMENT PROTOTYPE 0.48."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.48.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.48.",de:"ENTWICKLUNGSPROTOTYP 0.48.",es:"PROTOTIPO EN DESARROLLO 0.48."};
+   if(t==="DEVELOPMENT PROTOTYPE 0.49."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.49.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.49.",de:"ENTWICKLUNGSPROTOTYP 0.49.",es:"PROTOTIPO EN DESARROLLO 0.49."};
     if(labels[lang])return s.replace(t,labels[lang]);
    }
    return base.translate(lang,s);
