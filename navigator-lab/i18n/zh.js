@@ -680,7 +680,11 @@ const NavigatorChinese={
     "Planned repeat application date": "计划再次申请的日期",
     "DEVELOPMENT PROTOTYPE 0.44.": "开发原型 0.44。",
     "DEVELOPMENT PROTOTYPE 0.45.": "开发原型 0.45。",
-    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "您报告的申请日期早于新规定生效日期，或等于／晚于许可届满日期。考虑再次取得许可前，请个别核查相关日期和合法居留状态。"
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "您报告的申请日期早于新规定生效日期，或等于／晚于许可届满日期。考虑再次取得许可前，请个别核查相关日期和合法居留状态。",
+    "You reported citizenship of a former Soviet republic and completed Russian education.": "您报告拥有前苏联加盟共和国的国籍，并已在俄罗斯完成学业。",
+    "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "请核查在俄罗斯国立机构取得的职业教育资格及教育项目要求，并比较直接申请永久居留许可（VNZh）的依据。",
+    "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "持学习类临时居留许可（RVPO）完成符合条件的学业后，请核查三年的申请期限，并确保另有合法停留依据。RVPO届满本身不妨碍该途径；并不自动取得三年停留权。",
+    "DEVELOPMENT PROTOTYPE 0.46.": "开发原型 0.46。"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
