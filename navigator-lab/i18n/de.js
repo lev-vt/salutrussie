@@ -41,7 +41,10 @@ const NavigatorGerman={
     "achievements": "Haben Sie bedeutende berufliche, wissenschaftliche, wirtschaftliche oder sonstige Leistungen erbracht?",
     "recognitionDate": "Wann wurde das offizielle Anerkennungsdokument ausgestellt oder erhalten?",
     "targetRegion": "In welcher Region Russlands möchten Sie leben oder arbeiten?",
-    "filingDate": "Wann möchten Sie den Antrag stellen oder umziehen?"
+    "filingDate": "Wann möchten Sie den Antrag stellen oder umziehen?",
+    "rvpBasis": "Auf welcher Grundlage wurde Ihr aktueller RVP erteilt?",
+    "rvpPreference": "Welchen nächsten Schritt möchten Sie bevorzugt prüfen?",
+    "repeatFilingDate": "Wann möchten Sie einen neuen RVP-Antrag stellen?"
   },
   "options": {
     "65": "65 Jahre",
@@ -180,7 +183,12 @@ const NavigatorGerman={
     "Permanent settlement": "Dauerhafte Niederlassung",
     "Russian citizenship eventually": "Langfristig die russische Staatsangehörigkeit",
     "I have not decided": "Ich habe mich noch nicht entschieden",
-    "None": "Keine"
+    "None": "Keine",
+    "Under Decree 702": "Nach Erlass Nr. 702",
+    "On another basis": "Auf anderer Grundlage",
+    "Apply for another RVP under Decree 702": "Einen neuen RVP nach Erlass Nr. 702 beantragen",
+    "Transition to VNZh": "Zum VNZh wechseln",
+    "Compare both options": "Beide Optionen vergleichen"
   },
   "titles": {
     "rvp.quota": "RVP-Antrag im Rahmen der Quote",
@@ -652,7 +660,18 @@ const NavigatorGerman={
     "Check a special citizenship pathway": "Besonderen Weg zur Staatsangehörigkeit prüfen",
     "Establish the required residence or special status": "Erforderlichen Aufenthalts- oder Sonderstatus feststellen",
     "Check the specific entry, stay or work conditions": "Konkrete Einreise-, Aufenthalts- oder Beschäftigungsvoraussetzungen prüfen",
-    "DEVELOPMENT PROTOTYPE 0.35.": "ENTWICKLUNGSPROTOTYP 0.35."
+    "DEVELOPMENT PROTOTYPE 0.35.": "ENTWICKLUNGSPROTOTYP 0.35.",
+    "You reported an existing RVP issued under Decree 702.": "Sie haben einen bestehenden RVP nach Erlass Nr. 702 angegeben.",
+    "Check the basis and expiry of your RVP": "Grundlage und Ablauf Ihres RVP prüfen",
+    "Verify the issuance decision and actual permit expiry. Do not infer the basis from citizenship or registration.": "Prüfen Sie die Erteilungsentscheidung und das tatsächliche Ablaufdatum. Leiten Sie die Grundlage nicht aus Staatsangehörigkeit oder Anmeldung ab.",
+    "Review the planned application date": "Geplantes Antragsdatum prüfen",
+    "Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.": "Vergleichen Sie das tatsächliche Ablaufdatum mit dem geplanten Antragsdatum und prüfen Sie das gesetzliche Zeitfenster individuell. Hier werden weder Fristen noch Ansprüche berechnet.",
+    "Repeat RVP under Decree 702": "Erneuter RVP nach Erlass Nr. 702",
+    "Current RVP basis": "Grundlage des aktuellen RVP",
+    "Current permit expiry": "Ablaufdatum der aktuellen Erlaubnis",
+    "Preferred next step": "Bevorzugter nächster Schritt",
+    "Planned repeat application date": "Geplantes Datum des erneuten Antrags",
+    "DEVELOPMENT PROTOTYPE 0.44.": "ENTWICKLUNGSPROTOTYP 0.44."
   },
   "notes": {
     "primaryGoal": "Wählen Sie das Ziel, das Ihren Plänen am besten entspricht.",
@@ -695,7 +714,10 @@ const NavigatorGerman={
     "achievements": "Freiwillig. Leistungen allein begründen keinen Anspruch.",
     "recognitionDate": "Nur das bekannte Datum, keine Dokumentnummer.",
     "targetRegion": "Nur Region oder Stadt, keine Adresse.",
-    "filingDate": "Ungefähres Datum, falls bekannt. Es begründet keinen Anspruch."
+    "filingDate": "Ungefähres Datum, falls bekannt. Es begründet keinen Anspruch.",
+    "rvpBasis": "Prüfen Sie die Erteilungsentscheidung. Die Staatsangehörigkeit allein belegt die Erteilungsgrundlage nicht.",
+    "rvpPreference": "Dies ist eine Präferenz, kein Nachweis eines Anspruchs. Beide Wege bleiben vorbehaltlich der Prüfung.",
+    "repeatFilingDate": "Optionales geplantes Antragsdatum, nicht Reise- oder Termindatum. Keine automatische Berechnung rechtlicher Fristen."
   }
 };
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorGerman;
