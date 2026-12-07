@@ -292,7 +292,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207"
     },
     {
       "id": "vnzh.former_citizen",
@@ -583,7 +584,8 @@
       "approved": false,
       "executable": false,
       "manualReview": false,
-      "canonicalRouteRef": "rvpo-registry.json#rvpo.to_vnzh"
+      "canonicalRouteRef": "rvpo-registry.json#rvpo.to_vnzh",
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207"
     },
     {
       "id": "vnzh.belarus",
