@@ -1762,7 +1762,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.44 conditional existing-RVP workflow added; next implement non-sensitive 314-FZ document planning, then remaining source audit. Release blocked.",
+  "next": "0.45 concise certificate recommendations implemented; continue core Russian migration-route source audit (RVP/RVPO/VNZh and citizenship), no foreign-law procurement expansion. Release blocked.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2341,7 +2341,23 @@
           "status": "procedural_review_pending",
           "detail": "Original official text access failed. Verify exact p.3(5) scope, international treaties, current separate citizenship documentary requirements (including decree 867), authentication/translation, country-specific certificates, month-end and Ukraine sunset, official forms."
         }
-      ]
+      ],
+      "documentAdviceImplementation": {
+        "version": "0.45",
+        "state": "conditional_advice_not_approved",
+        "scope": "one residence-guide checklist section, existing facts only, no foreign procurement law, all six locales",
+        "reference": "guide/document-advice.js",
+        "jurisdictions": [
+          "KZ",
+          "US",
+          "CA",
+          "JP",
+          "NG"
+        ],
+        "unknown": "manual_review",
+        "legalApproval": false,
+        "releaseEnabled": false
+      }
     }
   }
 }
