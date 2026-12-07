@@ -670,7 +670,8 @@ const NavigatorFrench={
     "Current permit expiry": "Expiration du permis actuel",
     "Preferred next step": "Prochaine étape souhaitée",
     "Planned repeat application date": "Date envisagée de la nouvelle demande",
-    "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTYPE EN DÉVELOPPEMENT 0.44."
+    "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTYPE EN DÉVELOPPEMENT 0.44.",
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "La date de dépôt indiquée précède l’entrée en vigueur de la nouvelle règle ou tombe le jour de l’expiration du permis ou après. Vérifiez individuellement les dates et la légalité du séjour avant d’envisager une nouvelle délivrance."
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",
