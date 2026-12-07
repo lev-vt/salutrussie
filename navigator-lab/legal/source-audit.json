@@ -49,6 +49,13 @@
       "metadataUrl": "https://base.garant.ru/414700655/",
       "transitionUrl": "https://www.consultant.ru/document/cons_doc_LAW_541000/30b3f8c55f65557c253227a65b908cc075ce114a/"
     },
+    "637": {
+      "title": "Указ Президента РФ 22.06.2006 № 637, ред. 08.09.2025",
+      "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_61111/9cf95e1cef34d74eca9a5792671e8c9e40db0c88/",
+      "lastChecked": "2026-12-07",
+      "review": "targeted_definition_and_repatriate_rules",
+      "officialTextOpened": false
+    },
     "702": {
       "title": "Указ 702",
       "published": "2024-08-19",
@@ -78,8 +85,10 @@
       "effectiveFrom": "2025-12-02",
       "petitionStart": "2026-04-15",
       "textUrl": "https://base.garant.ru/413183551/",
-      "review": "targeted_text",
-      "officialTextOpened": false
+      "review": "targeted_decree_regulation_text_and_ASI_launch",
+      "officialTextOpened": false,
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202512020025",
+      "lastChecked": "2026-12-07"
     },
     "949": {
       "title": "Приказ МВД 14.12.2022 № 949",
@@ -288,7 +297,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "rvp",
@@ -357,7 +367,8 @@
         "order202"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "rvp",
@@ -367,7 +378,8 @@
         "order202"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "rvpo",
@@ -618,7 +630,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "vnzh",
@@ -628,7 +641,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "vnzh",
@@ -689,7 +703,8 @@
         "decree883"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "vnzh",
@@ -698,7 +713,8 @@
         "decree883"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "vnzh",
@@ -841,7 +857,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.specialProgrammes_20261207"
     },
     {
       "registry": "citizenship",
@@ -1813,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.48 professional/investment targeted review completed; next audit remaining special residence grounds (Decree 883 and compatriot/repatriate routes), then entry/stay and 2027 income/reporting changes. No release.",
+  "next": "0.49 special programme screening and audit; next entry/work/stay and 2027 income/reporting changes. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2852,6 +2869,155 @@
         "state": "conditional_screening_only",
         "facts": "Existing work conditions, current status, occupation and investment facts. Existing VNZh plus HQS highlights indefinite candidate; does not establish basis of existing VNZh or two-year period. Budget never proves or excludes criteria.",
         "remaining": "Exact profession matching/operative successor list, category-specific 241 text and indexation, income and notification changes, individual tax and permit facts, family predicates, investment evidence, official originals and legal approval."
+      }
+    },
+    "specialProgrammes_20261207": {
+      "asOf": "2026-12-07",
+      "approval": false,
+      "releaseEnabled": false,
+      "status": "targeted_statutory_review_not_approved",
+      "routes": [
+        "rvp.decree883_principal",
+        "rvp.decree883_family",
+        "vnzh.decree883_principal",
+        "vnzh.decree883_family",
+        "rvp.compatriot",
+        "vnzh.repatriate",
+        "vnzh.repatriate_family",
+        "cit.compatriot"
+      ],
+      "sources": {
+        "decree883": {
+          "textUrl": "https://www.garant.ru/products/ipo/prime/doc/413083551/",
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202512020025",
+          "officialTextOpened": false,
+          "review": "decree points 1–19 and regulation relevant points 2–31"
+        },
+        "order202": {
+          "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_532004/2ff7a8c72de3994f30496a0ccbb1ddafdaddf518/",
+          "review": "title and effective date, full procedure pending"
+        },
+        "operator": {
+          "url": "https://asi.ru/news/207198",
+          "review": "official ASI announcement of 15 April 2026 service launch"
+        },
+        "decree637": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_61111/9cf95e1cef34d74eca9a5792671e8c9e40db0c88/",
+          "definitionUrl": "https://www.consultant.ru/document/cons_doc_LAW_61111/3b78ac69328b9fde17ccf2719c72b1c6f8af06a6/",
+          "repatriateUrl": "https://www.consultant.ru/document/cons_doc_LAW_61111/ffff36c069a1e052fc70bc557344698ef87a22b5/",
+          "review": "definition, programme status, repatriate section; edition 08.09.2025"
+        },
+        "decree634": {
+          "url": "https://base.garant.ru/412652713/",
+          "review": "2025 amendments including language and repatriate scope"
+        },
+        "law253": {
+          "url": "https://base.garant.ru/409493485/741609f9002bd54a24e5c49cb5af953b/",
+          "review": "art.2 RVP and repatriate VNZh amendments"
+        },
+        "art8": {
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/",
+          "review": "p.2(21–22), p.5.2"
+        },
+        "art16": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/",
+          "review": "part 3"
+        },
+        "consular": {
+          "url": "https://dublin.kdmid.ru/ru/consular-functions/gosudarstvennaya-programma-po-okazaniyu-sodeystviya-dobrovolnomu-pereseleniyu-v-rossiyskuyu-federats.php",
+          "review": "official consular guidance; local procedural guidance not universal"
+        }
+      },
+      "decree883": {
+        "petitionStart": "2026-04-15",
+        "recognition": "Operator recommendation is not recognition. МВД decision confirmed by МВД letter under regulation points 26–27. Check qualifying documented criterion under points 2–8, and individual conditions. No automated inference from achievements or degree.",
+        "education": {
+          "top20": "ARWU, QS or THE at diploma issuance",
+          "top100": "same rankings at issuance, at least 75% of maximum examination grade",
+          "olympiad": "listed international olympiad winner/prizewinner with invitation to Russian state educational organization"
+        },
+        "residence": {
+          "rvpQuotaWaiver": true,
+          "rvpLanguageDocumentWaiver": true,
+          "vnzhPriorRvpRequired": false,
+          "vnzhLanguageWaiverNotInferred": true,
+          "receiptWindowYears": 1,
+          "expiryBoundary": "application not accepted if one year already expired on filing day",
+          "decisionDays": 30,
+          "possibleExtensionDays": 30,
+          "decisionStarts": "filed application and necessary documents"
+        },
+        "family": {
+          "definedBy": "point 6",
+          "members": [
+            "spouse",
+            "parents/adopters",
+            "children including adopted or under guardianship",
+            "spouse's children including adopted or under guardianship"
+          ],
+          "principalPermitAnnulmentAffectsDerivativePermits": true
+        },
+        "workPending": {
+          "point": 10,
+          "acceptedApplicationUnderConsideration": true,
+          "employerNotificationWorkingDays": 3,
+          "notRecognitionAlone": true
+        },
+        "visa": {
+          "point": 15,
+          "exceptionalDiscretionaryBusinessVisaMaxYears": 1
+        },
+        "existingStatus": {
+          "point": 11,
+          "ordinaryRvpVnzhRecognitionEquivalence": true,
+          "automaticReplacementNotInferred": true
+        },
+        "freeOperatorAssistance": "regulation p.31; recognized applicant free support with documents; no paid service misrepresentation",
+        "citizenshipAutomatic": false
+      },
+      "compatriot": {
+        "provisions": [
+          "637 p.6, p.17, section VII(1)",
+          "115-ФЗ art.6(3)(9)",
+          "138-ФЗ art.16(3), art.32(3)"
+        ],
+        "officialParticipantOrFamilyRequired": true,
+        "certificateYears": 5,
+        "rvpQuotaWaiver": true,
+        "citizenshipRequiresResidenceInRussia": true,
+        "citizenshipVnzhNotAutomaticallyRequired": true,
+        "waivedArticle15Items": [
+          1
+        ],
+        "languageHistoryLawNotAutomaticallyWaived": true,
+        "region": "Ordinary regional programme; review certificate and actual filing location",
+        "statusLossRisk": "separate refusal/annulment review; no automatic conclusions"
+      },
+      "repatriate": {
+        "definition": "637 p.6(a.1), as amended by 634: four statutory groups, including former USSR citizenship with qualifying personal territory link and direct ascending relatives with qualifying territory and corresponding citizenship; not generic ancestry.",
+        "formalStatusRequired": true,
+        "ordinaryParticipantNotAutomaticallyRepatriate": true,
+        "region": "any subject, including non-participating",
+        "regionalApprovalRequired": false,
+        "applicationAbroad": "any foreign state under p.46.2; in Russia limited categories under p.46.2-1",
+        "support": "limited by p.46.5; regional support may be available; no automatic grants",
+        "directVnzh": [
+          "115-ФЗ art.8(2)(21)",
+          "115-ФЗ art.8(2)(22)"
+        ],
+        "consularFiling": "art.8(5.2): state where participation application submitted; issuance by МВД in chosen subject after fingerprints and photography",
+        "familyDefinition": "637 p.6(v); wider than 883 but specified age/capacity restrictions apply; official family status separately required"
+      },
+      "implementation": {
+        "version": "0.49",
+        "newQuestions": 0,
+        "newOptions": [
+          "883_family",
+          "repatriate",
+          "repatriate_family"
+        ],
+        "facts": "Existing specialStatus plus receipt-date question. Ordinary or unspecified compatriot status does not establish repatriate. Recognition is not citizenship approval. No automatic date calculator or proof.",
+        "remaining": "Exact family and status documentation, operative lists and procedures, date boundary, refusal/annulment and operator assistance verification before legal sign-off; official original inaccessible."
       }
     }
   }
