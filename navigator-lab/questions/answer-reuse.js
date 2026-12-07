@@ -2,7 +2,7 @@
 function makeAnswerReuse(steps,validate){
  const own=(a,k)=>Object.prototype.hasOwnProperty.call(a,k);
  const same=(x,y)=>Array.isArray(x)&&Array.isArray(y)?x.length===y.length&&x.every(v=>y.includes(v)):x===y;
- const initial=new Set(["primaryGoal","citizenships","location","russiaHistory","riskScreen","riskTypes","riskNotice","currentStatus","pendingApplication","statusDates"]);
+ const initial=new Set(["primaryGoal","citizenships","location","russiaHistory","riskScreen","riskTypes","riskNotice","currentStatus","pendingApplication","statusDates","rvpBasis","rvpPreference","repeatFilingDate"]);
  function active(a){return Object.fromEntries(steps(a).filter(q=>own(a,q.id)).map(q=>[q.id,a[q.id]]))}
  function invalidate(next,id,prior,value){
   const del=(...keys)=>keys.forEach(k=>delete next[k]);
@@ -11,12 +11,14 @@ function makeAnswerReuse(steps,validate){
   if(id==="primaryGoal"){del("goalDetail","horizon","targetRegion","filingDate","studyInterest");}
   if(id==="goalDetail"){del("horizon","targetRegion","filingDate","studyInterest");}
   if(id==="horizon"){del("filingDate","targetRegion");}
-  if(id==="citizenships"){del("currentStatus","pendingApplication","statusDates");}
-  if(id==="location"){del("russiaHistory","currentCountry","riskScreen","riskTypes","riskNotice","currentStatus","pendingApplication","statusDates");}
+  if(id==="citizenships"){del("currentStatus","pendingApplication","statusDates","rvpBasis","rvpPreference","repeatFilingDate");}
+  if(id==="location"){del("russiaHistory","currentCountry","riskScreen","riskTypes","riskNotice","currentStatus","pendingApplication","statusDates","rvpBasis","rvpPreference","repeatFilingDate");}
   if(id==="russiaHistory")del("riskScreen","riskTypes","riskNotice");
   if(id==="riskScreen")del("riskTypes","riskNotice");
   if(id==="riskTypes")del("riskNotice");
-  if(id==="currentStatus")del("pendingApplication","statusDates");
+  if(id==="currentStatus")del("pendingApplication","statusDates","rvpBasis","rvpPreference","repeatFilingDate");
+  if(id==="rvpBasis")del("rvpPreference","repeatFilingDate");
+  if(id==="rvpPreference"||id==="statusDates")del("repeatFilingDate");
   if(id==="familyConnections"){
    const keep=Array.isArray(value)?value:[];
    for(const k of Object.keys(next))if(/^family(Status|Residence):/.test(k)&&!keep.includes(k.split(":")[1]))delete next[k];
@@ -43,7 +45,7 @@ function makeAnswerReuse(steps,validate){
   if(id==="investmentType"){del("investmentBudget");relatedRegion();}
   if(id==="specialStatus")del("recognitionDate");
   // Unknown future question types default to conservative suffix invalidation.
-  const known=new Set(["primaryGoal","goalDetail","horizon","citizenships","location","russiaHistory","riskScreen","riskTypes","riskNotice","currentStatus","pendingApplication","statusDates","currentCountry","permanentResidence","ageBand","familyConnections","familyDetail","marriageDuration","commonChild","russianRoots","rootsDetail","formerCitizenship","educationFacts","studyInterest","workFacts","occupation","workConditions","workDuration","investmentFacts","investmentType","investmentBudget","specialStatus","recognitionDate","achievements","targetRegion","filingDate"]);
+  const known=new Set(["primaryGoal","goalDetail","horizon","citizenships","location","russiaHistory","riskScreen","riskTypes","riskNotice","currentStatus","pendingApplication","statusDates","rvpBasis","rvpPreference","repeatFilingDate","currentCountry","permanentResidence","ageBand","familyConnections","familyDetail","marriageDuration","commonChild","russianRoots","rootsDetail","formerCitizenship","educationFacts","studyInterest","workFacts","occupation","workConditions","workDuration","investmentFacts","investmentType","investmentBudget","specialStatus","recognitionDate","achievements","targetRegion","filingDate"]);
   if(!known.has(id)&&! /^(familyStatus|familyResidence|educationProgram|educationConditions|graduationDate):/.test(id)){
    const old=steps(prior),i=old.findIndex(q=>q.id===id);for(const q of old.slice(i+1))delete next[q.id];
   }
