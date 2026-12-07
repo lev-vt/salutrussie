@@ -23,3 +23,11 @@ As of 2026-12-06. Partial substantive audit, complete structural review of 156 r
 - release blocked: PASS
 
 Task 13 may proceed with a fact/question registry while remaining legal gates are tracked. Task 12 is a partial audit milestone, not complete source verification. No production, legal approval or public conclusions. Do not mark the overall task fully complete until outstanding blockers are addressed.
+
+## Increment 0.42 — targeted 702 audit, 2026-12-07
+Full decree 702 and order 2560-р texts reviewed in secondary legal copies, 47 entries cross-checked against the official Dublin consular page. Full 314-ФЗ amendments reviewed (art. 1 paras. 2, 3(d), 4(b), 7; art. 3). Official publication links/identifiers recorded; direct original pages remain inaccessible. See source-audit.json#targetedAudits.decree702_20261207 for exact references, findings and test fixtures.
+- Initial RVP: nationality or permanent residence connection, relocation and statutory motives independently checked; quota and language/history/law document waiver only, art. 7 still applies. Visa optional as appropriate, not universal; decree specifies three months and Dublin guidance up to 90 days. Consular instructions are local, not a universal МВД checklist.
+- Repeat RVP: from 01.02.2027, prior RVP issued under the relevant decree required, inclusive 6–4 month filing window, new issuance invalidates previous permit. No automatic extension or guaranteed six years. No express repeat-count limit in these provisions, not a guarantee of unlimited issuance. Refusal/annulment rule under art. 6(6) remains separate.
+- Implementation gap: current RVP basis is not collected; repeat pathway for existing eligible RVP needs separate conditional questionnaire and roadmap. UK territories and calendar edge handling remain review items. Do not collect political beliefs or conviction contents.
+- Added 11 ordinary/boundary date fixtures, tested 54 assertions via V8 harness including list and screening invariants. Test-only date classification is not production deadline calculation. Prior CI 0.41 succeeded (47723161023); new CI pending.
+- Next: 314-ФЗ criminal-record documents, exemptions, refusal and transition rules; then repeat-RVP questionnaire and remaining audit. No legal approval, executable predicate or release enabled.
