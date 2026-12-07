@@ -1,5 +1,21 @@
 "use strict";
 const NavigatorRussianStrings={
+  "Under Decree 702": "По Указу № 702",
+  "On another basis": "По другому основанию",
+  "Apply for another RVP under Decree 702": "Повторно получить РВП по Указу № 702",
+  "Transition to VNZh": "Перейти на ВНЖ",
+  "Compare both options": "Сравнить оба варианта",
+  "You reported an existing RVP issued under Decree 702.": "Вы указали, что действующее РВП выдано по Указу № 702.",
+  "Check the basis and expiry of your RVP": "Проверить основание и срок действия РВП",
+  "Verify the issuance decision and actual permit expiry. Do not infer the basis from citizenship or registration.": "Проверьте решение о выдаче и фактическую дату окончания РВП. Не определяйте основание по гражданству или регистрации.",
+  "Review the planned application date": "Проверить планируемую дату подачи",
+  "Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.": "Сопоставьте фактическую дату окончания РВП с планируемой датой подачи и индивидуально проверьте установленный законом период. Юридический срок и право здесь не рассчитываются.",
+  "Repeat RVP under Decree 702": "Повторное получение РВП по Указу № 702",
+  "Current RVP basis": "Основание действующего РВП",
+  "Current permit expiry": "Дата окончания действующего разрешения",
+  "Preferred next step": "Предпочтительный следующий шаг",
+  "Planned repeat application date": "Планируемая дата повторной подачи",
+  "DEVELOPMENT PROTOTYPE 0.44.": "ПРОТОТИП В РАЗРАБОТКЕ 0.44.",
   "Skip to main content": "Перейти к основному содержанию",
   "Immigration Navigator · Lab": "Миграционный навигатор · Прототип",
   "SalutRussie Immigration Navigator": "Миграционный навигатор SalutRussie",
@@ -281,6 +297,9 @@ const NavigatorRussianStrings={
   "Explore service": "Подробнее об услуге"
 };
 const NavigatorRussianNotes={
+  "rvpBasis": "Проверьте решение о выдаче. Гражданство само по себе не подтверждает основание РВП.",
+  "rvpPreference": "Это предпочтение, а не подтверждение права. Оба маршрута требуют проверки.",
+  "repeatFilingDate": "Необязательная планируемая дата подачи, не дата поездки или записи. Юридический срок автоматически не рассчитывается.",
   "primaryGoal": "Выберите наиболее подходящую цель.",
   "goalDetail": "Выберите наиболее подходящий вариант.",
   "horizon": "Укажите предполагаемый период или выберите неопределённый вариант.",
@@ -529,8 +548,8 @@ const NavigatorI18n=(()=>{
   if(typeof s!=="string"||!s.trim())return s;
   const t=s.trim();
   if(lang!=="zh"){
-   if(t==="DEVELOPMENT PROTOTYPE 0.41."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.41.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.41.",de:"ENTWICKLUNGSPROTOTYP 0.41.",es:"PROTOTIPO EN DESARROLLO 0.41."};
+   if(t==="DEVELOPMENT PROTOTYPE 0.44."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.44.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.44.",de:"ENTWICKLUNGSPROTOTYP 0.44.",es:"PROTOTIPO EN DESARROLLO 0.44."};
     if(labels[lang])return s.replace(t,labels[lang]);
    }
    return base.translate(lang,s);
