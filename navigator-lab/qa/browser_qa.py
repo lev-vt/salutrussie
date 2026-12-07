@@ -164,6 +164,15 @@ def main(browser):
     if args.lang=="ru":
         check("Russian guide sections", "Пошаговый план" in page.locator("#document").inner_text() and "требуется проверка" in page.locator("#document").inner_text())
         check("Russian guide back link",page.locator("a[href='../index.html?lang=ru']").count()==1)
+    check("one certificate advice block",page.locator("#document .document-advice").count()==1)
+    check("future certificate law qualified",("1 февраля 2027" if args.lang=="ru" else "1 February 2027") in page.locator(".document-advice").inner_text())
+    page.locator("#scenario").select_option("kz")
+    check("Kazakhstan treaty advice",("Апостиль и консульская легализация по общему правилу не требуются" if args.lang=="ru" else "No apostille or consular legalization normally needed") in page.locator(".document-advice").inner_text())
+    reflow(page,"Kazakhstan certificate advice")
+    page.locator("#scenario").select_option("study")
+    check("Nigeria consular advice",("По общему правилу требуется консульская легализация" if args.lang=="ru" else "Normally arrange consular legalization") in page.locator(".document-advice").inner_text())
+    page.locator("#scenario").select_option("fr")
+    check("unverified country fallback",("Уточните, требуется ли апостиль" if args.lang=="ru" else "Check whether an apostille") in page.locator(".document-advice").inner_text())
     reflow(page,"guide")
     shot(page,"guide")
     if args.browser=="chromium":
