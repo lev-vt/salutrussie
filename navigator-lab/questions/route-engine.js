@@ -112,6 +112,21 @@ function makeRouteEngine(data){
  if(goalInvest(a)&&["vnzh.investor","business.ownership","entry.business"].includes(id))return id==="vnzh.investor"&&goalLong(a)?70:60;
  return 40;
 }
+ const stayWorkNoticeText={
+  "heading": "Checks relevant to your stay and work",
+  "visa": "Check both visa validity and the authorized period of stay. Migration registration alone does not extend lawful stay.",
+  "visafree": "The general visa-free limit is 90 days per calendar year in total and 90 days continuously, subject to statutory or treaty exceptions and extensions. Leaving Russia does not reset the annual limit.",
+  "accepted": "Verify that the competent authority accepted your RVP application and required documents or your VNZh application by the expiry of lawful stay. Confirm the extension procedure, visa and registration separately; acceptance alone does not establish work rights.",
+  "appointment": "An appointment is not formal acceptance of a residence application and does not by itself extend lawful stay. Check your actual expiry date and another lawful basis if needed.",
+  "student": "Check student stay with your institution. After qualifying studies, an extension of up to 30 calendar days may be available for admission to another qualifying education level; it is not automatic. Student family and employment rules are separate.",
+  "patent": "Check patent validity, advance tax payments and region. From 1 January 2027, check additional advance payments for each dependent foreign child under 18 staying under the parent's patent and the separate income and departure rules. Other lawful grounds and statutory exceptions must be checked.",
+  "permit": "For an ordinary work permit, check employer, region and validity. From 1 January 2027, separate income-based refusal or annulment provisions apply, with statutory exceptions and reporting periods starting in 2027; do not infer automatic loss of status.",
+  "eaeu": "EAEU citizenship may allow work without a patent or work permit under the treaty. Verify the contract and lawful stay of the worker and family. If the contract ends early after 90 days from entry, the treaty provides 15 days to conclude a new one. Check the exact circumstances.",
+  "exempt": "From 1 March 2027, check whether new income-related stay-reduction rules apply to work without a patent or work permit. Treaty interaction, Union State exceptions, dependent family and official verification matter. No automatic shortening or departure deadline is determined here.",
+  "resident": "For an existing RVP or VNZh, check the annual residence notification, applicable income evidence and exceptions. From 1 January 2027, verify updated documentary and reporting requirements. Do not equate residence notification with employment-income checks.",
+  "family": "For visa-free stay based on a Russian or qualifying permanent-resident family member, check the exact relationship, residence and extension procedure. Each extension may be up to one year; this does not automatically grant employment rights."
+};
+ const stayWorkChecks=(a,c,has,family,any,N)=>{const out=[];const add=k=>out.push(N[k]);const temp=["visa","visafree"].includes(a.currentStatus);const resident=["rvp","rvpo","vnzh"].includes(a.currentStatus);const working=has(a,"workFacts","employed")||has(a,"workConditions","contract","patent","permit","hqs");const eaeu=any(c,["AM","BY","KZ","KG"]);if(a.currentStatus==="visa")add("visa");if(a.currentStatus==="visafree")add("visafree");if(!resident&&["rvp","vnzh"].includes(a.pendingApplication))add("accepted");if(!resident&&a.pendingApplication==="appointment")add("appointment");if(!resident&&has(a,"educationFacts","current","completed")&&(a.currentStatus==="visa"||a.currentStatus==="visafree"||a.primaryGoal==="workStudy"&&["study","both"].includes(a.goalDetail)))add("student");if(has(a,"workConditions","patent")&&!resident)add("patent");if(has(a,"workConditions","permit")&&!has(a,"workConditions","hqs")&&!resident)add("permit");if(eaeu&&!resident&&(working||a.primaryGoal==="workStudy"&&["work","both"].includes(a.goalDetail))) {add("eaeu");if(working&&!has(a,"workConditions","patent","permit","hqs")&&!c.codes.every(x=>x==="BY"))add("exempt")}if(["rvp","vnzh"].includes(a.currentStatus))add("resident");if(a.currentStatus==="visafree"&&["spouse","parent","child","grandparent","grandchild"].some(rel=>has(a,"familyStatus:"+rel,"russian","vnzh")))add("family");return out;};
  function evaluate(a){
   const c=countryScreen(a.citizenships),p=countryScreen(a.permanentResidence);
   const reviewReasons=[];if(c.codes.includes("RU")||a.currentStatus==="citizen")reviewReasons.push("Reported Russian citizenship: verify status before any foreign-national route.");if(["under14","14_17"].includes(a.ageBand))reviewReasons.push("Minor applicant: verify representative and age-specific procedure.");
@@ -134,7 +149,7 @@ function makeRouteEngine(data){
   }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
   const candidates=items.filter(x=>["reported_match","future_option"].includes(x.state));
   const top=urgent(a)||reviewReasons.length?[]:candidates.filter(x=>!short||/^(entry|stay)\./.test(x.id)).slice(0,4);
-  return {releaseEnabled:false,reviewRequired:reviewReasons.length>0,reviewReasons,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
+  return {releaseEnabled:false,stayWorkNotices:urgent(a)||reviewReasons.length?[]:stayWorkChecks(a,c,has,family,any,stayWorkNoticeText),reviewRequired:reviewReasons.length>0,reviewReasons,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
  }
  return {evaluate,countryScreen};
 }

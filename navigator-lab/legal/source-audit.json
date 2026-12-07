@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.50 targeted entry/work/stay and 241-FZ effective-date audit; next 0.51 conditional UI/guide explanations across six languages and further procedural verification. No release.",
+  "next": "0.51 contextual stay/work checks localized; next procedural audit of registration, medical/fingerprint/language requirements and individual adverse-status review.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3187,7 +3187,23 @@
         "version": "0.50",
         "newQuestions": 0,
         "scope": "legal registry and regression fixtures only; UI wording and conditional screening deferred to 0.51; no new eligibility, no automated calculation",
-        "remaining": "Full visa category and treaty country tables, current work permit and student exceptions, 926 procedure, income-specific RVP/VNZh exemptions and implementing orders, regional coefficients, Belarus treaty interaction and source-original verification."
+        "remaining": "Full visa category and treaty country tables, current work permit and student exceptions, 926 procedure, income-specific RVP/VNZh exemptions and implementing orders, regional coefficients, Belarus treaty interaction and source-original verification.",
+        "localizedChecks": {
+          "version": "0.51",
+          "noticeCount": 10,
+          "languages": [
+            "ru",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "zh"
+          ],
+          "newQuestions": 0,
+          "rankingChanged": false,
+          "guidePropagation": true,
+          "releaseEnabled": false
+        }
       }
     }
   }
