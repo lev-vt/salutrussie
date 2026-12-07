@@ -71,7 +71,7 @@ function makeRoadmapEngine(data){
      const r=get(id);if(!r)continue;
      // Prospective 883 requires prior recognition, not a direct application based on achievements.
      const prep=["rvp.decree883_principal","rvp.decree883_family"].includes(id)?[step("recognition","Check the recognition procedure","Проверить процедуру признания",r.pending,[id])]:[];
-     add("temporary_"+id,"Temporary residence — "+r.en,"РВП — "+r.ru,id,finish([verify(),entry(),...prep,rvp(id),...(cit(a)||a.goalDetail==="vnzh"?[permanent()]:[])],a));
+     add("temporary_"+id,"Temporary residence — "+r.en,"РВП — "+r.ru,id,id==="rvp.compatriot"&&cit(a)?[verify(),entry(),rvp(id),directCit("cit.compatriot")]:finish([verify(),entry(),...prep,rvp(id),...(cit(a)||a.goalDetail==="vnzh"?[permanent()]:[])],a));
     }
    }
    if(existingRvpo){
@@ -88,7 +88,7 @@ function makeRoadmapEngine(data){
    if(cit(a))for(const id of ["cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.rsfsr","cit.d962_by","cit.d962_kz_md","cit.treaty1999","cit.compatriot","cit.exceptional_interest"]){
     if(!get(id))continue;
     // Do not assume every simplified citizenship ground requires VNZh; inspect prerequisites explicitly.
-    add("cit_check_"+id,"Check a special citizenship pathway","Проверить специальный маршрут к гражданству",id,[verify(),step("prerequisites","Establish the required residence or special status","Установить необходимый статус или основание","Verify whether this particular procedure requires VNZh, another status or no prior residence permit. Compare direct VNZh candidates if needed.",[id]),directCit(id)],{priority:score(id)+6});
+    add("cit_check_"+id,"Check a special citizenship pathway","Проверить специальный маршрут к гражданству",id,[verify(),step("prerequisites","Establish the required residence or special status","Установить необходимый статус или основание",id==="cit.compatriot"?get(id).pending:"Verify whether this particular procedure requires VNZh, another status or no prior residence permit. Compare direct VNZh candidates if needed.",[id]),directCit(id)],{priority:score(id)+6});
    }
    if(!existingRvp&&!existingRvpo)for(const id of ["work.eaeu","work.permit","work.hqs","work.patent","entry.study","entry.tourist","entry.private","entry.private_family","stay.family","entry.business","business.ownership"]){
     const r=get(id);if(!r)continue;
