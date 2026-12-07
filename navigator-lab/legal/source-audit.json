@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.52 procedural registry audit; next 0.53 concise localized procedure recommendations for free result and draft guide, then adverse-status and scenario QA; no release.",
+  "next": "0.53 localized procedural checks; next targeted adverse-status audit and triage (refusals, annulment, entry bans, expulsion, deportation, controlled-person register), then scenario QA; no release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3219,7 +3219,24 @@
         "version": "0.52",
         "newQuestions": 0,
         "uiChanged": false,
-        "assertions": 116
+        "assertions": 116,
+        "localizedChecks": {
+          "version": "0.53",
+          "noticeCount": 11,
+          "languages": [
+            "ru",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "zh"
+          ],
+          "newQuestions": 0,
+          "rankingChanged": false,
+          "guidePropagation": true,
+          "releaseEnabled": false,
+          "scope": "Existing answers and primary roadmap only. Conditional procedural reminders; no automatic statutory exemption, deadline, health, residence or experiment decision."
+        }
       },
       "remaining": "Targeted follow-up: exact registration/self-filing/treaty exceptions and Moscow experiment transition; implementing medical orders and regional lists, specific exemptions and procedural adverse decisions; case QA and final legal approval."
     }
