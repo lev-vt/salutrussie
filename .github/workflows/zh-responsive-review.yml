@@ -1,0 +1,62 @@
+name: Six-language browser release checks
+on:
+  push:
+    branches:
+      - zh-development
+    paths:
+      - 'v3/**'
+      - 'v3-release/**'
+      - '.github/workflows/zh-responsive-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    if: github.ref == 'refs/heads/zh-development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {browser: chromium, width: 320, height: 568}
+          - {browser: chromium, width: 390, height: 844}
+          - {browser: chromium, width: 768, height: 1024}
+          - {browser: chromium, width: 1024, height: 768}
+          - {browser: chromium, width: 1440, height: 900}
+          - {browser: webkit, width: 390, height: 844}
+          - {browser: webkit, width: 1440, height: 900}
+          - {browser: firefox, width: 1440, height: 900}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build non-indexable review copy
+        run: python v3-release/prepare_seo.py --source v3 --output release-review --site-url https://salutrussie.ru/
+      - name: Validate review copy
+        run: |
+          python v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
+          test ! -e release-review/sitemap.xml
+          python - <<'PY'
+          import json, pathlib
+          m=json.loads(pathlib.Path('v3-release/v3-seo-manifest.json').read_text())
+          assert len(m['routes']) == 324
+          assert sum(x.startswith('zh/') for x in m['routes']) == 54
+          PY
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Check all 325 release routes and legacy interactions
+        run: python v3-release/check_responsive.py --root release-review --browser ${{ matrix.browser }} --width ${{ matrix.width }} --height ${{ matrix.height }} --report report.json
+      - name: Preserve test report only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zh-responsive-${{ matrix.browser }}-${{ matrix.width }}
+          path: report.json
+          if-no-files-found: warn
+          retention-days: 14
