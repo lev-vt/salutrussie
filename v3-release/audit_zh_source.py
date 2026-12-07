@@ -103,7 +103,7 @@ class Page(HTMLParser):
 def cyrillic(text):
     for allowed in ALLOWED:
         text = text.replace(allowed, "")
-    text = re.sub(r"\b(?:ФЗ|НДФЛ|СД)\b|Р(?=\d)|(?<=\d)-р\b", "", text)
+    text = re.sub(r"(?<![А-Яа-яЁё])(?:ФЗ|НДФЛ|СД)(?![А-Яа-яЁё])|Р(?=\d)|(?<=\d)-р(?![А-Яа-яЁё])", "", text)
     return sorted(set(CYR.findall(text)))
 
 def resolve(page, url):
@@ -126,6 +126,9 @@ def iter_language(obj):
     if isinstance(obj, dict):
         for k, v in obj.items():
             if k == "inLanguage":
+                # A shared WebSite legitimately declares all supported languages.
+                if obj.get("@type") == "WebSite" and isinstance(v, list) and set(v) == set(LANGS):
+                    continue
                 yield v
             elif isinstance(v, (dict, list)):
                 yield from iter_language(v)
