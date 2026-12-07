@@ -93,7 +93,7 @@ def main():
             visit("zh/knowledge/articles/vnzh-red-diploma/")
             expect(page.locator(".sr-ui-side summary")).to_have_text("目录")
             expect(page.locator(".sr-ui-author")).to_contain_text("SalutRussie 编辑部")
-            expect(page.locator(".sr-ui-author a")).to_have_attribute("href", origin+"zh/about/")
+            assert page.locator(".sr-ui-author a").evaluate("(a) => a.href") == origin+"zh/about/"
             checked.append("Chinese article contents and author")
             visit("zh/migration/rvp/")
             expect(page.locator('#navLinks a[href$="/zh/migration/"]')).to_have_class("active")
