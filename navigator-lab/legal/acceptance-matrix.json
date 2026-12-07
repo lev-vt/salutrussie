@@ -1,7 +1,7 @@
 {
-  "version": "0.59",
+  "version": "0.60",
   "asOf": "2026-12-07",
-  "baseCommit": "7d5b575b47be5f3dd7c674b315d2d327dd3bd681",
+  "baseCommit": "97f7f7e890e3b5a79f23306dfd038ecf1bf967fb",
   "status": "review_matrix_not_legal_approval",
   "releaseEnabled": false,
   "legalApproval": false,
@@ -2319,14 +2319,16 @@
           "url": "https://www.kdmid.ru/cons/visas/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Актуальный перечень 372-р, договоры, конкретные условия визы и консульские документы.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2345,14 +2347,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Взаимность, договоры, порядок приглашения, конкретная виза и срок пребывания.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2371,14 +2375,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Родство, заявление россиянина, решение консульства, документы; несовершеннолетний родственник — индивидуальная проверка.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2419,14 +2425,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Цель, документы, взаимность, специальная категория, право на труд.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2445,14 +2453,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Программа, организация, приглашение, семейные визы, продление и исключения.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2497,14 +2507,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": false
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Специальные категории, приглашения, разрешения, полный текст 255-ФЗ, консульская процедура.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2703,14 +2715,16 @@
           "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Категория, актуальные перечни, региональные/отраслевые ограничения, отказ/аннулирование и полный 255-ФЗ.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -2833,14 +2847,16 @@
           "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": false
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Действительность статуса, работа и субъект, исключения п.6, специальные ограничения.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -3013,14 +3029,16 @@
           "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "visaWorkStudy_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": false
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Точный охват абзацев п.7, полный приказ 926, перечни организаций, фактическое ходатайство, семейные и рабочие исключения.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -3839,17 +3857,7 @@
       "reviewerDecision": null
     }
   ],
-  "priorityGaps": [
-    "entry-work-stay:entry.tourist",
-    "entry-work-stay:entry.private",
-    "entry-work-stay:entry.private_family",
-    "entry-work-stay:entry.business",
-    "entry-work-stay:entry.study",
-    "entry-work-stay:entry.work",
-    "entry-work-stay:work.permit",
-    "entry-work-stay:work.resident",
-    "entry-work-stay:stay.study"
-  ],
+  "priorityGaps": [],
   "additionalOutputReview": [
     "roadmap step text including 702 future rule and 821 overlays",
     "guide document advice and application safety messages",

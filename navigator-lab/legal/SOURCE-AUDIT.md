@@ -82,3 +82,6 @@ Known reported accepted immigration applications pause routine filing and paid g
 
 ## 0.59 — core residence and citizenship priority review
 12 previously inventory-only priority records reviewed; 64 of 130 records now have targeted audit references, nine priority gaps remain. Reviewed art.6/8 of 115-FZ, art.14–17/22 of 138-FZ, 2807-r 2027 aggregate quota and reserve, BY treaty art.4, decree962 and treaty1999. See CORE-RESIDENCE-CITIZENSHIP.md and acceptance-matrix.json. 81 V8 structural checks passed; no new eligibility, UI, ranking or approval. Official originals and procedural exceptions pending. Next 0.60 nine priority visa/entry/work/study references.
+
+## 0.60 — visa/work/study priority review
+Nine priority records reviewed; 73 of 130 records have targeted audit references, all 61 static priority references now have some targeted review. 63 V8 structural checks passed. See VISA-WORK-STUDY.md. No legal approval or runtime changes; official originals, complete procedures and claim-level localization remain pending. Next 0.61 user-facing wording/localization/link acceptance.

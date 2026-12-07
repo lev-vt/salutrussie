@@ -1161,7 +1161,8 @@
         "consular"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1171,7 +1172,8 @@
         "visaReg"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1181,7 +1183,8 @@
         "visaReg"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1200,7 +1203,8 @@
         "visaReg"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1210,7 +1214,8 @@
         "visaReg"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1230,7 +1235,8 @@
         "visaReg"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1309,7 +1315,8 @@
         "work"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1351,7 +1358,8 @@
         "work"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1419,7 +1427,8 @@
         "order926"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.visaWorkStudy_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1842,7 +1851,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.59 reviewed 12 priority residence/citizenship references; next 0.60 targeted verification of nine visa/entry/work/study references, then final localization/link/privacy review. No release.",
+  "next": "0.60 nine priority visa/work/study references reviewed; next 0.61 user-facing wording, localization and live-link acceptance review, then privacy/staging. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3753,20 +3762,302 @@
         "reviewerApproval": false
       },
       "remaining": "Nine priority references for entry, visas, work and study; complete official originals, operational procedures, individual exceptions and final reviewer decision."
+    },
+    "visaWorkStudy_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_current_text_review_not_approved",
+      "approval": false,
+      "releaseEnabled": false,
+      "sources": {
+        "visa": {
+          "title": "114-ФЗ ст. 25.6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        "visaReg": {
+          "title": "Постановление 335, категории и виды виз",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        },
+        "visaRelative": {
+          "title": "114-ФЗ ст.2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/29b331ed29f71a20829a4761c5edb066b266b9ff/"
+        },
+        "visaRegGeneral": {
+          "title": "Постановление 335, п.17, ред.03.07.2025",
+          "url": "https://meganorm.ru/mega_doc/dop1/8/spravochnaya_informatsiya_sroki_khraneniya_dokumentov/1/postanovlenie_pravitelstva_rf_ot_09_06_2003_N_335_red_ot_03.html"
+        },
+        "hotelList": {
+          "title": "Распоряжение 372-р",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_440098/"
+        },
+        "mid": {
+          "title": "МИД РФ: оформление виз",
+          "url": "https://www.kdmid.ru/cons/visas/"
+        },
+        "familyConsular": {
+          "title": "Консульский отдел в Варшаве: частная виза близким родственникам",
+          "url": "https://warsaw.kdmid.ru/ru/consular-functions/vizovye-voprosy/Privat%20visa%20for%20inostrantsev/",
+          "scope": "Local guidance"
+        },
+        "work": {
+          "title": "115-ФЗ ст.13",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c137c6f66afe76bc2b195f1d1743662a5fc3d372/"
+        },
+        "work18": {
+          "title": "115-ФЗ ст.18",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/b51f69f9b90ad95a7e7975c6284d9cec5748c258/"
+        },
+        "work181": {
+          "title": "115-ФЗ ст.18.1",
+          "url": "https://base.garant.ru/184755/d851de9432ce8bb57c6520edb3eb1961/"
+        },
+        "work181dated": {
+          "title": "115-ФЗ ст.18.1, редакция с 01.10.2026",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/18.1/date20261001/"
+        },
+        "stay": {
+          "title": "115-ФЗ ст.5 п.7",
+          "url": "https://sudact.ru/law/federalnyi-zakon-ot-25072002-n-115-fz-o/glava-i/statia-5/"
+        },
+        "order926": {
+          "title": "Приказ МВД 926, порядок продления/сокращения",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/",
+          "scope": "Search extract only; full procedure inaccessible"
+        },
+        "law255": {
+          "title": "255-ФЗ от 26.07.2026",
+          "url": "https://base.garant.ru/414652968/",
+          "scope": "Future effective date and change notes, full text not reopened"
+        },
+        "law241": {
+          "title": "241-ФЗ ст. 1",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/",
+          "scope": "Prior targeted audit cross-reference"
+        }
+      },
+      "routes": [
+        {
+          "id": "entry.tourist",
+          "sourceIds": [
+            "visa",
+            "visaReg",
+            "visaRegGeneral",
+            "hotelList",
+            "mid"
+          ],
+          "findings": "Туристическая виза: одно/двукратная до 3 месяцев либо многократная до 6 месяцев. Подтверждение приема зарегистрированным туроператором; бронь классифицированного средства размещения — только для стран перечня 372-р. Многократная виза не означает непрерывное полугодовое пребывание: общее правило 90 дней в каждом периоде 180 дней, с исключениями.",
+          "parameters": {
+            "singleDoubleMaxMonths": 3,
+            "multipleMaxMonths": 6,
+            "ordinaryMultipleStayDays": 90,
+            "periodDays": 180,
+            "hotelListRequired": true,
+            "visaValidityEqualsStay": false
+          },
+          "remaining": "Актуальный перечень 372-р, договоры, конкретные условия визы и консульские документы.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "entry.private",
+          "sourceIds": [
+            "visa",
+            "visaReg"
+          ],
+          "findings": "Гостевая частная виза до 3 месяцев, по взаимности до года. Приглашение по ходатайству россиянина, постоянно проживающего иностранца или организации; возможны особые решения консульства/МИД. Экстренное лечение и тяжелая болезнь/смерть родственника — отдельный случай до 3 месяцев.",
+          "parameters": {
+            "ordinaryMaxMonths": 3,
+            "reciprocityMaxMonths": 12,
+            "emergencyMaxMonths": 3,
+            "wholeValidityStayAutomatic": false
+          },
+          "remaining": "Взаимность, договоры, порядок приглашения, конкретная виза и срок пребывания.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "entry.private_family",
+          "sourceIds": [
+            "visa",
+            "visaRelative",
+            "familyConsular"
+          ],
+          "findings": "Близкому родственнику россиянина возможна частная виза до года с пребыванием в течение срока ее действия и продлением до года. Ст.2 114-ФЗ включает супругов, родителей/усыновителей, детей/усыновленных, супругов детей, полнородных и неполнородных братьев/сестер, дедушек/бабушек и внуков. Круг не переносится на безвизовое продление по ст.5(10) 115-ФЗ. Сама виза не дает права на труд.",
+          "parameters": {
+            "visaMaxMonths": 12,
+            "extensionMaxMonths": 12,
+            "stayForFullValidity": true,
+            "relativeCategories": [
+              "spouse",
+              "parent",
+              "child",
+              "child_spouse",
+              "sibling_full",
+              "sibling_half",
+              "grandparent",
+              "grandchild"
+            ],
+            "sameAsVisaFreeFamilyScope": false,
+            "automaticWorkRight": false
+          },
+          "remaining": "Родство, заявление россиянина, решение консульства, документы; несовершеннолетний родственник — индивидуальная проверка.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "entry.business",
+          "sourceIds": [
+            "visa",
+            "visaReg",
+            "visaRegGeneral",
+            "work"
+          ],
+          "findings": "Обычная деловая виза до года, по взаимности до пяти лет; срок пребывания отдельно. Не универсальное разрешение на работу. Отдельные основания научной/преподавательской деятельности и специальные деловые визы проверяются отдельно.",
+          "parameters": {
+            "ordinaryMaxYears": 1,
+            "reciprocityMaxYears": 5,
+            "generalEmploymentRight": false,
+            "ordinaryMultipleStayDays": 90,
+            "periodDays": 180
+          },
+          "remaining": "Цель, документы, взаимность, специальная категория, право на труд.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "entry.study",
+          "sourceIds": [
+            "visa",
+            "visaReg",
+            "stay"
+          ],
+          "findings": "Ст.25.6: учебная виза до года; п.34 Положения 335: обычная первоначальная консульская виза до 3 месяцев, далее многократная на учебный период до года каждая. Приглашение либо решение МИД; особые условия изменения цели после подготовки/поступления на другой уровень. Не тождественна РВПО; право работать отдельно.",
+          "parameters": {
+            "statutoryMaxMonths": 12,
+            "ordinaryInitialMonths": 3,
+            "eachExtensionMaxMonths": 12,
+            "rvpoEquivalent": false,
+            "automaticWorkRight": false
+          },
+          "remaining": "Программа, организация, приглашение, семейные визы, продление и исключения.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "entry.work",
+          "sourceIds": [
+            "visa",
+            "visaReg",
+            "work18",
+            "law255"
+          ],
+          "findings": "Обычная первоначальная рабочая виза по приглашению до 3 месяцев; продление по договору до года для каждой визы. Специальные многократные рабочие визы, включая ВКС, отдельно. Приглашение, виза, разрешение на работу и разрешение работодателя самостоятельны, где обязательны. С 23.01.2027 отмечено изменение ч.17 ст.25.6 по 255-ФЗ.",
+          "parameters": {
+            "ordinaryInitialMonths": 3,
+            "eachOrdinaryExtensionMaxMonths": 12,
+            "hqsSeparate": true,
+            "invitationEqualsWorkPermit": false,
+            "futureAmendmentEffective": "2027-01-23"
+          },
+          "remaining": "Специальные категории, приглашения, разрешения, полный текст 255-ФЗ, консульская процедура.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "work.permit",
+          "sourceIds": [
+            "work",
+            "work18",
+            "work181",
+            "work181dated",
+            "law241",
+            "law255"
+          ],
+          "findings": "Общее правило для иностранного работника от 18 лет — разрешение на работу или патент, работодателю — разрешение на привлечение, кроме исключений. Для визового работника проверяются квоты/исключения, ходатайство работодателя, регион и профессия. Если языковой документ обязателен, представить его в течение 90 календарных дней от выдачи разрешения; уведомление работодателя о договоре/расторжении — до 3 рабочих дней. С 01.01.2027 новые основания по доходу (ранее проведенный аудит 241-ФЗ); с 23.01.2027 изменения перечней/полномочий по 255-ФЗ. Автоматическую утрату статуса не выводить.",
+          "parameters": {
+            "generalAgeMin": 18,
+            "languageProofDays": 90,
+            "languageTrigger": "permitIssued",
+            "languageOnlyWhenRequired": true,
+            "employerNoticeWorkingDays": 3,
+            "quotaExceptions": true,
+            "incomeRuleEffective": "2027-01-01",
+            "authorityChangeEffective": "2027-01-23"
+          },
+          "remaining": "Категория, актуальные перечни, региональные/отраслевые ограничения, отказ/аннулирование и полный 255-ФЗ.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "work.resident",
+          "sourceIds": [
+            "work"
+          ],
+          "findings": "Действительный РВП, РВПО или ВНЖ исключает общее требование патента/разрешения по п.4 подп.1 ст.13. Для временно проживающего действует общее ограничение региона разрешенного проживания, с исключениями по п.6. На ВНЖ это общее ограничение РВП не переносится; специальные ограничения должностей и уведомления работодателя проверяются.",
+          "parameters": {
+            "residenceStatuses": [
+              "rvp",
+              "rvpo",
+              "vnzh"
+            ],
+            "ordinaryPermitRequired": false,
+            "temporaryResidenceRegionRestriction": true,
+            "regionalExceptions": true,
+            "vnzhSameRegionalRestriction": false,
+            "employerNoticeWorkingDays": 3
+          },
+          "remaining": "Действительность статуса, работа и субъект, исключения п.6, специальные ограничения.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "stay.study",
+          "sourceIds": [
+            "stay",
+            "order926",
+            "visaReg"
+          ],
+          "findings": "Ст.5 п.7: соответствующая очная/очно-заочная программа и условия организации; продление до завершения учебы, включая предусмотренные законом случаи перевода и поступления после подготовки. Организация по охватываемым абзацам обращается не позднее 20 дней до окончания пребывания. Уведомление об академическом отпуске/окончании/досрочном прекращении — 3 рабочих дня от распорядительного акта. Завершение или прекращение служит основанием сокращения пребывания, если нет исключения. Отдельный переход до 30 календарных дней при квалифицируемом продолжении учебы. Не смешивать с РВПО или автоматическим правом работать.",
+          "parameters": {
+            "studyForms": [
+              "full_time",
+              "part_time_in_person"
+            ],
+            "institutionPetitionDaysBeforeExpiry": 20,
+            "institutionNoticeWorkingDays": 3,
+            "noticeTrigger": "administrativeAct",
+            "bridgeMaxCalendarDays": 30,
+            "automaticBridge": false,
+            "automaticWorkRight": false
+          },
+          "remaining": "Точный охват абзацев п.7, полный приказ 926, перечни организаций, фактическое ходатайство, семейные и рабочие исключения.",
+          "approved": false,
+          "executable": false
+        }
+      ],
+      "sourceLimits": "Consolidated current statutes, visa regulation, official consular guidance, future amendment notes and prior 241-FZ review. Full official originals, country tables, regional exceptions, order 926 and 255-FZ complete text not certified.",
+      "implementation": {
+        "version": "0.60",
+        "newQuestions": 0,
+        "uiChanged": false,
+        "rankingChanged": false,
+        "reviewerApproval": false
+      },
+      "remaining": "Claim-level legal and localized wording acceptance, authoritative originals, country/treaty exceptions, live links and privacy staging review."
     }
   },
   "acceptanceMatrix": {
-    "version": "0.59",
+    "version": "0.60",
     "path": "acceptance-matrix.json",
     "routes": 130,
-    "targetedReview": 64,
-    "inventoryOnly": 66,
+    "targetedReview": 73,
+    "inventoryOnly": 57,
     "priorityReferences": 61,
-    "priorityGaps": 9,
+    "priorityGaps": 0,
     "notices": 33,
     "assertions": 1374,
     "approval": false,
     "releaseEnabled": false,
-    "coreReviewAssertions": 81
+    "coreReviewAssertions": 81,
+    "visaWorkStudyAssertions": 63
   }
 }
