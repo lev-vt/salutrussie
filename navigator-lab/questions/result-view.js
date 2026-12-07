@@ -45,6 +45,23 @@ function makeResultView(){
  if(ids.has("citizenship")||a.primaryGoal==="citizenship")add("citLanguage");
  return out;
 };
+ const urgentNoticeText={
+  "heading": "What to do first",
+  "general": "Seek individual legal review promptly if a current problem or deadline is involved. Do not wait to finish this assessment or buy a guide. Verify the decision, dates and current lawful status; no deadline is calculated here.",
+  "detained": "If detained, seek prompt access to a lawyer and an interpreter if needed. Establish the authority, place of detention and legal basis; ask for copies of available decisions. Do not wait for an online response.",
+  "removal": "Distinguish administrative expulsion from deportation. Obtain the actual decision, delivery date and enforcement status; appeal periods and procedures differ. A challenge does not automatically suspend enforcement.",
+  "ban": "Check the exact entry-ban or undesirability decision, issuing authority, legal ground and relevant dates. A negative informational lookup does not guarantee entry. If already in Russia, check current lawful stay promptly.",
+  "register": "Check the register of controlled persons using the official Ministry of Internal Affairs service separately. Identify the reason for inclusion and possible lawful grounds for removal; inclusion, removal and an entry ban are different issues. Do not enter passport data in this navigator.",
+  "expiry": "Identify which permission or document expired or was shortened, the actual decision if any, and any separate lawful basis for stay. Registration expiry is not necessarily expiry of lawful stay. Verify departure obligations urgently where applicable.",
+  "refusal": "Distinguish refusal of an application from annulment of an existing status. Identify whether the case concerns RVP, RVPO, VNZh, citizenship or another procedure. Administrative and judicial remedies and departure duties differ; do not assume an appeal preserves lawful stay.",
+  "registration": "Review actual residence, the host and the applicable registration procedure, including any regional experiment. Check lawful stay and any written decision separately. A registration issue is not automatically an expulsion order.",
+  "noticeYes": "Keep the decision and proof of when and how it was delivered or sent. Share copies with your lawyer privately, not in this questionnaire.",
+  "noticeUnknown": "If no written decision is available or its existence is uncertain, request confirmation and a copy from the competent authority where appropriate. Do not assume that no decision exists or that no deadline is running.",
+  "other": "If the type of problem is unknown or private, discuss it individually with a qualified lawyer. Do not enter medical results, criminal-case details or identifying documents here.",
+  "registerLink": "Official register of controlled persons (Ministry of Internal Affairs)"
+};
+ const urgentNoticeRules=(a,urgent,N)=>{if(!urgent)return {notices:[],registerLink:false};const out=[N.general],types=["current","past"].includes(a.riskScreen)?(Array.isArray(a.riskTypes)?a.riskTypes:[]):[];for(const k of ["detained","removal","ban","register","expiry","refusal","registration"])if(types.includes(k))out.push(N[k]);const asksNotice=types.some(k=>["detained","removal","ban","refusal","expiry"].includes(k));if(asksNotice&&a.riskNotice==="yes")out.push(N.noticeYes);if(asksNotice&&["no","unknown"].includes(a.riskNotice))out.push(N.noticeUnknown);if(types.some(k=>["other","unknown","prefer_not"].includes(k)))out.push(N.other);return {notices:out,registerLink:types.includes("register")};};
+ const urgentChecks=(a,urgent=a.riskScreen==="current"||a.primaryGoal==="status")=>urgentNoticeRules(a,urgent,urgentNoticeText);
  function build(a,screen,roadmap){
   const urgent=!!screen.urgent||!!roadmap.urgent||a.riskScreen==="current"||a.primaryGoal==="status";
   const primary=urgent||screen.reviewRequired?null:roadmap.primary&&!roadmap.primary.alternativeGoal?roadmap.primary:null;
@@ -63,9 +80,9 @@ function makeResultView(){
   const unresolved=[...new Set([...(screen.countryScreen?.citizenships?.unresolved||[]),...(screen.countryScreen?.permanentResidence?.unresolved||[])])];
   const next=urgent?(roadmap.nextActions||[]):primary?primary.steps.slice(0,2):(roadmap.nextActions||[]);
   const mode=urgent?"urgent":primary?"strategy":alternatives.length?"compare":"review";
-  return {mode,urgent,procedureNotices:procedureChecks(a,screen,roadmap,procedureNoticeText),stayWorkNotices:urgent||screen.reviewRequired?[]:[...(screen.stayWorkNotices||[])],heading:urgent?"Your next step: legal review":"Your personal immigration roadmap",profile,primary:primary?plan(primary):null,alternatives:alternatives.map(plan),next,unresolved,riskUnclear:!!screen.riskUnclear,unplannedCount:(roadmap.unplanned||[]).length,releaseEnabled:false,commercial:{guideVisible:!urgent&&!screen.reviewRequired,guideEnabled:false,consultationVisible:true,checkoutEnabled:false},notice:screen.reviewRequired&&!urgent?"Individual review is required before choosing a migration strategy.":urgent?"Resolve the current issue before relying on a routine immigration strategy. Other possibilities remain conditional.":"This free result is based on your reported answers. It is not a legal eligibility determination. No status, timing or outcome is guaranteed."};
+  return {mode,urgent,urgentChecks:urgentChecks(a,urgent),procedureNotices:procedureChecks(a,screen,roadmap,procedureNoticeText),stayWorkNotices:urgent||screen.reviewRequired?[]:[...(screen.stayWorkNotices||[])],heading:urgent?"Your next step: legal review":"Your personal immigration roadmap",profile,primary:primary?plan(primary):null,alternatives:alternatives.map(plan),next,unresolved,riskUnclear:!!screen.riskUnclear,unplannedCount:(roadmap.unplanned||[]).length,releaseEnabled:false,commercial:{guideVisible:!urgent&&!screen.reviewRequired,guideEnabled:false,consultationVisible:true,checkoutEnabled:false},notice:screen.reviewRequired&&!urgent?"Individual review is required before choosing a migration strategy.":urgent?"Resolve the current issue before relying on a routine immigration strategy. Other possibilities remain conditional.":"This free result is based on your reported answers. It is not a legal eligibility determination. No status, timing or outcome is guaranteed."};
  }
- return {build};
+ return {build,urgentChecks};
 }
 const NavigatorResultView=makeResultView();
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorResultView;

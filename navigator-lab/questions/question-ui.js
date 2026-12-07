@@ -24,6 +24,11 @@ function appendMaterials(target,items,heading="Related resources"){
  const box=el("div",undefined,"material-links");box.append(el("p",T(heading)+T(" — general information, not a legal eligibility finding."),"small",true));
  const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",T(m.label)+(LANG==="zh"?T(" (English-language page)"):"")+T(" (opens in a new tab)"),undefined,true);a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
 }
+function urgentChecklist(checks){
+ const d=el("div",undefined,"urgent-checklist");d.append(el("h3","What to do first"));const ul=el("ul",undefined,"small");ul.append(...checks.notices.map(s=>el("li",s)));d.append(ul);
+ if(checks.registerLink){const link=el("a","Official register of controlled persons (Ministry of Internal Affairs)");link.href="https://мвд.рф/rkl";link.target="_blank";link.rel="noopener noreferrer";d.append(link);}
+ return d;
+}
 const routeSnapshots={topics:{},resultTopics:{}};
 function renderRoutes(target){
  const active=E.activeAnswers(answers),result=NavigatorRouteEngine.evaluate(active);
@@ -31,7 +36,7 @@ function renderRoutes(target){
  const dest=$(target);dest.replaceChildren();
  const isPreview=target==="topics";
  const live=$(isPreview?"pathwayAnnouncement":"resultPathwayAnnouncement");live.textContent=T(view.message);
- if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active,LANG),"Urgent legal review resources");}
+ if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));if(isPreview)dest.append(urgentChecklist(NavigatorResultView.urgentChecks(active,true)));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active,LANG),"Urgent legal review resources");}
  if(result.reviewRequired&&!view.urgent)dest.append(el("p",(result.reviewReasons||[]).map(T).join(" "),"small"));
  if(view.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
  const card=r=>{
@@ -83,7 +88,7 @@ function renderResult(){
  const active=E.activeAnswers(answers),screen=NavigatorRouteEngine.evaluate(active),road=NavigatorRoadmapEngine.build(active,screen),view=NavigatorResultView.build(active,screen,road);
  renderServices(active,screen,road);
  $("resultHeading").textContent=T(view.heading);$("resultNotice").textContent=T(view.notice);
- $("resultUrgent").hidden=!view.urgent;$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent;
+ $("resultUrgent").hidden=!view.urgent;$("urgentChecks").hidden=!view.urgent;$("urgentChecks").replaceChildren(...(view.urgent?[urgentChecklist(view.urgentChecks)]:[]));$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent;
  $("profileFacts").replaceChildren(...view.profile.flatMap(([k,v])=>[el("dt",k),el("dd",v,undefined,["Citizenship(s)","Permanent residence abroad"].includes(k)&&!["None reported","Not specified"].includes(v))]));
  const uncertainty=[];if(view.unresolved.length)uncertainty.push("Some country names could not be recognized. Review your country answers.");if(view.riskUnclear)uncertainty.push("Previous or uncertain immigration issues may require individual review.");
  $("resultUncertainty").hidden=!uncertainty.length;$("resultUncertainty").textContent=uncertainty.map(T).join(" ");
@@ -104,7 +109,7 @@ $("start").addEventListener("click",()=>{cursor=E.nextPosition(answers);render()
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=E.steps(answers)[cursor],r=E.edit(answers,q?.id,draft);if(!r.ok){$("error").hidden=false;$("error").textContent=T(r.reason);const field=$("options").querySelector(".field");if(field)field.setAttribute("aria-invalid","true");$("error").focus();return}answers=r.answers;cursor=E.nextPosition(answers);render()});
 $("back").addEventListener("click",()=>{if(cursor>0){cursor--;render()}else{$("wizard").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=T(Object.keys(answers).length?"Resume my assessment ":"Find my immigration pathway ");$("start").focus()}});
 $("edit").addEventListener("click",()=>{cursor=0;render()});
-function clearAssessment(focus=true){answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations","stayWorkList","procedureList"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("stayWorkChecks").hidden=true;$("procedureChecks").hidden=true;$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("wizard").hidden=true;$("urgent").hidden=true;$("resultUrgent").hidden=true;$("question").textContent="";$("hint").textContent="";$("resultNotice").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=T("Find my immigration pathway ");if(focus)$("start").focus()}
+function clearAssessment(focus=true){answers={};cursor=0;draft=null;routeSnapshots.topics={};routeSnapshots.resultTopics={};for(const id of ["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations","stayWorkList","procedureList","urgentChecks"])$(id).replaceChildren();$("resultUncertainty").textContent="";$("stayWorkChecks").hidden=true;$("procedureChecks").hidden=true;$("urgentChecks").hidden=true;$("error").textContent="";$("error").hidden=true;$("pathwayAnnouncement").textContent="";$("resultPathwayAnnouncement").textContent="";$("wizard").hidden=true;$("urgent").hidden=true;$("resultUrgent").hidden=true;$("question").textContent="";$("hint").textContent="";$("resultNotice").textContent="";$("result").hidden=true;$("landing").hidden=false;$("start").firstChild.textContent=T("Find my immigration pathway ");if(focus)$("start").focus()}
 $("restart").addEventListener("click",()=>clearAssessment());
 $("clearAssessment").addEventListener("click",()=>clearAssessment());
 window.addEventListener("pagehide",()=>clearAssessment(false));

@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.54 adverse-status targeted audit; next 0.55 contextual urgent-review UI and six-language guidance using existing broad risk answers, then full legal scenario QA. No release.",
+  "next": "0.55 localized urgent-review guidance; next 0.56 full cross-layer scenario QA and release-blocker assessment. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3324,7 +3324,24 @@
         "version": "0.54",
         "newQuestions": 0,
         "uiChanged": false,
-        "automatedDeadlines": false
+        "automatedDeadlines": false,
+        "localizedGuidance": {
+          "version": "0.55",
+          "specificCategories": 7,
+          "languages": [
+            "ru",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "zh"
+          ],
+          "newQuestions": 0,
+          "automaticDeadlines": false,
+          "urgentGuideAllowed": false,
+          "registerLink": "https://мвд.рф/rkl",
+          "transmitAnswers": false
+        }
       },
       "remaining": "Exact special appeal procedures, all grounds and historical versions, judicial competence, restoration, interim measures and enforcement, decision-specific consequences, risk wording and cross-layer QA."
     }
