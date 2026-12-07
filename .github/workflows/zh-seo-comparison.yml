@@ -1,0 +1,47 @@
+name: Six-language SEO comparison
+on:
+  push:
+    branches:
+      - zh-development
+    paths:
+      - 'v3/**'
+      - 'v3-release/compare_zh_seo.py'
+      - 'v3-release/prepare_seo.py'
+      - 'v3-release/schema_entities.py'
+      - 'v3-release/validate_release.py'
+      - 'v3-release/v3-seo-manifest.json'
+      - '.github/workflows/zh-seo-comparison.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out previously tested five-language source
+        uses: actions/checkout@v4
+        with:
+          ref: 51b7d72598c7bd6b1c5061c25efdf601f9003152
+          path: baseline
+          persist-credentials: false
+      - name: Generate baseline locally (simulation only)
+        run: |
+          python3 baseline/v3-release/prepare_seo.py --source baseline/v3 --output baseline-simulation --site-url https://salutrussie.ru/ --enable-indexing
+          python3 baseline/v3-release/validate_release.py --root baseline-simulation --site-url https://salutrussie.ru/ --indexable
+      - name: Generate six-language local simulation
+        run: |
+          python3 v3-release/prepare_seo.py --source v3 --output six-simulation --site-url https://salutrussie.ru/ --enable-indexing
+          python3 v3-release/validate_release.py --root six-simulation --site-url https://salutrussie.ru/ --indexable
+      - name: Compare SEO and semantic identities
+        run: python3 v3-release/compare_zh_seo.py --old baseline-simulation --new six-simulation
+      - name: Preserve report only (never site files)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zh-seo-comparison
+          path: zh-seo-comparison.json
+          if-no-files-found: warn
+          retention-days: 14
