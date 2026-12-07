@@ -23,3 +23,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 
 ## Next increment
 0.58: create source-to-user-output acceptance matrix for prioritized free pathways; explicitly mark unverified legal coverage and reviewer decisions. Then language/link and privacy staging review. No production release without approval.
+
+0.58: source-to-output acceptance matrix created; see legal/ACCEPTANCE-MATRIX.md. 0.57 CI passed (47854325802). Review remains pending; next 0.59 close prioritized source gaps, then staging review.

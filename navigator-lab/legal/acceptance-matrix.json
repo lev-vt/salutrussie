@@ -1,0 +1,3853 @@
+{
+  "version": "0.58",
+  "asOf": "2026-12-07",
+  "baseCommit": "4fa72ff74e035b133048203f6648b63f4672f703",
+  "status": "review_matrix_not_legal_approval",
+  "releaseEnabled": false,
+  "legalApproval": false,
+  "scope": "All canonical route records plus contextual notice text. Product references are not independent statutory validation. Roadmap reference includes mentions in conditions and branches, not necessarily a recommended route.",
+  "routes": [
+    {
+      "key": "rvp:rvp.quota",
+      "id": "rvp.quota",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 1–2",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.direct_vnzh",
+      "id": "rvp.direct_vnzh",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 1",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.child_parent_rvp",
+      "id": "rvp.child_parent_rvp",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 2",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.child_joint",
+      "id": "rvp.child_joint",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 3",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.marriage",
+      "id": "rvp.marriage",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 4",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.adult_joint",
+      "id": "rvp.adult_joint",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 5",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.adult_rep_rvp",
+      "id": "rvp.adult_rep_rvp",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 6",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.military_existing",
+      "id": "rvp.military_existing",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 8",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.compatriot",
+      "id": "rvp.compatriot",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 9",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.ex_ussr_education",
+      "id": "rvp.ex_ussr_education",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 10",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "education_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.kzmdua",
+      "id": "rvp.kzmdua",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 11",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.treaty_resettlement",
+      "id": "rvp.treaty_resettlement",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3 подп. 12",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        },
+        {
+          "id": "treatyTM",
+          "url": "https://www.kdmid.ru/docs/turkmenistan/regulatory-framework-for-bilateral-consular-relations/"
+        },
+        {
+          "id": "treatyGuide",
+          "url": "https://xn--d1akihbcvh6f.xn--p1ai/handbook/pereselenie-po-soglasheniyu/pereezd-po-soglasheniyu"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.stateless_id",
+      "id": "rvp.stateless_id",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3.1",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.stateless_ua_protection",
+      "id": "rvp.stateless_ua_protection",
+      "registry": "rvp",
+      "provision": "ст. 6 п. 3.1",
+      "sourceRefs": [
+        {
+          "id": "law6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.decree702",
+      "id": "rvp.decree702",
+      "registry": "rvp",
+      "provision": "Указ № 702 п. 1–4; распоряжение № 2560-р",
+      "sourceRefs": [
+        {
+          "id": "decree702",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_483573/"
+        },
+        {
+          "id": "list702",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_486303/7790c4f02063a3c80b383c093380a2309464a6fb/"
+        },
+        {
+          "id": "consular702",
+          "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "decree702_20261207",
+        "law314_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.decree883_principal",
+      "id": "rvp.decree883_principal",
+      "registry": "rvp",
+      "provision": "Указ № 883 п. 1, 4–5, 8; Положение",
+      "sourceRefs": [
+        {
+          "id": "decree883",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/"
+        },
+        {
+          "id": "order202",
+          "url": "https://base.garant.ru/414067093/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvp:rvp.decree883_family",
+      "id": "rvp.decree883_family",
+      "registry": "rvp",
+      "provision": "Указ № 883 п. 4–6, 8, 12",
+      "sourceRefs": [
+        {
+          "id": "decree883",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/"
+        },
+        {
+          "id": "order202",
+          "url": "https://base.garant.ru/414067093/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvpo:rvpo.initial",
+      "id": "rvpo.initial",
+      "registry": "rvpo",
+      "sourceRefs": [
+        {
+          "id": "law62",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a5e94ef8da2b4889c86521be15c448d51f4f30c3/"
+        },
+        {
+          "id": "letter",
+          "url": "https://base.garant.ru/412210728/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "education_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "rvpo:rvpo.to_vnzh",
+      "id": "rvpo.to_vnzh",
+      "registry": "rvpo",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "letter",
+          "url": "https://base.garant.ru/412210728/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "education_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.rsfsr",
+      "id": "vnzh.rsfsr",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 1",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.child_parent_vnzh",
+      "id": "vnzh.child_parent_vnzh",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 2",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.child_joint",
+      "id": "vnzh.child_joint",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 3",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.russian_family",
+      "id": "vnzh.russian_family",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 4",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        },
+        {
+          "id": "decree821",
+          "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.adult_joint",
+      "id": "vnzh.adult_joint",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 5",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.adult_rep_vnzh",
+      "id": "vnzh.adult_rep_vnzh",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 6",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.ancestry",
+      "id": "vnzh.ancestry",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 7.1",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.rehabilitation",
+      "id": "vnzh.rehabilitation",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 8",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.hqs",
+      "id": "vnzh.hqs",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 9",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.qualified_profession",
+      "id": "vnzh.qualified_profession",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 10",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        },
+        {
+          "id": "professions",
+          "url": "https://base.garant.ru/411881278/"
+        },
+        {
+          "id": "future",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20270201/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.honours_degree",
+      "id": "vnzh.honours_degree",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 11",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "education_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.former_citizen",
+      "id": "vnzh.former_citizen",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 12",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        },
+        {
+          "id": "law138",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/"
+        },
+        {
+          "id": "decree821",
+          "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.citizenship_transition",
+      "id": "vnzh.citizenship_transition",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 14",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        },
+        {
+          "id": "law138",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.contest",
+      "id": "vnzh.contest",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 15",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.it",
+      "id": "vnzh.it",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 16",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.investor",
+      "id": "vnzh.investor",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 17",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        },
+        {
+          "id": "invest",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_436862/5e248cd027bb5d749ef36dc57154555743cb8ea8/"
+        },
+        {
+          "id": "investProcedure",
+          "url": "https://base.garant.ru/406067851/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.kzmdua",
+      "id": "vnzh.kzmdua",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 18",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.treaty",
+      "id": "vnzh.treaty",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 19",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.existing_service",
+      "id": "vnzh.existing_service",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 20",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.repatriate",
+      "id": "vnzh.repatriate",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 21",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.repatriate_family",
+      "id": "vnzh.repatriate_family",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 22",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.russian_child_court",
+      "id": "vnzh.russian_child_court",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 23",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        },
+        {
+          "id": "decree821",
+          "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.sole_parent",
+      "id": "vnzh.sole_parent",
+      "registry": "vnzh",
+      "provision": "115-ФЗ ст. 8 п. 2 подп. 24",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "law8second",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.general_rvp",
+      "id": "vnzh.general_rvp",
+      "registry": "vnzh",
+      "provision": "ст. 8 п. 1, 5",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        },
+        {
+          "id": "decree821",
+          "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.belarus",
+      "id": "vnzh.belarus",
+      "registry": "vnzh",
+      "provision": "Соглашение 24.01.2006 ст. 4",
+      "sourceRefs": [
+        {
+          "id": "belarus",
+          "url": "https://base.garant.ru/1157097/1b93c134b90c6071b4dc3f495464b753/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.decree883_principal",
+      "id": "vnzh.decree883_principal",
+      "registry": "vnzh",
+      "provision": "Указ 883 п. 4б, 5, 7–9",
+      "sourceRefs": [
+        {
+          "id": "decree883",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.decree883_family",
+      "id": "vnzh.decree883_family",
+      "registry": "vnzh",
+      "provision": "Указ 883 п. 4б, 5–9, 12",
+      "sourceRefs": [
+        {
+          "id": "decree883",
+          "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.hqs_indefinite",
+      "id": "vnzh.hqs_indefinite",
+      "registry": "vnzh",
+      "provision": "ст. 8 п. 3",
+      "sourceRefs": [
+        {
+          "id": "law8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20261025/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.decree307_review",
+      "id": "vnzh.decree307_review",
+      "registry": "vnzh",
+      "provision": "Указ 307 п. 1, 5, 7–8",
+      "sourceRefs": [
+        {
+          "id": "decree307",
+          "url": "https://openlex.ru/lex/ukaz-605444198"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "vnzh:vnzh.decree821_existing_review",
+      "id": "vnzh.decree821_existing_review",
+      "registry": "vnzh",
+      "provision": "Указ 821, Положение о ВНЖ п. 6–8",
+      "sourceRefs": [
+        {
+          "id": "decree821",
+          "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.general",
+      "id": "cit.general",
+      "registry": "citizenship",
+      "provision": "ст. 15 ч. 1",
+      "sourceRefs": [
+        {
+          "id": "a15",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/e18ce69fce5689aa6c3adaf317fab6fb0a85ab49/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.existing_service",
+      "id": "cit.existing_service",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 1 п. 1",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.refugee",
+      "id": "cit.refugee",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 1 п. 2",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.rsfsr",
+      "id": "cit.rsfsr",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 1",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.ancestry",
+      "id": "cit.ancestry",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 2",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.parent",
+      "id": "cit.parent",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 3",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.child",
+      "id": "cit.child",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 4",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.marriage_child",
+      "id": "cit.marriage_child",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 5",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "family_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.honours",
+      "id": "cit.honours",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 6",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "education_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.education_work",
+      "id": "cit.education_work",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 7",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "education_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.stateless_ussr",
+      "id": "cit.stateless_ussr",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 2 п. 8",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.compatriot",
+      "id": "cit.compatriot",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 3",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "specialProgrammes_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.stateless_2002",
+      "id": "cit.stateless_2002",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 4 п. 1",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.stateless_child_2002",
+      "id": "cit.stateless_child_2002",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 4 п. 2",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.minor_parent",
+      "id": "cit.minor_parent",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 5 п. 1–2",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.minor_guardian",
+      "id": "cit.minor_guardian",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 5 п. 3",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.minor_institution",
+      "id": "cit.minor_institution",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 5 п. 4",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.incapable_guardian",
+      "id": "cit.incapable_guardian",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 6 п. 1",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.incapable_institution",
+      "id": "cit.incapable_institution",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 6 п. 2",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.former_minor",
+      "id": "cit.former_minor",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 7",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.wwii_veteran",
+      "id": "cit.wwii_veteran",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 8 п. 1",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.veteran_petition",
+      "id": "cit.veteran_petition",
+      "registry": "citizenship",
+      "provision": "ст. 16 ч. 8 п. 2",
+      "sourceRefs": [
+        {
+          "id": "a16",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.exceptional_merit",
+      "id": "cit.exceptional_merit",
+      "registry": "citizenship",
+      "provision": "ст. 17 п. 1",
+      "sourceRefs": [
+        {
+          "id": "a17",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/4301d51e853da1ac1d9c2d7c80f99a3576e01398/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.exceptional_interest",
+      "id": "cit.exceptional_interest",
+      "registry": "citizenship",
+      "provision": "ст. 17 п. 2",
+      "sourceRefs": [
+        {
+          "id": "a17",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/4301d51e853da1ac1d9c2d7c80f99a3576e01398/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d962_by",
+      "id": "cit.d962_by",
+      "registry": "citizenship",
+      "provision": "Указ 962 п. 1–2",
+      "sourceRefs": [
+        {
+          "id": "d962",
+          "url": "https://base.garant.ru/408224221/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d962_kz_md",
+      "id": "cit.d962_kz_md",
+      "registry": "citizenship",
+      "provision": "Указ 962 п. 1–3",
+      "sourceRefs": [
+        {
+          "id": "d962",
+          "url": "https://base.garant.ru/408224221/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.treaty1999",
+      "id": "cit.treaty1999",
+      "registry": "citizenship",
+      "provision": "Соглашение ст. 1–2",
+      "sourceRefs": [
+        {
+          "id": "treaty",
+          "url": "https://base.garant.ru/1155105/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d11_crimea",
+      "id": "cit.d11_crimea",
+      "registry": "citizenship",
+      "provision": "Указ 11 п. 1 а–б",
+      "sourceRefs": [
+        {
+          "id": "d11",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_466794/942772dce30cfa36b671bcf19ca928e4d698a928/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d11_ukraine",
+      "id": "cit.d11_ukraine",
+      "registry": "citizenship",
+      "provision": "Указ 11 п. 1 в",
+      "sourceRefs": [
+        {
+          "id": "d11",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_466794/942772dce30cfa36b671bcf19ca928e4d698a928/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d11_deportation",
+      "id": "cit.d11_deportation",
+      "registry": "citizenship",
+      "provision": "Указ 11 п. 1 г",
+      "sourceRefs": [
+        {
+          "id": "d11",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_466794/942772dce30cfa36b671bcf19ca928e4d698a928/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d11_four",
+      "id": "cit.d11_four",
+      "registry": "citizenship",
+      "provision": "Указ 11 п. 1 д",
+      "sourceRefs": [
+        {
+          "id": "d11",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_466794/942772dce30cfa36b671bcf19ca928e4d698a928/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d11_protected",
+      "id": "cit.d11_protected",
+      "registry": "citizenship",
+      "provision": "Указ 11 п. 2–3",
+      "sourceRefs": [
+        {
+          "id": "d11",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_466794/942772dce30cfa36b671bcf19ca928e4d698a928/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d328",
+      "id": "cit.d328",
+      "registry": "citizenship",
+      "provision": "Указ 328 п. 1",
+      "sourceRefs": [
+        {
+          "id": "d328",
+          "url": "https://base.garant.ru/483410425/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d330",
+      "id": "cit.d330",
+      "registry": "citizenship",
+      "provision": "Указ 330 п. 1–4",
+      "sourceRefs": [
+        {
+          "id": "d330",
+          "url": "https://base.garant.ru/414222703/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.d821_existing",
+      "id": "cit.d821_existing",
+      "registry": "citizenship",
+      "provision": "Указ 821, Положение о гражданстве",
+      "sourceRefs": [
+        {
+          "id": "d821",
+          "url": "https://meganorm.ru/mega_doc/dop1/0/federalnyy_zakon_ot_25_07_2002_N_115-fz_red_ot_31_07_2025_o_megainfo/0/ukaz_prezidenta_rf_ot_05_11_2025_N_821_o_vremennom_poryadke.html"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.birth",
+      "id": "cit.birth",
+      "registry": "citizenship",
+      "provision": "ст. 13",
+      "sourceRefs": [
+        {
+          "id": "a13",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/8d0a8bfc2562a8bf2eafff542453f1c3da111160/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.recognition",
+      "id": "cit.recognition",
+      "registry": "citizenship",
+      "provision": "ст. 19 ч. 1 п. 1–3",
+      "sourceRefs": [
+        {
+          "id": "a19",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/dee80b00e4f8b4ee763cd777b57208de90d95f7a/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.passport_admission",
+      "id": "cit.passport_admission",
+      "registry": "citizenship",
+      "provision": "ст. 44 ч. 1–2",
+      "sourceRefs": [
+        {
+          "id": "a44",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/a8b0a20534ccb90efe078b99d26005ba0f16d954/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.passport_recognition",
+      "id": "cit.passport_recognition",
+      "registry": "citizenship",
+      "provision": "ст. 44 ч. 3–4",
+      "sourceRefs": [
+        {
+          "id": "a44",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/a8b0a20534ccb90efe078b99d26005ba0f16d954/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.option",
+      "id": "cit.option",
+      "registry": "citizenship",
+      "provision": "ст. 12 п. 4, ст. 20",
+      "sourceRefs": [
+        {
+          "id": "law",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "citizenship:cit.other_treaty",
+      "id": "cit.other_treaty",
+      "registry": "citizenship",
+      "provision": "ст. 12 п. 5",
+      "sourceRefs": [
+        {
+          "id": "law",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.visafree",
+      "id": "entry.visafree",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5; международный договор",
+      "sourceRefs": [
+        {
+          "id": "mid",
+          "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+        },
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.evisa",
+      "id": "entry.evisa",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст.25.16-1; правила МИД",
+      "sourceRefs": [
+        {
+          "id": "evisa",
+          "url": "https://evisa.kdmid.ru/Home/Instruction?culture=ru-RU"
+        },
+        {
+          "id": "mid",
+          "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+        },
+        {
+          "id": "evisaLaw",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/af1950c179db5ac2b6ae709416d1504f28f402e1/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.tourist",
+      "id": "entry.tourist",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "consular",
+          "url": "https://www.kdmid.ru/cons/visas/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.private",
+      "id": "entry.private",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.private_family",
+      "id": "entry.private_family",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.private_compatriot",
+      "id": "entry.private_compatriot",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.business",
+      "id": "entry.business",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.study",
+      "id": "entry.study",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.study_family",
+      "id": "entry.study_family",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.work",
+      "id": "entry.work",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": false
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.work_family",
+      "id": "entry.work_family",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        },
+        {
+          "id": "hqs",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a605996320180cd7015eadeb1564de9768fffadd/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.humanitarian",
+      "id": "entry.humanitarian",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.rvp",
+      "id": "entry.rvp",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.702",
+      "id": "entry.702",
+      "registry": "entry-work-stay",
+      "provision": "Указ 702; консульский порядок",
+      "sourceRefs": [
+        {
+          "id": "d702",
+          "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "decree702_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.transit_special",
+      "id": "entry.transit_special",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ; постановление 335",
+      "sourceRefs": [
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        },
+        {
+          "id": "mid",
+          "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.asylum",
+      "id": "entry.asylum",
+      "registry": "entry-work-stay",
+      "provision": "114-ФЗ ст. 25.6",
+      "sourceRefs": [
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:entry.883_review",
+      "id": "entry.883_review",
+      "registry": "entry-work-stay",
+      "provision": "Указ 883; проверить консульские правила",
+      "sourceRefs": [
+        {
+          "id": "mid",
+          "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.permit",
+      "id": "work.permit",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13, 18",
+      "sourceRefs": [
+        {
+          "id": "work",
+          "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.patent",
+      "id": "work.patent",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13.3",
+      "sourceRefs": [
+        {
+          "id": "patent",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/78903dca1f0ac1f3abc08d2f8cd1c0e2fddc826b/"
+        },
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "future241",
+          "url": "https://base.garant.ru/414652930/"
+        },
+        {
+          "id": "future241a2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.eaeu",
+      "id": "work.eaeu",
+      "registry": "entry-work-stay",
+      "provision": "Договор ЕАЭС ст. 97",
+      "sourceRefs": [
+        {
+          "id": "eaeu",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_163855/fcf2c38d3616dbe10077fe0638a3c0583855f5cd/"
+        },
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "future241",
+          "url": "https://base.garant.ru/414652930/"
+        },
+        {
+          "id": "future241a2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.hqs",
+      "id": "work.hqs",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13.2",
+      "sourceRefs": [
+        {
+          "id": "hqs",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a605996320180cd7015eadeb1564de9768fffadd/"
+        },
+        {
+          "id": "future241",
+          "url": "https://base.garant.ru/414652930/"
+        },
+        {
+          "id": "future241a2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+        },
+        {
+          "id": "hqs2027",
+          "url": "https://mmc23.ru/news/novyj-zarplatnyj-porog-dlya-vysokokvalificzirovannyh-speczialistov-vks/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.resident",
+      "id": "work.resident",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13 п. 4",
+      "sourceRefs": [
+        {
+          "id": "work",
+          "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": false
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.student",
+      "id": "work.student",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13 п. 4 подп. 6, 7, 7.1",
+      "sourceRefs": [
+        {
+          "id": "work",
+          "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.refugee",
+      "id": "work.refugee",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13 п. 4",
+      "sourceRefs": [
+        {
+          "id": "work",
+          "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:work.special",
+      "id": "work.special",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 13 п. 4, ст. 13.5",
+      "sourceRefs": [
+        {
+          "id": "work",
+          "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+        },
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.visa",
+      "id": "stay.visa",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 1–2",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "visaReg",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_42658/f3eb9a39d256788dbc26954ca3b9f451d6714e10/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": false
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.visafree",
+      "id": "stay.visafree",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 1–2",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "mid",
+          "url": "https://www.kdmid.ru/cons/visas/conditions-of-entry-foreign-citizens-in-russian-federation/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": false
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.pending_residence",
+      "id": "stay.pending_residence",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 2; приказ 926",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": false
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.study",
+      "id": "stay.study",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 7",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": false
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.study_bridge",
+      "id": "stay.study_bridge",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 7",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.study_family",
+      "id": "stay.study_family",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 7",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.patent",
+      "id": "stay.patent",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 5",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "patent",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/78903dca1f0ac1f3abc08d2f8cd1c0e2fddc826b/"
+        },
+        {
+          "id": "future241",
+          "url": "https://base.garant.ru/414652930/"
+        },
+        {
+          "id": "future241a2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.patent_child",
+      "id": "stay.patent_child",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 5",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "future241",
+          "url": "https://base.garant.ru/414652930/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.work_contract",
+      "id": "stay.work_contract",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 9; ЕАЭС ст. 97",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "eaeu",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_163855/fcf2c38d3616dbe10077fe0638a3c0583855f5cd/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        },
+        {
+          "id": "future241",
+          "url": "https://base.garant.ru/414652930/"
+        },
+        {
+          "id": "future241a2",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.family",
+      "id": "stay.family",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 10",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "entryWorkStay_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.compatriot",
+      "id": "stay.compatriot",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 11",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.hqs",
+      "id": "stay.hqs",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 2, 5; ст. 13.2",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "hqs",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a605996320180cd7015eadeb1564de9768fffadd/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.changed_circumstances",
+      "id": "stay.changed_circumstances",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ ст. 5 п. 3; приказ 926",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:stay.protection_identity",
+      "id": "stay.protection_identity",
+      "registry": "entry-work-stay",
+      "provision": "115-ФЗ; приказ 926",
+      "sourceRefs": [
+        {
+          "id": "stay",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
+        },
+        {
+          "id": "order926",
+          "url": "https://base.garant.ru/403255272/53f89421bbdaf741eb2d1ecc4ddb4c33/"
+        }
+      ],
+      "targetedAuditRefs": [],
+      "output": {
+        "cardCandidate": false,
+        "roadmapReference": false
+      },
+      "priority": "inventory_or_individual_review",
+      "evidenceState": "inventory_reference_only",
+      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "reviewerDecision": null,
+      "approved": false
+    },
+    {
+      "key": "entry-work-stay:business.ownership",
+      "id": "business.ownership",
+      "registry": "entry-work-stay",
+      "provision": "Отдельно корпоративное и миграционное право",
+      "sourceRefs": [
+        {
+          "id": "work",
+          "url": "https://base.garant.ru/184755/4d6cc5b8235f826b2c67847b967f8695/"
+        },
+        {
+          "id": "visa",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/f1df719153107e81746f458f47990210abe2035b/"
+        }
+      ],
+      "targetedAuditRefs": [
+        "professionalInvestment_20261207"
+      ],
+      "output": {
+        "cardCandidate": true,
+        "roadmapReference": true
+      },
+      "priority": "visible_candidate_or_roadmap",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Confirm operative text, full conditions/exceptions, displayed wording and reviewer decision.",
+      "reviewerDecision": null,
+      "approved": false
+    }
+  ],
+  "notices": [
+    {
+      "id": "stayWork.visa",
+      "group": "stayWork",
+      "key": "visa",
+      "text": "Check both visa validity and the authorized period of stay. Migration registration alone does not extend lawful stay.",
+      "routeIds": [
+        "stay.visa"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.visafree",
+      "group": "stayWork",
+      "key": "visafree",
+      "text": "The general visa-free limit is 90 days per calendar year in total and 90 days continuously, subject to statutory or treaty exceptions and extensions. Leaving Russia does not reset the annual limit.",
+      "routeIds": [
+        "stay.visafree"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.accepted",
+      "group": "stayWork",
+      "key": "accepted",
+      "text": "Verify that the competent authority accepted your RVP application and required documents or your VNZh application by the expiry of lawful stay. Confirm the extension procedure, visa and registration separately; acceptance alone does not establish work rights.",
+      "routeIds": [
+        "stay.pending_residence"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.appointment",
+      "group": "stayWork",
+      "key": "appointment",
+      "text": "An appointment is not formal acceptance of a residence application and does not by itself extend lawful stay. Check your actual expiry date and another lawful basis if needed.",
+      "routeIds": [
+        "stay.pending_residence"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.student",
+      "group": "stayWork",
+      "key": "student",
+      "text": "Check student stay with your institution. After qualifying studies, an extension of up to 30 calendar days may be available for admission to another qualifying education level; it is not automatic. Student family and employment rules are separate.",
+      "routeIds": [
+        "stay.study_bridge",
+        "stay.study_family"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.patent",
+      "group": "stayWork",
+      "key": "patent",
+      "text": "Check patent validity, advance tax payments and region. From 1 January 2027, check additional advance payments for each dependent foreign child under 18 staying under the parent's patent and the separate income and departure rules. Other lawful grounds and statutory exceptions must be checked.",
+      "routeIds": [
+        "work.patent",
+        "stay.patent_child"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.permit",
+      "group": "stayWork",
+      "key": "permit",
+      "text": "For an ordinary work permit, check employer, region and validity. From 1 January 2027, separate income-based refusal or annulment provisions apply, with statutory exceptions and reporting periods starting in 2027; do not infer automatic loss of status.",
+      "routeIds": [
+        "work.permit"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.eaeu",
+      "group": "stayWork",
+      "key": "eaeu",
+      "text": "EAEU citizenship may allow work without a patent or work permit under the treaty. Verify the contract and lawful stay of the worker and family. If the contract ends early after 90 days from entry, the treaty provides 15 days to conclude a new one. Check the exact circumstances.",
+      "routeIds": [
+        "work.eaeu",
+        "stay.work_contract"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.exempt",
+      "group": "stayWork",
+      "key": "exempt",
+      "text": "From 1 March 2027, check whether new income-related stay-reduction rules apply to work without a patent or work permit. Treaty interaction, Union State exceptions, dependent family and official verification matter. No automatic shortening or departure deadline is determined here.",
+      "routeIds": [
+        "work.eaeu",
+        "stay.work_contract"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.resident",
+      "group": "stayWork",
+      "key": "resident",
+      "text": "For an existing RVP or VNZh, check the annual residence notification, applicable income evidence and exceptions. From 1 January 2027, verify updated documentary and reporting requirements. Do not equate residence notification with employment-income checks.",
+      "routeIds": [
+        "vnzh.general_rvp"
+      ],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.income_notice"
+      ],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "stayWork.family",
+      "group": "stayWork",
+      "key": "family",
+      "text": "For visa-free stay based on a Russian or qualifying permanent-resident family member, check the exact relationship, residence and extension procedure. Each extension may be up to one year; this does not automatically grant employment rights.",
+      "routeIds": [
+        "stay.family"
+      ],
+      "procedureIds": [],
+      "riskIds": [],
+      "auditRef": "entryWorkStay_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.registration",
+      "group": "procedure",
+      "key": "registration",
+      "text": "Check migration registration at your actual place of stay with the host. The general notification period is seven working days; special accommodation, treaty and programme rules may differ. Registration alone does not extend lawful stay.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.registration.stay",
+        "procedure.registration.special",
+        "procedure.registration.hqs",
+        "procedure.registration.compatriot",
+        "procedure.registration.eaeu"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.residenceRegistration",
+      "group": "procedure",
+      "key": "residenceRegistration",
+      "text": "After receiving RVP, RVPO or VNZh, check residence registration if you have the right to use the dwelling. The general period is seven working days from receipt of the permit or arrival at the chosen residence. If residence registration is not available, check the separate stay-registration rules.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.registration.residence",
+        "procedure.registration.stay"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.moscow",
+      "group": "procedure",
+      "key": "moscow",
+      "text": "If you will stay in Moscow or Moscow Oblast, check whether the special migration-registration experiment and the Amina app apply to your visa-free stay. Certain non-work stays exceeding 90 days have been included since 1 September 2026. Category, exceptions and actual residence must be verified; location alone is not enough.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.registration.moscow_experiment"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.medical",
+      "group": "procedure",
+      "key": "medical",
+      "text": "For covered work arrivals or non-work arrivals for over 90 days, check medical examination and biometrics separately. Since 1 September 2026, the general initial medical deadline for covered arrivals is 30 calendar days from entry; the usual biometrics deadlines are 30 days for work and 90 days for the specified non-work stays. Check prior examinations, exemptions and any change of purpose; use an authorized clinic and request a paper extract if needed.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.medical.temporary_stay",
+        "procedure.biometrics.temporary_stay",
+        "procedure.medical.exemptions",
+        "procedure.medical.documents"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.repeat",
+      "group": "procedure",
+      "key": "repeat",
+      "text": "For covered temporary stays, verify repeat medical examination: normally within 30 calendar days after one year from the previous examination. Prior examinations and exemptions matter; highly qualified specialists and their families have a separate repeat-examination rule.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.medical.temporary_stay",
+        "procedure.medical.exemptions"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.hqs",
+      "group": "procedure",
+      "key": "hqs",
+      "text": "For highly qualified specialists and their families, check the special repeat-medical rule: generally 30 calendar days from the work-permit extension decision, or entry if abroad on that date. Verify the actual status and dates.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.medical.hqs_repeat"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.permitMedical",
+      "group": "procedure",
+      "key": "permitMedical",
+      "text": "For RVP, RVPO or VNZh applications, verify the procedure-specific medical documents, authorized medical organization and fingerprinting requirements. The filing route determines the deadlines; do not reuse the temporary-stay deadline automatically.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.medical.rvp",
+        "procedure.medical.rvpo_vnzh"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.language",
+      "group": "procedure",
+      "key": "language",
+      "text": "Before paying for a language exam for RVP, VNZh, a patent or ordinary work permit, check the required level, statutory exemptions and whether an existing recognized education document or certificate is sufficient. The rules differ by procedure.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.language.proof",
+        "procedure.language.residence_exemptions",
+        "procedure.language.work_exemptions"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.decreeLanguage",
+      "group": "procedure",
+      "key": "decreeLanguage",
+      "text": "For the RVP route under Decree 702 or the qualifying RVP route under Decree 883, the language, history and law proof requirement is waived. Verify the exact basis; a later VNZh or citizenship application has separate rules.",
+      "routeIds": [
+        "rvp.decree702",
+        "rvp.decree883_principal",
+        "rvp.decree883_family"
+      ],
+      "procedureIds": [
+        "procedure.language.residence_exemptions"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.rvpoLanguage",
+      "group": "procedure",
+      "key": "rvpoLanguage",
+      "text": "RVPO is not listed among the procedures requiring the migration language certificate under Article 15.1 of Law 115-FZ. Admission or study requirements and any later VNZh or citizenship procedure are separate.",
+      "routeIds": [
+        "rvpo.initial"
+      ],
+      "procedureIds": [
+        "procedure.language.residence_exemptions"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "procedure.citLanguage",
+      "group": "procedure",
+      "key": "citLanguage",
+      "text": "Citizenship has its own language, history and law requirements and exemptions. Check the chosen citizenship basis and accepted evidence; do not carry over RVP or VNZh exemptions automatically.",
+      "routeIds": [
+        "cit.general"
+      ],
+      "procedureIds": [
+        "procedure.language.citizenship"
+      ],
+      "riskIds": [],
+      "auditRef": "procedures_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.general",
+      "group": "urgent",
+      "key": "general",
+      "text": "Seek individual legal review promptly if a current problem or deadline is involved. Do not wait to finish this assessment or buy a guide. Verify the decision, dates and current lawful status; no deadline is calculated here.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.missing_info"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.detained",
+      "group": "urgent",
+      "key": "detained",
+      "text": "If detained, seek prompt access to a lawyer and an interpreter if needed. Establish the authority, place of detention and legal basis; ask for copies of available decisions. Do not wait for an online response.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.detained"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.removal",
+      "group": "urgent",
+      "key": "removal",
+      "text": "Distinguish administrative expulsion from deportation. Obtain the actual decision, delivery date and enforcement status; appeal periods and procedures differ. A challenge does not automatically suspend enforcement.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.expulsion_order",
+        "risk.deportation"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.ban",
+      "group": "urgent",
+      "key": "ban",
+      "text": "Check the exact entry-ban or undesirability decision, issuing authority, legal ground and relevant dates. A negative informational lookup does not guarantee entry. If already in Russia, check current lawful stay promptly.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.entry_ban"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.register",
+      "group": "urgent",
+      "key": "register",
+      "text": "Check the register of controlled persons using the official Ministry of Internal Affairs service separately. Identify the reason for inclusion and possible lawful grounds for removal; inclusion, removal and an entry ban are different issues. Do not enter passport data in this navigator.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.rkl"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.expiry",
+      "group": "urgent",
+      "key": "expiry",
+      "text": "Identify which permission or document expired or was shortened, the actual decision if any, and any separate lawful basis for stay. Registration expiry is not necessarily expiry of lawful stay. Verify departure obligations urgently where applicable.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.expired_stay",
+        "risk.stay_shortened"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.refusal",
+      "group": "urgent",
+      "key": "refusal",
+      "text": "Distinguish refusal of an application from annulment of an existing status. Identify whether the case concerns RVP, RVPO, VNZh, citizenship or another procedure. Administrative and judicial remedies and departure duties differ; do not assume an appeal preserves lawful stay.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.permit_refusal",
+        "risk.permit_annulled",
+        "risk.cit_refusal"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.registration",
+      "group": "urgent",
+      "key": "registration",
+      "text": "Review actual residence, the host and the applicable registration procedure, including any regional experiment. Check lawful stay and any written decision separately. A registration issue is not automatically an expulsion order.",
+      "routeIds": [],
+      "procedureIds": [
+        "procedure.registration.stay",
+        "procedure.registration.moscow_experiment"
+      ],
+      "riskIds": [
+        "risk.registration"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.noticeYes",
+      "group": "urgent",
+      "key": "noticeYes",
+      "text": "Keep the decision and proof of when and how it was delivered or sent. Share copies with your lawyer privately, not in this questionnaire.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.permit_refusal",
+        "risk.expulsion_order"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.noticeUnknown",
+      "group": "urgent",
+      "key": "noticeUnknown",
+      "text": "If no written decision is available or its existence is uncertain, request confirmation and a copy from the competent authority where appropriate. Do not assume that no decision exists or that no deadline is running.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.permit_refusal",
+        "risk.expulsion_order"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    },
+    {
+      "id": "urgent.other",
+      "group": "urgent",
+      "key": "other",
+      "text": "If the type of problem is unknown or private, discuss it individually with a qualified lawyer. Do not enter medical results, criminal-case details or identifying documents here.",
+      "routeIds": [],
+      "procedureIds": [],
+      "riskIds": [
+        "risk.missing_info",
+        "risk.medical_issue"
+      ],
+      "auditRef": "adverse_20261207",
+      "approved": false,
+      "reviewerDecision": null
+    }
+  ],
+  "priorityGaps": [
+    "rvp:rvp.quota",
+    "rvp:rvp.kzmdua",
+    "vnzh:vnzh.former_citizen",
+    "vnzh:vnzh.kzmdua",
+    "vnzh:vnzh.general_rvp",
+    "vnzh:vnzh.belarus",
+    "citizenship:cit.general",
+    "citizenship:cit.former_minor",
+    "citizenship:cit.exceptional_interest",
+    "citizenship:cit.d962_by",
+    "citizenship:cit.d962_kz_md",
+    "citizenship:cit.treaty1999",
+    "entry-work-stay:entry.tourist",
+    "entry-work-stay:entry.private",
+    "entry-work-stay:entry.private_family",
+    "entry-work-stay:entry.business",
+    "entry-work-stay:entry.study",
+    "entry-work-stay:entry.work",
+    "entry-work-stay:work.permit",
+    "entry-work-stay:work.resident",
+    "entry-work-stay:stay.study"
+  ],
+  "additionalOutputReview": [
+    "roadmap step text including 702 future rule and 821 overlays",
+    "guide document advice and application safety messages",
+    "service referral and privacy copy",
+    "translated wording and live links"
+  ],
+  "reviewPolicy": {
+    "inventoryReferenceOnly": "manual review before production promotion; no new eligibility filtering in this increment",
+    "targetedReview": "prior review exists; exact authoritative text and legal approval remain pending",
+    "unknown": "not equivalent to no",
+    "approvalRequiredForEveryDisplayedClaim": true
+  }
+}

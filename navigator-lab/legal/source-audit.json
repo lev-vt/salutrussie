@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.57 pending-application safety gate and release readiness; next 0.58 prioritized source-to-user-output acceptance matrix, no release.",
+  "next": "0.58 acceptance matrix; next 0.59 targeted verification of priority source gaps. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3380,5 +3380,18 @@
       },
       "remaining": "Exact special appeal procedures, all grounds and historical versions, judicial competence, restoration, interim measures and enforcement, decision-specific consequences, risk wording and cross-layer QA."
     }
+  },
+  "acceptanceMatrix": {
+    "version": "0.58",
+    "path": "acceptance-matrix.json",
+    "routes": 130,
+    "targetedReview": 52,
+    "inventoryOnly": 78,
+    "priorityReferences": 61,
+    "priorityGaps": 21,
+    "notices": 33,
+    "assertions": 1374,
+    "approval": false,
+    "releaseEnabled": false
   }
 }
