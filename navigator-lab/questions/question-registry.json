@@ -462,6 +462,89 @@
       "whenIsExecutable": false
     },
     {
+      "id": "rvpBasis",
+      "stage": "clarify",
+      "en": "On what basis was your current RVP issued?",
+      "ru": "На каком основании вы получили действующее РВП?",
+      "type": "single",
+      "options": [
+        {
+          "id": "702",
+          "en": "Under Decree 702",
+          "ru": "По Указу № 702"
+        },
+        {
+          "id": "other",
+          "en": "On another basis",
+          "ru": "По другому основанию"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "currentStatus=rvp AND no current urgent issue",
+      "notes": "Check the issuance decision. Citizenship alone does not establish the permit basis.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "rvpPreference",
+      "stage": "clarify",
+      "en": "Which next step would you prefer to explore?",
+      "ru": "Какой следующий шаг вы предпочли бы рассмотреть?",
+      "type": "single",
+      "options": [
+        {
+          "id": "repeat",
+          "en": "Apply for another RVP under Decree 702",
+          "ru": "Повторно получить РВП по Указу № 702"
+        },
+        {
+          "id": "vnzh",
+          "en": "Transition to VNZh",
+          "ru": "Перейти на ВНЖ"
+        },
+        {
+          "id": "compare",
+          "en": "Compare both options",
+          "ru": "Сравнить оба варианта"
+        },
+        {
+          "id": "unknown",
+          "en": "Not sure",
+          "ru": "Не уверен"
+        },
+        {
+          "id": "prefer_not",
+          "en": "Prefer to discuss privately",
+          "ru": "Предпочитаю обсудить лично"
+        }
+      ],
+      "when": "currentStatus=rvp AND rvpBasis=702 AND no current urgent issue",
+      "notes": "This is a preference, not proof of eligibility. Both pathways remain conditional.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
+      "id": "repeatFilingDate",
+      "stage": "clarify",
+      "en": "When would you plan to file a new RVP application?",
+      "ru": "Когда вы планируете подать заявление на новое РВП?",
+      "type": "date_optional",
+      "options": [],
+      "when": "currentStatus=rvp AND rvpBasis=702 AND rvpPreference=repeat/compare/unknown/prefer_not",
+      "notes": "Optional planned filing date, not travel or appointment date. No automatic legal deadline is calculated.",
+      "storage": "session_memory_only",
+      "whenIsExecutable": false
+    },
+    {
       "id": "familyConnections",
       "stage": "core",
       "en": "Do you have family members in Russia or moving with you?",
@@ -4843,5 +4926,16 @@
       "name": "no executable predicates",
       "pass": true
     }
-  ]
+  ],
+  "repeat702Addendum": {
+    "asOf": "2026-12-07",
+    "questions": [
+      "rvpBasis",
+      "rvpPreference",
+      "repeatFilingDate"
+    ],
+    "existingExpiryQuestion": "statusDates",
+    "facts": "Reported basis and dates, preference separate; no automated deadline or legal predicate.",
+    "audit": "legal/source-audit.json#targetedAudits.decree702_20261207"
+  }
 }
