@@ -188,7 +188,10 @@ const NavigatorSpanish={
     "On another basis": "Por otro fundamento",
     "Apply for another RVP under Decree 702": "Solicitar un nuevo RVP conforme al Decreto n.º 702",
     "Transition to VNZh": "Pasar al VNZh",
-    "Compare both options": "Comparar ambas opciones"
+    "Compare both options": "Comparar ambas opciones",
+    "Official repatriate participant status": "Estatus oficial de participante repatriado",
+    "Official family member status of a repatriate": "Estatus oficial de familiar de un repatriado",
+    "Family member of a person officially recognized under Decree 883": "Familiar de una persona reconocida oficialmente conforme al Decreto 883"
   },
   "titles": {
     "rvp.quota": "Solicitud de RVP dentro del cupo",
@@ -697,7 +700,19 @@ const NavigatorSpanish={
     "You reported existing HQS status and VNZh.": "Ha declarado tener estatus HQS y VNZh.",
     "Check indefinite VNZh after HQS status": "Comprobar el VNZh indefinido tras el estatus HQS",
     "Company registration or ownership alone does not grant a right to stay or work. Check the intended role, lawful stay and work authorization separately.": "Registrar o poseer una empresa no concede por sí solo derecho de estancia o trabajo. Compruebe por separado la función, estancia legal y autorización laboral.",
-    "DEVELOPMENT PROTOTYPE 0.48.": "PROTOTIPO EN DESARROLLO 0.48."
+    "DEVELOPMENT PROTOTYPE 0.48.": "PROTOTIPO EN DESARROLLO 0.48.",
+    "Verify the principal's recognition letter from the Ministry of Internal Affairs and its receipt date. Apply before one year expires; a recommendation or achievements alone do not suffice. The 30-day residence decision period starts after filing the required documents.": "Compruebe la carta de reconocimiento del Ministerio del Interior del solicitante principal y su fecha de recepción. Presente la solicitud antes de que transcurra un año; no basta una recomendación ni los logros. El plazo de decisión de 30 días empieza tras presentar los documentos exigidos.",
+    "Verify the family relationship under paragraph 6 of Decree 883 and the principal's valid recognition, receipt date and residence status. Annulment of the principal's permit may affect family permits.": "Compruebe el vínculo familiar según el punto 6 del Decreto 883, el reconocimiento vigente del solicitante principal, la fecha de recepción y su situación de residencia. La anulación de su permiso puede afectar a los permisos familiares.",
+    "Verify official repatriate status, not merely ancestry or ordinary programme participation. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Compruebe el estatus oficial de repatriado, no solo la ascendencia o participación ordinaria. Es posible un VNZh directo; verifique la región y el canal de presentación conforme al artículo 8(5.2).",
+    "Verify official family member status of a repatriate. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Compruebe el estatus oficial de familiar de un repatriado. Es posible un VNZh directo; verifique la región y el canal de presentación conforme al artículo 8(5.2).",
+    "Verify official participant or family status and residence in Russia. Article 16(3) does not automatically require VNZh; language and other conditions remain unless separately exempt.": "Compruebe el estatus oficial de participante o familiar y la residencia en Rusia. El artículo 16(3) no exige automáticamente VNZh; siguen vigentes los requisitos lingüísticos y otros salvo exención independiente.",
+    "You reported a family connection to a recognized Decree 883 applicant.": "Ha declarado un vínculo familiar con un solicitante reconocido conforme al Decreto 883.",
+    "You reported official repatriate participant status.": "Ha declarado el estatus oficial de participante repatriado.",
+    "You reported official family member status of a repatriate.": "Ha declarado el estatus oficial de familiar de un repatriado.",
+    "Official repatriate participant status": "Estatus oficial de participante repatriado",
+    "Official family member status of a repatriate": "Estatus oficial de familiar de un repatriado",
+    "Family member of a person officially recognized under Decree 883": "Familiar de una persona reconocida oficialmente conforme al Decreto 883",
+    "DEVELOPMENT PROTOTYPE 0.49.": "PROTOTIPO EN DESARROLLO 0.49."
   },
   "notes": {
     "primaryGoal": "Seleccione el objetivo que mejor se ajuste a sus planes.",
