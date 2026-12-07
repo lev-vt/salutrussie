@@ -1396,6 +1396,21 @@
           "ru": "Официальное признание представляющим интерес для России"
         },
         {
+          "id": "repatriate",
+          "en": "Official repatriate participant status",
+          "ru": "Официальный статус участника-репатрианта"
+        },
+        {
+          "id": "repatriate_family",
+          "en": "Official family member status of a repatriate",
+          "ru": "Официальный статус члена семьи репатрианта"
+        },
+        {
+          "id": "883_family",
+          "en": "Family member of a person officially recognized under Decree 883",
+          "ru": "Член семьи лица, официально признанного по Указу № 883"
+        },
+        {
           "id": "protection",
           "en": "Refugee, asylum or stateless identity document",
           "ru": "Беженец, убежище или удостоверение лица без гражданства"
@@ -4945,5 +4960,15 @@
     "conditionalReuse": "Ask existing familyDetail for long-term goal when Russian spouse and common child reported, even if child relation not selected; do not infer matching persons or legal proof.",
     "audit": "legal/source-audit.json#targetedAudits.family_20261207",
     "decree821": "Route-specific manual warning only, no new personal or sensitive fields."
+  },
+  "specialProgrammeAddendum": {
+    "version": "0.49",
+    "newQuestions": 0,
+    "options": [
+      "repatriate",
+      "repatriate_family",
+      "883_family"
+    ],
+    "note": "Legacy compatriot answer does not imply repatriate status. Family recognition date refers to receipt by principal. All status evidence manually verified."
   }
 }
