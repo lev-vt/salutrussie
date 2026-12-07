@@ -4,7 +4,8 @@ function makeRouteEngine(data){
  const has=(a,k,...vs)=>arr(a,k).some(v=>vs.includes(v));
  const norm=s=>String(s||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
  const countryNames={FR:["France","Франция"],DE:["Germany","Deutschland","Германия"],GB:["United Kingdom","UK","Great Britain","Великобритания"],US:["United States","United States of America","USA","США"],BY:["Belarus","Беларусь","Белоруссия"],KZ:["Kazakhstan","Казахстан"],MD:["Moldova","Молдова","Молдавия"],UA:["Ukraine","Украина"],AM:["Armenia","Армения"],KG:["Kyrgyzstan","Кыргызстан","Киргизия"],NG:["Nigeria","Нигерия"],CA:["Canada","Канада"],AU:["Australia","Австралия"],IT:["Italy","Италия"],ES:["Spain","Испания"],JP:["Japan","Япония"],IE:["Ireland","Ирландия"],NL:["Netherlands","Нидерланды"],NZ:["New Zealand","Новая Зеландия"],RU:["Russia","Russian Federation","Россия","Российская Федерация"],CN:["China","Китай"],IN:["India","Индия"],BR:["Brazil","Бразилия"],ZA:["South Africa","ЮАР"]};
- const codes=new Set([...data.sharedValuesCodes,...Object.keys(countryNames)]);
+ const formerUSSR=["AM","AZ","BY","EE","GE","KZ","KG","LV","LT","MD","TJ","TM","UA","UZ"];
+ const codes=new Set([...data.sharedValuesCodes,...Object.keys(countryNames),...formerUSSR]);
  const lookup=new Map();
  for(const code of codes){
   lookup.set(norm(code),code);
@@ -26,6 +27,7 @@ function makeRouteEngine(data){
  const urgent=a=>a.riskScreen==="current"||a.primaryGoal==="status";
  const riskUnclear=a=>["unknown","prefer_not"].includes(a.riskScreen)||a.riskScreen==="past";
  const R={
+ "rvp.ex_ussr_education":{test:(a,c)=>any(c,formerUSSR)&&has(a,"educationFacts","completed"),reason:"You reported citizenship of a former Soviet republic and completed Russian education.",pending:"Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.",priority:82},
  "rvp.decree702":{test:(a,c,p)=>(a.currentStatus==="rvp"&&a.rvpBasis==="702")||any(c,data.sharedValuesCodes)||any(p,data.sharedValuesCodes),reason:"A reported citizenship or permanent residence matches the screening list.",pending:"Verify nationality/residence documents, the country connection, programme conditions and admissibility.",priority:90},
  "rvp.kzmdua":{test:(a,c)=>any(c,["KZ","MD","UA"]),reason:"Reported citizenship matches a nationality-based screening ground.",pending:"Check the relevant law and documents; compare direct permanent residence.",priority:65},
  "vnzh.kzmdua":{test:(a,c)=>any(c,["KZ","MD","UA"]),reason:"Reported citizenship matches a direct residence screening ground.",pending:"Verify citizenship and all applicable conditions.",priority:95},
@@ -98,7 +100,9 @@ function makeRouteEngine(data){
   const short=a.goalDetail==="visit"||a.primaryGoal==="temporary"&&a.horizon==="short";
   const items=data.routes.map(r=>{
    const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r)||(r.id==="vnzh.russian_family"&&has(a,"familyStatus:child","russian")&&!has(a,"familyStatus:parent","russian"))||(r.id==="rvp.marriage"&&has(a,"familyStatus:spouse","russian")&&(a.marriageDuration==="under3"&&a.commonChild==="no"||has(a,"familyResidence:spouse","abroad")&&!has(a,"familyResidence:spouse","permanent","unknown","prefer_not")));
-   let state=manual?"individual_review":match?"reported_match":prospect?"future_option":"unassessed";
+   const educationProgramConflict=(r.id==="rvpo.initial"&&has(a,"educationFacts","current")&&["vocational","other"].includes(a["educationProgram:current"]))||(r.id==="rvpo.to_vnzh"&&match&&["vocational","other"].includes(a["educationProgram:completed"]))||(["vnzh.honours_degree","cit.honours"].includes(r.id)&&match&&a["educationProgram:completed"]==="vocational");
+   const individual=manual||educationProgramConflict;
+   let state=individual?"individual_review":match?"reported_match":prospect?"future_option":"unassessed";
    let relevance=match?rule.priority:prospect?prospectivePriority(r.id,a,goalLong,goalStudy,goalWork,goalInvest):0;
    if(r.registry==="citizenship")relevance+=goalCit(a)?15:goalLong(a)?-15:-30;
    if(r.id.startsWith("vnzh.")||r.id.startsWith("rvp.")||r.id.startsWith("rvpo."))relevance+=goalLong(a)?8:-12;
@@ -106,7 +110,7 @@ function makeRouteEngine(data){
    if(r.id.startsWith("entry.")||r.id.startsWith("stay."))relevance+=goalLong(a)?-5:12;
    if(r.id==="rvp.decree702"&&match&&goalLong(a))relevance+=8;
    if(short&&/^(rvp|rvpo|vnzh|cit)\./.test(r.id))relevance-=120;
-   if(manual)relevance=0;
+   if(individual)relevance=0;
    const pending=rule?.pending||"Verify the applicable provision, facts, documents and exceptions.";
    return {...r,state,relevance,reason:match?(r.id==="rvp.decree702"&&a.currentStatus==="rvp"&&a.rvpBasis==="702"?"You reported an existing RVP issued under Decree 702.":rule.reason):prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match&&(a.currentStatus!=="rvp"||a.rvpBasis==="702")?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
   }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
