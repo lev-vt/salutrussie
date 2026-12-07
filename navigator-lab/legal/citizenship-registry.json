@@ -277,7 +277,8 @@
       "notes": "Связать с vnzh.honours_degree.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207"
     },
     {
       "id": "cit.education_work",
@@ -300,7 +301,8 @@
       "notes": "Включает СПО и перечисленные законом программы высшего/послевузовского образования; год в совокупности, не обязательно непрерывный; не требовать красный диплом или специальный перечень профессий.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207"
     },
     {
       "id": "cit.stateless_ussr",
