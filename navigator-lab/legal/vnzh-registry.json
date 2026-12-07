@@ -55,6 +55,17 @@
       "title": "241-ФЗ ст. 1, 2",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/",
       "effectiveDateUrl": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/"
+    },
+    "future255": {
+      "title": "255-ФЗ от 26.07.2026",
+      "url": "https://base.garant.ru/414652968/",
+      "effectiveFrom": "2027-01-23",
+      "officialTextOpened": false
+    },
+    "draftProfessions": {
+      "title": "Проект МВД 20.11.2026 (не действует)",
+      "url": "https://base.garant.ru/57072622/",
+      "status": "draft"
     }
   },
   "scope": "23 active article 8(2) subparagraphs, 8 linked/general/special records, four investment alternatives; completeness of exceptional regimes pending.",
@@ -251,7 +262,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "vnzh.qualified_profession",
@@ -276,7 +288,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "vnzh.honours_degree",
@@ -383,7 +396,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "vnzh.investor",
@@ -405,7 +419,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "vnzh.kzmdua",
@@ -669,7 +684,8 @@
       "ordinaryRvpRequired": false,
       "approved": false,
       "executable": false,
-      "manualReview": false
+      "manualReview": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "vnzh.decree307_review",
@@ -774,7 +790,9 @@
       }
     ],
     "assessment": "Минэкономразвития оценивает соответствие; отдельный этап от заявления в МВД.",
-    "unknownPolicy": "Готовность и бюджет означают перспективу, а не соответствие."
+    "unknownPolicy": "Готовность и бюджет означают перспективу, а не соответствие.",
+    "assessmentWorkingDays": 30,
+    "assessmentDeadlineScope": "from assessment request under p.6; not VNZh issuance"
   },
   "overlays": [
     {
@@ -807,9 +825,10 @@
       "id": "future.occupation_authority",
       "effectiveFrom": "2027-01-23",
       "sourceIds": [
-        "future241"
+        "future255",
+        "draftProfessions"
       ],
-      "notes": "Ст. 8 п. 2 подп. 10: изменение органа, утверждающего перечень, проверить переход и действующий список."
+      "notes": "255-ФЗ: полномочия МВД по согласованию с Минтрудом с 23.01.2027. Проект 20.11.2026 не является действующим перечнем."
     }
   ],
   "excludedSubparagraphs": [
