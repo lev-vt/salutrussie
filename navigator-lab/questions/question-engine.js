@@ -103,7 +103,7 @@ function makeQuestionEngine(G,data){
   }
   if(long(a)){
    if(!require("specialStatus"))return out;
-   if(has(a,"specialStatus","883")&&!require("recognitionDate"))return out;
+   if(has(a,"specialStatus","883","883_family")&&!require("recognitionDate"))return out;
    if(!require("achievements"))return out;
   }
   if((has(a,"familyStatus:spouse","russian")||has(a,"workFacts","employed","offer")||has(a,"investmentType","property"))&&!require("targetRegion",{type:"short_text_optional",notes:"Region or city only; optional."}))return out;
