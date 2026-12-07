@@ -1480,8 +1480,8 @@ const NavigatorQuestionData=[
   {
     "id": "recognitionDate",
     "stage": "clarify",
-    "en": "When was the official recognition document issued or received?",
-    "ru": "Когда выдан или получен документ об официальном признании?",
+    "en": "When did the recognized person receive the official recognition letter?",
+    "ru": "Когда признанное лицо получило официальное письмо о признании?",
     "type": "date_optional",
     "options": [],
     "when": "specialStatus includes 883 or 883_family",
