@@ -459,7 +459,8 @@
       ],
       "notes": "Общий порог до 01.03.2027: 750 тыс. руб. за квартал; исключения по категории. С 01.03.2027 новые требования; см. overlays. ВНЖ ВКС отдельно.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "work.resident",
@@ -747,7 +748,8 @@
       ],
       "notes": "Проверить срок разрешения, визы, прекращение договора, переход 2027.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     },
     {
       "id": "stay.changed_circumstances",
@@ -801,7 +803,8 @@
       ],
       "notes": "Регистрация ООО или владение долей само по себе не дает права пребывания или работы; отдельно проверить статус директора, право ИП, налоговые и банковские вопросы; инвестиционный ВНЖ — отдельный реестр.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207"
     }
   ],
   "countryData": {
@@ -824,7 +827,8 @@
       ],
       "generalMonthlyRub": 717000,
       "specialMonthlyRub": 358500,
-      "notes": "Annual indexation; categories and exceptions require full review. Permits obtained before 01.03.2027 have statutory transition to patent/work permit without departure under art. 2 of 241-FZ; check individual timing, no automatic status loss conclusion."
+      "notes": "Annual indexation; categories and exceptions require full review. Permits obtained before 01.03.2027 have statutory transition to patent/work permit without departure under art. 2 of 241-FZ; check individual timing, no automatic status loss conclusion.",
+      "auditRef": "source-audit.json#targetedAudits.professionalInvestment_20261207.professional.hqs"
     },
     {
       "id": "work.income.future",
