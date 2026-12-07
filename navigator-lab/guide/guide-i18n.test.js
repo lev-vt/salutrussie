@@ -17,3 +17,14 @@ for(const a of Object.values(S)){
  for(const key of ["risks","releaseBlockers"])es[key].forEach((v,i)=>assert.notEqual(v,g[key][i]));
 }
 console.log("Spanish synthetic guide checks passed");
+
+for(const a of Object.values(S)){
+ const screen=R.evaluate(a),roadmap=M.build(a,screen),result=V.build(a,screen,roadmap),g=G.build({result,roadmap,screen}),zh=L.localize("zh",g,roadmap,result);
+ assert.equal(zh.previewAllowed,g.previewAllowed);assert.equal(zh.issuanceAllowed,false);assert.equal(zh.checkoutAllowed,false);
+ if(!zh.previewAllowed){assert.match(zh.reason,/\p{Script=Han}/u);continue;}
+ assert.equal(zh.language,"zh");assert.match(zh.watermark,/非卖品/);
+ for(let i=0;i<zh.stages.length;i++){const s=zh.stages[i];assert.match(s.title,/\p{Script=Han}/u);assert.match(s.purpose,/\p{Script=Han}/u);assert.equal(s.officialFee.amount,null);assert.equal(s.timing.value,null);for(const c of s.checklist){assert.match(c.label,/\p{Script=Han}/u);assert.match(c.note,/\p{Script=Han}/u);assert.equal(c.status,"to_verify");}}
+ for(let i=0;i<zh.sources.length;i++){assert.match(zh.sources[i].title,/\p{Script=Han}/u);assert.equal(zh.sources[i].provision,g.sources[i].provision);assert.equal(zh.sources[i].reviewed,false);}
+ for(const key of ["risks","releaseBlockers"])zh[key].forEach(v=>assert.match(v,/\p{Script=Han}/u));
+}
+console.log("Simplified Chinese synthetic guide checks passed");
