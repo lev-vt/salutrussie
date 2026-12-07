@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.51 contextual stay/work checks localized; next procedural audit of registration, medical/fingerprint/language requirements and individual adverse-status review.",
+  "next": "0.52 procedural registry audit; next 0.53 concise localized procedure recommendations for free result and draft guide, then adverse-status and scenario QA; no release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3205,6 +3205,23 @@
           "releaseEnabled": false
         }
       }
+    },
+    "procedures_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_procedural_review_not_approved",
+      "approval": false,
+      "releaseEnabled": false,
+      "registry": "procedure-registry.json",
+      "recordCount": 18,
+      "sourceCount": 21,
+      "sourceOriginals": "Legal database texts and official institutional explanations; no direct official publication original opened in this increment.",
+      "implementation": {
+        "version": "0.52",
+        "newQuestions": 0,
+        "uiChanged": false,
+        "assertions": 116
+      },
+      "remaining": "Targeted follow-up: exact registration/self-filing/treaty exceptions and Moscow experiment transition; implementing medical orders and regional lists, specific exemptions and procedural adverse decisions; case QA and final legal approval."
     }
   }
 }

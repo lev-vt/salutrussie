@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "0.1",
+  "asOf": "2026-12-07",
+  "status": "targeted_procedural_audit_not_approved",
+  "releaseEnabled": false,
+  "sources": {
+    "reg16": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61569/049f38c3f3292e589b05e9561b1e1fd793edb218/",
+      "provision": "109-ФЗ ст.16"
+    },
+    "reg20": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61569/259e33be7736b57036467f128672f0ce6ca81f9d/",
+      "provision": "109-ФЗ ст.20 ч.2–4.2, 6"
+    },
+    "reg21": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61569/b14bc5974f4c3b261f43dac4e789dd90cf63aa1b/",
+      "provision": "109-ФЗ ст.21"
+    },
+    "reg22": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61569/5870db6b61f003dfeffe784df6b3ee9c026925ba/",
+      "provision": "109-ФЗ ст.22"
+    },
+    "experiment": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_505834/5bdc78bf7e3015a0ea0c0ea5bef708a6c79e2f0a/",
+      "provision": "121-ФЗ ст.5; редакция 31.07.2025"
+    },
+    "experimentMvd": {
+      "url": "https://www.mvdmedia.ru/publications/police-of-russia/sluzhba-pol/obmen-soobshcheniyami-cherez-aminu/",
+      "provision": "Разъяснение МВД, ноябрь 2026"
+    },
+    "stay5": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/",
+      "provision": "115-ФЗ ст.5 п.13, 17–21"
+    },
+    "med42": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/bcc36a3e1ac07354a7aa54c509d854255482cc35/",
+      "provision": "115-ФЗ ст.4.2"
+    },
+    "law162": {
+      "url": "https://base.garant.ru/414368961/",
+      "provision": "162-ФЗ от 10.06.2026; действует с 01.09.2026"
+    },
+    "minzdrav": {
+      "url": "https://futuredoc.minzdrav.gov.ru/news/izmeneniya-v-medicinskom-zakonodatelstve-s-1-sentyabrya-2026-goda",
+      "provision": "Разъяснение об изменениях 01.09.2026"
+    },
+    "rvp6": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/",
+      "provision": "115-ФЗ ст.6"
+    },
+    "rvp61": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/5d64f25a9d401d45ac04290936fded2ffbbe5d43/",
+      "provision": "115-ФЗ ст.6.1 п.4.1"
+    },
+    "rvpo62": {
+      "url": "https://klerk.systems/docs/fz_115_2002/article/6.2/date20261001/",
+      "provision": "115-ФЗ ст.6.2 п.4, редакция 01.10.2026"
+    },
+    "vnzh8": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/",
+      "provision": "115-ФЗ ст.8"
+    },
+    "language": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/443b9d69fea13cc5f1b681847cd6c139a2002c63/",
+      "provision": "115-ФЗ ст.15.1 п.1–3,5–7"
+    },
+    "cert559": {
+      "url": "https://base.garant.ru/400584531/",
+      "provision": "Постановление Правительства РФ №559 от 08.04.2021"
+    },
+    "cit15": {
+      "url": "https://base.garant.ru/483427308/36bfb7176e3e8bfebe718035887e4efc/",
+      "provision": "138-ФЗ ст.15"
+    },
+    "cit889": {
+      "url": "https://base.garant.ru/408052321/",
+      "provision": "Указ №889 от 22.11.2023"
+    },
+    "d702": {
+      "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/",
+      "provision": "Указ №702; ранее проверенный источник 0.42"
+    },
+    "d883": {
+      "url": "https://www.garant.ru/products/ipo/prime/doc/413083551/",
+      "provision": "Указ №883 п.4а; ранее проверенный источник 0.49"
+    },
+    "eaeu": {
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_163855/fcf2c38d3616dbe10077fe0638a3c0583855f5cd/",
+      "provision": "Договор ЕАЭС ст.97; ранее проверенный источник 0.50"
+    }
+  },
+  "records": [
+    {
+      "id": "procedure.registration.residence",
+      "dimension": "registration",
+      "sourceIds": [
+        "reg16"
+      ],
+      "rule": "РВП, РВПО, ВНЖ: заявление о регистрации по месту жительства при наличии законного права пользования жилым помещением; 7 рабочих дней от получения статуса либо прибытия к выбранному месту жительства.",
+      "parameters": {
+        "workingDays": 7,
+        "trigger": [
+          "permit_receipt",
+          "arrival_at_selected_residence"
+        ],
+        "statuses": [
+          "rvp",
+          "rvpo",
+          "vnzh"
+        ],
+        "channels": [
+          "personal",
+          "gosuslugi",
+          "authorized_organization",
+          "mfc"
+        ]
+      },
+      "remaining": "Проверить право пользования помещением, документы, компетентный орган, сборы.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.registration.stay",
+      "dimension": "registration",
+      "sourceIds": [
+        "reg20",
+        "reg21",
+        "reg22"
+      ],
+      "rule": "По общему правилу уведомление о прибытии в место пребывания в течение 7 рабочих дней; обычно подает принимающая сторона, самостоятельная подача только в предусмотренных ст.22 случаях. Адрес организации допустим при фактическом проживании в предусмотренном законом месте. Учет не продлевает срок пребывания.",
+      "parameters": {
+        "workingDays": 7,
+        "trigger": [
+          "arrival_at_place_of_stay",
+          "stateless_id_receipt"
+        ],
+        "actualResidenceRequired": true,
+        "hostDefault": true,
+        "selfFilingStatutoryCasesOnly": true,
+        "extendsLawfulStay": false
+      },
+      "remaining": "Исключения, международные договоры, электронные подтверждения, изменения и снятие с учета.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.registration.special",
+      "dimension": "registration",
+      "sourceIds": [
+        "reg20"
+      ],
+      "rule": "Для гостиниц и иных перечисленных в ч.3 ст.20 категорий действует специальный срок следующего рабочего дня; учреждение исполнения уголовного наказания — отдельные 7 рабочих дней.",
+      "parameters": {
+        "nextWorkingDay": true,
+        "penalInstitutionWorkingDays": 7
+      },
+      "remaining": "Точный вид учреждения и календарь нерабочих дней.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.registration.hqs",
+      "dimension": "registration",
+      "sourceIds": [
+        "reg20"
+      ],
+      "rule": "ВКС и члены семьи освобождены от необходимых действий для учета до 90 дней со дня въезда; при уже оформленном учете/регистрации и прибытии в новое место — до 30 дней; после соответствующего периода срок 7 рабочих дней.",
+      "parameters": {
+        "initialDays": 90,
+        "moveDays": 30,
+        "afterExemptionWorkingDays": 7,
+        "requiresHqsOrFamilyStatus": true
+      },
+      "remaining": "Подтвердить статус, даты и применимость особых режимов.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.registration.compatriot",
+      "dimension": "registration",
+      "sourceIds": [
+        "reg20"
+      ],
+      "rule": "Участник госпрограммы и совместно переселяющиеся члены семьи: освобождение до 30 дней от прибытия в место пребывания, затем 7 рабочих дней.",
+      "parameters": {
+        "initialDays": 30,
+        "afterExemptionWorkingDays": 7
+      },
+      "remaining": "Подтвердить официальный статус и совместное переселение.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.registration.eaeu",
+      "dimension": "registration",
+      "sourceIds": [
+        "eaeu"
+      ],
+      "rule": "По Договору ЕАЭС для прибывших на работу/трудоустройство и членов семьи предусмотрено освобождение от регистрации на 30 суток от въезда; более льготные двусторонние соглашения и эксперимент проверяются отдельно.",
+      "parameters": {
+        "treatyDays": 30,
+        "trigger": "entry",
+        "purposeSpecific": true
+      },
+      "remaining": "Не применять ко всем гражданам ЕАЭС независимо от цели; проверить двусторонние договоры.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.registration.moscow_experiment",
+      "dimension": "registration",
+      "sourceIds": [
+        "experiment",
+        "experimentMvd"
+      ],
+      "rule": "Эксперимент Москвы и Московской области с 01.09.2025 по 01.09.2029. Охватывает предусмотренных безвизовых работников, в том числе по патенту и освобожденных от разрешений (для соответствующей категории исключены граждане Беларуси), и другие прямо перечисленные категории. С 01.09.2026 охватывает также определенных безвизовых временно пребывающих с нетрудовой целью свыше 90 календарных дней; исключения, включая несовершеннолетних и граждан Беларуси. Участники используют специальное приложение; о смене фактического места сообщают в течение 3 рабочих дней, кроме предусмотренных учреждений. Адрес организации учета не является предоставлением жилья.",
+      "parameters": {
+        "start": "2025-09-01",
+        "end": "2029-09-01",
+        "nonworkExpansion": "2026-09-01",
+        "regions": [
+          "Moscow",
+          "Moscow Oblast"
+        ],
+        "nonworkThresholdDays": 90,
+        "nonworkThresholdExclusive": true,
+        "nonworkExcluded": [
+          "under18",
+          "BY",
+          "diplomatic_and_other_statutory_categories"
+        ],
+        "moveWorkingDays": 3,
+        "geolocationCollectionByNavigator": false,
+        "specialInstitutionsRemainUnder109": true
+      },
+      "remaining": "Проверить все категории ч.3, переходный режим, прекращение учета и основания исключения, приложение и подзаконные процедуры; не выводить участие только по региону.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.biometrics.temporary_stay",
+      "dimension": "biometrics",
+      "sourceIds": [
+        "stay5"
+      ],
+      "rule": "Ст.5 п.13: нетрудовой въезд на срок свыше 90 календарных дней — дактилоскопия и фотографирование за 90 календарных дней от въезда; трудовой въезд — за 30 календарных дней либо при обращении за патентом или получении разрешения на работу в предусмотренном порядке. Обычно однократно, исключения МВД. При смене цели для освобожденных от патента/разрешения — 30 календарных дней от договора, не позднее 90 календарных дней от въезда; для патента — при подаче заявления.",
+      "parameters": {
+        "nonworkThresholdDays": 90,
+        "nonworkDeadlineCalendarDays": 90,
+        "workDeadlineCalendarDays": 30,
+        "exemptWorkPurposeChangeContractDays": 30,
+        "exemptWorkPurposeChangeEntryCapDays": 90,
+        "patentPurposeChangeTrigger": "patent_application",
+        "usuallyOnce": true
+      },
+      "remaining": "Проверить исключения, предыдущую регистрацию, зарубежные центры и получение подтверждающего документа.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.medical.temporary_stay",
+      "dimension": "medical",
+      "sourceIds": [
+        "stay5",
+        "med42",
+        "law162",
+        "minzdrav"
+      ],
+      "rule": "С 01.09.2026 для охватываемых ст.5 п.18 категорий первичное медосвидетельствование — 30 календарных дней со дня въезда; исключение для прошедших предусмотренное законом освидетельствование в течение года до въезда. Повторно — в течение 30 календарных дней после истечения года с предыдущего освидетельствования; для ВКС и семьи действует особый порядок.",
+      "parameters": {
+        "effectiveFrom": "2026-09-01",
+        "nonworkThresholdDays": 90,
+        "initialCalendarDays": 30,
+        "initialTrigger": "entry",
+        "priorExamLookbackYears": 1,
+        "repeatAfterYears": 1,
+        "repeatWindowCalendarDays": 30,
+        "hqsSeparate": true
+      },
+      "remaining": "Не переносить на все категории и прежние события без проверки. Смена цели, переходные случаи и подзаконный порядок.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.medical.hqs_repeat",
+      "dimension": "medical",
+      "sourceIds": [
+        "stay5",
+        "law162"
+      ],
+      "rule": "ВКС и члены семьи: вместо ежегодного повторного освидетельствования — 30 календарных дней со дня решения о продлении разрешения на работу либо со дня въезда, если на дату решения находились за пределами РФ.",
+      "parameters": {
+        "effectiveFrom": "2026-09-01",
+        "repeatCalendarDays": 30,
+        "trigger": [
+          "extension_decision",
+          "entry_if_abroad_on_decision_date"
+        ],
+        "annualGeneralRepeat": false
+      },
+      "remaining": "Проверить статус и даты решения и въезда, исключения.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.medical.exemptions",
+      "dimension": "medical",
+      "sourceIds": [
+        "stay5",
+        "med42"
+      ],
+      "rule": "Исключения ст.5 п.20–21 для соответствующих обязанностей временного пребывания: граждане Беларуси, дети до шести лет, беженцы и получившие временное убежище, апатриды с временным удостоверением личности, указанные международные и дипломатические категории; часть исключений основана на взаимности.",
+      "parameters": {
+        "ageLessThan": 6,
+        "belarus": true,
+        "refugeeOrTemporaryAsylum": true,
+        "statelessTemporaryIdentity": true,
+        "diplomaticReciprocityRequired": true,
+        "scope": "art5_13_18_and_art4_2",
+        "automaticallyWaivesResidenceProcedure": false
+      },
+      "remaining": "Не распространять на все процедуры оформления статуса автоматически; проверить международные нормы и точную категорию.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.medical.documents",
+      "dimension": "medical",
+      "sourceIds": [
+        "med42",
+        "law162"
+      ],
+      "rule": "Освидетельствование проводят уполномоченные медицинские организации, если закон/договор не устанавливает иное. Электронные заключения регистрируются и передаются в МВД в установленные 24-часовые сроки; по запросу иностранца организация информирует о результатах и передаче, по просьбе выдает бумажную выписку. Неблагоприятный результат — отдельная индивидуальная юридическая оценка.",
+      "parameters": {
+        "effectiveFrom": "2026-09-01",
+        "authorizedOrganizationRequired": true,
+        "electronicRegistry": true,
+        "registryHours": 24,
+        "mvdTransferHours": 24,
+        "paperExtractOnRequest": true,
+        "collectMedicalResults": false,
+        "automatedAdverseDecision": false
+      },
+      "remaining": "Региональные перечни, действующие приказы, процедура исправления результатов, специальные исключения и обжалование.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.medical.rvp",
+      "dimension": "medical",
+      "sourceIds": [
+        "rvp6",
+        "rvp61",
+        "law162"
+      ],
+      "rule": "Различать основания срока: по консульской подаче РВП — 30 календарных дней со дня въезда (документально подтвержденные уважительные причины: до 30 календарных дней после устранения); безвизовая подача РВП в РФ — 30 календарных дней со дня подачи заявления.",
+      "parameters": {
+        "effectiveFrom": "2026-09-01",
+        "consularEntryCalendarDays": 30,
+        "consularDocumentedReasonAfterRemovalCalendarDays": 30,
+        "visafreeApplicationCalendarDays": 30,
+        "visafreeTrigger": "application",
+        "consularTrigger": "entry"
+      },
+      "remaining": "Проверить точную процедуру для визовой подачи в РФ, сроки, действующие исключения и допустимость ранее оформленных заключений.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.medical.rvpo_vnzh",
+      "dimension": "medical",
+      "sourceIds": [
+        "rvpo62",
+        "vnzh8",
+        "med42"
+      ],
+      "rule": "При РВПО — медосвидетельствование и дактилоскопия/фотографирование при подаче согласно ст.6.2 (момент прохождения медосвидетельствования уточнить отдельно); при ВНЖ — медосвидетельствование, а при прямом ВНЖ без РВП дактилоскопия и фото по месту подачи с предусмотренными законом исключениями.",
+      "parameters": {
+        "rvpoBiometricsAtApplication": true,
+        "rvpoMedicalRequired": true,
+        "vnzhMedicalRequired": true,
+        "directVnzhBiometricsAtFilingLocation": true,
+        "exceptions": true
+      },
+      "remaining": "Не переносить 30-дневные сроки временного пребывания на все процедуры; проверить специальные основания и порядок.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.language.proof",
+      "dimension": "language",
+      "sourceIds": [
+        "language",
+        "cert559"
+      ],
+      "rule": "Ст.15.1: сертификат требуемого уровня, документ гособразца об образовании не ниже основного общего в СССР до 01.09.1991, документ образования/квалификации после государственной итоговой аттестации в РФ с 01.09.1991 или решение о признании носителем русского языка до 26.10.2023. Сертификат более высокого миграционного уровня может использоваться для предусмотренного более низкого уровня.",
+      "parameters": {
+        "proofTypes": [
+          "certificate",
+          "ussr_education",
+          "russian_state_final_attestation",
+          "pre_2023_native_speaker_decision"
+        ],
+        "ussrBefore": "1991-09-01",
+        "russiaFrom": "1991-09-01",
+        "nativeSpeakerBefore": "2023-10-26",
+        "certificateYears": {
+          "work": 3,
+          "patent": 3,
+          "rvp": 3,
+          "vnzh": null
+        },
+        "higherLevelReuse": true,
+        "certificationRegistry": true
+      },
+      "remaining": "Проверить выдавшую организацию, действительность, реестр, старые сертификаты и применимый уровень; гражданство отдельно.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.language.residence_exemptions",
+      "dimension": "language",
+      "sourceIds": [
+        "language",
+        "d702",
+        "d883",
+        "rvpo62"
+      ],
+      "rule": "РВП и ВНЖ: ст.15.1 п.5 — недееспособные/ограниченные, несовершеннолетние, мужчины 65+, женщины 60+, участники госпрограммы и семьи, граждане Союзного государства и Украины, специальные предусмотренные основания; ВКС и семья — ВНЖ по п.27 ст.13.2; родитель/сын/дочь-гражданин РФ постоянно проживающий в РФ — при ВНЖ. Указы 702 и 883 освобождают в соответствующем маршруте РВП; 883 не переносится автоматически на ВНЖ. РВПО не включено в перечень процедур ст.15.1 п.1.",
+      "parameters": {
+        "minorAgeExclusive": 18,
+        "maleMinAge": 65,
+        "femaleMinAge": 60,
+        "belarus": true,
+        "ukraine": true,
+        "compatriot": true,
+        "hqsSpecificVnzhOnly": true,
+        "russianRelativeVnzhOnly": true,
+        "d702Rvp": true,
+        "d883Rvp": true,
+        "d883AutomaticVnzhWaiver": false,
+        "rvpoListedInArt15_1": false
+      },
+      "remaining": "Проверить точные основания, документы, пол/возраст только когда необходимы; не собирать сведения о здоровье или военной службе.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.language.work_exemptions",
+      "dimension": "language",
+      "sourceIds": [
+        "language"
+      ],
+      "rule": "Отдельные освобождения при разрешении на работу: ВКС, предусмотренные законом журналисты, разрешения в рамках квоты п.3 ст.18.1. Для остальных соответствующих визовых работников документ представляется в течение 90 календарных дней со дня выдачи разрешения. Не переносить исключения РВП/ВНЖ на патент автоматически.",
+      "parameters": {
+        "hqs": true,
+        "qualifyingJournalist": true,
+        "quotaWorkPermit": true,
+        "visaWorkerProofCalendarDays": 90,
+        "trigger": "work_permit_issue",
+        "residenceExemptionsAutomaticallyApply": false
+      },
+      "remaining": "Квота, тип работы, патент, договоры и конкретный срок отдельно.",
+      "approved": false,
+      "executable": false
+    },
+    {
+      "id": "procedure.language.citizenship",
+      "dimension": "language",
+      "sourceIds": [
+        "cit15",
+        "cit889"
+      ],
+      "rule": "Гражданство: собственные требования закона 138-ФЗ и Положения №889; общее освобождение по ч.3 ст.15 — возраст 70+ либо инвалидность I группы. Упрощенное основание может освобождать от отдельных условий, но не любое освобождает от языка/истории/права. Не переносить возраст 65/60 для РВП/ВНЖ на гражданство.",
+      "parameters": {
+        "generalAgeMin": 70,
+        "disabilityGroup": 1,
+        "routeSpecificExceptions": true,
+        "residenceAgeThresholdsApply": false
+      },
+      "remaining": "Документы и освобождения конкретного основания, личные данные только при индивидуальной консультации.",
+      "approved": false,
+      "executable": false
+    }
+  ],
+  "invariants": [
+    "Procedures are not independent immigration entitlements.",
+    "Registration does not extend lawful stay.",
+    "Medical examination and biometrics have different triggers and deadlines.",
+    "No automated eligibility, dates, fees, medical conclusions or collection of sensitive data.",
+    "Route-specific exceptions do not transfer across procedures automatically.",
+    "Official originals and complete implementing procedures remain pending."
+  ]
+}
