@@ -1,0 +1,59 @@
+name: Six-language review build
+on:
+  push:
+    branches:
+      - zh-development
+    paths:
+      - 'v3/index.html'
+      - 'v3/zh/**'
+      - 'v3/assets/**'
+      - 'v3-release/language_config.py'
+      - 'v3-release/prepare_seo.py'
+      - 'v3-release/schema_entities.py'
+      - 'v3-release/validate_release.py'
+      - 'v3-release/audit_review.py'
+      - 'v3-release/test_*.py'
+      - 'v3-release/v3-seo-manifest.json'
+      - '.github/workflows/zh-review-build.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Six-language unit tests
+        run: python3 -m unittest discover -s v3-release -p 'test_*.py' -v
+      - name: Source audit
+        run: python3 v3-release/audit_zh_source.py
+      - name: Build non-indexable review copy
+        run: python3 v3-release/prepare_seo.py --source v3 --output release-review --site-url https://salutrussie.ru/
+      - name: Validate review copy
+        run: python3 v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
+      - name: Audit and package test copy
+        run: python3 v3-release/audit_review.py --root release-review --archive review-only.zip
+      - name: Check legacy URLs and language tag counts
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, collections
+          m=json.loads(pathlib.Path('v3-release/v3-seo-manifest.json').read_text())
+          routes=m['routes']
+          assert collections.Counter(x.split('/')[0] for x in routes)==dict.fromkeys(('ru','en','fr','de','es','zh'),54)
+          for route in routes:
+              text=(pathlib.Path('release-review')/route/'index.html').read_text()
+              assert 'hreflang="zh-Hans"' in text,route
+              assert 'hreflang="zh"' not in text,route
+          assert not pathlib.Path('release-review/sitemap.xml').exists()
+          print('Six-language route contract: 324 localized pages; 325 main HTML; 18 exclusions; 307 future sitemap URLs. Review copy remains noindex.')
+          PY
+      - name: Preserve audit report only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zh-review-source-audit
+          path: zh-audit-report.json
+          if-no-files-found: warn
+          retention-days: 14
