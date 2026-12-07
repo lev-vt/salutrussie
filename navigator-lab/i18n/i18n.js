@@ -19,7 +19,7 @@ const NavigatorRussianStrings={
   "Current permit expiry": "Дата окончания действующего разрешения",
   "Preferred next step": "Предпочтительный следующий шаг",
   "Planned repeat application date": "Планируемая дата повторной подачи",
-  "DEVELOPMENT PROTOTYPE 0.44.": "ПРОТОТИП В РАЗРАБОТКЕ 0.44.",
+  "DEVELOPMENT PROTOTYPE 0.45.": "ПРОТОТИП В РАЗРАБОТКЕ 0.45.",
   "Skip to main content": "Перейти к основному содержанию",
   "Immigration Navigator · Lab": "Миграционный навигатор · Прототип",
   "SalutRussie Immigration Navigator": "Миграционный навигатор SalutRussie",
@@ -552,8 +552,8 @@ const NavigatorI18n=(()=>{
   if(typeof s!=="string"||!s.trim())return s;
   const t=s.trim();
   if(lang!=="zh"){
-   if(t==="DEVELOPMENT PROTOTYPE 0.44."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.44.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.44.",de:"ENTWICKLUNGSPROTOTYP 0.44.",es:"PROTOTIPO EN DESARROLLO 0.44."};
+   if(t==="DEVELOPMENT PROTOTYPE 0.45."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.45.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.45.",de:"ENTWICKLUNGSPROTOTYP 0.45.",es:"PROTOTIPO EN DESARROLLO 0.45."};
     if(labels[lang])return s.replace(t,labels[lang]);
    }
    return base.translate(lang,s);
