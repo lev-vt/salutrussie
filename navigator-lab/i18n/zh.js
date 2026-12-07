@@ -41,7 +41,10 @@ const NavigatorChinese={
     "achievements": "您是否取得过重要的职业、科研、经济或其他领域成就？",
     "recognitionDate": "正式认定文件何时签发或收到？",
     "targetRegion": "您希望在俄罗斯哪个地区居住或工作？",
-    "filingDate": "您希望何时提交申请或迁居？"
+    "filingDate": "您希望何时提交申请或迁居？",
+    "rvpBasis": "您目前持有的RVP是依据什么签发的？",
+    "rvpPreference": "您希望优先了解哪个后续步骤？",
+    "repeatFilingDate": "您计划何时提交新的RVP申请？"
   },
   "options": {
     "65": "65岁",
@@ -180,7 +183,12 @@ const NavigatorChinese={
     "Permanent settlement": "永久定居",
     "Russian citizenship eventually": "未来取得俄罗斯国籍",
     "I have not decided": "尚未决定",
-    "None": "无"
+    "None": "无",
+    "Under Decree 702": "依据第702号总统令",
+    "On another basis": "依据其他规定",
+    "Apply for another RVP under Decree 702": "依据第702号总统令再次申请RVP",
+    "Transition to VNZh": "转换为永久居留许可（VNZh）",
+    "Compare both options": "比较两种方案"
   },
   "titles": {
     "rvp.quota": "配额内申请临时居留许可（RVP）",
@@ -659,7 +667,18 @@ const NavigatorChinese={
     "DEVELOPMENT PROTOTYPE 0.37.": "开发原型 0.37。",
     "DEVELOPMENT PROTOTYPE 0.38.": "开发原型 0.38。",
     "DEVELOPMENT PROTOTYPE 0.40.": "开发原型 0.40。",
-    "DEVELOPMENT PROTOTYPE 0.41.": "开发原型 0.41。"
+    "DEVELOPMENT PROTOTYPE 0.41.": "开发原型 0.41。",
+    "You reported an existing RVP issued under Decree 702.": "您报告现有RVP依据第702号总统令签发。",
+    "Check the basis and expiry of your RVP": "核查RVP的签发依据和有效期",
+    "Verify the issuance decision and actual permit expiry. Do not infer the basis from citizenship or registration.": "核查许可签发决定及实际届满日期。不要根据国籍或移民登记推断签发依据。",
+    "Review the planned application date": "核查计划提交申请的日期",
+    "Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.": "比较许可实际届满日期与计划申请日期，并个别核查法定申请时间窗口。此处不计算法定期限或认定申请资格。",
+    "Repeat RVP under Decree 702": "依据第702号总统令再次申请RVP",
+    "Current RVP basis": "当前RVP的签发依据",
+    "Current permit expiry": "当前许可届满日期",
+    "Preferred next step": "优先考虑的后续步骤",
+    "Planned repeat application date": "计划再次申请的日期",
+    "DEVELOPMENT PROTOTYPE 0.44.": "开发原型 0.44。"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
@@ -702,7 +721,10 @@ const NavigatorChinese={
     "achievements": "选填。成就本身不代表具备申请资格。",
     "recognitionDate": "仅填写已知日期，不要填写文件编号。",
     "targetRegion": "仅填写地区或城市，不要填写地址。",
-    "filingDate": "如已知，请填写大致日期。该日期本身不产生任何权利。"
+    "filingDate": "如已知，请填写大致日期。该日期本身不产生任何权利。",
+    "rvpBasis": "请核查许可签发决定。仅凭国籍无法确定许可的签发依据。",
+    "rvpPreference": "这是您的偏好，并非资格证明。两条路径均有待核查。",
+    "repeatFilingDate": "选填计划提交申请的日期，而非出行或预约日期。不会自动计算法定期限。"
   }
 };
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorChinese;
