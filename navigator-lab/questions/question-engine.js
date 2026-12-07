@@ -40,7 +40,7 @@ function makeQuestionEngine(G,data){
   }
   if(a.location==="ru"||statusGoal(a)){
    if(!require("currentStatus"))return out;
-   if((statusGoal(a)||a.currentStatus==="other")&&!require("pendingApplication"))return out;
+   if((statusGoal(a)||a.currentStatus==="other"||!potentialUrgent(a)&&["visa","visafree"].includes(a.currentStatus))&&!require("pendingApplication"))return out;
    if(a.location==="ru"&&["visa","visafree","rvp","rvpo","vnzh"].includes(a.currentStatus)&&!require("statusDates",{notes:"Optional. This is not a registration deadline."}))return out;
   }
   // Critical and current problem screens finish early, with other routes expressly pending.

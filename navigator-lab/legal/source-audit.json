@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.55 localized urgent-review guidance; next 0.56 full cross-layer scenario QA and release-blocker assessment. No release.",
+  "next": "0.56 cross-layer scenario QA; next 0.57 release-blocker inventory and source/ranking edge-case review; no release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -1902,7 +1902,25 @@
         "scope": "115-FZ art 8(1.1),(2)(4),(7.1),(10),(11),(17),(18),(23),(24),(2.1): spot-check, not full review"
       }
     ],
-    "releaseGateUnchanged": true
+    "releaseGateUnchanged": true,
+    "fullQuestionnaire_20261207": {
+      "version": "0.56",
+      "completeQuestionnaires": 25,
+      "modelCombinations": 1008,
+      "answerEditRegressions": 2,
+      "assertions": 18922,
+      "legalApproval": false,
+      "fullCi": "pending",
+      "previousCi": {
+        "version": "0.55",
+        "run": 47847251503,
+        "conclusion": "success"
+      },
+      "fixed": [
+        "pendingApplication reachable for ordinary visa/visa-free stay in Russia outside urgent flow"
+      ],
+      "report": "FULL-SCENARIO-QA.md"
+    }
   },
   "targetedAudits": {
     "decree702_20261207": {
