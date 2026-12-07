@@ -1387,8 +1387,8 @@
       "options": [
         {
           "id": "compatriot",
-          "en": "Compatriot resettlement / repatriation programme",
-          "ru": "Программа переселения соотечественников / репатриация"
+          "en": "Compatriot resettlement programme (ordinary or unspecified status)",
+          "ru": "Программа переселения соотечественников (обычный или неуточнённый статус)"
         },
         {
           "id": "883",
@@ -1486,8 +1486,8 @@
       "ru": "Когда выдан или получен документ об официальном признании?",
       "type": "date_optional",
       "options": [],
-      "when": "specialStatus includes 883",
-      "notes": "Distinguish issue and receipt dates in private verification.",
+      "when": "specialStatus includes 883 or 883_family",
+      "notes": "For the recognized person, use the actual receipt date of the МВД recognition letter; distinguish issue and receipt dates in private verification.",
       "storage": "session_memory_only",
       "whenIsExecutable": false
     },
