@@ -1,4 +1,4 @@
-"""Check release completeness, German and Spanish metadata and Telegram contacts; no network."""
+"""Check release completeness, German, Spanish and Chinese metadata and Telegram contacts; no network."""
 import argparse
 import json
 import re
@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 from zipfile import ZipFile, ZIP_DEFLATED
+from language_config import LANGUAGE_KEYS
 
 class Page(HTMLParser):
     def __init__(self):
@@ -86,7 +87,7 @@ def main():
                     channels.add('email')
             if channels != {'telegram', 'whatsapp', 'email'}:
                 errors.append(f'{route}: missing contact channels {channels}')
-        if lang in ('de', 'es'):
+        if lang in ('de', 'es', 'zh'):
             if not page.title.strip():
                 errors.append(f'{route}: missing title')
             titles[(lang, page.title.strip())] += 1
@@ -105,18 +106,18 @@ def main():
         for match in telegram.finditer(path.read_text(encoding='utf-8')):
             if match.group(1) != 'RussiaLawLev':
                 errors.append(f'{path.name}: unexpected Telegram account {match.group(1)}')
-    if counts != Counter({'ru':54,'en':54,'fr':54,'de':54,'es':54}):
+    if counts != Counter({lang:54 for lang in LANGUAGE_KEYS}):
         errors.append(f'Unexpected language counts: {counts}')
-    if len(excluded) != 3 or len(routes) - 5 * len(excluded) + 1 != 256:
+    if len(excluded) != 3 or len(routes) - len(LANGUAGE_KEYS) * len(excluded) + 1 != 307:
         errors.append('Incorrect expected future sitemap count')
-    if (root / 'zh').exists():
-        errors.append('Unregistered Chinese directory in five-language release')
+    if not (root / 'zh').is_dir():
+        errors.append('Missing Chinese directory in six-language release')
     if args.indexable:
         if not (root / 'sitemap.xml').is_file():
             errors.append('Indexable candidate must contain sitemap.xml')
     elif (root / 'sitemap.xml').exists():
         errors.append('Review archive must not contain sitemap.xml')
-    print(f'Routes by language: {dict(counts)}; expected future sitemap: 256; audit errors: {len(errors)}')
+    print(f'Routes by language: {dict(counts)}; expected future sitemap: 307; audit errors: {len(errors)}')
     for error in errors:
         print('ERROR:', error)
     if errors:
