@@ -4937,5 +4937,13 @@
     "existingExpiryQuestion": "statusDates",
     "facts": "Reported basis and dates, preference separate; no automated deadline or legal predicate.",
     "audit": "legal/source-audit.json#targetedAudits.decree702_20261207"
+  },
+  "familyAuditAddendum": {
+    "version": "0.47",
+    "asOf": "2026-12-07",
+    "newQuestions": 0,
+    "conditionalReuse": "Ask existing familyDetail for long-term goal when Russian spouse and common child reported, even if child relation not selected; do not infer matching persons or legal proof.",
+    "audit": "legal/source-audit.json#targetedAudits.family_20261207",
+    "decree821": "Route-specific manual warning only, no new personal or sensitive fields."
   }
 }
