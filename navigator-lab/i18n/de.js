@@ -671,7 +671,8 @@ const NavigatorGerman={
     "Current permit expiry": "Ablaufdatum der aktuellen Erlaubnis",
     "Preferred next step": "Bevorzugter nächster Schritt",
     "Planned repeat application date": "Geplantes Datum des erneuten Antrags",
-    "DEVELOPMENT PROTOTYPE 0.44.": "ENTWICKLUNGSPROTOTYP 0.44."
+    "DEVELOPMENT PROTOTYPE 0.44.": "ENTWICKLUNGSPROTOTYP 0.44.",
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "Das angegebene Antragsdatum liegt vor Inkrafttreten der neuen Regelung oder am bzw. nach dem Ablauf der Erlaubnis. Prüfen Sie die Daten und den rechtmäßigen Aufenthalt individuell, bevor Sie eine erneute Erteilung in Betracht ziehen."
   },
   "notes": {
     "primaryGoal": "Wählen Sie das Ziel, das Ihren Plänen am besten entspricht.",
