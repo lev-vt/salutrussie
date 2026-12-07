@@ -529,8 +529,8 @@ const NavigatorI18n=(()=>{
   if(typeof s!=="string"||!s.trim())return s;
   const t=s.trim();
   if(lang!=="zh"){
-   if(t==="DEVELOPMENT PROTOTYPE 0.40."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.40.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.40.",de:"ENTWICKLUNGSPROTOTYP 0.40.",es:"PROTOTIPO EN DESARROLLO 0.40."};
+   if(t==="DEVELOPMENT PROTOTYPE 0.41."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.41.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.41.",de:"ENTWICKLUNGSPROTOTYP 0.41.",es:"PROTOTIPO EN DESARROLLO 0.41."};
     if(labels[lang])return s.replace(t,labels[lang]);
    }
    return base.translate(lang,s);
