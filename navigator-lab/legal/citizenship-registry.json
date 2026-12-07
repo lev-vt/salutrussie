@@ -165,7 +165,8 @@
       "notes": "",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "cit.ancestry",
@@ -187,7 +188,8 @@
       "notes": "РСФСР либо соответствующие территории империи/СССР в современных границах РФ; не любой предок из СССР.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "cit.parent",
@@ -209,7 +211,8 @@
       "notes": "Указ 821.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "cit.child",
@@ -231,7 +234,8 @@
       "notes": "Указ 821; условия ВНЖ не тождественны условиям гражданства.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "cit.marriage_child",
@@ -254,7 +258,8 @@
       "notes": "Не простой брак; Указ 821. Не переносить трехлетнее условие РВП.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "cit.honours",
