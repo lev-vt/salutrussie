@@ -909,6 +909,7 @@ const releasePreviewLocalized={
     "DEVELOPMENT PROTOTYPE 0.61.": "开发原型 0.61。"
   }
 };
+for(const translations of Object.values(releasePreviewLocalized))translations["DEVELOPMENT PROTOTYPE 0.64."]=translations["DEVELOPMENT PROTOTYPE 0.61."].replace("0.61","0.64");
 const translateReleasePreviewBase=NavigatorI18n.translate;
 NavigatorI18n.translate=(lang,s)=>typeof s==="string"&&releasePreviewLocalized[lang]&&Object.hasOwn(releasePreviewLocalized[lang],s.trim())?s.replace(s.trim(),releasePreviewLocalized[lang][s.trim()]):translateReleasePreviewBase(lang,s);
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorI18n;

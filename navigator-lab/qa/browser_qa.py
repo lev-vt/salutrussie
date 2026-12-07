@@ -101,6 +101,7 @@ def main(browser):
     visitor={"location":"abroad","russiaHistory":"no","goalDetail":"visit","horizon":"short","currentCountry":"France","permanentResidence":"none","familyConnections":["none"]}
     walk(page,visitor)
     visible(page,"#result")
+    check("routine guide sample visible",page.locator("#guideOffer").is_visible())
     check("tourist result", ("турист" if args.lang=="ru" else "tourist") in page.locator("#roadmap").inner_text().lower())
     reflow(page,"visitor result")
     shot(page,"visitor-result")
@@ -133,6 +134,14 @@ def main(browser):
     check("pending accepted stay notice visible",page.locator("#stayWorkChecks").is_visible())
     check("service link has locale",page.locator("#serviceRecommendations a[href^='../v3/']").first.get_attribute("hreflang")==args.lang)
     shot(page,"pending-result")
+    clean(page)
+    start(page)
+    compare={"primaryGoal":"unsure","citizenships":"France","location":"abroad","russiaHistory":"no","currentCountry":"France","permanentResidence":"none","ageBand":"18_64","familyConnections":["none"],"russianRoots":["none"],"educationFacts":["none"],"studyInterest":"no","workFacts":["none"],"investmentFacts":["none"],"specialStatus":["none"],"achievements":"no","filingDate":"unknown"}
+    walk(page,compare)
+    check("comparison no selected strategy",page.evaluate("!NavigatorRoadmapEngine.build(E.activeAnswers(answers),NavigatorRouteEngine.evaluate(E.activeAnswers(answers))).primary"))
+    check("comparison guide hidden",not page.locator("#guideOffer").is_visible())
+    visible(page,"#serviceRecommendations")
+    shot(page,"comparison-result")
     clean(page)
     start(page)
     study={"primaryGoal":"workStudy","goalDetail":"study","horizon":"citizenship","citizenships":"Nigeria","location":"abroad","russiaHistory":"no","currentCountry":"Nigeria","permanentResidence":"none","ageBand":"18_64","familyConnections":["none"],"russianRoots":["none"],"educationFacts":["none"],"studyInterest":"yes","workFacts":["none"],"investmentFacts":["none"],"specialStatus":["none"],"achievements":"no","filingDate":"unknown"}

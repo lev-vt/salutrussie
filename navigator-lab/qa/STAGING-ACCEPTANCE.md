@@ -16,3 +16,5 @@ No public deployment. The GitHub Actions unit job builds an isolated downloadabl
 Artifact is created in the existing isolated CI workflow, not published to a website. Browser QA still runs on branch; generated archive is not certified merely by creation. Production legal approval, host review, actual HTTP links, final localization and explicit release approval remain. Source archive fallback can be downloaded from GitHub and served from repository root with `python3 -m http.server 8765 --bind 127.0.0.1`; this fallback serves the whole checkout, so prefer the staging package.
 
 Next 0.64: owner review and targeted corrections, then release acceptance decision. No deployment.
+
+0.64: baseline 0.63 archive verified via completed CI; comparison-only/no-primary results now hide the planned guide offer. Updated package builder to 0.64. Owner acceptance remains pending. See PRACTICAL-REVIEW.md.

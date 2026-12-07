@@ -10,3 +10,5 @@ for(const a of profiles){const s=R.evaluate(a),m=M.build(a,s),v=V.build(a,s,m),c
 for(const r of D.routes)for(const mat of ME.forRoute(r.id,lang).items){assert.equal(mat.lang,target);assert.ok(mat.href.startsWith("../v3/"+target+"/"));assert.ok(fs.existsSync(path.resolve(root,mat.href.slice(3))));if(lang==="ru")assert.ok(/[а-яё]/i.test(mat.label));else check(lang,mat.label);}
 }
 assert.equal(Q.length,44);assert.equal(A.notices.length,33);console.log("PASS six languages, 16 profiles, 33 contextual notices, 210 source link references, language-aware destinations and closed commercial gates");
+
+for(const lang of languages)assert.equal(I.translate(lang,"DEVELOPMENT PROTOTYPE 0.64."),I.translate(lang,"DEVELOPMENT PROTOTYPE 0.61.").replace("0.61","0.64"));

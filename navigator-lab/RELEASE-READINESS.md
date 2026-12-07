@@ -35,3 +35,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.62: source-level privacy/security review, guard and browser regression hardening, staging requirements documented. Actual host, processor/log policy, production notice and headers not verified. Next 0.63 local staging package/acceptance checklist. No publication.
 
 0.63: local-only staging package builder and owner acceptance checklist. GitHub CI artifact generation after Node tests; not a public release. See qa/STAGING-ACCEPTANCE.md. Next owner review and targeted fixes, then separate release authorization.
+
+0.64: automated practical scenario review confirms baseline 0.63 full CI (47864361490), staging artifact 16080120879. Guide offer now requires a coherent primary strategy; user acceptance and final legal/host/privacy/language decisions remain open. Next 0.65 acceptance checklist. No release.
