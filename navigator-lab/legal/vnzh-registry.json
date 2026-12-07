@@ -500,7 +500,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "vnzh.repatriate_family",
@@ -520,7 +521,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "vnzh.russian_child_court",
@@ -644,7 +646,8 @@
       "ordinaryRvpRequired": false,
       "approved": false,
       "executable": false,
-      "manualReview": false
+      "manualReview": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "vnzh.decree883_family",
@@ -664,7 +667,8 @@
       "ordinaryRvpRequired": false,
       "approved": false,
       "executable": false,
-      "manualReview": false
+      "manualReview": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "vnzh.hqs_indefinite",
