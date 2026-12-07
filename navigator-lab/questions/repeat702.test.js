@@ -1,8 +1,8 @@
 "use strict";
 const A=require("node:assert/strict"),E=require("./question-engine.js"),Q=require("./question-data.js"),R=require("./route-engine.js"),M=require("./roadmap-engine.js"),V=require("./result-view.js"),I=require("../i18n/i18n.js"),G=require("../guide/guide-engine.js"),L=require("../guide/guide-i18n.js");
-const base={primaryGoal:"settle",citizenships:"France",location:"ru",riskScreen:"no",currentStatus:"rvp",statusDates:"2027-10-15"};
+const base={primaryGoal:"settle",citizenships:"France",location:"ru",riskScreen:"no_known",currentStatus:"rvp",statusDates:"2027-10-15"};
 function complete(preset){let a={},seq=[];for(let i=0;i<100;i++){const q=E.nextQuestion(a);if(!q)return {a,seq};let v=preset[q.id];if(v===undefined)v=q.type==="multi"?[q.options.some(o=>o.id==="none")?"none":"unknown"]:q.type==="single"?q.options.find(o=>o.id==="unknown")?.id||q.options[0]?.id:"unknown";const x=E.edit(a,q.id,v);A.ok(x.ok,q.id+":"+x.reason);a=x.answers;seq.push(q.id)}throw Error("loop")}
-const pre={...base,riskScreen:"no",goalDetail:"rvp",rvpBasis:"702",rvpPreference:"repeat",repeatFilingDate:"2027-05-15",ageBand:"18_64"};
+const pre={...base,riskScreen:"no_known",goalDetail:"rvp",rvpBasis:"702",rvpPreference:"repeat",repeatFilingDate:"2027-05-15",ageBand:"18_64"};
 const x=complete(pre);
 for(const id of ["rvpBasis","rvpPreference","repeatFilingDate","statusDates"])A.ok(x.seq.includes(id),id);
 A.equal(E.nextQuestion(x.a),null);
