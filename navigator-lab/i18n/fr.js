@@ -191,7 +191,8 @@ const NavigatorFrench={
     "Compare both options": "Comparer les deux options",
     "Official repatriate participant status": "Statut officiel de participant rapatrié",
     "Official family member status of a repatriate": "Statut officiel de membre de la famille d’un rapatrié",
-    "Family member of a person officially recognized under Decree 883": "Membre de la famille d’une personne reconnue officiellement au titre du décret 883"
+    "Family member of a person officially recognized under Decree 883": "Membre de la famille d’une personne reconnue officiellement au titre du décret 883",
+    "Compatriot resettlement programme (ordinary or unspecified status)": "Programme de réinstallation des compatriotes (statut ordinaire ou non précisé)"
   },
   "titles": {
     "rvp.quota": "Demande de RVP dans le cadre du quota",
@@ -708,7 +709,8 @@ const NavigatorFrench={
     "Official repatriate participant status": "Statut officiel de participant rapatrié",
     "Official family member status of a repatriate": "Statut officiel de membre de la famille d’un rapatrié",
     "Family member of a person officially recognized under Decree 883": "Membre de la famille d’une personne reconnue officiellement au titre du décret 883",
-    "DEVELOPMENT PROTOTYPE 0.49.": "PROTOTYPE EN DÉVELOPPEMENT 0.49."
+    "DEVELOPMENT PROTOTYPE 0.49.": "PROTOTYPE EN DÉVELOPPEMENT 0.49.",
+    "Compatriot resettlement programme (ordinary or unspecified status)": "Programme de réinstallation des compatriotes (statut ordinaire ou non précisé)"
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",
