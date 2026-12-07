@@ -32,11 +32,13 @@
       "officialTextOpened": false,
       "publicationMetadataUrl": "https://base.garant.ru/414700655/",
       "textUrl": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
-      "review": "full_amending_text_read",
+      "review": "targeted_art1_3_4_5_6_7_art2_art3_text_review",
       "effectiveFrom": "2027-02-01",
       "officialUrl": "https://publication.pravo.gov.ru/document/0001202608040017",
       "corroborationUrl": "https://www.consultant.ru/document/cons_doc_LAW_541000/",
-      "lastChecked": "2026-12-07"
+      "lastChecked": "2026-12-07",
+      "metadataUrl": "https://base.garant.ru/414700655/",
+      "transitionUrl": "https://www.consultant.ru/document/cons_doc_LAW_541000/30b3f8c55f65557c253227a65b908cc075ce114a/"
     },
     "702": {
       "title": "Указ 702",
@@ -142,14 +144,16 @@
       ],
       "maxDocumentAgeMonths": 3,
       "format": "paper",
-      "rule": "Separate documents from each state of nationality and permanent residence rights; stateless identity document issuer; age under 14 and statutory exemptions. Do not collect criminal record content in navigator."
+      "rule": "Paper documents from all relevant citizenship and permanent residence jurisdictions; stateless issuer separately; age 14+, five statutory exceptions; Ukraine issuer-only temporary waiver. Prior certificate exception cross-reference requires manual review; no sensitive data collection.",
+      "auditRef": "targetedAudits.law314_20261207.documents"
     },
     {
       "id": "314.transitions",
       "effectiveFrom": "2027-02-01",
       "source": "314",
       "scope": "article 3(2–5)",
-      "rule": "Pre-effective-date RVP/RVPO/VNZh filings and citizenship filings to territorial МВД considered under filing-date law; scope of consular citizenship filing needs separate check. Two-year exemption for Ukrainian-issued documents for qualifying Ukraine citizenship or permanent residence, not all other certificates. Existing residence permit holders at effective date: new conviction rule under specified subparagraphs applies to convictions after effective day as specified."
+      "rule": "Pre-effective-date RVP/RVPO/VNZh filings and citizenship filings to territorial МВД considered under filing-date law; scope of consular citizenship filing needs separate check. Two-year exemption for Ukrainian-issued documents for qualifying Ukraine citizenship or permanent residence, not all other certificates. Existing residence permit holders at effective date: new conviction rule under specified subparagraphs applies to convictions after effective day as specified.",
+      "auditRef": "targetedAudits.law314_20261207.transitions"
     },
     {
       "id": "314.stay_online",
@@ -171,6 +175,14 @@
       "source": "241",
       "scope": "art 5(9.1), art 31(1.1), art 13.2",
       "rule": "Detailed income-based shortening, departure and exemptions require exact predicates."
+    },
+    {
+      "id": "314.criminal_grounds",
+      "effectiveFrom": "2027-02-01",
+      "source": "314",
+      "scope": "115-ФЗ ст.7/7.1/9 п.1 подп.6 and protection exceptions; 138-ФЗ ст.18 п.1 подп.и",
+      "auditRef": "targetedAudits.law314_20261207.adverse",
+      "rule": "Do not conflate pre-effective residence seriousness with citizenship intentionality. Separate current convictions from certificates and filing-date/existing-resident transition. Manual review only."
     }
   ],
   "coverage": [
@@ -1742,7 +1754,7 @@
     {
       "id": "A04",
       "priority": "release_blocker",
-      "detail": "Legal approval and executable conditions not completed; isolated browser and regression CI through 0.41 passed, but not a full legal approval. Prior RVP basis and repeat application screening missing."
+      "detail": "Legal approval and executable conditions not completed; isolated CI through 0.42 passed. Existing RVP basis/expiry and date-aware document planning missing; criminal grounds remain private manual review."
     },
     {
       "id": "A05",
@@ -1750,7 +1762,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "Task 12 resumed in 0.42: targeted 702 audit documented; next audit 314-FZ criminal record documents, refusal grounds, exemptions and transition rules, then repeat-RVP questionnaire and remaining sources. All release gates blocked.",
+  "next": "Task 12 targeted 314 criminal-document/adverse/transition review documented in 0.43; next implement conditional existing RVP basis and expiry questionnaire/roadmap (repeat 702), then non-sensitive document planning and remaining audit. Release blocked.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2066,6 +2078,258 @@
         }
       ],
       "releaseEnabled": false
+    },
+    "law314_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_secondary_text_review_official_original_pending",
+      "approval": false,
+      "releaseEnabled": false,
+      "effectiveFrom": "2027-02-01",
+      "sources": {
+        "law314": {
+          "title": "314-ФЗ от 04.08.2026",
+          "publicationNumber": "0001202608040017",
+          "published": "2026-08-04",
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202608040017",
+          "officialTextOpened": false,
+          "textUrl": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+          "secondaryMetadataUrl": "https://base.garant.ru/414700655/",
+          "reviewed": "art 1(3)(a–c), (4)(a,c), (5), (6), (7); art 2; art 3(1–5)"
+        },
+        "art154": {
+          "title": "115-ФЗ ст. 15.4, будущая редакция",
+          "textUrl": "https://klerk.systems/docs/fz_115_2002/article/15.4/date20270301/",
+          "reviewed": "paragraphs 1–3, all five subparagraphs"
+        },
+        "art8": {
+          "title": "115-ФЗ ст. 8 п. 3, редакция с 01.02.2027",
+          "textUrl": "https://klerk.systems/docs/fz_115_2002/article/8/date20270201/",
+          "corroborationUrl": "https://constitution.garant.ru/act/right/184755/chapter/31de5683116b8d79b08fa2d768e33df6/",
+          "reviewed": "paragraph 7: indefinite VNZh for HQS and family under statutory conditions"
+        },
+        "transition": {
+          "title": "314-ФЗ ст. 3",
+          "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_541000/30b3f8c55f65557c253227a65b908cc075ce114a/",
+          "reviewed": "all five paragraphs"
+        },
+        "currentResidenceRisk": {
+          "title": "115-ФЗ ст. 7, сравнение редакций",
+          "textUrl": "https://constitution.garant.ru/act/right/184755/chapter/e88847e78ccd9fdb54482c7fa15982bf/",
+          "comparisonUrl": "https://www.consultant.ru/document/cons_doc_LAW_76813/fc7e51e494a7e398d91682078caaf15de336c87a/",
+          "reviewed": "subparagraphs 5–6 and change in 6; exact exceptions by status require separate full audit"
+        },
+        "citCurrent": {
+          "title": "138-ФЗ ст.18 действующая редакция",
+          "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_445998/5522e4ef868ea5d0186b287038ac4a38d04bdb31/",
+          "reviewed": "p.1 subparagraph и: intentional offences"
+        },
+        "citFuture": {
+          "title": "138-ФЗ ст.18 с 01.02.2027",
+          "textUrl": "https://klerk.systems/docs/fz_138_2023/article/18/date20270201/",
+          "reviewed": "p.1 subparagraph и; independent subparagraphs ж and з unchanged by 314"
+        },
+        "prosecutor": {
+          "title": "Прокуратура Чеченской Республики, 07.09.2026",
+          "officialServiceUrl": "https://epp.genproc.gov.ru/ru/proc_20/mass-media/news/main/e8642227/",
+          "officialTextOpened": true,
+          "reviewed": "official explanatory notice, not official original act; simplified prior-certificate exception omits exact HQS cross-reference, statute controls"
+        }
+      },
+      "documents": {
+        "provisions": [
+          "115-ФЗ ст.15.4 п.1–3",
+          "115-ФЗ ст.6.1 п.2 подп.6, п.2.1, п.4 в новой редакции"
+        ],
+        "appliesTo": [
+          "rvp",
+          "rvpo",
+          "vnzh"
+        ],
+        "ageMinimumInclusive": 14,
+        "format": "paper",
+        "maxAgeCalendarMonths": 3,
+        "issuingStates": "Each state of citizenship and each state conferring foreign permanent residence; stateless identity-document issuer separately checked. Do not equate temporary residence or current presence with permanent residence right.",
+        "deduplicateJurisdictionForPlanning": true,
+        "duplicateDocumentNeedReview": true,
+        "visaFreeCovered": true,
+        "notCitizenshipChecklist": true,
+        "exceptions": [
+          {
+            "id": "under14",
+            "provision": "15.4(3)(1)",
+            "requires": [
+              "ageBelow14AtFiling"
+            ]
+          },
+          {
+            "id": "protection",
+            "provision": "15.4(3)(2)",
+            "requires": [
+              "recognizedRefugeeOrPoliticalOrTemporaryAsylumInRF",
+              "statusRetained"
+            ]
+          },
+          {
+            "id": "existing_contract_service",
+            "provision": "15.4(3)(3)",
+            "requires": [
+              "currentContractServiceInSpecifiedRussianForces"
+            ],
+            "handling": "private_legal_review_only"
+          },
+          {
+            "id": "former_contract_service",
+            "provision": "15.4(3)(4)",
+            "requires": [
+              "formerContractServiceInSpecifiedRussianForces",
+              "participationInSpecifiedCombat"
+            ],
+            "handling": "private_legal_review_only"
+          },
+          {
+            "id": "previously_submitted",
+            "provision": "15.4(3)(5)",
+            "requires": [
+              "residingInRussiaUnderSpecifiedRVP_RVPO_or_VNZh",
+              "previousCertificateSubmittedWithSpecifiedApplication",
+              "exactScopeOfCrossReferenceToArt8p3para7Verified"
+            ],
+            "crossReference": "115-ФЗ ст.8 п.3 абз.7: indefinite VNZh for HQS and family under statutory conditions; do not extend to every VNZh holder; exact scope of qualifier and changed citizenship/residence or old certificates requires manual review.",
+            "handling": "manual_review_not_automatic_waiver"
+          }
+        ],
+        "ukraineTransition": {
+          "provision": "314-ФЗ ст.3 ч.4",
+          "durationYears": 2,
+          "starts": "2027-02-01",
+          "nominalAnniversary": "2029-02-01",
+          "lastDay": "manual_verify_boundary",
+          "eligibleConnection": [
+            "UA citizenship",
+            "UA permanent residence right"
+          ],
+          "waivedIssuerOnly": "UA",
+          "otherIssuersStillReview": true,
+          "notCitizenshipProcedureWaiver": true
+        },
+        "privacy": "No conviction history, offence description, judgment copies or certificate upload in public assessment. Document planning based on non-sensitive general facts; exemptions and adverse details privately reviewed."
+      },
+      "adverse": {
+        "residence": {
+          "appliesTo": [
+            "rvp",
+            "rvpo",
+            "vnzh"
+          ],
+          "provisions": [
+            "115-ФЗ ст.7 п.1 подп.6",
+            "115-ФЗ ст.7.1 п.1 подп.6",
+            "115-ФЗ ст.9 п.1 подп.6"
+          ],
+          "previousScope": "serious or especially serious crime under previous subparagraph 6; subparagraph 5 and other grounds remain separate",
+          "futureScope": "unspent or unremoved conviction for offence recognized as crime under Russian federal law, regardless of severity or intentionality, subject to statutory exceptions",
+          "retainedProtectionException": {
+            "provisions": [
+              "ст.7 п.1.10",
+              "ст.7.1 п.3.1",
+              "ст.9 п.8.4-4"
+            ],
+            "coversSubparagraphs": [
+              5,
+              6
+            ],
+            "requires": [
+              "recognizedRefugeeOrPoliticalOrTemporaryAsylumInRF",
+              "statusRetained"
+            ],
+            "notAllRefusalGrounds": true
+          }
+        },
+        "citizenship": {
+          "provision": "138-ФЗ ст.18 п.1 подп.и",
+          "previousScope": "intentional offences",
+          "futureScope": "unspent or unremoved conviction for offence recognized as crime under Russian federal law; intent limitation removed",
+          "residenceProtectionExceptionNotImported": true,
+          "prosecutionAndImprisonmentSeparate": true,
+          "notRevocationOfAcquiredCitizenship": true
+        },
+        "manualReview": true,
+        "noAutomaticRefusal": true
+      },
+      "transitions": {
+        "preEffectiveResidence": {
+          "provision": "314-ФЗ ст.3 ч.2",
+          "statuses": [
+            "rvp",
+            "rvpo",
+            "vnzh"
+          ],
+          "filedBefore": "2027-02-01",
+          "acceptedChannels": [
+            "territorial_MVD",
+            "lawfully_authorized_Russian_diplomatic_or_consular_post_in_state_of_residence"
+          ],
+          "rule": "apply law in force on actual filing date; appointment or draft not filing"
+        },
+        "preEffectiveCitizenship": {
+          "provision": "314-ФЗ ст.3 ч.3",
+          "filedBefore": "2027-02-01",
+          "acceptedChannels": [
+            "territorial_MVD"
+          ],
+          "otherChannels": "manual_review_no_automatic_extension",
+          "rule": "apply citizenship law at actual filing date"
+        },
+        "existingResidents": {
+          "provision": "314-ФЗ ст.3 ч.5",
+          "requires": [
+            "residingInRFOnEffectiveDateUnderRVP_RVPO_or_VNZh"
+          ],
+          "onlyNewSubparagraph6": true,
+          "trigger": "conviction by final court judgment after the day of entry into force",
+          "onEffectiveDay": "manual_review_boundary",
+          "notDateOfOffence": true,
+          "noBlanketImmunity": true,
+          "newApplicationSeparateReview": true
+        }
+      },
+      "findings": [
+        {
+          "id": "314.01",
+          "status": "text_verified",
+          "detail": "All citizenship and permanent-residence states; paper; three calendar months; visa-free procedure expressly amended."
+        },
+        {
+          "id": "314.02",
+          "status": "text_verified",
+          "detail": "Five documentary exemptions; prior filing exemption must not be generalized, resolve exact HQS cross-reference. Official prosecutor guidance is abbreviated."
+        },
+        {
+          "id": "314.03",
+          "status": "text_verified",
+          "detail": "Separate documentary requirements and substantive refusal/annulment; no certificate content collection."
+        },
+        {
+          "id": "314.04",
+          "status": "text_verified",
+          "detail": "Residence subparagraph 6 expands beyond serious/especially serious; citizenship subparagraph и removes intentionality limitation. Retained protection exception covers only residence subparagraphs 5 and 6."
+        },
+        {
+          "id": "314.05",
+          "status": "text_verified",
+          "detail": "Filing-date transition for authorized channels; two-year Ukrainian issuer-only waiver; existing residents transition relates only to specified subparagraph 6 and final judgment after effective day."
+        },
+        {
+          "id": "314.06",
+          "status": "implementation_pending",
+          "detail": "Link non-sensitive all-country facts, actual application date and route-specific stage checklist; missing data must prompt review; no automated criminal-law eligibility."
+        },
+        {
+          "id": "314.07",
+          "status": "procedural_review_pending",
+          "detail": "Original official text access failed. Verify exact p.3(5) scope, international treaties, current separate citizenship documentary requirements (including decree 867), authentication/translation, country-specific certificates, month-end and Ukraine sunset, official forms."
+        }
+      ]
     }
   }
 }
