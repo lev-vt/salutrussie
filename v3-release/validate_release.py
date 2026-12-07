@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
+from language_config import LANGUAGE_KEYS, language_tag
 
 
 class Page(HTMLParser):
@@ -59,7 +60,7 @@ class Page(HTMLParser):
 
 def validate(root, base, routes, excluded, indexing):
     errors = []
-    languages = tuple(lang for lang in ('ru', 'en', 'fr', 'de', 'es') if lang + '/' in routes)
+    languages = tuple(lang for lang in LANGUAGE_KEYS if lang + '/' in routes)
     base_parts = urlsplit(base)
     def fail(route, msg):
         errors.append(f'{route or "/"}: {msg}')
@@ -110,16 +111,16 @@ def validate(root, base, routes, excluded, indexing):
             fail(route, f'incorrect robots: {page.robots}')
         if page.h1 != 1:
             fail(route, f'expected one H1, got {page.h1}')
-        if route and page.lang != route.split('/')[0]:
+        if route and page.lang != language_tag(route.split('/')[0]):
             fail(route, f'incorrect HTML language: {page.lang}')
         expected_alts = []
         if suffix not in excluded:
-            expected_alts = [(l, base + l + '/' + suffix) for l in languages if l + '/' + suffix in routes]
+            expected_alts = [(language_tag(l), base + l + '/' + suffix) for l in languages if l + '/' + suffix in routes]
             if not suffix:
                 expected_alts.append(('x-default', base))
         if Counter(page.alternates) != Counter(expected_alts):
             fail(route, f'incorrect hreflang: {page.alternates}')
-        expected_switch = [(l, l, base + l + '/' + suffix,
+        expected_switch = [(language_tag(l), language_tag(l), base + l + '/' + suffix,
                             'page' if route and l == route.split('/')[0] else None,
                             bool(route and l == route.split('/')[0]))
                            for l in languages if l + '/' + suffix in routes]
