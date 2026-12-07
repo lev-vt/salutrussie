@@ -1,0 +1,29 @@
+name: Chinese source audit
+on:
+  push:
+    branches:
+      - zh-development
+    paths:
+      - 'v3/zh/**'
+      - 'v3-release/audit_zh_source.py'
+      - '.github/workflows/zh-source-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Audit Chinese HTML sources
+        run: python3 v3-release/audit_zh_source.py
+      - name: Preserve audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zh-source-audit-report
+          path: zh-audit-report.json
+          if-no-files-found: warn
+          retention-days: 14
