@@ -28,6 +28,13 @@
       "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
       "asOf": "2026-12-06",
       "effectiveFrom": "2027-02-01"
+    },
+    "order949": {
+      "title": "Приказ МВД 14.12.2022 № 949",
+      "url": "https://publication.pravo.gov.ru/document/0001202212300036",
+      "publicationNumber": "0001202212300036",
+      "officialTextOpened": false,
+      "review": "metadata_only"
     }
   },
   "eligiblePrograms": [
@@ -69,7 +76,9 @@
       "annualResidenceNoticeRequired": false,
       "notes": "Подача в субъекте обучения; дактилоскопия, фото, медосвидетельствование. Готовность учиться — перспектива, не действующее основание. СПО, подготовительные курсы, заочная/очно-заочная форма и частная организация сами по себе не соответствуют ст. 6.2. Уточнить аккредитацию и государственный статус по документам. Отдельно проверять общие основания отказа и легальность пребывания.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207",
+      "languageConfirmationRequired": false
     },
     {
       "id": "rvpo.to_vnzh",
@@ -94,7 +103,10 @@
       "notes": "Не требовать красный диплом или предварительный год проживания по обычному РВП. Три года для подачи не дают права оставаться в РФ без законного статуса; отдельно проверить срок РВПО, основания пребывания и процедуру подачи.",
       "approved": false,
       "executable": false,
-      "canonicalRoute": true
+      "canonicalRoute": true,
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207",
+      "automaticStayForThreeYears": false,
+      "expiredRvpoNotAloneDisqualifying": true
     },
     {
       "id": "vnzh.honours_degree",
@@ -117,7 +129,8 @@
       "notes": "Самостоятельное основание. Не переносить условие государственной организации из ст. 6.2: в подп. 11 оно отдельно не установлено. Проверить документы и общие условия; не путать языковой экзамен и возможность подтверждения образования документом по ст. 15.1.",
       "approved": false,
       "executable": false,
-      "canonicalRouteRef": "vnzh-registry.json#vnzh.honours_degree"
+      "canonicalRouteRef": "vnzh-registry.json#vnzh.honours_degree",
+      "sourceAuditRef": "source-audit.json#targetedAudits.education_20261207"
     }
   ],
   "relatedRoutes": [
