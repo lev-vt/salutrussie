@@ -350,7 +350,8 @@
       "notes": "Не требовать ВНЖ автоматически; проверить статус и доказательства проживания, требования языка/истории остаются при отсутствии отдельной льготы.",
       "manualReview": true,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "cit.stateless_2002",
