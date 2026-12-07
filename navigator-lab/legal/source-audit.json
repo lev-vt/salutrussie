@@ -25,6 +25,15 @@
       "effectiveDateUrl": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/",
       "review": "targeted_provisions_and_effective_date_read"
     },
+    "255": {
+      "title": "Федеральный закон от 26.07.2026 № 255-ФЗ",
+      "textUrl": "https://base.garant.ru/414652968/",
+      "corroborationUrl": "https://www.garant.ru/products/ipo/prime/doc/414552968/",
+      "effectiveFrom": "2027-01-23",
+      "review": "text_and_effective_date_corroborated",
+      "officialTextOpened": false,
+      "lastChecked": "2026-12-07"
+    },
     "314": {
       "title": "Федеральный закон от 04.08.2026 № 314-ФЗ",
       "published": "2026-08-04",
@@ -126,11 +135,12 @@
       "rule": "Use regional coefficients and income period data; manual review until implementation validated."
     },
     {
-      "id": "241.professions_authority",
+      "id": "255.professions_authority",
       "effectiveFrom": "2027-01-23",
-      "source": "241",
+      "source": "255",
       "scope": "article 8(2)(10) list authority",
-      "rule": "Check list operative at filing; not automatically revoke old list."
+      "rule": "Check operative list at filing. Draft МВД of 20.11.2026 is not enacted. Do not treat the current list as revoked in advance.",
+      "correctedFrom": "241.professions_authority"
     },
     {
       "id": "314.repeat702",
@@ -486,7 +496,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "vnzh",
@@ -498,7 +509,8 @@
         "future"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "vnzh",
@@ -552,7 +564,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "vnzh",
@@ -564,7 +577,8 @@
         "investProcedure"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "vnzh",
@@ -693,7 +707,8 @@
         "law8"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "vnzh",
@@ -1297,7 +1312,8 @@
         "hqs2027"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1453,7 +1469,8 @@
         "hqs"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "entry-work-stay",
@@ -1483,7 +1500,8 @@
         "visa"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.professionalInvestment_20261207"
     },
     {
       "registry": "risk",
@@ -1795,7 +1813,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.47 family and origin targeted review; next audit professional/work and investment residence routes and 2027 amendments. No eligibility or commercial release.",
+  "next": "0.48 professional/investment targeted review completed; next audit remaining special residence grounds (Decree 883 and compatriot/repatriate routes), then entry/stay and 2027 income/reporting changes. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2726,6 +2744,114 @@
         "state": "conditional_screening_only",
         "facts": "Existing familyDetails, familyStatus, familyResidence, roots and former citizenship. Existing familyDetail asked if common child reported. Court routes manual; known residence conflict routes manual; minor gate unchanged. 821 caveat applies to exact covered route references only; no sex/gender or sensitive questions.",
         "remaining": "No inference that statuses and residence of multiple persons refer to same person. Court, exact birth/territory, direct line, minor representatives and decree821 conditions need individual review."
+      }
+    },
+    "professionalInvestment_20261207": {
+      "asOf": "2026-12-07",
+      "approval": false,
+      "releaseEnabled": false,
+      "status": "targeted_text_review_not_approved",
+      "routes": [
+        "vnzh.hqs",
+        "vnzh.hqs_indefinite",
+        "vnzh.qualified_profession",
+        "vnzh.it",
+        "vnzh.investor",
+        "work.hqs",
+        "stay.hqs",
+        "business.ownership"
+      ],
+      "sources": {
+        "art8": "https://kodeksai.ru/laws/migr/8",
+        "art8Corroboration": "https://base.garant.ru/184755/31de5683116b8d79b08fa2d768e33df6/",
+        "art9": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/",
+        "art9Corroboration": "https://klerk.systems/docs/fz_115_2002/article/9/date20261001/",
+        "art132": "https://www.consultant.ru/document/cons_doc_LAW_37868/a605996320180cd7015eadeb1564de9768fffadd/",
+        "law241": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/",
+        "law241Transition": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/",
+        "hqsThresholdCorroboration": "https://www.v2b.ru/articles/novye-pravila-dlya-vks-s-1-marta-2027-goda/",
+        "law255": "https://base.garant.ru/414652968/",
+        "professions": "https://base.garant.ru/411881278/",
+        "draftProfessions": "https://base.garant.ru/57072622/",
+        "invest": "https://sudact.ru/law/postanovlenie-pravitelstva-rf-ot-31122022-n-2573/",
+        "investCorroboration": "https://base.garant.ru/406067851/"
+      },
+      "professional": {
+        "qualified": {
+          "provision": "115-ФЗ ст.8 п.2 подп.10",
+          "continuousYears": 1,
+          "employmentAtFiling": true,
+          "insuranceContributionsAccrued": true,
+          "operativeList": "172н with amendments; individual occupation match not implemented",
+          "authorityChange": "2027-01-23",
+          "law": "255-ФЗ",
+          "draftDate": "2026-11-20",
+          "draftOperative": false,
+          "terminationNewContractWorkingDays": 30
+        },
+        "it": {
+          "provision": "115-ФЗ ст.8 п.2 подп.16",
+          "requires": "IT specialist and qualifying labor/services contract, accredited organization except technology-innovation SEZ residents",
+          "terminationNewContractWorkingDays": 30,
+          "accreditationLossSeparateRisk": true
+        },
+        "hqs": {
+          "provision": "115-ФЗ ст.8 п.2 подп.9, п.3; ст.13.2",
+          "initialVnzhLinkedToWorkPermit": true,
+          "indefiniteYears": 2,
+          "requiresHqsBasedVnzhResidence": true,
+          "taxConditions": true,
+          "currentGeneralQuarterRub": 750000,
+          "futureEffective": "2027-03-01",
+          "futureGeneralMonthRub": 717000,
+          "futureSpecialMonthRub": 358500,
+          "indexationReview": true,
+          "transition": "241-ФЗ ст.2 ч.6: pre-effective HQS work permit holder may obtain patent/work permit without leaving; visa-required applicant may receive multiple-entry ordinary work visa on employer petition, linked to new permit. No automatic loss-of-status or automatic right to other permit."
+        }
+      },
+      "investment": {
+        "provision": "115-ФЗ ст.8 п.2 подп.17; ПП РФ 2573 ред.23.08.2023",
+        "criteriaRef": "vnzh-registry.json#investment",
+        "alternative": true,
+        "social": {
+          "minRub": 15000000,
+          "lookbackYears": 3
+        },
+        "founder": {
+          "priorCalendarYears": 2,
+          "activityInFilingYear": true,
+          "minAnnualTaxesFeesContributionsRub": 4000000,
+          "soleParticipantAtDecisionForLLCOrJSC": true
+        },
+        "company": {
+          "minRub": 30000000,
+          "minOperatingYears": 3,
+          "minPriorYearTaxesFeesContributionsRub": 6000000
+        },
+        "property": {
+          "minCadastralRub": {
+            "Moscow": 50000000,
+            "FarEast": 20000000,
+            "Other": 25000000
+          },
+          "acquisitionDuringConstructionOrWithinYearsAfterCommissioning": 2,
+          "continuousOwnershipYears": 1,
+          "noRestrictionsOrEncumbrances": true
+        },
+        "assessment": {
+          "authority": "Минэкономразвития",
+          "workingDays": 30,
+          "trigger": "receipt of assessment request under p.6",
+          "notVnzhIssuanceDeadline": true
+        },
+        "notes": "Tax/fee amounts exclude state duties and account for refunds per regulation. Verify forms of entities, ownership shares, mixed regions, documentary evidence and separate МВД application. Company registration alone does not grant stay or work."
+      },
+      "implementation": {
+        "version": "0.48",
+        "newQuestions": 0,
+        "state": "conditional_screening_only",
+        "facts": "Existing work conditions, current status, occupation and investment facts. Existing VNZh plus HQS highlights indefinite candidate; does not establish basis of existing VNZh or two-year period. Budget never proves or excludes criteria.",
+        "remaining": "Exact profession matching/operative successor list, category-specific 241 text and indexation, income and notification changes, individual tax and permit facts, family predicates, investment evidence, official originals and legal approval."
       }
     }
   }
