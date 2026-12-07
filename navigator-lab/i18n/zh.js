@@ -191,7 +191,8 @@ const NavigatorChinese={
     "Compare both options": "比较两种方案",
     "Official repatriate participant status": "正式回归移民参与者身份",
     "Official family member status of a repatriate": "正式回归移民家属身份",
-    "Family member of a person officially recognized under Decree 883": "依据第883号总统令获正式认定者的家属"
+    "Family member of a person officially recognized under Decree 883": "依据第883号总统令获正式认定者的家属",
+    "Compatriot resettlement programme (ordinary or unspecified status)": "同胞移居计划（普通或未明确的身份）"
   },
   "titles": {
     "rvp.quota": "配额内申请临时居留许可（RVP）",
@@ -717,7 +718,8 @@ const NavigatorChinese={
     "Official repatriate participant status": "正式回归移民参与者身份",
     "Official family member status of a repatriate": "正式回归移民家属身份",
     "Family member of a person officially recognized under Decree 883": "依据第883号总统令获正式认定者的家属",
-    "DEVELOPMENT PROTOTYPE 0.49.": "开发原型 0.49。"
+    "DEVELOPMENT PROTOTYPE 0.49.": "开发原型 0.49。",
+    "Compatriot resettlement programme (ordinary or unspecified status)": "同胞移居计划（普通或未明确的身份）"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
