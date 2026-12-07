@@ -188,7 +188,10 @@ const NavigatorChinese={
     "On another basis": "依据其他规定",
     "Apply for another RVP under Decree 702": "依据第702号总统令再次申请RVP",
     "Transition to VNZh": "转换为永久居留许可（VNZh）",
-    "Compare both options": "比较两种方案"
+    "Compare both options": "比较两种方案",
+    "Official repatriate participant status": "正式回归移民参与者身份",
+    "Official family member status of a repatriate": "正式回归移民家属身份",
+    "Family member of a person officially recognized under Decree 883": "依据第883号总统令获正式认定者的家属"
   },
   "titles": {
     "rvp.quota": "配额内申请临时居留许可（RVP）",
@@ -702,7 +705,19 @@ const NavigatorChinese={
     "You reported existing HQS status and VNZh.": "您报告已拥有HQS身份及VNZh。",
     "Check indefinite VNZh after HQS status": "核查HQS身份后的无限期VNZh",
     "Company registration or ownership alone does not grant a right to stay or work. Check the intended role, lawful stay and work authorization separately.": "注册或拥有公司本身并不赋予停留或工作权利。请分别核查拟任职务、合法停留及工作许可。",
-    "DEVELOPMENT PROTOTYPE 0.48.": "开发原型 0.48。"
+    "DEVELOPMENT PROTOTYPE 0.48.": "开发原型 0.48。",
+    "Verify the principal's recognition letter from the Ministry of Internal Affairs and its receipt date. Apply before one year expires; a recommendation or achievements alone do not suffice. The 30-day residence decision period starts after filing the required documents.": "请核查主申请人收到的内务部正式认定函及收件日期。在一年期限届满前提交申请；仅有推荐或个人成就不足以证明资格。提交所需文件后开始计算30日的居留申请决定期限。",
+    "Verify the family relationship under paragraph 6 of Decree 883 and the principal's valid recognition, receipt date and residence status. Annulment of the principal's permit may affect family permits.": "请核查第883号总统令第6项规定的亲属关系、主申请人有效的认定、收件日期及居留身份。主申请人的居留许可被撤销可能影响家属的许可。",
+    "Verify official repatriate status, not merely ancestry or ordinary programme participation. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "请核查正式的回归移民参与者身份，而非仅凭祖籍或普通计划参与身份。可考虑直接申请永久居留许可（VNZh）；按第8条第5.2款核查地区及提交渠道。",
+    "Verify official family member status of a repatriate. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "请核查回归移民家属的正式身份。可考虑直接申请永久居留许可（VNZh）；按第8条第5.2款核查地区及提交渠道。",
+    "Verify official participant or family status and residence in Russia. Article 16(3) does not automatically require VNZh; language and other conditions remain unless separately exempt.": "请核查正式参与者或家属身份及在俄罗斯的居住情况。第16条第3款并非自动要求VNZh；除非另有豁免，语言及其他条件仍然适用。",
+    "You reported a family connection to a recognized Decree 883 applicant.": "您报告与依据第883号总统令获认定的申请人有亲属关系。",
+    "You reported official repatriate participant status.": "您报告具有正式回归移民参与者身份。",
+    "You reported official family member status of a repatriate.": "您报告具有正式回归移民家属身份。",
+    "Official repatriate participant status": "正式回归移民参与者身份",
+    "Official family member status of a repatriate": "正式回归移民家属身份",
+    "Family member of a person officially recognized under Decree 883": "依据第883号总统令获正式认定者的家属",
+    "DEVELOPMENT PROTOTYPE 0.49.": "开发原型 0.49。"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
