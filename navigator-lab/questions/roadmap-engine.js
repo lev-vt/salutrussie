@@ -39,7 +39,17 @@ function makeRoadmapEngine(data){
     if(id==="vnzh.decree883_principal")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite; achievements alone do not establish it.",[id])];
     add("direct_"+id,"Direct permanent residence — "+r.en,"Прямой ВНЖ — "+r.ru,id,finish([verify(),entry(),...prep,permanent(id)],a),{priority:score(id)+(long(a)?12:0)});
    }
-   if(existingRvp)add("existing_rvp","Transition from your existing RVP","Переход с имеющегося РВП","vnzh.general_rvp",finish([verify(),permanent()],a),{priority:score("vnzh.general_rvp")+20});
+   if(existingRvp){
+    const basisUnknown=!["702","other"].includes(a.rvpBasis);
+    const checkBasis=step("verify","Check the basis and expiry of your RVP","Проверить основание и срок действия РВП","Verify the issuance decision and actual permit expiry. Do not infer the basis from citizenship or registration.",["rvp.decree702"],"review");
+    add("existing_rvp","Transition from your existing RVP","Переход с имеющегося РВП","vnzh.general_rvp",finish([verify(),...(basisUnknown?[checkBasis]:[]),permanent()],a),{priority:score("vnzh.general_rvp")+20});
+    if(a.rvpBasis==="702"){
+     const repeat=step("repeat702","Check a subsequent RVP application","Проверить повторное получение РВП","Enacted rule recorded from "+data.repeat702+". Verify filing-date law and the six-to-four-month window before expiry. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed.",["rvp.decree702"]);
+     const dates=step("verify","Review the planned application date","Проверить планируемую дату подачи","Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.",["rvp.decree702"],"review");
+     const preferRepeat=a.rvpPreference==="repeat"&&!cit(a)&&a.goalDetail!=="vnzh";
+     add("existing_702_repeat","Repeat RVP under Decree 702","Повторное получение РВП по Указу № 702","rvp.decree702",[checkBasis,dates,repeat],{priority:preferRepeat?score("vnzh.general_rvp")+35:score("vnzh.general_rvp")-5,basisState:"reported_status",alternativeGoal:cit(a)||a.goalDetail==="vnzh"});
+    }
+   }
    if(!existingRvp&&!existingRvpo){
     if(get("rvp.decree702")){
      const steps=[verify(),entry("entry702"),rvp("rvp.decree702")];
