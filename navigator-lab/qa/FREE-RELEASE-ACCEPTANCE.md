@@ -27,3 +27,5 @@ Free adaptive assessment, conditional route comparison, warnings and links to co
 Prepare isolated integration only after scope/path approval. Pin actual production commit and actual site layout, ensure no unrelated changes, omit test/paid modules and synthetic sample offer from free public bundle, verify language paths, privacy notice and HTTP headers, use local/private staging; provide review diff and rollback procedure. No change to production branches or hosting in 0.65. If owner wants additional technical work before those decisions, prepare non-deployed integration checklist and mock deployment test instead.
 
 Machine-readable decision: qa/free-release-gates.json. This document supersedes stale progress statements, not earlier legal limitations. No payment or production gate is opened.
+
+0.66: mock integration preparation only, no owner approval inferred. New local builder and smoke check in qa/INTEGRATION-MOCK.md. Free-release gates unchanged.

@@ -39,3 +39,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.64: automated practical scenario review confirms baseline 0.63 full CI (47864361490), staging artifact 16080120879. Guide offer now requires a coherent primary strategy; user acceptance and final legal/host/privacy/language decisions remain open. Next 0.65 acceptance checklist. No release.
 
 0.65 (2026-12-08): 0.64 full CI successful (47874172488), local archive 16084361511 verified. Free-only acceptance decision and seven gates recorded in qa/FREE-RELEASE-ACCEPTANCE.md. Local review ready; public release NO-GO. Paid workflow is a separate product. Owner, legal, host, language and privacy approvals pending. No runtime or production changes.
+
+0.66: prepared a non-deployed local integration mock, not private or public staging authorization. Source site remains unchanged. Five site languages in checked snapshot; Chinese template pending actual pages. See qa/INTEGRATION-MOCK.md. Legal, owner, host and live-link gates remain closed.

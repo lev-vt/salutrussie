@@ -30,6 +30,15 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+      - name: Build local integration mock ZIP
+        run: python3 navigator-lab/qa/build_integration.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-Navigator-Integration-0.66
+          path: navigator-staging/SalutRussie-Navigator-Integration-0.66.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
   browser:
     if: github.ref == 'refs/heads/feature/immigration-navigator'
     runs-on: ubuntu-24.04
@@ -69,6 +78,7 @@ jobs:
             python navigator-lab/qa/de_smoke.py
             python navigator-lab/qa/es_smoke.py
             python navigator-lab/qa/zh_smoke.py
+            python navigator-lab/qa/integration_smoke.py
           fi
       - uses: actions/upload-artifact@v4
         if: always()
