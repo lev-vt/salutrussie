@@ -45,6 +45,13 @@ function makeQuestionEngine(G,data){
   }
   // Critical and current problem screens finish early, with other routes expressly pending.
   if(critical(a)||potentialUrgent(a))return out;
+  if(a.currentStatus==="rvp"&&a.location==="ru"){
+   if(!require("rvpBasis"))return out;
+   if(a.rvpBasis==="702"){
+    if(!require("rvpPreference"))return out;
+    if(a.rvpPreference!=="vnzh"&&!require("repeatFilingDate"))return out;
+   }
+  }
   if(group(a)?.details.length&&!require("goalDetail",{options:options(group(a).details),notes:"Choose the closest option."}))return out;
   if(horizonNeeded(a)&&!require("horizon",{options:options(G.HORIZONS)}))return out;
   if(statusGoal(a))return out;
@@ -120,7 +127,7 @@ function makeQuestionEngine(G,data){
    if(v==="none"&&q.sourceId!=="permanentResidence")return {ok:false,reason:"This alternative is not available."};
    return {ok:true,value:v};
   }
-  if(q.type==="date_optional"&&!/^\d{4}-\d{2}-\d{2}$/.test(v))return {ok:false,reason:"Choose a date or Not sure."};
+  if(q.type==="date_optional"&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v))return {ok:false,reason:"Choose a date or Not sure."};
   if(!privacy.checkText(q,v))return {ok:false,reason:"Please use only the requested general information, without contact details or document numbers, or choose the private option."};
   return {ok:true,value:v};
  }
