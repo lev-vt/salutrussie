@@ -529,8 +529,8 @@ const NavigatorI18n=(()=>{
   if(typeof s!=="string"||!s.trim())return s;
   const t=s.trim();
   if(lang!=="zh"){
-   if(t==="DEVELOPMENT PROTOTYPE 0.39."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.39.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.39.",de:"ENTWICKLUNGSPROTOTYP 0.39.",es:"PROTOTIPO EN DESARROLLO 0.39."};
+   if(t==="DEVELOPMENT PROTOTYPE 0.40."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.40.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.40.",de:"ENTWICKLUNGSPROTOTYP 0.40.",es:"PROTOTIPO EN DESARROLLO 0.40."};
     if(labels[lang])return s.replace(t,labels[lang]);
    }
    return base.translate(lang,s);
@@ -539,6 +539,7 @@ const NavigatorI18n=(()=>{
   for(const [re,sub] of [[/^Question (\d+)$/,"第 $1 题"],[/^(\d+) answered$/,"已回答 $1 题"],[/^(\d+) pathways highlighted for further checking\.$/,"已列出 $1 条待进一步核查的路径。"],[/^Explore all other records \((\d+)\)$/,"查看其他全部记录（$1）"],[/^Alternative strategies \((\d+)\)$/,"备选方案（$1）"],[/^Other pathways without a composed strategy: (\d+)\. See the full list below\.$/,"尚未形成具体方案的其他路径：$1 条。请查看下方完整列表。"]])if(re.test(t))return s.replace(t,t.replace(re,sub));
   if(t.endsWith(" Pathway suggestions updated."))return translate(lang,t.slice(0,-" Pathway suggestions updated.".length))+" "+d["Pathway suggestions updated."];
   if(t===["Reported Russian citizenship: verify status before any foreign-national route.","Minor applicant: verify representative and age-specific procedure."].join(" "))return translate(lang,"Reported Russian citizenship: verify status before any foreign-national route.")+" "+translate(lang,"Minor applicant: verify representative and age-specific procedure.");
+  for(const [re,sub] of [[/^A repeat-application rule is recorded from ([\d-]+); verify the filing date and conditions\. No guarantee of six years\.$/,"登记的再次申请规则自 $1 起适用；请核查申请日期及适用条件。不保证六年居留。"],[/^Enacted rule recorded from ([\d-]+)\. Verify filing-date law and the six-to-four-month window before expiry\. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed\.$/,"已颁布的规则记录为自 $1 起适用。请核查提交申请当日的适用法律，以及原许可届满前六个月至四个月的申请时间窗口。新许可签发时，原许可即终止；约六年的居留时间仅为示例，并非保证。"]])if(re.test(t))return s.replace(t,t.replace(re,sub));
   const group=t.match(/^(.*?) \((\d+)\)$/);if(group&&d[group[1]])return d[group[1]]+"（"+group[2]+"）";return s;
  };
  const question=(lang,q)=>{if(lang!=="zh")return base.question(lang,q);const id=q.sourceId||q.id.split(":")[0];if(q.id.includes(":")){const [key,rel]=q.id.split(":");const labels={spouse:"配偶",parent:"父母",child:"子女",grandparent:"祖父母或外祖父母",grandchild:"孙子女或外孙子女",other:"其他亲属或法定代理人"};if(key==="familyStatus")return labels[rel]+"：该亲属持有什么移民身份？";if(key==="familyResidence")return labels[rel]+"：该亲属居住在哪里？";if(["educationProgram","educationConditions"].includes(key))return (rel==="current"?"正在进行的学业":"已完成的学业")+(key==="educationProgram"?"：属于哪类教育项目？":"：哪些条件适用？");}return ZH.questions[id]||q.en;};
