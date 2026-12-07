@@ -672,7 +672,11 @@ const NavigatorGerman={
     "Preferred next step": "Bevorzugter nächster Schritt",
     "Planned repeat application date": "Geplantes Datum des erneuten Antrags",
     "DEVELOPMENT PROTOTYPE 0.44.": "ENTWICKLUNGSPROTOTYP 0.44.",
-    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "Das angegebene Antragsdatum liegt vor Inkrafttreten der neuen Regelung oder am bzw. nach dem Ablauf der Erlaubnis. Prüfen Sie die Daten und den rechtmäßigen Aufenthalt individuell, bevor Sie eine erneute Erteilung in Betracht ziehen."
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "Das angegebene Antragsdatum liegt vor Inkrafttreten der neuen Regelung oder am bzw. nach dem Ablauf der Erlaubnis. Prüfen Sie die Daten und den rechtmäßigen Aufenthalt individuell, bevor Sie eine erneute Erteilung in Betracht ziehen.",
+    "You reported citizenship of a former Soviet republic and completed Russian education.": "Sie haben die Staatsangehörigkeit einer ehemaligen Sowjetrepublik und einen Bildungsabschluss in Russland angegeben.",
+    "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "Prüfen Sie die Berufsausbildung an einer staatlichen russischen Einrichtung und die Programmanforderungen; vergleichen Sie die Grundlagen für einen direkten VNZh.",
+    "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "Prüfen Sie nach einem entsprechenden Abschluss mit RVPO die dreijährige Antragsfrist und sorgen Sie für eine eigenständige rechtmäßige Aufenthaltsgrundlage. Ein abgelaufener RVPO schließt diesen Weg nicht allein aus; kein automatisches dreijähriges Aufenthaltsrecht.",
+    "DEVELOPMENT PROTOTYPE 0.46.": "ENTWICKLUNGSPROTOTYP 0.46."
   },
   "notes": {
     "primaryGoal": "Wählen Sie das Ziel, das Ihren Plänen am besten entspricht.",
