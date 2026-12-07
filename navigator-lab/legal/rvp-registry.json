@@ -333,7 +333,8 @@
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "rvp.ex_ussr_education",
@@ -512,7 +513,8 @@
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     },
     {
       "id": "rvp.decree883_family",
@@ -533,7 +535,8 @@
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.specialProgrammes_20261207"
     }
   ],
   "excluded": [
