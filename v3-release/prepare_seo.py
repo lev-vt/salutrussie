@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urljoin, urlunsplit
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from schema_entities import enrich_schema
+from language_config import LANGUAGE_KEYS, language_tag, language_label
 
 def complete_language_switch(doc, route, routes, languages):
     """Generate static, reciprocal language choices in the release copy."""
@@ -18,7 +19,7 @@ def complete_language_switch(doc, route, routes, languages):
             if target not in routes:
                 continue
             active = ' class="active" aria-current="page"' if other == lang else ''
-            links.append(f'<a href="{html.escape(prefix + target, quote=True)}" lang="{other}" hreflang="{other}"{active}>{other.upper()}</a>')
+            links.append(f'<a href="{html.escape(prefix + target, quote=True)}" lang="{language_tag(other)}" hreflang="{language_tag(other)}"{active}>{language_label(other)}</a>')
         return match.group(1) + "".join(links) + match.group(2)
     pattern = r'(<div\b[^>]*\bclass="[^"]*\blang-switch\b[^"]*"[^>]*>)[\s\S]*?(</div>)'
     doc, count = re.subn(pattern, rewrite, doc, flags=re.I)
@@ -113,7 +114,7 @@ def main():
     manifest_path = Path(__file__).with_name("v3-seo-manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     routes = set(manifest["routes"])
-    languages = tuple(lang for lang in ("ru", "en", "fr", "de", "es") if lang + "/" in routes)
+    languages = tuple(lang for lang in LANGUAGE_KEYS if lang + "/" in routes)
     if {route.split("/", 1)[0] for route in routes} != set(languages):
         parser.error("Every registered language must be supported and have a homepage.")
     suffix_sets = [{r.split("/", 1)[1] for r in routes if r.startswith(lang + "/")} for lang in languages]
@@ -124,7 +125,7 @@ def main():
             parser.error(f"Missing required route: {route}")
     actual_routes = {
         path.parent.relative_to(args.source).as_posix() + "/"
-        for lang in ("ru", "en", "fr", "de", "es")
+        for lang in languages
         for path in (args.source / lang).rglob("index.html")
         if path.parent.relative_to(args.source).as_posix() != "ru/migration/decree-702-design"
     }
@@ -163,7 +164,7 @@ def main():
             for other in languages:
                 target = other + "/" + suffix
                 if target in routes:
-                    tags += '<link rel="alternate" hreflang="' + other + '" href="' + escaped(base + target) + '">'
+                    tags += '<link rel="alternate" hreflang="' + language_tag(other) + '" href="' + escaped(base + target) + '">'
             if not suffix:
                 tags += '<link rel="alternate" hreflang="x-default" href="' + escaped(base) + '">'
         def update_schema(match):
@@ -182,7 +183,7 @@ def main():
         tags = '<meta name="robots" content="' + ('index,follow' if args.enable_indexing else 'noindex,nofollow') + '">'
         tags += '<link rel="canonical" href="' + escaped(base) + '">'
         for lang in languages:
-            tags += '<link rel="alternate" hreflang="' + lang + '" href="' + escaped(base + lang + "/") + '">'
+            tags += '<link rel="alternate" hreflang="' + language_tag(lang) + '" href="' + escaped(base + lang + "/") + '">'
         tags += '<link rel="alternate" hreflang="x-default" href="' + escaped(base) + '">'
         doc = put_tags(doc, tags)
         root.write_text(doc, encoding="utf-8")
