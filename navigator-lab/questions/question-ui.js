@@ -22,11 +22,11 @@ function label(q,v){return Array.isArray(v)?v.map(x=>label(q,x)).join("; "):(q.o
 function appendMaterials(target,items,heading="Related resources"){
  if(!items.length)return;
  const box=el("div",undefined,"material-links");box.append(el("p",T(heading)+T(" — general information, not a legal eligibility finding."),"small",true));
- const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",T(m.label)+(LANG==="zh"?T(" (English-language page)"):"")+T(" (opens in a new tab)"),undefined,true);a.href=m.href;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
+ const ul=el("ul");for(const m of items){const li=el("li"),a=el("a",T(m.label)+(m.lang==="en"&&LANG!=="en"?T(" (English-language page)"):"")+T(" (opens in a new tab)"),undefined,true);a.href=m.href;a.hreflang=m.lang;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("span",m.kind==="article"?" · Article":" · Service","small"));ul.append(li)}box.append(ul);target.append(box);
 }
 function urgentChecklist(checks){
  const d=el("div",undefined,"urgent-checklist");d.append(el("h3","What to do first"));const ul=el("ul",undefined,"small");ul.append(...checks.notices.map(s=>el("li",s)));d.append(ul);
- if(checks.registerLink){const link=el("a","Official register of controlled persons (Ministry of Internal Affairs)");link.href="https://мвд.рф/rkl";link.target="_blank";link.rel="noopener noreferrer";d.append(link);}
+ if(checks.registerLink){const link=el("a","Official register of controlled persons (Ministry of Internal Affairs)");link.href="https://мвд.рф/rkl";link.hreflang="ru";link.target="_blank";link.rel="noopener noreferrer";d.append(link);}
  return d;
 }
 const routeSnapshots={topics:{},resultTopics:{}};
@@ -82,7 +82,7 @@ function render(){const q=E.steps(answers)[cursor];if(!q){finish();return}
 function renderServices(active,screen,road){
  const v=NavigatorServiceEngine.build(active,screen,road,LANG),dest=$("serviceRecommendations");dest.replaceChildren();
  const heading=el("h3",v.mode==="urgent"?"Individual legal review":"Services relevant to your plans");dest.append(heading);
- for(const c of v.cards){const card=el("article",undefined,"support-option");card.append(el("h3",c.title),el("p",c.reason,"small"),el("p",c.description));const link=el("a","Explore service (new tab)","support-link");if(LANG==="zh")link.textContent+=T(" (English-language page)");link.href=c.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link);dest.append(card);}
+ for(const c of v.cards){const card=el("article",undefined,"support-option");card.append(el("h3",c.title),el("p",c.reason,"small"),el("p",c.description));const link=el("a","Explore service (new tab)","support-link");if(c.lang==="en"&&LANG!=="en")link.textContent+=T(" (English-language page)");link.href=c.href;link.hreflang=c.lang;link.target="_blank";link.rel="noopener noreferrer";card.append(link);dest.append(card);}
  const contact=el("a",T(v.contactLabel)+T(" (Telegram, new tab)"),"service-contact");contact.href=v.contactUrl;contact.target="_blank";contact.rel="noopener noreferrer";dest.append(contact,el("p",v.notice,"small"),el("p","Opening Telegram does not send your questionnaire answers. You choose what to share.","small"));
 }
 function renderResult(){

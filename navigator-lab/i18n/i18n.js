@@ -892,4 +892,23 @@ const pendingLocalized={
 };
 const translatePendingBase=NavigatorI18n.translate;
 NavigatorI18n.translate=(lang,s)=>typeof s==="string"&&pendingLocalized[lang]&&Object.hasOwn(pendingLocalized[lang],s)?pendingLocalized[lang][s]:translatePendingBase(lang,s);
+const releasePreviewLocalized={
+  "ru": {
+    "DEVELOPMENT PROTOTYPE 0.61.": "ПРОТОТИП В РАЗРАБОТКЕ 0.61."
+  },
+  "fr": {
+    "DEVELOPMENT PROTOTYPE 0.61.": "PROTOTYPE EN DÉVELOPPEMENT 0.61."
+  },
+  "de": {
+    "DEVELOPMENT PROTOTYPE 0.61.": "ENTWICKLUNGSPROTOTYP 0.61."
+  },
+  "es": {
+    "DEVELOPMENT PROTOTYPE 0.61.": "PROTOTIPO EN DESARROLLO 0.61."
+  },
+  "zh": {
+    "DEVELOPMENT PROTOTYPE 0.61.": "开发原型 0.61。"
+  }
+};
+const translateReleasePreviewBase=NavigatorI18n.translate;
+NavigatorI18n.translate=(lang,s)=>typeof s==="string"&&releasePreviewLocalized[lang]&&Object.hasOwn(releasePreviewLocalized[lang],s.trim())?s.replace(s.trim(),releasePreviewLocalized[lang][s.trim()]):translateReleasePreviewBase(lang,s);
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorI18n;

@@ -120,6 +120,18 @@ def main(browser):
     shot(page,"urgent-result")
     clean(page)
     start(page)
+    pending={"primaryGoal":"settle","goalDetail":"settle","citizenships":"France","location":"ru","riskScreen":"no_known","currentStatus":"visa","pendingApplication":"rvp","permanentResidence":"none","ageBand":"18_64","familyConnections":["none"],"russianRoots":["none"],"educationFacts":["none"],"studyInterest":"no","workFacts":["none"],"investmentFacts":["none"],"specialStatus":["none"],"achievements":"no","filingDate":"unknown"}
+    seq=walk(page,pending)
+    check("pending application asked","pendingApplication" in seq)
+    check("pending strategy hidden",not page.locator("#strategyBlock").is_visible())
+    check("pending guide hidden",not page.locator("#guideOffer").is_visible())
+    visible(page,"#nextActions")
+    check("pending recommendation visible",("Сначала проверьте уже принятое заявление" if args.lang=="ru" else "Review your pending application first") in page.locator("#nextActions").inner_text())
+    check("pending accepted stay notice visible",page.locator("#stayWorkChecks").is_visible())
+    check("service link has locale",page.locator("#serviceRecommendations a[href^='../v3/']").first.get_attribute("hreflang")==args.lang)
+    shot(page,"pending-result")
+    clean(page)
+    start(page)
     study={"primaryGoal":"workStudy","goalDetail":"study","horizon":"citizenship","citizenships":"Nigeria","location":"abroad","russiaHistory":"no","currentCountry":"Nigeria","permanentResidence":"none","ageBand":"18_64","familyConnections":["none"],"russianRoots":["none"],"educationFacts":["none"],"studyInterest":"yes","workFacts":["none"],"investmentFacts":["none"],"specialStatus":["none"],"achievements":"no","filingDate":"unknown"}
     walk(page,study)
     check("study result", ("образовательн" if args.lang=="ru" else "education") in page.locator("#roadmap").inner_text().lower())

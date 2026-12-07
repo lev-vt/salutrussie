@@ -51,6 +51,8 @@ with sync_playwright() as pw:
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert all("/en/" in x for x in links if x and x.startswith("../v3/"))
     assert "guide/preview.html?lang=zh" in links
+    assert page.locator("#result a[href^='../v3/']").count()>0
+    assert page.locator("#result a[href^='../v3/']:not([hreflang='en'])").count()==0
     page.goto("http://127.0.0.1:8765/navigator-lab/privacy/notice-zh.html")
     expect(page.locator("html")).to_have_attribute("lang","zh-Hans")
     expect(page.locator("h1")).to_have_text("开发原型隐私说明")

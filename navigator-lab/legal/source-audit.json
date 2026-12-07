@@ -1851,7 +1851,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.60 nine priority visa/work/study references reviewed; next 0.61 user-facing wording, localization and live-link acceptance review, then privacy/staging. No release.",
+  "next": "0.61 user-facing copy and source-link review; next 0.62 privacy/security staging audit and deployment path plan. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -4059,5 +4059,22 @@
     "releaseEnabled": false,
     "coreReviewAssertions": 81,
     "visaWorkStudyAssertions": 63
+  },
+  "localizationAcceptance": {
+    "version": "0.61",
+    "profiles": 16,
+    "contextualNotices": 33,
+    "materialLinkReferences": 130,
+    "serviceLinkReferences": 80,
+    "missingLocalPaths": 0,
+    "previousCi": {
+      "version": "0.60",
+      "run": 47860230472,
+      "conclusion": "success"
+    },
+    "chineseSitePathsVerified": false,
+    "liveLinksVerified": false,
+    "professionalLegalProofreadingApproved": false,
+    "releaseEnabled": false
   }
 }

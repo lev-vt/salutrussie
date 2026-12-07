@@ -29,3 +29,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.59: 12 priority residence/citizenship sources reviewed; nine priority entry/work/stay references remain. No release or reviewer approval.
 
 0.60: all 21 original priority inventory-only references have recorded targeted reviews. Zero inventory-only priority gaps is not final legal acceptance; user-facing claim, localization, authoritative-source, privacy and approval gates remain. Next 0.61 wording/localization/link review.
+
+0.61: language and local source-link acceptance reviewed; 210 references resolve in branch. Chinese site targets, live HTTP checks, legal proofreading and manual visual review remain open. Next 0.62 privacy/security staging audit; no deployment.
