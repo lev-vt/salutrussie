@@ -49,7 +49,7 @@ function makeRoadmapEngine(data){
      const knownDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
      const dateConflict=knownDate(a.repeatFilingDate)&&(a.repeatFilingDate<data.repeat702||knownDate(a.statusDates)&&a.repeatFilingDate>=a.statusDates);
      const preferRepeat=a.rvpPreference==="repeat"&&!cit(a)&&a.goalDetail!=="vnzh"&&!dateConflict;
-     add("existing_702_repeat","Repeat RVP under Decree 702","Повторное получение РВП по Указу № 702","rvp.decree702",[checkBasis,dates,repeat],{priority:preferRepeat?score("vnzh.general_rvp")+35:score("vnzh.general_rvp")-5,basisState:"reported_status",alternativeGoal:cit(a)||a.goalDetail==="vnzh"||dateConflict});
+     add("existing_702_repeat","Repeat RVP under Decree 702","Повторное получение РВП по Указу № 702","rvp.decree702",[checkBasis,dates,repeat],{priority:preferRepeat?score("vnzh.general_rvp")+35:score("vnzh.general_rvp")-5,basisState:"reported_status",reviewNote:dateConflict?"The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.":null,alternativeGoal:cit(a)||a.goalDetail==="vnzh"||dateConflict});
     }
    }
    if(!existingRvp&&!existingRvpo){
