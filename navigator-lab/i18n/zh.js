@@ -684,7 +684,16 @@ const NavigatorChinese={
     "You reported citizenship of a former Soviet republic and completed Russian education.": "您报告拥有前苏联加盟共和国的国籍，并已在俄罗斯完成学业。",
     "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "请核查在俄罗斯国立机构取得的职业教育资格及教育项目要求，并比较直接申请永久居留许可（VNZh）的依据。",
     "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "持学习类临时居留许可（RVPO）完成符合条件的学业后，请核查三年的申请期限，并确保另有合法停留依据。RVPO届满本身不妨碍该途径；并不自动取得三年停留权。",
-    "DEVELOPMENT PROTOTYPE 0.46.": "开发原型 0.46。"
+    "DEVELOPMENT PROTOTYPE 0.46.": "开发原型 0.46。",
+    "You reported being the only legal parent of a Russian child.": "您报告自己是俄罗斯籍子女的唯一法定父母一方。",
+    "Verify sole legal parent or adopter status and the child's permanent residence in Russia.": "请核查唯一法定父母或收养人的法律身份，以及子女在俄罗斯的永久居住情况。",
+    "You reported a Russian child and a relevant court decision.": "您报告有俄罗斯籍子女及相关法院裁判。",
+    "Verify the other parent's Russian citizenship and the exact court-established facts under article 8(2)(23).": "请核查另一方父母的俄罗斯国籍以及法院根据第8条第2款第23项认定的具体事实。",
+    "You reported a personal connection with Russia or the former USSR and former Soviet citizenship.": "您报告本人曾与俄罗斯或前苏联有联系，并曾拥有苏联国籍。",
+    "Verify birth in the RSFSR and former Soviet citizenship; residence alone is not sufficient for this VNZh ground.": "请核查是否出生于俄罗斯苏维埃联邦社会主义共和国及曾拥有苏联国籍；仅曾居住不足以构成该永久居留依据。",
+    "Verify birth or permanent residence in the RSFSR, former Soviet citizenship and current permanent residence in Russia.": "请核查是否出生或永久居住于俄罗斯苏维埃联邦社会主义共和国、曾拥有苏联国籍及目前在俄罗斯永久居住的情况。",
+    "Check whether Decree 821 applies: it sets additional requirements for certain applications by legally capable men aged 18–65, with an exception for Belarusian citizens. Individual review is required.": "请核查第821号总统令是否适用：该令对18至65岁具有民事行为能力的男性的某些申请规定了附加要求，白俄罗斯公民除外。须进行个别审查。",
+    "DEVELOPMENT PROTOTYPE 0.47.": "开发原型 0.47。"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
