@@ -7,6 +7,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
+from language_config import LANGUAGE_KEYS, language_tag
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -153,9 +154,9 @@ def main():
                         errors.append(f"Horizontal overflow: {result['scroll']} > {result['width']}")
                         offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect(); const style = getComputedStyle(el); return r.width > 0 && r.right > document.documentElement.clientWidth + 2 && style.position !== 'fixed'; }).slice(0, 12).map(el => ({tag: el.tagName, classes: String(el.className?.baseVal ?? el.className), right: Math.round(el.getBoundingClientRect().right), text: (el.textContent || '').trim().slice(0, 100)}))""")
                         errors.append(f"Overflow candidates: {offenders}")
-                    if result['lang'] != route.split('/')[0] or not result['heading'] or result['links'] != 5:
+                    if result['lang'] != language_tag(route.split('/')[0]) or not result['heading'] or result['links'] != len(LANGUAGE_KEYS):
                         errors.append(f'Language/heading/switch issue: {result}')
-                    if route in ('ru/', 'en/', 'fr/', 'de/', 'es/'):
+                    if route in tuple(lang+'/' for lang in LANGUAGE_KEYS):
                         burger = page.locator('#burger')
                         if burger.count() == 1 and burger.is_visible():
                             burger.click()
@@ -183,8 +184,8 @@ def main():
             root_page = root_context.new_page()
             root_page.goto(origin, wait_until='load', timeout=20000)
             root_links = root_page.locator('a[hreflang]').count()
-            if root_links != 5:
-                failures.append({'route': '/', 'errors': [f'Expected 5 fallback language links, got {root_links}']})
+            if root_links != len(LANGUAGE_KEYS):
+                failures.append({'route': '/', 'errors': [f'Expected {len(LANGUAGE_KEYS)} fallback language links, got {root_links}']})
             tested += 1
             browser.close()
     finally:
