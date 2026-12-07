@@ -33,7 +33,10 @@
       "publicationMetadataUrl": "https://base.garant.ru/414700655/",
       "textUrl": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
       "review": "full_amending_text_read",
-      "effectiveFrom": "2027-02-01"
+      "effectiveFrom": "2027-02-01",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202608040017",
+      "corroborationUrl": "https://www.consultant.ru/document/cons_doc_LAW_541000/",
+      "lastChecked": "2026-12-07"
     },
     "702": {
       "title": "Указ 702",
@@ -41,8 +44,10 @@
       "publicationNumber": "0001202408190001",
       "officialTextOpened": false,
       "textUrl": "https://base.garant.ru/409548235/",
-      "review": "targeted_text",
-      "mainProgramEffectiveFrom": "2024-09-01"
+      "review": "full_decree_text_read_secondary_copy",
+      "mainProgramEffectiveFrom": "2024-09-01",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202408190001",
+      "lastChecked": "2026-12-07"
     },
     "821": {
       "title": "Указ 821",
@@ -68,8 +73,11 @@
       "published": "2024-09-20",
       "effectiveFrom": "2024-09-20",
       "textUrl": "https://meganorm.ru/mega_doc/dop1/103/ukaz_prezidenta_rf_ot_19_08_2024_N_702_ob_okazanii/0/rasporyazhenie_pravitelstva_rf_ot_17_09_2024_N_2560-r_ob.html",
-      "review": "full_list_read",
-      "officialTextOpened": false
+      "review": "full_list_and_official_consular_corroboration",
+      "officialTextOpened": false,
+      "publicationNumber": "0001202409200036",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202409200036",
+      "lastChecked": "2026-12-07"
     },
     "2573": {
       "title": "Постановление 2573",
@@ -88,6 +96,13 @@
       "textUrl": "https://evisa.kdmid.ru/Home/Instruction?culture=ru-RU",
       "review": "official_service_targeted_text",
       "officialTextOpened": true
+    },
+    "consular702": {
+      "title": "Консульский отдел Посольства РФ в Ирландии — визы по Указу № 702",
+      "textUrl": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/",
+      "review": "official_service_page_read_local_guidance",
+      "officialTextOpened": true,
+      "lastChecked": "2026-12-07"
     }
   },
   "amendments": [
@@ -1727,7 +1742,7 @@
     {
       "id": "A04",
       "priority": "release_blocker",
-      "detail": "Legal approval and executable conditions not completed; actual browser and old regression tests not executed."
+      "detail": "Legal approval and executable conditions not completed; isolated browser and regression CI through 0.41 passed, but not a full legal approval. Prior RVP basis and repeat application screening missing."
     },
     {
       "id": "A05",
@@ -1735,7 +1750,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "Task 13 questionnaire facts registry can proceed using non-executable draft routes; no public eligibility until release gates cleared.",
+  "next": "Task 12 resumed in 0.42: targeted 702 audit documented; next audit 314-FZ criminal record documents, refusal grounds, exemptions and transition rules, then repeat-RVP questionnaire and remaining sources. All release gates blocked.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -1808,5 +1823,249 @@
       }
     ],
     "releaseGateUnchanged": true
+  },
+  "targetedAudits": {
+    "decree702_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_text_verified_official_originals_pending",
+      "approval": false,
+      "sources": {
+        "decree702": {
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202408190001",
+          "officialTextOpened": false,
+          "publicationNumber": "0001202408190001",
+          "textUrl": "https://meganorm.ru/mega_doc/dop_FZ_upd_01092026/0/federalnyy_zakon_ot_25_07_2002_N_115-fz_red_ot_04_08_2026_o/0/ukaz_prezidenta_rf_ot_19_08_2024_N_702_ob_okazanii.html",
+          "reviewed": "full decree 1–6",
+          "published": "2024-08-19",
+          "programmeEffective": "2024-09-01"
+        },
+        "list2560": {
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202409200036",
+          "officialTextOpened": false,
+          "publicationNumber": "0001202409200036",
+          "governmentUrl": "https://government.ru/docs/all/155324/",
+          "governmentTextOpened": false,
+          "textUrl": "https://meganorm.ru/mega_doc/dop1/103/ukaz_prezidenta_rf_ot_19_08_2024_N_702_ob_okazanii/0/rasporyazhenie_pravitelstva_rf_ot_17_09_2024_N_2560-r_ob.html",
+          "reviewed": "full list and publication note; corroborated against official consular page",
+          "effective": "2024-09-20"
+        },
+        "law314": {
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202608040017",
+          "officialTextOpened": false,
+          "publicationNumber": "0001202608040017",
+          "textUrl": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
+          "corroborationUrl": "https://www.consultant.ru/document/cons_doc_LAW_541000/",
+          "metadataUrl": "https://ipbd.ru/doc/0001202608040017/",
+          "reviewed": "art 1(2), (3)(г), (4)(б), (7); art 3(1–5)",
+          "published": "2026-08-04",
+          "effective": "2027-02-01"
+        },
+        "law6": {
+          "textUrl": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/",
+          "reviewed": "art 6(4), (4.1), (4.2), (6), (8), future amendment notes"
+        },
+        "dublin": {
+          "officialServiceUrl": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/",
+          "officialTextOpened": true,
+          "reviewed": "visa and local procedural guidance; not a universal МВД checklist"
+        }
+      },
+      "countryList": {
+        "entries": [
+          "AU",
+          "AT",
+          "AL",
+          "AD",
+          "BS",
+          "BE",
+          "BG",
+          "GB",
+          "DE",
+          "GR",
+          "DK",
+          "IE",
+          "IS",
+          "ES",
+          "IT",
+          "CA",
+          "CY",
+          "LV",
+          "LT",
+          "LI",
+          "LU",
+          "MT",
+          "FM",
+          "MC",
+          "NL",
+          "NZ",
+          "NO",
+          "PL",
+          "PT",
+          "KR",
+          "RO",
+          "SM",
+          "MK",
+          "SG",
+          "SI",
+          "US",
+          "TW",
+          "UA",
+          "FI",
+          "FR",
+          "HR",
+          "ME",
+          "CZ",
+          "CH",
+          "SE",
+          "EE",
+          "JP"
+        ],
+        "territorialNote": "GB entry expressly includes Crown Dependencies and British Overseas Territories; separately resolve passports/residence and territory names. TW is a separate listed entry; CN not in list as a whole.",
+        "use": "candidate_screening_only"
+      },
+      "initial": {
+        "provisions": [
+          "702 п.1",
+          "702 п.2 подп.а–в",
+          "702 п.4",
+          "702 п.6"
+        ],
+        "checks": [
+          "citizenship_or_permanent_residence_in_listed_jurisdiction",
+          "relocation_from_relevant_jurisdiction_for_residence",
+          "statutory_motives_individually_verified",
+          "article7_refusal_grounds",
+          "applicable_procedure_and_documents"
+        ],
+        "waivers": [
+          "quota",
+          "language_history_law_document"
+        ],
+        "visa": "discretionary single-entry ordinary private visa; decree three months, consular Dublin guidance up to 90 days; not compulsory as universal prerequisite",
+        "privacy": "do not collect political beliefs or health/criminal details in public navigator"
+      },
+      "repeat": {
+        "effectiveFrom": "2027-02-01",
+        "provisions": [
+          "115-ФЗ ст.6 п.5.2",
+          "115-ФЗ ст.6.1 п.9",
+          "115-ФЗ ст.7 п.1.8"
+        ],
+        "priorPermitBasis": "decree702",
+        "filingWindowMonthsBeforeExpiry": {
+          "earliest": 6,
+          "latest": 4
+        },
+        "boundariesInclusive": true,
+        "newPermitNotExtension": true,
+        "priorInvalidOnNewIssuance": true,
+        "explicitCountLimit": null,
+        "guaranteedTotalYears": null,
+        "needsCurrentLawAndIndividualReview": true,
+        "notSameAsRefusalOrAnnulment": "115-ФЗ ст.6 п.6: one-year interval, subject to exact applicable law and exceptions",
+        "dateCases": [
+          {
+            "expiry": "2027-08-15",
+            "filing": "2027-02-14",
+            "priorBasis": "702",
+            "expected": "before_window"
+          },
+          {
+            "expiry": "2027-08-15",
+            "filing": "2027-02-15",
+            "priorBasis": "702",
+            "expected": "within_window_only"
+          },
+          {
+            "expiry": "2027-08-15",
+            "filing": "2027-04-15",
+            "priorBasis": "702",
+            "expected": "within_window_only"
+          },
+          {
+            "expiry": "2027-08-15",
+            "filing": "2027-04-16",
+            "priorBasis": "702",
+            "expected": "after_window"
+          },
+          {
+            "expiry": "2027-06-15",
+            "filing": "2027-01-15",
+            "priorBasis": "702",
+            "expected": "not_yet_effective"
+          },
+          {
+            "expiry": "2027-06-15",
+            "filing": "2027-02-01",
+            "priorBasis": "702",
+            "expected": "within_window_only"
+          },
+          {
+            "expiry": "2027-06-01",
+            "filing": "2027-02-01",
+            "priorBasis": "702",
+            "expected": "within_window_only"
+          },
+          {
+            "expiry": "2027-08-15",
+            "filing": "2027-03-15",
+            "priorBasis": "other",
+            "expected": "other_basis_review"
+          },
+          {
+            "expiry": "2027-08-15",
+            "filing": "2027-03-15",
+            "priorBasis": "unknown",
+            "expected": "manual_review"
+          },
+          {
+            "expiry": null,
+            "filing": "2027-03-15",
+            "priorBasis": "702",
+            "expected": "manual_review"
+          },
+          {
+            "expiry": "2027-08-31",
+            "filing": "2027-03-15",
+            "priorBasis": "702",
+            "expected": "manual_review_calendar_edge"
+          }
+        ],
+        "dateCasesNote": "Non-executable test fixtures only; same-day-of-month calendar examples. Month-end, holidays, actual acceptance and expiry require separate procedural review."
+      },
+      "findings": [
+        {
+          "id": "702.01",
+          "status": "text_verified",
+          "detail": "Initial screening is not eligibility; passport alone is insufficient. Verify country of departure/residence, motives and article 7."
+        },
+        {
+          "id": "702.02",
+          "status": "text_verified",
+          "detail": "New repeat right is tied to prior RVP issued under humanitarian shared-values decree, not to all RVP holders; both visa and visa-free statutory procedures referenced."
+        },
+        {
+          "id": "702.03",
+          "status": "implementation_gap",
+          "detail": "Current questionnaire reports RVP but does not ask its legal basis. Roadmap omits a specific renewal alternative for existing RVP. Add a conditional basis/expiry workflow, unknown/manual and transition tests before release."
+        },
+        {
+          "id": "702.04",
+          "status": "implementation_gap",
+          "detail": "UK territories listed under GB require explicit jurisdiction normalization; no automatic exclusion. Route-engine currently matches 47 base codes only."
+        },
+        {
+          "id": "702.05",
+          "status": "procedural_review_pending",
+          "detail": "Dublin official visa page gives local documentation/medical guidance. Reconcile with current federal art 6(4.1–4.2), art 4.2, МВД regulation and updated art 15.4; do not universalize local instructions."
+        },
+        {
+          "id": "702.06",
+          "status": "source_pending",
+          "detail": "Direct official publication URLs for 702, 2560-р and 314-ФЗ inaccessible in tool; source originals still require human verification. No guarantee that no subsequent amendments exist."
+        }
+      ],
+      "releaseEnabled": false
+    }
   }
 }
