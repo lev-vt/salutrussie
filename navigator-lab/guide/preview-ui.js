@@ -1,8 +1,8 @@
 "use strict";
 const requested=new URLSearchParams(location.search).get("lang");
-const LANG=["ru","fr","de","es"].includes(requested)?requested:"en";
+const LANG=["ru","fr","de","es","zh"].includes(requested)?requested:"en";
 const T=s=>NavigatorGuideI18n.text(LANG,s);
-document.documentElement.lang=LANG;
+document.documentElement.lang=LANG==="zh"?"zh-Hans":LANG;
 if(LANG!=="en"){
  document.title=T(document.title);
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -25,7 +25,7 @@ function render(){
  doc.append(el("h2","4. Alternative strategies"));if(!g.alternatives.length)doc.append(el("p","No composed alternatives in this sample. Further grounds remain unassessed."));else for(const a of g.alternatives)doc.append(el("h3",a.title),el("p",a.objective+" · "+a.basis,"muted"),el("p",a.pending));
  doc.append(el("h2","5. Cost and timing summary"),el("p","Not calculated: verified fees, procedural periods, translations, legalization, travel and professional expenses must be assessed separately. No zero-value or estimated total is implied."));
  doc.append(el("h2","6. Restrictions and ongoing obligations"),list(g.risks),el("p",T("Unassessed route records: ")+g.unassessedCount+T(". These are not excluded.")));
- doc.append(el("h2","7. Legal references requiring verification"));for(const s of g.sources)doc.append(el("h3",s.title),el("p",s.provision?(LANG==="fr"?"Référence originale du registre (non traduite) : "+s.provision:LANG==="de"?"Originalverweis des Registers (nicht übersetzt): "+s.provision:LANG==="es"?"Referencia original del registro (sin traducir): "+s.provision:s.provision):"Provision to verify"),el("p",T("Internal registry reference: ")+s.routeId+T(" · not legally approved."),"muted"));
+ doc.append(el("h2","7. Legal references requiring verification"));for(const s of g.sources)doc.append(el("h3",s.title),el("p",s.provision?(LANG==="fr"?"Référence originale du registre (non traduite) : "+s.provision:LANG==="de"?"Originalverweis des Registers (nicht übersetzt): "+s.provision:LANG==="es"?"Referencia original del registro (sin traducir): "+s.provision:LANG==="zh"?"登记库原始法律依据（未翻译）："+s.provision:s.provision):"Provision to verify"),el("p",T("Internal registry reference: ")+s.routeId+T(" · not legally approved."),"muted"));
  doc.append(el("h2","8. Before this guide can be issued"),list(g.releaseBlockers),el("footer",g.watermark+T(" · No purchase, no personal data, no legal advice.")));
 }
 $("scenario").addEventListener("change",render);$("print").addEventListener("click",()=>{if(!$("print").disabled)window.print()});render();
