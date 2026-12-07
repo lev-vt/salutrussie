@@ -79,3 +79,6 @@ Added seven specific problem categories, general and private/unknown guidance, a
 
 ## 0.57 — accepted-application safety gate and release readiness
 Known reported accepted immigration applications pause routine filing and paid guide; route cards remain accessible without promotion, individual review and urgent cases take precedence. Existing question reachable for resident applicants in Russia, no new definitions. Five user-facing messages localized in six languages. 0.56 full CI passed (47852042834); 0.57 test/CI pending. Release readiness plan separates proposed free and paid releases; neither authorized. See RELEASE-READINESS.md. Next prioritized source-to-output acceptance matrix.
+
+## 0.59 — core residence and citizenship priority review
+12 previously inventory-only priority records reviewed; 64 of 130 records now have targeted audit references, nine priority gaps remain. Reviewed art.6/8 of 115-FZ, art.14–17/22 of 138-FZ, 2807-r 2027 aggregate quota and reserve, BY treaty art.4, decree962 and treaty1999. See CORE-RESIDENCE-CITIZENSHIP.md and acceptance-matrix.json. 81 V8 structural checks passed; no new eligibility, UI, ranking or approval. Official originals and procedural exceptions pending. Next 0.60 nine priority visa/entry/work/study references.

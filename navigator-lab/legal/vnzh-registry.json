@@ -330,11 +330,12 @@
         "inRussia",
         "citizenshipTerminatedUnder138Article22Part1Items1Or4"
       ],
-      "notes": "Ручная проверка основания прекращения, Указ 821.",
+      "notes": "Ручная проверка основания прекращения, Указ 821. Прямой ВНЖ по ст.8 п.2 подп.12 для находящихся в РФ лиц, гражданство которых прекращено по п.1 или п.4 ч.1 ст.22 закона 138-ФЗ: выход или предусмотренный международным договором случай. Не распространять автоматически на прекращение по п.2–3.",
       "manualReview": true,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "id": "vnzh.citizenship_transition",
@@ -436,11 +437,12 @@
       "requiredFacts": [
         "citizenshipKZ_MD_UA"
       ],
-      "notes": "Проверить все гражданства. Прямой ВНЖ может быть предпочтительнее РВП.",
+      "notes": "Проверить все гражданства. Прямой ВНЖ может быть предпочтительнее РВП. Гражданство Казахстана, Молдовы или Украины — основание прямого ВНЖ по ст.8 п.2 подп.18, без предварительного РВП. Не смешивать с льготами по гражданству.",
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "id": "vnzh.treaty",
@@ -585,11 +587,12 @@
         "oneYearResidenceForIssuance",
         "filingWindow8MonthsAfterStartTo4MonthsBeforeExpiry"
       ],
-      "notes": "Подача после 8 месяцев первого года проживания, выдача при годе проживания; не позже 4 месяцев до истечения РВП. Указ 821.",
+      "notes": "Подача после 8 месяцев первого года проживания, выдача при годе проживания; не позже 4 месяцев до истечения РВП. Указ 821. Общий переход: для выдачи ВНЖ требуется не менее года проживания на основании РВП. Подать можно после восьми месяцев первого года проживания, не позже чем за четыре месяца до окончания РВП. Это не окно повторного РВП по 702; исключение из п.5 — категории п.2 ст.8.",
       "ordinaryRvpRequired": true,
       "approved": false,
       "executable": false,
-      "manualReview": false
+      "manualReview": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "id": "vnzh.after_rvpo",
@@ -623,11 +626,12 @@
       "requiredFacts": [
         "belarusianCitizenship"
       ],
-      "notes": "Без РВП и учёта срока временного пребывания. Проверить изменения соглашения на дату подачи.",
+      "notes": "Без РВП и учёта срока временного пребывания. Проверить изменения соглашения на дату подачи. Соглашение 24.01.2006 ст.4: принадлежность к гражданству Беларуси позволяет подать на ВНЖ без РВП и минимального срока временного пребывания. Рассмотрение до трех месяцев от представления всех необходимых документов; ограничения ст.5 и общая процедура отдельно.",
       "ordinaryRvpRequired": false,
       "approved": false,
       "executable": false,
-      "manualReview": false
+      "manualReview": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "id": "vnzh.decree883_principal",

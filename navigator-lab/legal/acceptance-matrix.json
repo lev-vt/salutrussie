@@ -1,7 +1,7 @@
 {
-  "version": "0.58",
+  "version": "0.59",
   "asOf": "2026-12-07",
-  "baseCommit": "4fa72ff74e035b133048203f6648b63f4672f703",
+  "baseCommit": "7d5b575b47be5f3dd7c674b315d2d327dd3bd681",
   "status": "review_matrix_not_legal_approval",
   "releaseEnabled": false,
   "legalApproval": false,
@@ -18,14 +18,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Проверить региональное приложение, доступность квоты, действующий порядок комиссии и документы. Полный текст 2807-р в Консультанте ограничен расписанием; агрегаты подтверждены ГАРАНТ и ММЦ.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -248,14 +250,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Общие основания отказа, действующие документы, специальные режимы.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -813,14 +817,16 @@
           "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": false,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Точное основание и решение, гражданство/апатридность, ранее проверенный ограниченный охват Указа 821.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -959,14 +965,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Гражданство и действующие документы, основания отказа и актуальная процедура.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1153,14 +1161,16 @@
           "url": "https://sudact.ru/law/ukaz-prezidenta-rf-ot-05112025-n-821/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Подтвердить дату начала проживания, действительность РВП, выезды, применимость 821 и будущих требований к документам.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1175,14 +1185,16 @@
           "url": "https://base.garant.ru/1157097/1b93c134b90c6071b4dc3f495464b753/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Точное применение действующих соглашений и подзаконных процедур, ограничения и документы.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1313,14 +1325,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/e18ce69fce5689aa6c3adaf317fab6fb0a85ab49/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Ст.18, правила подтверждения проживания, присяга и освобождения, 821 и переходные документы.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1747,14 +1761,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": false,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Решение о прекращении гражданства, даты, законное основание и применимость 821.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1835,14 +1851,16 @@
           "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/4301d51e853da1ac1d9c2d7c80f99a3576e01398/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Инициатор, доказательства интереса и текущий регламент раздела VI Указа 889. Индивидуальная проверка.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1857,14 +1875,16 @@
           "url": "https://base.garant.ru/408224221/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Действующие общие документы, ст.18, присяга и процедура; не смешивать с договором 1999.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1879,14 +1899,16 @@
           "url": "https://base.garant.ru/408224221/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Актуальный п.39(б),40, документы, ст.18, присяга; отдельный анализ применимости иных оснований.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -1901,14 +1923,16 @@
           "url": "https://base.garant.ru/1155105/"
         }
       ],
-      "targetedAuditRefs": [],
+      "targetedAuditRefs": [
+        "coreResidenceCitizenship_20261207"
+      ],
       "output": {
         "cardCandidate": true,
         "roadmapReference": true
       },
       "priority": "visible_candidate_or_roadmap",
-      "evidenceState": "inventory_reference_only",
-      "remaining": "Verify exact operative provision and scope before any release promotion.",
+      "evidenceState": "targeted_review_recorded_not_approved",
+      "remaining": "Действующие правила государства гражданства, документирование постоянного проживания и родства, раздел VIII Положения 889, пересечение с Указом 962 и применимость договора.",
       "reviewerDecision": null,
       "approved": false
     },
@@ -3816,18 +3840,6 @@
     }
   ],
   "priorityGaps": [
-    "rvp:rvp.quota",
-    "rvp:rvp.kzmdua",
-    "vnzh:vnzh.former_citizen",
-    "vnzh:vnzh.kzmdua",
-    "vnzh:vnzh.general_rvp",
-    "vnzh:vnzh.belarus",
-    "citizenship:cit.general",
-    "citizenship:cit.former_minor",
-    "citizenship:cit.exceptional_interest",
-    "citizenship:cit.d962_by",
-    "citizenship:cit.d962_kz_md",
-    "citizenship:cit.treaty1999",
     "entry-work-stay:entry.tourist",
     "entry-work-stay:entry.private",
     "entry-work-stay:entry.private_family",

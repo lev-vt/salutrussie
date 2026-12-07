@@ -174,11 +174,12 @@
       "requiredFacts": [
         "quotaGrantedForRegionYear"
       ],
-      "notes": "Требуется выделение квоты в нужном субъекте; наличие общей квоты не гарантирует её выделения заявителю.",
+      "notes": "Требуется выделение квоты в нужном субъекте; наличие общей квоты не гарантирует её выделения заявителю. Общее РВП — в пределах ежегодно распределяемой по субъектам квоты; при отсутствии отдельного основания нужно получить выделение квоты. Обычный срок РВП три года. На 2027 год установлен общий объём 3010, резерв 900; не является гарантией для заявителя и не применяется к внеквотным основаниям.",
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "id": "rvp.direct_vnzh",
@@ -369,11 +370,12 @@
       "requiredFacts": [
         "citizenshipKZ_MD_UA"
       ],
-      "notes": "Проверить все гражданства. Отдельно сравнить прямой ВНЖ и специальные режимы.",
+      "notes": "Проверить все гражданства. Отдельно сравнить прямой ВНЖ и специальные режимы. Гражданство Казахстана, Молдовы или Украины — отдельное внеквотное основание РВП. Прямой ВНЖ по ст.8 п.2 подп.18 также возможен; выбор РВП может соответствовать цели заявителя.",
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "id": "rvp.treaty_resettlement",

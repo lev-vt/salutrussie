@@ -222,7 +222,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "rvp",
@@ -317,7 +318,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "rvp",
@@ -545,7 +547,8 @@
         "decree821"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "vnzh",
@@ -600,7 +603,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "vnzh",
@@ -675,7 +679,8 @@
         "decree821"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "vnzh",
@@ -694,7 +699,8 @@
         "belarus"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "vnzh",
@@ -751,7 +757,8 @@
         "a15"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "citizenship",
@@ -930,7 +937,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "citizenship",
@@ -966,7 +974,8 @@
         "a17"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "citizenship",
@@ -975,7 +984,8 @@
         "d962"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "citizenship",
@@ -984,7 +994,8 @@
         "d962"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "citizenship",
@@ -993,7 +1004,8 @@
         "treaty"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.coreResidenceCitizenship_20261207"
     },
     {
       "registry": "citizenship",
@@ -1830,7 +1842,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.58 acceptance matrix; next 0.59 targeted verification of priority source gaps. No release.",
+  "next": "0.59 reviewed 12 priority residence/citizenship references; next 0.60 targeted verification of nine visa/entry/work/study references, then final localization/link/privacy review. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3379,19 +3391,382 @@
         }
       },
       "remaining": "Exact special appeal procedures, all grounds and historical versions, judicial competence, restoration, interim measures and enforcement, decision-specific consequences, risk wording and cross-layer QA."
+    },
+    "coreResidenceCitizenship_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_current_text_review_not_approved",
+      "approval": false,
+      "releaseEnabled": false,
+      "sources": {
+        "art6": {
+          "title": "115-ФЗ ст.6, редакция с 25.10.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/",
+          "scope": "Current consolidated text, clauses 1–3(11)"
+        },
+        "art8": {
+          "title": "115-ФЗ ст.8, редакция с 25.10.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/",
+          "scope": "Current consolidated text, clauses 1, 2(12),(18), 5"
+        },
+        "quota2027": {
+          "title": "Распоряжение Правительства РФ от 07.10.2026 № 2807-р",
+          "url": "https://base.garant.ru/415044575/",
+          "scope": "2027 quota aggregate and reserve in legal database summary; full regional annex not verified"
+        },
+        "quotaCorroboration": {
+          "title": "ММЦ: квота 2027",
+          "url": "https://mmc23.ru/news/pravitelstvo-rossijskoj-federaczii-ustanovilo-kvotu-na-vydachu-inostrannym-grazhdanam-i-liczam-bez-grazhdanstva-razreshenij-na-vremennoe-prozhivanie-v-2027-godu/",
+          "scope": "Corroborating institutional explanation"
+        },
+        "belarus": {
+          "title": "Соглашение РФ–Беларусь 24.01.2006, ред. 03.03.2015, ст.2–5",
+          "url": "https://www.kmfc.ru/documents/15.html",
+          "scope": "Municipal MFC reproduction of treaty as amended, art.4"
+        },
+        "art15": {
+          "title": "138-ФЗ ст.15, ред. 26.06.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/e18ce69fce5689aa6c3adaf317fab6fb0a85ab49/"
+        },
+        "art16": {
+          "title": "138-ФЗ ст.16, ред. 26.06.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/"
+        },
+        "art17": {
+          "title": "138-ФЗ ст.17, ред. 26.06.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/4301d51e853da1ac1d9c2d7c80f99a3576e01398/"
+        },
+        "art14": {
+          "title": "138-ФЗ ст.14, ред. 26.06.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5df37b7267f3ab031b479f4a7d55495a600a236b/"
+        },
+        "art22": {
+          "title": "138-ФЗ ст.22, ред. 26.06.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/9b269b671b7117abea383974224a5001d01963fa/"
+        },
+        "d962": {
+          "title": "Указ Президента РФ 18.12.2023 № 962, п.1–4",
+          "url": "https://base.garant.ru/408224221/",
+          "officialPublicationId": "0001202312180049",
+          "officialTextOpened": false
+        },
+        "d962Mid": {
+          "title": "Сообщение МИД РФ 21.12.2023 об Указе 962",
+          "url": "https://base.garant.ru/408258831/"
+        },
+        "treaty1999": {
+          "title": "Соглашение 26.02.1999, ст.1–2, 5",
+          "url": "https://www.kontur-extern.ru/info/normativ/document/1/12306-soglashenie-mezhdu-respublikoy-belarus-respublikoy-kazakhstan-kyrgyzskoy-respublikoy-i",
+          "scope": "Treaty text, database indicates in force; Russian effective date 04.11.2000"
+        },
+        "treaty1999Art2": {
+          "title": "Соглашение 26.02.1999, ст.2",
+          "url": "https://base.garant.ru/1155105/741609f9002bd54a24e5c49cb5af953b/"
+        },
+        "d889": {
+          "title": "Указ 889, Положение, ред. 24.11.2026",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_462531/0b46424cde96ea7d9427d2c3d28d0bac40dd8cb4/",
+          "scope": "Current edition index and structure; not all procedural paragraphs reviewed"
+        },
+        "d889Exceptional": {
+          "title": "Указ 889, Положение, раздел VI",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_462531/da6126a9e637d8a4ad7e15feed8fc234d5214a2e/",
+          "scope": "Paragraph 58 and current section identified; full filing workflow not certified"
+        },
+        "d889Treaty": {
+          "title": "Указ 889, Положение, раздел VIII",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_462531/ea3eaaa3488c4ba90d8c64badcc8080849b31890/",
+          "scope": "Current section located; full procedural requirements pending"
+        }
+      },
+      "routes": [
+        {
+          "id": "rvp.quota",
+          "sourceIds": [
+            "art6",
+            "quota2027",
+            "quotaCorroboration"
+          ],
+          "findings": "Общее РВП — в пределах ежегодно распределяемой по субъектам квоты; при отсутствии отдельного основания нужно получить выделение квоты. Обычный срок РВП три года. На 2027 год установлен общий объём 3010, резерв 900; не является гарантией для заявителя и не применяется к внеквотным основаниям.",
+          "parameters": {
+            "ordinaryDurationYears": 3,
+            "quotaYear": 2027,
+            "quotaTotal": 3010,
+            "reserve": 900,
+            "personalAllocationRequired": true,
+            "automaticEntitlement": false
+          },
+          "remaining": "Проверить региональное приложение, доступность квоты, действующий порядок комиссии и документы. Полный текст 2807-р в Консультанте ограничен расписанием; агрегаты подтверждены ГАРАНТ и ММЦ.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "rvp.kzmdua",
+          "sourceIds": [
+            "art6",
+            "art8"
+          ],
+          "findings": "Гражданство Казахстана, Молдовы или Украины — отдельное внеквотное основание РВП. Прямой ВНЖ по ст.8 п.2 подп.18 также возможен; выбор РВП может соответствовать цели заявителя.",
+          "parameters": {
+            "countries": [
+              "KZ",
+              "MD",
+              "UA"
+            ],
+            "quotaRequired": false,
+            "directVnzhAlternative": true
+          },
+          "remaining": "Общие основания отказа, действующие документы, специальные режимы.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "vnzh.former_citizen",
+          "sourceIds": [
+            "art8",
+            "art22"
+          ],
+          "findings": "Прямой ВНЖ по ст.8 п.2 подп.12 для находящихся в РФ лиц, гражданство которых прекращено по п.1 или п.4 ч.1 ст.22 закона 138-ФЗ: выход или предусмотренный международным договором случай. Не распространять автоматически на прекращение по п.2–3.",
+          "parameters": {
+            "inRussia": true,
+            "terminationArticle22Part1Items": [
+              1,
+              4
+            ],
+            "ordinaryRvpRequired": false,
+            "manualReview": true
+          },
+          "remaining": "Точное основание и решение, гражданство/апатридность, ранее проверенный ограниченный охват Указа 821.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "vnzh.kzmdua",
+          "sourceIds": [
+            "art8",
+            "art6"
+          ],
+          "findings": "Гражданство Казахстана, Молдовы или Украины — основание прямого ВНЖ по ст.8 п.2 подп.18, без предварительного РВП. Не смешивать с льготами по гражданству.",
+          "parameters": {
+            "countries": [
+              "KZ",
+              "MD",
+              "UA"
+            ],
+            "ordinaryRvpRequired": false
+          },
+          "remaining": "Гражданство и действующие документы, основания отказа и актуальная процедура.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "vnzh.general_rvp",
+          "sourceIds": [
+            "art8"
+          ],
+          "findings": "Общий переход: для выдачи ВНЖ требуется не менее года проживания на основании РВП. Подать можно после восьми месяцев первого года проживания, не позже чем за четыре месяца до окончания РВП. Это не окно повторного РВП по 702; исключение из п.5 — категории п.2 ст.8.",
+          "parameters": {
+            "issuanceMinResidenceYears": 1,
+            "filingEarliestMonthsOfFirstYear": 8,
+            "filingLatestMonthsBeforeExpiry": 4,
+            "article8Part2ExemptFromWindow": true,
+            "automaticDateCalculator": false
+          },
+          "remaining": "Подтвердить дату начала проживания, действительность РВП, выезды, применимость 821 и будущих требований к документам.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "vnzh.belarus",
+          "sourceIds": [
+            "belarus"
+          ],
+          "findings": "Соглашение 24.01.2006 ст.4: принадлежность к гражданству Беларуси позволяет подать на ВНЖ без РВП и минимального срока временного пребывания. Рассмотрение до трех месяцев от представления всех необходимых документов; ограничения ст.5 и общая процедура отдельно.",
+          "parameters": {
+            "ordinaryRvpRequired": false,
+            "priorTemporaryStayMinimum": null,
+            "decisionMonths": 3,
+            "trigger": "allRequiredDocumentsSubmitted",
+            "registrationExemptionDays": 90
+          },
+          "remaining": "Точное применение действующих соглашений и подзаконных процедур, ограничения и документы.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "cit.general",
+          "sourceIds": [
+            "art15",
+            "art14",
+            "d889"
+          ],
+          "findings": "Общий прием: совершеннолетие, дееспособность, пять лет постоянного проживания начиная с даты решения о выдаче ВНЖ до подачи, язык, история и право, отсутствие оснований ст.18, обязательство соблюдать Конституцию и присяга с предусмотренными законом исключениями. 70+ либо инвалидность I группы освобождают от п.2–3, но не п.1.",
+          "parameters": {
+            "permanentResidenceYears": 5,
+            "trigger": "vnzhDecisionDate",
+            "ageMin": 18,
+            "ageLanguageExemptionMin": 70,
+            "disabilityLanguageExemptionGroup": 1,
+            "waivedResidenceRequirement": false
+          },
+          "remaining": "Ст.18, правила подтверждения проживания, присяга и освобождения, 821 и переходные документы.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "cit.former_minor",
+          "sourceIds": [
+            "art16"
+          ],
+          "findings": "Прежнее гражданство прекращено в связи с заявлением законных представителей; в течение пяти лет после достижения 18 лет — прием без требований п.1–3 ч.1 ст.15. Не любая утрата гражданства.",
+          "parameters": {
+            "filingWindowYears": 5,
+            "trigger": "reached18",
+            "waivedArticle15Items": [
+              1,
+              2,
+              3
+            ],
+            "manualReview": true
+          },
+          "remaining": "Решение о прекращении гражданства, даты, законное основание и применимость 821.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "cit.exceptional_interest",
+          "sourceIds": [
+            "art17",
+            "art14",
+            "d889Exceptional"
+          ],
+          "findings": "Исключительный порядок по ст.17 п.2: взрослый дееспособный заявитель представляет интерес России ввиду профессии, квалификации или иных причин; требования п.1–3 ст.15 не применяются. Решение Президента по обращению уполномоченного инициатора по ст.14 ч.2, не автоматический результат признания 883, ВКС или инвестиций.",
+          "parameters": {
+            "waivedArticle15Items": [
+              1,
+              2,
+              3
+            ],
+            "decisionAuthority": "President",
+            "initiators": [
+              "federal_executive_head",
+              "regional_highest_official",
+              "Russia_land_of_opportunity"
+            ],
+            "automaticFrom883": false
+          },
+          "remaining": "Инициатор, доказательства интереса и текущий регламент раздела VI Указа 889. Индивидуальная проверка.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "cit.d962_by",
+          "sourceIds": [
+            "d962",
+            "d962Mid",
+            "art15",
+            "d889"
+          ],
+          "findings": "Указ 962: граждане Беларуси, 18+, дееспособные, постоянно проживающие в России независимо от продолжительности; ВНЖ и документ личности/гражданства. Освобождение от требований п.1–3 ч.1 ст.15.",
+          "parameters": {
+            "countries": [
+              "BY"
+            ],
+            "permanentResidenceRequired": true,
+            "minimumPermanentResidenceYears": null,
+            "waivedArticle15Items": [
+              1,
+              2,
+              3
+            ],
+            "vnzhDocumentRequired": true
+          },
+          "remaining": "Действующие общие документы, ст.18, присяга и процедура; не смешивать с договором 1999.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "cit.d962_kz_md",
+          "sourceIds": [
+            "d962",
+            "d962Mid",
+            "art15",
+            "d889"
+          ],
+          "findings": "Указ 962: граждане Казахстана и Молдовы, 18+, дееспособные, постоянно проживающие в России независимо от продолжительности; ВНЖ и документ личности/гражданства, дополнительно подтверждение русского языка при отсутствии освобождения по п.40 Положения 889. Пункты 1 и 3 ст.15 не применяются; Украина не входит в этот указ.",
+          "parameters": {
+            "countries": [
+              "KZ",
+              "MD"
+            ],
+            "permanentResidenceRequired": true,
+            "minimumPermanentResidenceYears": null,
+            "waivedArticle15Items": [
+              1,
+              3
+            ],
+            "russianLanguageUnlessExempt": true,
+            "vnzhDocumentRequired": true
+          },
+          "remaining": "Актуальный п.39(б),40, документы, ст.18, присяга; отдельный анализ применимости иных оснований.",
+          "approved": false,
+          "executable": false
+        },
+        {
+          "id": "cit.treaty1999",
+          "sourceIds": [
+            "treaty1999",
+            "treaty1999Art2",
+            "d889Treaty"
+          ],
+          "findings": "Соглашение 26.02.1999: для граждан Беларуси, Казахстана, Кыргызстана при постоянном проживании и дополнительном историческом либо родственном основании, без минимального срока постоянного проживания. Исторический вариант: соответствующее республиканское и советское гражданство плюс рождение/проживание на территории приобретаемого гражданства до 21.12.1991. Семейный вариант — близкий родственник с гражданством и постоянным проживанием в РФ. Регистрация до трех месяцев от подачи документов; ст.5 допускает более льготные нормы. Последствия прежнего гражданства проверяются отдельно.",
+          "parameters": {
+            "countries": [
+              "BY",
+              "KZ",
+              "KG"
+            ],
+            "permanentResidenceRequired": true,
+            "qualifyingAdditionalGroundRequired": true,
+            "historicalCutoff": "1991-12-21",
+            "relativeCategories": [
+              "spouse",
+              "parent",
+              "child",
+              "sibling",
+              "grandparent",
+              "grandchild"
+            ],
+            "registrationMonthsMax": 3,
+            "automaticLossPriorCitizenship": false
+          },
+          "remaining": "Действующие правила государства гражданства, документирование постоянного проживания и родства, раздел VIII Положения 889, пересечение с Указом 962 и применимость договора.",
+          "approved": false,
+          "executable": false
+        }
+      ],
+      "sourceLimits": "Current consolidated legal texts and treaty reproduction checked; official publication originals and full procedural/regional annexes not certified. Full 2807-r text unavailable in Consultant at time of review, aggregate corroborated separately. No fresh review of every 821 exception; retain previously scoped audit.",
+      "implementation": {
+        "version": "0.59",
+        "newQuestions": 0,
+        "uiChanged": false,
+        "rankingChanged": false,
+        "reviewerApproval": false
+      },
+      "remaining": "Nine priority references for entry, visas, work and study; complete official originals, operational procedures, individual exceptions and final reviewer decision."
     }
   },
   "acceptanceMatrix": {
-    "version": "0.58",
+    "version": "0.59",
     "path": "acceptance-matrix.json",
     "routes": 130,
-    "targetedReview": 52,
-    "inventoryOnly": 78,
+    "targetedReview": 64,
+    "inventoryOnly": 66,
     "priorityReferences": 61,
-    "priorityGaps": 21,
+    "priorityGaps": 9,
     "notices": 33,
     "assertions": 1374,
     "approval": false,
-    "releaseEnabled": false
+    "releaseEnabled": false,
+    "coreReviewAssertions": 81
   }
 }
