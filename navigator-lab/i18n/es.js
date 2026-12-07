@@ -679,7 +679,16 @@ const NavigatorSpanish={
     "You reported citizenship of a former Soviet republic and completed Russian education.": "Ha declarado tener la nacionalidad de una antigua república soviética y haber finalizado estudios en Rusia.",
     "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "Verifique la formación profesional en una institución estatal rusa y los requisitos del programa; compare los fundamentos de un VNZh directo.",
     "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "Tras finalizar estudios que cumplan los requisitos con RVPO, compruebe el plazo de tres años para presentar la solicitud y mantenga un fundamento independiente de estancia legal. El vencimiento del RVPO no impide por sí solo esta vía; no existe un derecho automático de estancia durante tres años.",
-    "DEVELOPMENT PROTOTYPE 0.46.": "PROTOTIPO EN DESARROLLO 0.46."
+    "DEVELOPMENT PROTOTYPE 0.46.": "PROTOTIPO EN DESARROLLO 0.46.",
+    "You reported being the only legal parent of a Russian child.": "Ha declarado ser el único progenitor legal de un menor de nacionalidad rusa.",
+    "Verify sole legal parent or adopter status and the child's permanent residence in Russia.": "Verifique la condición de único progenitor o adoptante legal y la residencia permanente del hijo en Rusia.",
+    "You reported a Russian child and a relevant court decision.": "Ha declarado tener un hijo de nacionalidad rusa y una resolución judicial pertinente.",
+    "Verify the other parent's Russian citizenship and the exact court-established facts under article 8(2)(23).": "Verifique la nacionalidad rusa del otro progenitor y los hechos exactos acreditados judicialmente conforme al artículo 8, apartado 2, punto 23.",
+    "You reported a personal connection with Russia or the former USSR and former Soviet citizenship.": "Ha declarado un vínculo personal con Rusia o la antigua URSS y la anterior nacionalidad soviética.",
+    "Verify birth in the RSFSR and former Soviet citizenship; residence alone is not sufficient for this VNZh ground.": "Verifique el nacimiento en la RSFSR y la anterior nacionalidad soviética; la mera residencia no basta para este fundamento de VNZh.",
+    "Verify birth or permanent residence in the RSFSR, former Soviet citizenship and current permanent residence in Russia.": "Verifique el nacimiento o la residencia permanente en la RSFSR, la anterior nacionalidad soviética y la residencia permanente actual en Rusia.",
+    "Check whether Decree 821 applies: it sets additional requirements for certain applications by legally capable men aged 18–65, with an exception for Belarusian citizens. Individual review is required.": "Compruebe si se aplica el Decreto n.º 821: establece requisitos adicionales para determinadas solicitudes de hombres con capacidad jurídica de 18 a 65 años, con una excepción para los ciudadanos de Bielorrusia. Se requiere revisión individual.",
+    "DEVELOPMENT PROTOTYPE 0.47.": "PROTOTIPO EN DESARROLLO 0.47."
   },
   "notes": {
     "primaryGoal": "Seleccione el objetivo que mejor se ajuste a sus planes.",
