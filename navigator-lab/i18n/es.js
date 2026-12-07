@@ -41,7 +41,10 @@ const NavigatorSpanish={
     "achievements": "¿Ha obtenido logros profesionales, científicos, económicos o de otra índole relevantes?",
     "recognitionDate": "¿Cuándo se emitió o recibió el documento oficial de reconocimiento?",
     "targetRegion": "¿En qué región de Rusia desea vivir o trabajar?",
-    "filingDate": "¿Cuándo desea presentar la solicitud o trasladarse?"
+    "filingDate": "¿Cuándo desea presentar la solicitud o trasladarse?",
+    "rvpBasis": "¿En qué fundamento se concedió su RVP actual?",
+    "rvpPreference": "¿Qué siguiente paso preferiría estudiar?",
+    "repeatFilingDate": "¿Cuándo prevé presentar una nueva solicitud de RVP?"
   },
   "options": {
     "65": "65 años",
@@ -180,7 +183,12 @@ const NavigatorSpanish={
     "Permanent settlement": "Establecerme permanentemente",
     "Russian citizenship eventually": "Obtener la ciudadanía rusa en el futuro",
     "I have not decided": "Aún no lo he decidido",
-    "None": "Ninguna"
+    "None": "Ninguna",
+    "Under Decree 702": "Conforme al Decreto n.º 702",
+    "On another basis": "Por otro fundamento",
+    "Apply for another RVP under Decree 702": "Solicitar un nuevo RVP conforme al Decreto n.º 702",
+    "Transition to VNZh": "Pasar al VNZh",
+    "Compare both options": "Comparar ambas opciones"
   },
   "titles": {
     "rvp.quota": "Solicitud de RVP dentro del cupo",
@@ -655,7 +663,18 @@ const NavigatorSpanish={
     "Establish the required residence or special status": "Obtenga la residencia o el estatus especial exigido",
     "Check the specific entry, stay or work conditions": "Compruebe el procedimiento concreto de entrada, estancia o empleo",
     "DEVELOPMENT PROTOTYPE 0.37.": "PROTOTIPO EN DESARROLLO 0.37.",
-    "DEVELOPMENT PROTOTYPE 0.38.": "PROTOTIPO EN DESARROLLO 0.38."
+    "DEVELOPMENT PROTOTYPE 0.38.": "PROTOTIPO EN DESARROLLO 0.38.",
+    "You reported an existing RVP issued under Decree 702.": "Ha indicado que su RVP vigente se expidió conforme al Decreto n.º 702.",
+    "Check the basis and expiry of your RVP": "Comprobar el fundamento y la fecha de vencimiento de su RVP",
+    "Verify the issuance decision and actual permit expiry. Do not infer the basis from citizenship or registration.": "Compruebe la resolución de concesión y el vencimiento real del permiso. No deduzca el fundamento de la nacionalidad ni del registro migratorio.",
+    "Review the planned application date": "Revisar la fecha de presentación prevista",
+    "Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.": "Compare el vencimiento real del permiso con la fecha prevista de presentación y compruebe individualmente el período legal. Aquí no se calculan plazos ni derechos.",
+    "Repeat RVP under Decree 702": "Nueva solicitud de RVP conforme al Decreto n.º 702",
+    "Current RVP basis": "Fundamento del RVP actual",
+    "Current permit expiry": "Vencimiento del permiso actual",
+    "Preferred next step": "Siguiente paso preferido",
+    "Planned repeat application date": "Fecha prevista de nueva solicitud",
+    "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTIPO EN DESARROLLO 0.44."
   },
   "notes": {
     "primaryGoal": "Seleccione el objetivo que mejor se ajuste a sus planes.",
@@ -698,7 +717,10 @@ const NavigatorSpanish={
     "achievements": "Opcional. Los méritos por sí solos no confieren un derecho.",
     "recognitionDate": "Solo la fecha conocida, sin número de documento.",
     "targetRegion": "Solo la región o ciudad, sin dirección.",
-    "filingDate": "Fecha aproximada, si la conoce. No confiere ningún derecho."
+    "filingDate": "Fecha aproximada, si la conoce. No confiere ningún derecho.",
+    "rvpBasis": "Compruebe la resolución de concesión. La nacionalidad por sí sola no acredita el fundamento del permiso.",
+    "rvpPreference": "Es una preferencia, no una prueba del derecho. Ambas vías siguen sujetas a verificación.",
+    "repeatFilingDate": "Fecha prevista de presentación opcional, no de viaje ni de cita. No se calcula automáticamente ningún plazo legal."
   }
 };
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorSpanish;
