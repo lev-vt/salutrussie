@@ -5,8 +5,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from build_staging import ROOT, RUNTIME, LINK_TARGETS, START
 
-VERSION = "0.66"
-PREFIX = "SalutRussie-Navigator-Integration-0.66/"
+VERSION = "0.67"
+PREFIX = "SalutRussie-Navigator-Integration-0.67/"
 LABELS = {
   "ru": "Миграционный навигатор",
   "en": "Immigration navigator",
@@ -61,7 +61,7 @@ def patch_runtime(path, text):
         if n != 1:
             raise ValueError("Guide block not unique")
         text = once(text,'<span class="brand">SalutRussie</span>','<a id="siteBack" class="brand" href="../v3/en/" style="color:inherit;text-decoration:none">SalutRussie</a>')
-        text = once(text,'DEVELOPMENT PROTOTYPE 0.64.','DEVELOPMENT PROTOTYPE 0.66.')
+        text = once(text,'DEVELOPMENT PROTOTYPE 0.64.','DEVELOPMENT PROTOTYPE 0.67.')
         text = once(text,"</style></head>",".result-support{grid-template-columns:minmax(0,1fr)}</style></head>")
     elif path == "navigator-lab/questions/question-ui.js":
         text,n = GUIDE_LINK.subn("",text)
@@ -72,7 +72,7 @@ def patch_runtime(path, text):
         text = once(text,anchor,anchor+'\nconst backLabels='+json.dumps(BACK,ensure_ascii=False)+';\nconst siteBack=document.getElementById("siteBack");siteBack.href="../v3/"+(LANG==="zh"?"en":LANG)+"/";siteBack.setAttribute("aria-label",backLabels[LANG]);siteBack.title=backLabels[LANG];')
     elif path == "navigator-lab/i18n/i18n.js":
         anchor="const translateReleasePreviewBase=NavigatorI18n.translate;"
-        text=once(text,anchor,'for(const translations of Object.values(releasePreviewLocalized))translations["DEVELOPMENT PROTOTYPE 0.66."]=translations["DEVELOPMENT PROTOTYPE 0.64."].replace("0.64","0.66");\n'+anchor)
+        text=once(text,anchor,'for(const translations of Object.values(releasePreviewLocalized))translations["DEVELOPMENT PROTOTYPE 0.67."]=translations["DEVELOPMENT PROTOTYPE 0.64."].replace("0.64","0.67");\n'+anchor)
     return text
 
 def build(output):
@@ -125,7 +125,7 @@ def build(output):
     # Future Chinese menu snippet, NOT a fabricated website or publication.
     files["ZH-MENU-TEMPLATE.txt"]=(menu_link("v3/zh/index.html","zh")+"\nOnly insert into actual verified Chinese pages, adjusting relative path for nested pages.\n").encode()
     files["start.py"]=START.replace("/navigator-lab/","/navigator/").replace("/navigator/index.html?lang=ru","/v3/ru/index.html",1).encode()
-    files["START-HERE-RU.md"]=("""# SalutRussie — макет интеграции 0.66
+    files["START-HERE-RU.md"]=("""# SalutRussie — макет интеграции 0.67
 
 Только локальная проверка. Не публиковать. Вымышленные данные.
 Распакуйте архив, в Терминале перейдите в папку и выполните python3 start.py.
@@ -159,5 +159,5 @@ http://127.0.0.1:8765/navigator/index.html?lang=ru
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--out",default="navigator-staging/SalutRussie-Navigator-Integration-0.66.zip")
+    parser.add_argument("--out",default="navigator-staging/SalutRussie-Navigator-Integration-0.67.zip")
     build(parser.parse_args().out)
