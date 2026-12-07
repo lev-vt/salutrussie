@@ -132,7 +132,8 @@ def main(browser):
     check("RVP expiry shown","2027-10-15" in page.locator("#profileFacts").inner_text())
     reflow(page,"repeat RVP result")
     shot(page,"repeat-702-result")
-    page.locator("#summary").locator("..").locator("summary").click()
+    if not page.locator("#summary").is_visible():
+        page.locator("#summary").locator("..").locator("summary").click()
     edit_index=page.evaluate("E.steps(answers).findIndex(q=>q.id==='rvpBasis')")
     page.locator("#summary li").nth(edit_index).locator("button").click()
     check("edit RVP basis",current(page)["id"]=="rvpBasis")
