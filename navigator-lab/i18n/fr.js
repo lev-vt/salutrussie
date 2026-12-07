@@ -41,7 +41,10 @@ const NavigatorFrench={
     "achievements": "Avez-vous des réalisations professionnelles, scientifiques, économiques ou autres significatives ?",
     "recognitionDate": "Quand le document officiel de reconnaissance a-t-il été délivré ou reçu ?",
     "targetRegion": "Dans quelle région de Russie envisagez-vous de vivre ou de travailler ?",
-    "filingDate": "Quand envisagez-vous de déposer votre demande ou de déménager ?"
+    "filingDate": "Quand envisagez-vous de déposer votre demande ou de déménager ?",
+    "rvpBasis": "Sur quel fondement votre RVP actuel a-t-il été délivré ?",
+    "rvpPreference": "Quelle prochaine étape souhaitez-vous étudier en priorité ?",
+    "repeatFilingDate": "Quand envisagez-vous de déposer une nouvelle demande de RVP ?"
   },
   "options": {
     "65": "65 ans",
@@ -180,7 +183,12 @@ const NavigatorFrench={
     "Permanent settlement": "Installation permanente",
     "Russian citizenship eventually": "À terme, la nationalité russe",
     "I have not decided": "Je n’ai pas encore décidé",
-    "None": "Aucun"
+    "None": "Aucun",
+    "Under Decree 702": "En vertu du décret n° 702",
+    "On another basis": "Sur un autre fondement",
+    "Apply for another RVP under Decree 702": "Demander un nouveau RVP en vertu du décret n° 702",
+    "Transition to VNZh": "Passer au VNZh",
+    "Compare both options": "Comparer les deux options"
   },
   "titles": {
     "rvp.quota": "Demande de RVP dans le cadre du quota",
@@ -651,7 +659,18 @@ const NavigatorFrench={
     "Check a special citizenship pathway": "Examiner un parcours particulier d’acquisition de la nationalité",
     "Establish the required residence or special status": "Établir le statut de résidence ou le statut particulier requis",
     "Check the specific entry, stay or work conditions": "Vérifier les conditions précises d’entrée, de séjour ou de travail",
-    "DEVELOPMENT PROTOTYPE 0.35.": "PROTOTYPE EN DÉVELOPPEMENT 0.35."
+    "DEVELOPMENT PROTOTYPE 0.35.": "PROTOTYPE EN DÉVELOPPEMENT 0.35.",
+    "You reported an existing RVP issued under Decree 702.": "Vous avez déclaré détenir un RVP délivré en vertu du décret n° 702.",
+    "Check the basis and expiry of your RVP": "Vérifier le fondement et la date d’expiration de votre RVP",
+    "Verify the issuance decision and actual permit expiry. Do not infer the basis from citizenship or registration.": "Vérifiez la décision de délivrance et l’expiration effective du permis. Ne déduisez pas le fondement de la nationalité ou de l’enregistrement migratoire.",
+    "Review the planned application date": "Examiner la date de dépôt envisagée",
+    "Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.": "Comparez l’expiration effective du permis à la date de dépôt envisagée et vérifiez individuellement la période légale. Aucun délai ni droit n’est calculé ici.",
+    "Repeat RVP under Decree 702": "Nouvelle demande de RVP en vertu du décret n° 702",
+    "Current RVP basis": "Fondement du RVP actuel",
+    "Current permit expiry": "Expiration du permis actuel",
+    "Preferred next step": "Prochaine étape souhaitée",
+    "Planned repeat application date": "Date envisagée de la nouvelle demande",
+    "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTYPE EN DÉVELOPPEMENT 0.44."
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",
@@ -694,7 +713,10 @@ const NavigatorFrench={
     "achievements": "Facultatif. Les réalisations seules ne confirment aucun droit.",
     "recognitionDate": "Date connue uniquement, sans numéro de document.",
     "targetRegion": "Région ou ville uniquement, sans adresse.",
-    "filingDate": "Date approximative si connue. Elle ne confirme aucun droit."
+    "filingDate": "Date approximative si connue. Elle ne confirme aucun droit.",
+    "rvpBasis": "Vérifiez la décision de délivrance. La nationalité seule ne détermine pas le fondement du permis.",
+    "rvpPreference": "Il s’agit d’une préférence, non d’une preuve d’admissibilité. Les deux voies restent conditionnelles.",
+    "repeatFilingDate": "Date de dépôt envisagée, facultative, et non date de voyage ou de rendez-vous. Aucun délai légal n’est calculé automatiquement."
   }
 };
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorFrench;
