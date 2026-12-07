@@ -26,7 +26,7 @@ function makeRouteEngine(data){
  const urgent=a=>a.riskScreen==="current"||a.primaryGoal==="status";
  const riskUnclear=a=>["unknown","prefer_not"].includes(a.riskScreen)||a.riskScreen==="past";
  const R={
- "rvp.decree702":{test:(a,c,p)=>any(c,data.sharedValuesCodes)||any(p,data.sharedValuesCodes),reason:"A reported citizenship or permanent residence matches the screening list.",pending:"Verify nationality/residence documents, the country connection, programme conditions and admissibility.",priority:90},
+ "rvp.decree702":{test:(a,c,p)=>(a.currentStatus==="rvp"&&a.rvpBasis==="702")||any(c,data.sharedValuesCodes)||any(p,data.sharedValuesCodes),reason:"A reported citizenship or permanent residence matches the screening list.",pending:"Verify nationality/residence documents, the country connection, programme conditions and admissibility.",priority:90},
  "rvp.kzmdua":{test:(a,c)=>any(c,["KZ","MD","UA"]),reason:"Reported citizenship matches a nationality-based screening ground.",pending:"Check the relevant law and documents; compare direct permanent residence.",priority:65},
  "vnzh.kzmdua":{test:(a,c)=>any(c,["KZ","MD","UA"]),reason:"Reported citizenship matches a direct residence screening ground.",pending:"Verify citizenship and all applicable conditions.",priority:95},
  "vnzh.belarus":{test:(a,c)=>any(c,["BY"]),reason:"Reported Belarusian citizenship.",pending:"Verify treaty applicability and documents.",priority:95},
@@ -108,7 +108,7 @@ function makeRouteEngine(data){
    if(short&&/^(rvp|rvpo|vnzh|cit)\./.test(r.id))relevance-=120;
    if(manual)relevance=0;
    const pending=rule?.pending||"Verify the applicable provision, facts, documents and exceptions.";
-   return {...r,state,relevance,reason:match?rule.reason:prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
+   return {...r,state,relevance,reason:match?(r.id==="rvp.decree702"&&a.currentStatus==="rvp"&&a.rvpBasis==="702"?"You reported an existing RVP issued under Decree 702.":rule.reason):prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
   }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
   const candidates=items.filter(x=>["reported_match","future_option"].includes(x.state));
   const top=urgent(a)||reviewReasons.length?[]:candidates.filter(x=>!short||/^(entry|stay)\./.test(x.id)).slice(0,4);
