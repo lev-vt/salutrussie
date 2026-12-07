@@ -1,5 +1,8 @@
 "use strict";
 const NavigatorRussianStrings={
+  "Check a subsequent RVP application":"Проверить повторное получение РВП",
+  "Check your legal starting position":"Проверить исходный миграционный статус",
+  "Check and apply for permanent residence (VNZh)":"Проверить основание и подать на ВНЖ",
   "Under Decree 702": "По Указу № 702",
   "On another basis": "По другому основанию",
   "Apply for another RVP under Decree 702": "Повторно получить РВП по Указу № 702",
