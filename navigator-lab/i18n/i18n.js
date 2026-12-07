@@ -1,5 +1,9 @@
 "use strict";
 const NavigatorRussianStrings={
+  "You reported citizenship of a former Soviet republic and completed Russian education.": "Вы указали гражданство бывшей республики СССР и завершённое обучение в России.",
+  "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "Проверьте получение профессионального образования в российской государственной организации и соответствие программы; сравните основания для прямого ВНЖ.",
+  "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "После завершения соответствующего обучения с РВПО проверьте трёхлетний период подачи заявления и обеспечьте самостоятельное законное основание пребывания. Истечение РВПО само по себе не препятствует этому маршруту; автоматического права на трёхлетнее пребывание нет.",
+  "DEVELOPMENT PROTOTYPE 0.46.": "ПРОТОТИП В РАЗРАБОТКЕ 0.46.",
   "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "Указанная дата подачи предшествует вступлению новой нормы в силу либо приходится на день окончания РВП или более позднюю дату. Индивидуально проверьте даты и законность проживания, прежде чем рассчитывать на повторную выдачу.",
   "Check a subsequent RVP application":"Проверить повторное получение РВП",
   "Check your legal starting position":"Проверить исходный миграционный статус",
@@ -19,7 +23,7 @@ const NavigatorRussianStrings={
   "Current permit expiry": "Дата окончания действующего разрешения",
   "Preferred next step": "Предпочтительный следующий шаг",
   "Planned repeat application date": "Планируемая дата повторной подачи",
-  "DEVELOPMENT PROTOTYPE 0.45.": "ПРОТОТИП В РАЗРАБОТКЕ 0.45.",
+  "DEVELOPMENT PROTOTYPE 0.46.": "ПРОТОТИП В РАЗРАБОТКЕ 0.46.",
   "Skip to main content": "Перейти к основному содержанию",
   "Immigration Navigator · Lab": "Миграционный навигатор · Прототип",
   "SalutRussie Immigration Navigator": "Миграционный навигатор SalutRussie",
@@ -552,8 +556,8 @@ const NavigatorI18n=(()=>{
   if(typeof s!=="string"||!s.trim())return s;
   const t=s.trim();
   if(lang!=="zh"){
-   if(t==="DEVELOPMENT PROTOTYPE 0.45."){
-    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.45.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.45.",de:"ENTWICKLUNGSPROTOTYP 0.45.",es:"PROTOTIPO EN DESARROLLO 0.45."};
+   if(t==="DEVELOPMENT PROTOTYPE 0.46."){
+    const labels={ru:"ПРОТОТИП В РАЗРАБОТКЕ 0.46.",fr:"PROTOTYPE EN DÉVELOPPEMENT 0.46.",de:"ENTWICKLUNGSPROTOTYP 0.46.",es:"PROTOTIPO EN DESARROLLO 0.46."};
     if(labels[lang])return s.replace(t,labels[lang]);
    }
    return base.translate(lang,s);
