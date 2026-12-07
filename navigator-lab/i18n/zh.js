@@ -693,7 +693,16 @@ const NavigatorChinese={
     "Verify birth in the RSFSR and former Soviet citizenship; residence alone is not sufficient for this VNZh ground.": "请核查是否出生于俄罗斯苏维埃联邦社会主义共和国及曾拥有苏联国籍；仅曾居住不足以构成该永久居留依据。",
     "Verify birth or permanent residence in the RSFSR, former Soviet citizenship and current permanent residence in Russia.": "请核查是否出生或永久居住于俄罗斯苏维埃联邦社会主义共和国、曾拥有苏联国籍及目前在俄罗斯永久居住的情况。",
     "Check whether Decree 821 applies: it sets additional requirements for certain applications by legally capable men aged 18–65, with an exception for Belarusian citizens. Individual review is required.": "请核查第821号总统令是否适用：该令对18至65岁具有民事行为能力的男性的某些申请规定了附加要求，白俄罗斯公民除外。须进行个别审查。",
-    "DEVELOPMENT PROTOTYPE 0.47.": "开发原型 0.47。"
+    "DEVELOPMENT PROTOTYPE 0.47.": "开发原型 0.47。",
+    "Verify the HQS work permit and employer. The initial VNZh is linked to the permit. From 1 March 2027, the general remuneration threshold is RUB 717,000 per month; qualifying categories have a RUB 358,500 threshold. Check the applicable category, indexation and transition rules.": "请核查高技能专家（HQS）的工作许可及雇主。首次VNZh与工作许可期限相关。自2027年3月1日起，一般报酬门槛为每月717,000卢布，符合条件的类别为358,500卢布。请核查类别、指数调整及过渡规定。",
+    "Verify at least two years of work as HQS, residence under an HQS-based VNZh and statutory tax conditions. An existing VNZh and HQS status alone do not prove eligibility.": "请核查至少两年的HQS工作经历、依据HQS取得VNZh后的居住情况及法定税务条件。仅持有VNZh和HQS身份不足以证明资格。",
+    "Verify the operative profession list, at least one year of continuous qualifying work immediately before filing, current employment and accrued insurance contributions. From 23 January 2027 the list authority changes under Law 255-FZ; the November 2026 draft is not an operative list.": "请核查现行职业清单、申请前至少连续一年符合条件的工作、提交申请时的就业情况及已计提的保险费。自2027年1月23日起依据第255-FZ号法律变更清单主管机关；2026年11月草案不是现行清单。",
+    "Verify specialist duties, the qualifying employment or services contract and employer accreditation. The technology-innovation special economic zone exception and post-termination or accreditation-loss rules require individual review.": "请核查信息技术专家的职责、符合条件的劳动或服务合同及雇主认证。技术创新型经济特区居民企业的例外，以及合同终止或失去认证的规定，须个别审查。",
+    "Compare four alternative criteria: RUB 15 million in qualifying regional social projects; a qualifying own company with annual taxes and contributions of at least RUB 4 million; RUB 30 million in a qualifying existing company with prior-year taxes and contributions of at least RUB 6 million; or qualifying property with cadastral values of at least RUB 50 million in Moscow, RUB 20 million in the Far Eastern Federal District or RUB 25 million elsewhere. Verify time periods, ownership, encumbrances and official assessment; budget alone is insufficient.": "比较四项备选标准：向符合条件的地区社会项目投资至少1,500万卢布；符合条件的自有公司每年缴纳税费及保险费至少400万卢布；向符合条件的现有公司投资至少3,000万卢布且公司上一年度税费及保险费至少600万卢布；或符合条件的不动产，莫斯科地籍价值至少5,000万卢布、远东联邦区至少2,000万卢布、其他地区至少2,500万卢布。请核查期限、所有权、权利负担及官方评估；仅有预算不足以证明资格。",
+    "You reported existing HQS status and VNZh.": "您报告已拥有HQS身份及VNZh。",
+    "Check indefinite VNZh after HQS status": "核查HQS身份后的无限期VNZh",
+    "Company registration or ownership alone does not grant a right to stay or work. Check the intended role, lawful stay and work authorization separately.": "注册或拥有公司本身并不赋予停留或工作权利。请分别核查拟任职务、合法停留及工作许可。",
+    "DEVELOPMENT PROTOTYPE 0.48.": "开发原型 0.48。"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
