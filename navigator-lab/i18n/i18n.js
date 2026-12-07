@@ -1,5 +1,6 @@
 "use strict";
 const NavigatorRussianStrings={
+  "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "Указанная дата подачи предшествует вступлению новой нормы в силу либо приходится на день окончания РВП или более позднюю дату. Индивидуально проверьте даты и законность проживания, прежде чем рассчитывать на повторную выдачу.",
   "Check a subsequent RVP application":"Проверить повторное получение РВП",
   "Check your legal starting position":"Проверить исходный миграционный статус",
   "Check and apply for permanent residence (VNZh)":"Проверить основание и подать на ВНЖ",
