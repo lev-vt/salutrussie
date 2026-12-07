@@ -38,4 +38,9 @@ A.ok(!get({russianRoots:["ancestor"]},"vnzh.ancestry").pending.includes("Decree 
 const a={...base,"familyStatus:child":["russian"],familyDetail:["sole_parent"]},screen=R.evaluate(a),m=M.build(a,screen);
 A.ok([m.primary,...m.alternatives].some(x=>x?.anchor==="vnzh.sole_parent"));
 A.equal(R.evaluate({...a,ageBand:"14_17"}).reviewRequired,true);
+const G=require("../guide/guide-engine.js"),L=require("../guide/guide-i18n.js");
+const familyProfile={...base,primaryGoal:"citizenship",currentStatus:"vnzh","familyStatus:parent":["russian"],"familyResidence:parent":["permanent"]};
+const rs=R.evaluate(familyProfile),rm=M.build(familyProfile,rs),rv=V.build(familyProfile,rs,rm),g=G.build({result:rv,roadmap:rm,screen:rs});
+A.equal(g.previewAllowed,true);A.ok(g.strategy.pending.endsWith("Individual review is required."));A.ok(g.stages.some(x=>x.purpose.includes("Decree 821")&&x.purpose.endsWith("Individual review is required.")));A.equal(g.issuanceAllowed,false);
+for(const lang of ["ru","fr","de","es","zh"]){const local=L.localize(lang,g,rm,rv);A.notEqual(local.strategy.pending,g.strategy.pending);A.ok(!local.strategy.pending.includes("Individual review is required."));A.ok(local.stages.every(x=>!x.purpose.includes("Individual review is required.")));}
 console.log("Family and origin targeted checks passed");
