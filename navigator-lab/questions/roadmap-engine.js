@@ -8,6 +8,7 @@ function makeRoadmapEngine(data){
  const verify=()=>step("verify","Check your legal starting position","Проверить исходный миграционный статус","Confirm documents, applicable law, admissibility and any existing restrictions. No status is assumed.",[],"review");
  const entry=(id="entry")=>step(id,"Confirm entry or lawful stay","Проверить законный въезд или пребывание","If abroad, verify the appropriate entry procedure before travel. If already in Russia, check current lawful stay and whether applying in Russia is possible.",[]);
  const permanent=(ref="vnzh.general_rvp")=>step("vnzh","Check and apply for permanent residence (VNZh)","Проверить основание и подать на ВНЖ","Confirm the independent or transition ground, applicable residence period, filing window and restrictions. Approval is not assumed.",[ref]);
+ const permanentAfterStudy=()=>step("vnzh","Check and apply for permanent residence (VNZh)","Проверить основание и подать на ВНЖ","After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.",["rvpo.to_vnzh"]);
  const generalCit=()=>step("citizenship","Check citizenship requirements","Проверить условия получения гражданства","Compare any independent simplified grounds first. If none applies, assess the ordinary route, including the statutory residence period after VNZh.",["cit.general"]);
  const directCit=(ref)=>step("citizenship","Check the specific citizenship procedure","Проверить специальное основание гражданства","Confirm residence prerequisites, all statutory conditions and documentation; a residence permit alone does not establish this right.",[ref]);
  const rvp=(ref)=>step("rvp","Check and apply for temporary residence (RVP)","Проверить основание и подать на РВП","Verify the specific legal ground, documents, admissibility and applicable filing procedure.",[ref]);
@@ -37,7 +38,7 @@ function makeRoadmapEngine(data){
     let prep=[];
     if(id==="vnzh.investor")prep=[step("investment","Assess a qualifying investment or business criterion","Проверить инвестиционный или предпринимательский критерий","Compare the statutory alternatives and evidence before committing funds. Budget or property ownership alone is insufficient.",[id])];
     if(id==="vnzh.decree883_principal")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite; achievements alone do not establish it.",[id])];
-    add("direct_"+id,"Direct permanent residence — "+r.en,"Прямой ВНЖ — "+r.ru,id,finish([verify(),entry(),...prep,permanent(id)],a),{priority:score(id)+(long(a)?12:0)});
+    add("direct_"+id,"Direct permanent residence — "+r.en,"Прямой ВНЖ — "+r.ru,id,finish([verify(),entry(),...prep,(id==="rvpo.to_vnzh"?permanentAfterStudy():permanent(id))],a),{priority:score(id)+(long(a)?12:0)});
    }
    if(existingRvp){
     const basisUnknown=!["702","other"].includes(a.rvpBasis);
@@ -60,7 +61,7 @@ function makeRoadmapEngine(data){
      if(long(a)&&!cit(a)&&a.goalDetail!=="vnzh")add("shared_values_vnzh","Decree 702 with possible transition to VNZh","Указ № 702 с возможным переходом на ВНЖ","rvp.decree702",[...steps,permanent()],{priority:score("rvp.decree702")-5});
      if(long(a)&&a.goalDetail!=="vnzh")add("shared_values_repeat","Multi-year stay through Decree 702","Многолетнее проживание по Указу № 702","rvp.decree702",[...steps,step("repeat702","Check a subsequent RVP application","Проверить повторное получение РВП","Enacted rule recorded from "+data.repeat702+". Verify filing-date law and the six-to-four-month window before expiry. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed.",["rvp.decree702"])],{priority:score("rvp.decree702")+(cit(a)?-18:3),alternativeGoal:cit(a)});
     }
-    for(const id of ["rvp.marriage","rvp.compatriot","rvp.kzmdua","rvp.decree883_principal","rvp.quota"]){
+    for(const id of ["rvp.marriage","rvp.compatriot","rvp.kzmdua","rvp.ex_ussr_education","rvp.decree883_principal","rvp.quota"]){
      const r=get(id);if(!r)continue;
      // Prospective 883 requires prior recognition, not a direct application based on achievements.
      const prep=id==="rvp.decree883_principal"&&r.state==="future_option"?[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite.",[id])]:[];
@@ -68,13 +69,13 @@ function makeRoadmapEngine(data){
     }
    }
    if(existingRvpo){
-    plans.push(mk("existing_rvpo","Continue from your existing RVPO","Продолжить маршрут с имеющегося РВПО",null,finish([verify(),step("graduate","Check completion of qualifying education","Проверить окончание соответствующего обучения","Confirm programme, dates, current status and any change or transfer.",["rvpo.initial"]),permanent("rvpo.to_vnzh")],a),{priority:115,basisState:"reported_status"}));
+    plans.push(mk("existing_rvpo","Continue from your existing RVPO","Продолжить маршрут с имеющегося РВПО",null,finish([verify(),step("graduate","Check completion of qualifying education","Проверить окончание соответствующего обучения","Confirm programme, dates, current status and any change or transfer.",["rvpo.initial"]),permanentAfterStudy()],a),{priority:115,basisState:"reported_status"}));
    }else if(!existingRvp){
     if(get("rvpo.initial")){
      const steps=[verify()];
      if(!has(a,"educationFacts","current"))steps.push(step("admission","Select a qualifying programme and obtain admission","Выбрать подходящую программу и поступить","Confirm institution, programme, study form and admission requirements.",["entry.study"]),entry("student_entry"));
      steps.push(step("rvpo","Check and apply for RVPO","Проверить основание и подать на РВПО","Verify qualifying current enrolment and documents.",["rvpo.initial"]));
-     if(long(a))steps.push(step("graduate","Complete qualifying education","Окончить соответствующее обучение","Check completion documents and maintain lawful status throughout.",["rvpo.initial"]),permanent("rvpo.to_vnzh"));
+     if(long(a))steps.push(step("graduate","Complete qualifying education","Окончить соответствующее обучение","Check completion documents and maintain lawful status throughout.",["rvpo.initial"]),permanentAfterStudy());
      add("education","Education-based pathway","Образовательный маршрут","rvpo.initial",finish(steps,a),{priority:score("rvpo.initial")+8});
     }
    }
