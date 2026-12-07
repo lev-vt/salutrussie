@@ -1,5 +1,6 @@
 "use strict";
 const NavigatorRussianStrings={
+  "Compatriot resettlement programme (ordinary or unspecified status)": "Программа переселения соотечественников (обычный или неуточнённый статус)",
   "Verify the principal's recognition letter from the Ministry of Internal Affairs and its receipt date. Apply before one year expires; a recommendation or achievements alone do not suffice. The 30-day residence decision period starts after filing the required documents.": "Проверьте письмо МВД о признании основного заявителя и дату его получения. Подайте заявление до истечения года; рекомендации или достижений недостаточно. Срок рассмотрения заявления на РВП или ВНЖ в 30 дней отсчитывается после подачи необходимых документов.",
   "Verify the family relationship under paragraph 6 of Decree 883 and the principal's valid recognition, receipt date and residence status. Annulment of the principal's permit may affect family permits.": "Проверьте родство по пункту 6 Указа № 883, действительность признания основного заявителя, дату получения письма и его статус проживания. Аннулирование разрешения основного заявителя может повлечь аннулирование разрешений семьи.",
   "Verify official repatriate status, not merely ancestry or ordinary programme participation. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Проверьте официальный статус репатрианта, а не только происхождение или обычное участие в программе. Возможен прямой ВНЖ; уточните регион и порядок подачи по п. 5.2 ст. 8.",
@@ -376,7 +377,7 @@ const NavigatorRussianNotes={
   "investmentBudget": "Необязательный ориентир, не подтверждение права.",
   "specialStatus": "Укажите только имеющийся статус.",
   "achievements": "Необязательный ответ. Достижения сами по себе не подтверждают право.",
-  "recognitionDate": "Укажите известную дату, без номера документа.",
+  "recognitionDate": "Укажите дату фактического получения письма МВД, а не дату выдачи. Для члена семьи — дату получения письма основным заявителем.",
   "targetRegion": "Только регион или город, без адреса.",
   "filingDate": "Приблизительная дата, если известна. Она не подтверждает право."
 };
