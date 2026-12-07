@@ -1,0 +1,65 @@
+name: Six-language REG.RU release candidate
+on:
+  push:
+    branches:
+      - zh-development
+    paths:
+      - '.github/workflows/zh-production-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/zh-development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check reviewed site source is unchanged
+        run: |
+          git fetch --no-tags --depth=1 origin f64d13e96380624a9b5d9cae9950073856f2cb66
+          git diff --exit-code f64d13e96380624a9b5d9cae9950073856f2cb66 HEAD -- v3 v3-release
+      - name: Unit tests and source audit
+        run: |
+          python -m unittest discover -s v3-release -p 'test_*.py' -v
+          python v3-release/audit_zh_source.py
+      - name: Check out previously tested five-language source
+        uses: actions/checkout@v4
+        with:
+          ref: 51b7d72598c7bd6b1c5061c25efdf601f9003152
+          path: baseline
+          persist-credentials: false
+      - name: Generate and validate local baseline
+        run: |
+          python baseline/v3-release/prepare_seo.py --source baseline/v3 --output baseline-simulation --site-url https://salutrussie.ru/ --enable-indexing
+          python baseline/v3-release/validate_release.py --root baseline-simulation --site-url https://salutrussie.ru/ --indexable
+      - name: Assemble and validate indexable candidate for manual deployment
+        run: |
+          python v3-release/prepare_seo.py --source v3 --output release-production --site-url https://salutrussie.ru/ --enable-indexing
+          python v3-release/validate_release.py --root release-production --site-url https://salutrussie.ru/ --indexable
+          python v3-release/compare_zh_seo.py --old baseline-simulation --new release-production
+      - name: Package and verify exact candidate
+        run: |
+          python v3-release/audit_review.py --root release-production --archive SalutRussie-V3.3-ZH-production.zip --indexable
+          sha256sum SalutRussie-V3.3-ZH-production.zip | tee SHA256SUMS.txt
+          unzip -tq SalutRussie-V3.3-ZH-production.zip
+          unzip -q SalutRussie-V3.3-ZH-production.zip -d verify-archive
+          python v3-release/validate_release.py --root verify-archive --site-url https://salutrussie.ru/ --indexable
+          git rev-parse HEAD > SOURCE-COMMIT.txt
+      - name: Preserve candidate and reports for manual handoff only
+        uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-V3.3-ZH-production-candidate
+          path: |
+            SalutRussie-V3.3-ZH-production.zip
+            SHA256SUMS.txt
+            SOURCE-COMMIT.txt
+            zh-audit-report.json
+            zh-seo-comparison.json
+          if-no-files-found: error
+          retention-days: 14
