@@ -78,7 +78,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.child_parent_vnzh",
@@ -99,7 +100,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.child_joint",
@@ -120,7 +122,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.russian_family",
@@ -141,7 +144,8 @@
       "manualReview": true,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.adult_joint",
@@ -205,7 +209,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.rehabilitation",
@@ -523,7 +528,8 @@
       "manualReview": true,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.sole_parent",
@@ -544,7 +550,8 @@
       "manualReview": false,
       "ordinaryRvpRequired": false,
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "vnzh.general_rvp",
