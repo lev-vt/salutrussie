@@ -46,8 +46,10 @@ function makeRoadmapEngine(data){
     if(a.rvpBasis==="702"){
      const repeat=step("repeat702","Check a subsequent RVP application","Проверить повторное получение РВП","Enacted rule recorded from "+data.repeat702+". Verify filing-date law and the six-to-four-month window before expiry. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed.",["rvp.decree702"]);
      const dates=step("verify","Review the planned application date","Проверить планируемую дату подачи","Compare the actual permit expiry with the planned filing date and verify the statutory window individually. No deadline or eligibility is calculated here.",["rvp.decree702"],"review");
-     const preferRepeat=a.rvpPreference==="repeat"&&!cit(a)&&a.goalDetail!=="vnzh";
-     add("existing_702_repeat","Repeat RVP under Decree 702","Повторное получение РВП по Указу № 702","rvp.decree702",[checkBasis,dates,repeat],{priority:preferRepeat?score("vnzh.general_rvp")+35:score("vnzh.general_rvp")-5,basisState:"reported_status",alternativeGoal:cit(a)||a.goalDetail==="vnzh"});
+     const knownDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+     const dateConflict=knownDate(a.repeatFilingDate)&&(a.repeatFilingDate<data.repeat702||knownDate(a.statusDates)&&a.repeatFilingDate>=a.statusDates);
+     const preferRepeat=a.rvpPreference==="repeat"&&!cit(a)&&a.goalDetail!=="vnzh"&&!dateConflict;
+     add("existing_702_repeat","Repeat RVP under Decree 702","Повторное получение РВП по Указу № 702","rvp.decree702",[checkBasis,dates,repeat],{priority:preferRepeat?score("vnzh.general_rvp")+35:score("vnzh.general_rvp")-5,basisState:"reported_status",alternativeGoal:cit(a)||a.goalDetail==="vnzh"||dateConflict});
     }
    }
    if(!existingRvp&&!existingRvpo){
@@ -97,7 +99,8 @@ function makeRoadmapEngine(data){
    if(cit(a)&&!ids.includes("citizenship"))plan.alternativeGoal=true;
   }
   const selected=plans.filter(x=>!x.alternativeGoal);
-  const primary=undecided?null:selected[0]||null;
+  const compareExisting=existingRvp&&a.rvpBasis==="702"&&a.rvpPreference==="compare"&&!cit(a)&&a.goalDetail!=="vnzh";
+  const primary=undecided||compareExisting?null:selected[0]||null;
   const represented=new Set(plans.flatMap(x=>[x.anchor,...x.steps.flatMap(s=>s.refs)].filter(Boolean)));
   const unplanned=candidates.filter(r=>!represented.has(r.id)).map(r=>r.id);
   return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary,alternatives:plans.filter(x=>x.id!==primary?.id),nextActions:[verify()],unplanned,notice:undecided?"Your final goal is not yet fixed; compare options rather than choosing a single strategy.":"All steps are conditional. The order is a product heuristic, not a legal decision. Other routes remain accessible in the pathway list."};
