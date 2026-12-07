@@ -18,17 +18,23 @@
     "decree702": {
       "title": "Указ Президента РФ 19.08.2024 № 702",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_483573/",
-      "asOf": "2026-12-06"
+      "asOf": "2026-12-07",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202408190001",
+      "officialTextOpened": false
     },
     "list702": {
       "title": "Распоряжение Правительства РФ 17.09.2024 № 2560-р, перечень",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_486303/7790c4f02063a3c80b383c093380a2309464a6fb/",
-      "asOf": "2026-12-06"
+      "asOf": "2026-12-07",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202409200036",
+      "officialTextOpened": false
     },
     "consular702": {
       "title": "Консульский отдел Посольства РФ в Ирландии, визы по Указу 702",
       "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/",
-      "asOf": "2026-12-06"
+      "asOf": "2026-12-07",
+      "officialTextOpened": true,
+      "scope": "local_consular_guidance"
     },
     "decree883": {
       "title": "Указ Президента РФ 02.12.2025 № 883 и Положение",
@@ -58,8 +64,10 @@
     "law314": {
       "title": "Федеральный закон от 04.08.2026 № 314-ФЗ, ст. 1 п. 2, п. 3 подп. г; ст. 3",
       "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
-      "asOf": "2026-12-06",
-      "effectiveFrom": "2027-02-01"
+      "asOf": "2026-12-07",
+      "effectiveFrom": "2027-02-01",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202608040017",
+      "officialTextOpened": false
     },
     "law6future": {
       "title": "115-ФЗ, ст. 6, редакция с 01.02.2027",
@@ -145,11 +153,12 @@
     "taiwanNote": "TW corresponds to the entry Taiwan (China) in the order.",
     "rule": "Country match is a screening condition, not eligibility. Statelessness and residence require separate handling.",
     "audit": {
-      "reviewedOn": "2026-12-06",
+      "reviewedOn": "2026-12-07",
       "matchingEntries": 47,
       "sourceUrl": "https://meganorm.ru/mega_doc/dop1/103/ukaz_prezidenta_rf_ot_19_08_2024_N_702_ob_okazanii/0/rasporyazhenie_pravitelstva_rf_ot_17_09_2024_N_2560-r_ob.html",
       "territoryMappingPending": true,
-      "candidateOnly": true
+      "candidateOnly": true,
+      "corroborationUrl": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/"
     }
   },
   "routes": [
@@ -453,7 +462,8 @@
           ],
           "provisions": [
             "115-ФЗ ст. 6 п. 5.2",
-            "115-ФЗ ст. 6.1 п. 9"
+            "115-ФЗ ст. 6.1 п. 9",
+            "115-ФЗ ст. 7 п. 1.8"
           ],
           "requires": [
             "previousRvpIssuedUnder702",
@@ -463,7 +473,8 @@
           ],
           "filingWindowMonthsBeforeExpiry": {
             "earliest": 6,
-            "latest": 4
+            "latest": 4,
+            "boundariesInclusive": true
           },
           "initialAndRepeatPermitDefaultYears": 3,
           "illustrativeTotalYears": 6,
@@ -472,9 +483,12 @@
           "approved": false,
           "executable": false,
           "previousPermitInvalidatedOnNewIssuance": true,
-          "transitionSource": "314-ФЗ ст. 1 п. 4 подп. б"
+          "transitionSource": "314-ФЗ ст. 1 п. 4 подп. б",
+          "guaranteedTotalYears": null,
+          "implementationGap": "Existing RVP legal basis and exact expiry not yet verified by the questionnaire; no automated deadline or eligibility."
         }
-      ]
+      ],
+      "sourceAuditRef": "source-audit.json#targetedAudits.decree702_20261207"
     },
     {
       "id": "rvp.decree883_principal",
