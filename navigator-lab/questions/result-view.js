@@ -13,6 +13,12 @@ function makeResultView(){
   const plan=p=>({id:p.id,title:p.en,steps:p.steps||[],basis:p.basisState==="reported_status"?"Based on your reported existing status":p.basisState==="reported_match"?"Based on a reported circumstance":p.basisState==="future_option"?"Based on your stated plans":"Conditional strategy",objective:p.alternativeGoal?"Different or partial objective":"Strategy to check",reason:routes.get(p.anchor)?.reason||"Review your reported circumstances and documents.",pending:routes.get(p.anchor)?.pending||"Verify the applicable conditions and documents."});
   const profile=[["Main goal",goals[a.primaryGoal]||"Not specified"],["Citizenship(s)",safe(a.citizenships)],["Current location",a.location==="ru"?"In Russia":a.location==="abroad"?"Outside Russia":"Not specified"],["Current Russian status",statuses[a.currentStatus]||"Not specified"]];
   if(a.permanentResidence&&!missing(a.permanentResidence))profile.push(["Permanent residence abroad",a.permanentResidence==="none"?"None reported":safe(a.permanentResidence)]);
+  if(a.currentStatus==="rvp"){
+   profile.push(["Current RVP basis",a.rvpBasis==="702"?"Under Decree 702":a.rvpBasis==="other"?"On another basis":"Not specified"]);
+   profile.push(["Current permit expiry",safe(a.statusDates)]);
+   if(a.rvpBasis==="702"&&a.rvpPreference)profile.push(["Preferred next step",({repeat:"Apply for another RVP under Decree 702",vnzh:"Transition to VNZh",compare:"Compare both options"})[a.rvpPreference]||"Not specified"]);
+   if(a.rvpBasis==="702"&&a.repeatFilingDate)profile.push(["Planned repeat application date",safe(a.repeatFilingDate)]);
+  }
   const unresolved=[...new Set([...(screen.countryScreen?.citizenships?.unresolved||[]),...(screen.countryScreen?.permanentResidence?.unresolved||[])])];
   const next=urgent?(roadmap.nextActions||[]):primary?primary.steps.slice(0,2):(roadmap.nextActions||[]);
   const mode=urgent?"urgent":primary?"strategy":alternatives.length?"compare":"review";
