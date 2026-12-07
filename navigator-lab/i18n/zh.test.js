@@ -12,3 +12,41 @@ for(const [name,code] of [["中国","CN"],["法国","FR"],["哈萨克斯坦","KZ
 assert.deepEqual(R.countryScreen("中国, 法国").codes,["CN","FR"]);
 const links=M.forRoute("rvp.decree702","zh").items;assert.ok(links.length&&links.every(x=>x.href.includes("/en/")));
 console.log("Simplified Chinese partial localization checks passed");
+
+const RM=require("../questions/roadmap-engine.js"),V=require("../questions/result-view.js"),C=require("../questions/card-view.js"),S=require("../commerce/service-engine.js"),SD=require("../commerce/service-data.js");
+const profiles=[
+ {primaryGoal:"settle",citizenships:"法国"},
+ {primaryGoal:"settle",citizenships:"中国"},
+ {primaryGoal:"settle",citizenships:"哈萨克斯坦"},
+ {primaryGoal:"settle",citizenships:"白俄罗斯"},
+ {primaryGoal:"settle",citizenships:"尼日利亚",permanentResidence:"德国"},
+ {primaryGoal:"citizenship",currentStatus:"vnzh",citizenships:"法国"},
+ {primaryGoal:"settle",currentStatus:"rvp",citizenships:"印度"},
+ {primaryGoal:"settle",currentStatus:"rvpo",citizenships:"尼日利亚"},
+ {primaryGoal:"workStudy",goalDetail:"study",horizon:"citizenship",citizenships:"中国"},
+ {primaryGoal:"businessInvestment",goalDetail:"investment",horizon:"multi",investmentFacts:["invest"],citizenships:"中国"},
+ {primaryGoal:"businessInvestment",goalDetail:"business",investmentFacts:["own"]},
+ {primaryGoal:"temporary",goalDetail:"visit",horizon:"short",citizenships:"中国"},
+ {primaryGoal:"settle",riskScreen:"current",citizenships:"法国"},
+ {primaryGoal:"settle",riskScreen:"past",citizenships:"法国"},
+ {primaryGoal:"settle",citizenships:"俄罗斯, 法国",ageBand:"14_17"},
+ {primaryGoal:"settle",citizenships:"中国",educationFacts:["completed"],"educationConditions:completed":["rvpo","honours"]},
+ {primaryGoal:"settle","familyStatus:spouse":["russian"],commonChild:"yes"},
+ {primaryGoal:"settle","familyStatus:parent":["russian"]},
+ {primaryGoal:"settle",specialStatus:["883"],achievements:"yes"},
+ {primaryGoal:"unsure",citizenships:"unknown"}
+];
+const translated=s=>{if(s)assert.ok(/\p{Script=Han}/u.test(I.translate("zh",s)),s);};
+for(const c of Object.values(SD.catalog)){translated(c.en);translated(c.description);}
+for(const a of profiles){
+ const r=R.evaluate(a),m=RM.build(a,r),v=V.build(a,r,m),c=C.build(r,a),s=S.build(a,r,m,"zh");
+ for(const z of r.all){translated(z.reason);translated(z.pending);translated(z.repeatNote);}
+ for(const z of [m.primary,...m.alternatives].filter(Boolean)){assert.match(I.plan("zh",{title:z.en},z),/\p{Script=Han}/u);for(const t of z.steps){translated(t.en);translated(t.detail);}}
+ for(const t of m.nextActions){translated(t.en);translated(t.detail);}
+ translated(m.notice);translated(v.heading);translated(v.notice);translated(c.message);
+ for(const g of c.groups)translated(g.label);
+ for(const x of s.cards){translated(x.description);translated(x.reason);assert.ok(x.href.startsWith("../v3/en/"));}
+ translated(s.notice);translated(s.contactLabel);
+ assert.equal(v.commercial.checkoutEnabled,false);assert.equal(s.checkoutEnabled,false);
+}
+console.log("Simplified Chinese detailed copy scenario checks passed");
