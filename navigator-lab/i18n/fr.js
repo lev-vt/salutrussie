@@ -671,7 +671,11 @@ const NavigatorFrench={
     "Preferred next step": "Prochaine étape souhaitée",
     "Planned repeat application date": "Date envisagée de la nouvelle demande",
     "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTYPE EN DÉVELOPPEMENT 0.44.",
-    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "La date de dépôt indiquée précède l’entrée en vigueur de la nouvelle règle ou tombe le jour de l’expiration du permis ou après. Vérifiez individuellement les dates et la légalité du séjour avant d’envisager une nouvelle délivrance."
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "La date de dépôt indiquée précède l’entrée en vigueur de la nouvelle règle ou tombe le jour de l’expiration du permis ou après. Vérifiez individuellement les dates et la légalité du séjour avant d’envisager une nouvelle délivrance.",
+    "You reported citizenship of a former Soviet republic and completed Russian education.": "Vous avez déclaré avoir la nationalité d'une ancienne république soviétique et avoir terminé des études en Russie.",
+    "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "Vérifiez la formation professionnelle dans un établissement public russe et les conditions du programme ; comparez les fondements d'un VNZh direct.",
+    "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "Après la fin d'études admissibles avec un RVPO, vérifiez le délai de trois ans pour déposer la demande et conservez un fondement distinct de séjour légal. L'expiration du RVPO ne fait pas à elle seule obstacle à cette voie ; aucun droit automatique à trois ans de séjour.",
+    "DEVELOPMENT PROTOTYPE 0.46.": "PROTOTYPE EN DÉVELOPPEMENT 0.46."
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",
