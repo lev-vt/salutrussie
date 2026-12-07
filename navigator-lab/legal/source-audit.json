@@ -70,6 +70,14 @@
       "review": "targeted_text",
       "officialTextOpened": false
     },
+    "949": {
+      "title": "Приказ МВД 14.12.2022 № 949",
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202212300036",
+      "publicationNumber": "0001202212300036",
+      "officialTextOpened": false,
+      "lastChecked": "2026-12-07",
+      "review": "metadata_only"
+    },
     "2560": {
       "title": "Распоряжение 2560-р",
       "published": "2024-09-20",
@@ -274,7 +282,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "rvp",
@@ -353,7 +362,8 @@
         "letter"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "rvpo",
@@ -363,7 +373,8 @@
         "letter"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "rvpo",
@@ -373,7 +384,8 @@
         "law151"
       ],
       "canonicalRouteRef": "vnzh-registry.json#vnzh.honours_degree",
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "vnzh",
@@ -486,7 +498,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "vnzh",
@@ -631,7 +644,8 @@
         "law8"
       ],
       "canonicalRouteRef": "rvpo-registry.json#rvpo.to_vnzh",
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "vnzh",
@@ -766,7 +780,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "citizenship",
@@ -775,7 +790,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.education_20261207"
     },
     {
       "registry": "citizenship",
@@ -1762,7 +1778,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.45 concise certificate recommendations implemented; continue core Russian migration-route source audit (RVP/RVPO/VNZh and citizenship), no foreign-law procurement expansion. Release blocked.",
+  "next": "0.46 education route audit and conditional screening completed; next targeted family and ancestry residence/citizenship grounds. Official originals, procedural requirements and reviewer approval pending. No new questionnaire fields.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2358,6 +2374,207 @@
         "legalApproval": false,
         "releaseEnabled": false
       }
+    },
+    "education_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_statutory_text_review_not_approved",
+      "approval": false,
+      "releaseEnabled": false,
+      "sources": {
+        "art6": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/c9b9574537c49598dac3a13845550e8995a3f405/",
+          "reviewed": "p.3(10), (11); current edition"
+        },
+        "art62": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/a5e94ef8da2b4889c86521be15c448d51f4f30c3/",
+          "reviewed": "p.1–11, current edition"
+        },
+        "art71": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/8fcd18df0de836ea9d6ba7abc81463967c153f6a/",
+          "reviewed": "p.1(12), p.2, p.5; other grounds remain separate"
+        },
+        "art8": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/",
+          "reviewed": "p.1.1, p.2(11), p.2.1; current edition"
+        },
+        "art8Future": {
+          "url": "https://klerk.systems/docs/fz_115_2002/article/8/date20270201/",
+          "reviewed": "education-related provisions corroborated in future edition"
+        },
+        "art151": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/443b9d69fea13cc5f1b681847cd6c139a2002c63/",
+          "reviewed": "p.1 documentary means; distinguish confirmation from exemption"
+        },
+        "art16": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/",
+          "reviewed": "ch.2 introduction and p.6–7"
+        },
+        "letter": {
+          "url": "https://legalacts.ru/doc/pismo-minobrnauki-rossii-ot-14032025-n-mn-12696-o-razreshenii/",
+          "title": "Минобрнауки 14.03.2025 МН-12/696",
+          "reviewed": "letter and appendix; corroboration not normative text"
+        },
+        "order949": {
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202212300036",
+          "publicationNumber": "0001202212300036",
+          "title": "Приказ МВД 14.12.2022 № 949",
+          "published": "2022-12-30",
+          "officialTextOpened": false,
+          "reviewed": "publication metadata only; operative procedure pending"
+        }
+      },
+      "routes": [
+        {
+          "id": "rvp.ex_ussr_education",
+          "provision": "115-ФЗ ст.6 п.3 подп.10",
+          "conditions": [
+            "citizenship of former USSR state",
+            "professional education completed in Russian state higher/professional educational or scientific organization",
+            "state-accredited programme or statutory postgraduate programme"
+          ],
+          "quotaRequired": false,
+          "fullTimeNotExpresslyRequired": true,
+          "notes": "Citizenship, not residence right. Vocational education may qualify. Compare direct VNZh independently; no new eligibility finding."
+        },
+        {
+          "id": "rvpo.initial",
+          "provision": "115-ФЗ ст.6.2 п.1–11",
+          "conditions": [
+            "currently enrolled full-time",
+            "state educational/scientific institution",
+            "specified accredited higher education programme or statutory postgraduate programme"
+          ],
+          "programs": [
+            "bachelor",
+            "specialist",
+            "master",
+            "residency",
+            "assistantship",
+            "postgraduate"
+          ],
+          "durationAdditionalCalendarDays": 180,
+          "decisionPeriodMonths": 2,
+          "quotaRequired": false,
+          "languageConfirmationRequired": false,
+          "annualResidenceNoticeRequired": false,
+          "applicationRegion": "region of study",
+          "transfer": {
+            "provisions": [
+              "ст.6.2 п.9",
+              "ст.7.1 п.2"
+            ],
+            "days": 30,
+            "trigger": "expulsion order in connection with transfer",
+            "recipient": "issuing territorial MVD",
+            "noAutoDeadline": true
+          },
+          "notes": "Preparatory courses and vocational programmes alone do not qualify. Unselected questionnaire facts unknown; no automatic exclusion. Medical/biometric and actual procedure separately verified."
+        },
+        {
+          "id": "rvpo.to_vnzh",
+          "provision": "115-ФЗ ст.8 п.1.1 и 2.1",
+          "conditions": [
+            "previously received RVPO",
+            "completed qualifying programme in state institution"
+          ],
+          "filingWindowYears": 3,
+          "newOrdinaryRvpRequired": false,
+          "honoursRequired": false,
+          "oneYearOrdinaryRvpRequired": false,
+          "automaticStayForThreeYears": false,
+          "expiredRvpoNotAloneDisqualifying": true
+        },
+        {
+          "id": "vnzh.honours_degree",
+          "provision": "115-ФЗ ст.8 п.2 подп.11",
+          "conditions": [
+            "Russian state-accredited higher education",
+            "full-time",
+            "education and qualification document with honours"
+          ],
+          "previousRvpoRequired": false,
+          "stateInstitutionNotExpresslyRequired": true,
+          "languageEvidence": "separate art.15.1 documentary confirmation; no blanket exemption"
+        },
+        {
+          "id": "cit.honours",
+          "provision": "138-ФЗ ст.16 ч.2 п.6",
+          "conditions": [
+            "adult capacity",
+            "permanent residence in Russia",
+            "Russian state-accredited full-time higher education",
+            "honours diploma"
+          ],
+          "waivedArticle15Items": [
+            1,
+            2,
+            3
+          ],
+          "permanentResidenceDurationMinimum": null,
+          "notes": "Permanent residence still required; no automatic citizenship."
+        },
+        {
+          "id": "cit.education_work",
+          "provision": "138-ФЗ ст.16 ч.2 п.7",
+          "conditions": [
+            "adult capacity",
+            "permanent residence in Russia",
+            "qualifying Russian professional education",
+            "corresponding specialty work in Russia in aggregate at least one year before filing; check current work"
+          ],
+          "aggregateWorkYears": 1,
+          "continuousWorkRequired": false,
+          "honoursRequired": false,
+          "listedOccupationRequired": false,
+          "stateInstitutionNotExpresslyRequired": true,
+          "waivedArticle15Items": [
+            1,
+            2,
+            3
+          ],
+          "notes": "Not the same as VNZh under art.8(2)(10), which uses continuous qualifying listed work; do not infer duration from free text."
+        }
+      ],
+      "implementation": {
+        "version": "0.46",
+        "state": "conditional_screening_only",
+        "factsReused": [
+          "citizenships",
+          "educationFacts",
+          "educationProgram:current",
+          "educationProgram:completed",
+          "educationConditions:current",
+          "educationConditions:completed",
+          "graduationDate:completed",
+          "workConditions",
+          "workDuration",
+          "currentStatus"
+        ],
+        "newQuestions": 0,
+        "formerUSSRForeignCodes": [
+          "AM",
+          "AZ",
+          "BY",
+          "EE",
+          "GE",
+          "KZ",
+          "KG",
+          "LV",
+          "LT",
+          "MD",
+          "TJ",
+          "TM",
+          "UA",
+          "UZ"
+        ],
+        "notes": "Promote previously unhighlighted RVP route only on reported citizenship plus completed education; exact programme/state status remains manual. Vocational/other reported programmes with RVPO, or vocational honours claims, remain in individual review. Roadmap explains separate lawful stay after RVPO."
+      },
+      "remaining": [
+        "Original official acts and current procedural regulation review",
+        "Exact graduation and filing boundaries, lawful stay and accepted application separately",
+        "Full refusal/annulment exemptions, recognition of education documents and legal reviewer sign-off",
+        "No automated deadlines, legal eligibility, commercial or production release"
+      ]
     }
   }
 }
