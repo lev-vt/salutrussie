@@ -26,6 +26,15 @@ function makeRouteEngine(data){
  const goalInvest=a=>a.primaryGoal==="businessInvestment"||has(a,"investmentFacts","existing","own","invest");
  const urgent=a=>a.riskScreen==="current"||a.primaryGoal==="status";
  const riskUnclear=a=>["unknown","prefer_not"].includes(a.riskScreen)||a.riskScreen==="past";
+
+ const onlyAbroad=(a,rel)=>has(a,"familyResidence:"+rel,"abroad")&&!has(a,"familyResidence:"+rel,"permanent","temporary","moving","unknown","prefer_not");
+ const noPermanent=(a,rel)=>has(a,"familyResidence:"+rel,"abroad","temporary")&&!has(a,"familyResidence:"+rel,"permanent","moving","unknown","prefer_not");
+ const childOfRussian=a=>has(a,"familyStatus:child","russian");
+ const marriedChild=a=>childOfRussian(a)&&has(a,"familyStatus:spouse","russian")&&a.commonChild!=="no"&&has(a,"familyDetail","child_in_marriage")&&!noPermanent(a,"spouse");
+ const directChild=a=>childOfRussian(a)&&(has(a,"familyDetail","adult_child")||marriedChild(a));
+ const formerSoviet=a=>has(a,"russianRoots","self")&&has(a,"formerCitizenship","ussr");
+ const decree821Routes=new Set(["vnzh.general_rvp","vnzh.russian_family","vnzh.former_citizen","vnzh.russian_child_court","cit.general","cit.parent","cit.child","cit.marriage_child","cit.former_minor"]);
+ const decree821Warning="Check whether Decree 821 applies: it sets additional requirements for certain applications by legally capable men aged 18–65, with an exception for Belarusian citizens. Individual review is required.";
  const R={
  "rvp.ex_ussr_education":{test:(a,c)=>any(c,formerUSSR)&&has(a,"educationFacts","completed"),reason:"You reported citizenship of a former Soviet republic and completed Russian education.",pending:"Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.",priority:82},
  "rvp.decree702":{test:(a,c,p)=>(a.currentStatus==="rvp"&&a.rvpBasis==="702")||any(c,data.sharedValuesCodes)||any(p,data.sharedValuesCodes),reason:"A reported citizenship or permanent residence matches the screening list.",pending:"Verify nationality/residence documents, the country connection, programme conditions and admissibility.",priority:90},
@@ -37,7 +46,11 @@ function makeRouteEngine(data){
  "cit.treaty1999":{test:(a,c)=>any(c,["BY","KZ","KG"]),reason:"Reported citizenship suggests checking the international agreement.",pending:"Verify additional historical or family grounds, permanent relocation and documents.",priority:83},
  "work.eaeu":{test:(a,c)=>any(c,["AM","BY","KZ","KG"]),reason:"Reported EAEU citizenship is relevant to employment screening.",pending:"Verify the contract, applicable treaty and stay conditions.",priority:89},
  "rvp.marriage":{test:a=>has(a,"familyStatus:spouse","russian"),reason:"You reported a Russian spouse.",pending:"Check permanent residence of the spouse, marriage duration, common child born/adopted in the marriage and region.",priority:84},
- "vnzh.russian_family":{test:a=>has(a,"familyStatus:parent","russian"),reason:"You reported a Russian parent.",pending:"Verify that the qualifying relative is a Russian citizen permanently residing in Russia, and all other requirements.",priority:94},
+ "vnzh.russian_family":{test:a=>has(a,"familyStatus:parent","russian")||childOfRussian(a),reason:"You reported a Russian parent.",pending:"Verify that the qualifying relative is a Russian citizen permanently residing in Russia, and all other requirements.",priority:94},
+ "vnzh.sole_parent":{test:a=>childOfRussian(a)&&has(a,"familyDetail","sole_parent"),reason:"You reported being the only legal parent of a Russian child.",pending:"Verify sole legal parent or adopter status and the child's permanent residence in Russia.",priority:94},
+ "vnzh.russian_child_court":{test:a=>childOfRussian(a)&&has(a,"familyDetail","court"),reason:"You reported a Russian child and a relevant court decision.",pending:"Verify the other parent's Russian citizenship and the exact court-established facts under article 8(2)(23).",priority:90},
+ "vnzh.rsfsr":{test:formerSoviet,reason:"You reported a personal connection with Russia or the former USSR and former Soviet citizenship.",pending:"Verify birth in the RSFSR and former Soviet citizenship; residence alone is not sufficient for this VNZh ground.",priority:89},
+ "cit.rsfsr":{test:formerSoviet,reason:"You reported a personal connection with Russia or the former USSR and former Soviet citizenship.",pending:"Verify birth or permanent residence in the RSFSR, former Soviet citizenship and current permanent residence in Russia.",priority:89},
  "cit.parent":{test:a=>has(a,"familyStatus:parent","russian"),reason:"You reported a Russian parent.",pending:"Check their residence, your status and applicable exceptions.",priority:95},
  "cit.child":{test:a=>has(a,"familyStatus:child","russian"),reason:"You reported a Russian child.",pending:"Check their residence, your status and applicable exceptions.",priority:95},
  "cit.marriage_child":{test:a=>has(a,"familyStatus:spouse","russian")&&a.commonChild==="yes",reason:"You reported a Russian spouse and common child.",pending:"Verify both facts, residence and all relevant restrictions.",priority:95},
@@ -99,7 +112,7 @@ function makeRouteEngine(data){
   const reviewReasons=[];if(c.codes.includes("RU")||a.currentStatus==="citizen")reviewReasons.push("Reported Russian citizenship: verify status before any foreign-national route.");if(["under14","14_17"].includes(a.ageBand))reviewReasons.push("Minor applicant: verify representative and age-specific procedure.");
   const short=a.goalDetail==="visit"||a.primaryGoal==="temporary"&&a.horizon==="short";
   const items=data.routes.map(r=>{
-   const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r)||(r.id==="vnzh.russian_family"&&has(a,"familyStatus:child","russian")&&!has(a,"familyStatus:parent","russian"))||(r.id==="rvp.marriage"&&has(a,"familyStatus:spouse","russian")&&(a.marriageDuration==="under3"&&a.commonChild==="no"||has(a,"familyResidence:spouse","abroad")&&!has(a,"familyResidence:spouse","permanent","unknown","prefer_not")));
+   const rule=R[r.id],match=!!rule?.test(a,c,p),prospect=!!future[r.id]?.(a),manual=reviewOnly(r)||(r.id==="vnzh.russian_family"&&match&&((!has(a,"familyStatus:parent","russian")||noPermanent(a,"parent"))&&(!directChild(a)||noPermanent(a,"child"))))||(r.id==="vnzh.sole_parent"&&match&&noPermanent(a,"child"))||(r.id==="vnzh.russian_child_court"&&match)||(r.id==="rvp.marriage"&&match&&(noPermanent(a,"spouse")||a.marriageDuration==="under3"&&(a.commonChild==="no"||has(a,"familyDetail","none")&&a.commonChild==="yes")))||(r.id==="cit.parent"&&match&&onlyAbroad(a,"parent"))||(r.id==="cit.child"&&match&&onlyAbroad(a,"child"))||(r.id==="cit.marriage_child"&&match&&onlyAbroad(a,"spouse"));
    const educationProgramConflict=(r.id==="rvpo.initial"&&has(a,"educationFacts","current")&&["vocational","other"].includes(a["educationProgram:current"]))||(r.id==="rvpo.to_vnzh"&&match&&["vocational","other"].includes(a["educationProgram:completed"]))||(["vnzh.honours_degree","cit.honours"].includes(r.id)&&match&&a["educationProgram:completed"]==="vocational");
    const individual=manual||educationProgramConflict;
    let state=individual?"individual_review":match?"reported_match":prospect?"future_option":"unassessed";
@@ -111,8 +124,8 @@ function makeRouteEngine(data){
    if(r.id==="rvp.decree702"&&match&&goalLong(a))relevance+=8;
    if(short&&/^(rvp|rvpo|vnzh|cit)\./.test(r.id))relevance-=120;
    if(individual)relevance=0;
-   const pending=rule?.pending||"Verify the applicable provision, facts, documents and exceptions.";
-   return {...r,state,relevance,reason:match?(r.id==="rvp.decree702"&&a.currentStatus==="rvp"&&a.rvpBasis==="702"?"You reported an existing RVP issued under Decree 702.":rule.reason):prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match&&(a.currentStatus!=="rvp"||a.rvpBasis==="702")?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
+   const pending=(rule?.pending||"Verify the applicable provision, facts, documents and exceptions.")+(decree821Routes.has(r.id)&&(match||prospect)?" "+decree821Warning:"");
+   return {...r,state,relevance,reason:match?(r.id==="rvp.decree702"&&a.currentStatus==="rvp"&&a.rvpBasis==="702"?"You reported an existing RVP issued under Decree 702.":(r.id==="vnzh.russian_family"&&!has(a,"familyStatus:parent","russian")?"You reported a Russian child.":rule.reason)):prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match&&(a.currentStatus!=="rvp"||a.rvpBasis==="702")?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
   }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
   const candidates=items.filter(x=>["reported_match","future_option"].includes(x.state));
   const top=urgent(a)||reviewReasons.length?[]:candidates.filter(x=>!short||/^(entry|stay)\./.test(x.id)).slice(0,4);
