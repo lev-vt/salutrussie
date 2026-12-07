@@ -21,6 +21,15 @@ jobs:
           node-version: '22'
       - name: Run existing Node tests
         run: find navigator-lab -name '*.test.js' -print0 | xargs -0 node --test
+      - name: Build isolated local review ZIP
+        run: python3 navigator-lab/qa/build_staging.py --out navigator-staging/SalutRussie-Navigator-0.63.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-Navigator-0.63
+          path: navigator-staging/SalutRussie-Navigator-0.63.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
   browser:
     if: github.ref == 'refs/heads/feature/immigration-navigator'
     runs-on: ubuntu-24.04

@@ -33,3 +33,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.61: language and local source-link acceptance reviewed; 210 references resolve in branch. Chinese site targets, live HTTP checks, legal proofreading and manual visual review remain open. Next 0.62 privacy/security staging audit; no deployment.
 
 0.62: source-level privacy/security review, guard and browser regression hardening, staging requirements documented. Actual host, processor/log policy, production notice and headers not verified. Next 0.63 local staging package/acceptance checklist. No publication.
+
+0.63: local-only staging package builder and owner acceptance checklist. GitHub CI artifact generation after Node tests; not a public release. See qa/STAGING-ACCEPTANCE.md. Next owner review and targeted fixes, then separate release authorization.
