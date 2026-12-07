@@ -72,7 +72,7 @@ function makeQuestionEngine(G,data){
    if(!require("marriageDuration"))return out;
    if(!require("commonChild"))return out;
   }
-  if(long(a)&&has(a,"familyConnections","child","other")&&!require("familyDetail"))return out;
+  if(long(a)&&(has(a,"familyConnections","child","other")||has(a,"familyStatus:spouse","russian")&&a.commonChild==="yes")&&!require("familyDetail"))return out;
   if(long(a)){
    if(!require("russianRoots"))return out;
    if(has(a,"russianRoots","formerCit","documents")&&!require("formerCitizenship"))return out;
