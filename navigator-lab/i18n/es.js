@@ -674,7 +674,8 @@ const NavigatorSpanish={
     "Current permit expiry": "Vencimiento del permiso actual",
     "Preferred next step": "Siguiente paso preferido",
     "Planned repeat application date": "Fecha prevista de nueva solicitud",
-    "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTIPO EN DESARROLLO 0.44."
+    "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTIPO EN DESARROLLO 0.44.",
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "La fecha de presentación indicada es anterior a la entrada en vigor de la nueva norma o coincide con el vencimiento del permiso o es posterior. Verifique individualmente las fechas y la situación de estancia legal antes de contar con una nueva concesión."
   },
   "notes": {
     "primaryGoal": "Seleccione el objetivo que mejor se ajuste a sus planes.",
