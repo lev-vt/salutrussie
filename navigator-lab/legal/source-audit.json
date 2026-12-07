@@ -1754,7 +1754,7 @@
     {
       "id": "A04",
       "priority": "release_blocker",
-      "detail": "Legal approval and executable conditions not completed; isolated CI through 0.42 passed. Existing RVP basis/expiry and date-aware document planning missing; criminal grounds remain private manual review."
+      "detail": "Legal approval and executable conditions not completed; isolated CI through 0.43 passed. Existing RVP basis/expiry conditional screening implemented 0.44; statutory dates and certificate planning remain unapproved. Criminal grounds remain private manual review."
     },
     {
       "id": "A05",
@@ -1762,7 +1762,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "Task 12 targeted 314 criminal-document/adverse/transition review documented in 0.43; next implement conditional existing RVP basis and expiry questionnaire/roadmap (repeat 702), then non-sensitive document planning and remaining audit. Release blocked.",
+  "next": "0.44 conditional existing-RVP workflow added; next implement non-sensitive 314-FZ document planning, then remaining source audit. Release blocked.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2077,7 +2077,19 @@
           "detail": "Direct official publication URLs for 702, 2560-р and 314-ФЗ inaccessible in tool; source originals still require human verification. No guarantee that no subsequent amendments exist."
         }
       ],
-      "releaseEnabled": false
+      "releaseEnabled": false,
+      "implementation": {
+        "version": "0.44",
+        "state": "conditional_screening_implemented_not_approved",
+        "facts": [
+          "rvpBasis",
+          "statusDates",
+          "rvpPreference",
+          "repeatFilingDate"
+        ],
+        "dateChecks": "Before effective date or on/after reported expiry: no primary repeat strategy, visible review warning. No statutory deadline calculated.",
+        "remaining": "Exact window, actual filing and basis evidence, official sources, territorial/abroad scenarios and reviewer approval."
+      }
     },
     "law314_20261207": {
       "asOf": "2026-12-07",
