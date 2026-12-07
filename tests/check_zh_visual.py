@@ -86,7 +86,16 @@ def main():
                         node=cdp.send("DOM.querySelector",{"nodeId":doc,"selector":"h1"})["nodeId"]
                     fonts=cdp.send("CSS.getPlatformFontsForNode",{"nodeId":node})["fonts"]
                     info["actualHeadingFonts"]=fonts
-                    assert any("CJK" in f["familyName"] and f["glyphCount"]>0 for f in fonts), ("No CJK font reported for heading",fonts)
+                    # Linux Chromium may select WenQuanYi even when Noto is installed.
+                    # Identify actual Chinese-capable fonts, not a substring of their names.
+                    chinese_fonts = [f for f in fonts if any(
+                        family in f["familyName"].casefold()
+                        for family in ("noto sans cjk", "noto serif cjk", "wenquanyi", "source han",
+                                       "pingfang", "microsoft yahei", "simhei", "simsun"))]
+                    info["chineseHeadingFonts"] = chinese_fonts
+                    han_count = len(re.findall(r"[\u3400-\u9fff]", info["heading"]))
+                    assert sum(f["glyphCount"] for f in chinese_fonts) >= han_count, (
+                        "Insufficient Chinese heading glyph evidence", han_count, fonts)
                     for table in info["tables"]:
                         assert table["rows"]>0
                         if table["right"]>info["width"]+2 or table["left"]<-2:
@@ -113,7 +122,7 @@ def main():
         report={"width":args.width,"expected":54,"checked":len(results),
                 "tables":sum(len(r["tables"]) for r in results),"screenshots":captures,
                 "errors":errors,"pages":results,
-                "scope":"Chromium/Linux with installed Noto CJK; automated geometry and actual heading-font evidence. Screenshots require separate visual review."}
+                "scope":"Chromium/Linux with Chinese fallback fonts installed; automated geometry and actual heading-font evidence. Screenshots require separate visual review."}
         (args.output/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(json.dumps({k:v for k,v in report.items() if k!="pages"},ensure_ascii=False,indent=2))
     raise SystemExit(bool(errors) or len(results)!=54)
