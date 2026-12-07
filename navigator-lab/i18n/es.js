@@ -675,7 +675,11 @@ const NavigatorSpanish={
     "Preferred next step": "Siguiente paso preferido",
     "Planned repeat application date": "Fecha prevista de nueva solicitud",
     "DEVELOPMENT PROTOTYPE 0.44.": "PROTOTIPO EN DESARROLLO 0.44.",
-    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "La fecha de presentación indicada es anterior a la entrada en vigor de la nueva norma o coincide con el vencimiento del permiso o es posterior. Verifique individualmente las fechas y la situación de estancia legal antes de contar con una nueva concesión."
+    "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "La fecha de presentación indicada es anterior a la entrada en vigor de la nueva norma o coincide con el vencimiento del permiso o es posterior. Verifique individualmente las fechas y la situación de estancia legal antes de contar con una nueva concesión.",
+    "You reported citizenship of a former Soviet republic and completed Russian education.": "Ha declarado tener la nacionalidad de una antigua república soviética y haber finalizado estudios en Rusia.",
+    "Verify professional education at a Russian state institution and the programme requirements; compare direct VNZh grounds.": "Verifique la formación profesional en una institución estatal rusa y los requisitos del programa; compare los fundamentos de un VNZh directo.",
+    "After qualifying graduation with RVPO, check the three-year application period and maintain a separate lawful basis for stay. An expired RVPO does not itself prevent this route; no automatic three-year stay.": "Tras finalizar estudios que cumplan los requisitos con RVPO, compruebe el plazo de tres años para presentar la solicitud y mantenga un fundamento independiente de estancia legal. El vencimiento del RVPO no impide por sí solo esta vía; no existe un derecho automático de estancia durante tres años.",
+    "DEVELOPMENT PROTOTYPE 0.46.": "PROTOTIPO EN DESARROLLO 0.46."
   },
   "notes": {
     "primaryGoal": "Seleccione el objetivo que mejor se ajuste a sus planes.",
