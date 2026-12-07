@@ -1,12 +1,13 @@
 import unittest
 from schema_entities import enrich_schema
+from language_config import LANGUAGE_KEYS, language_tag
 
 BASE = 'https://example.test/site/'
 
 
 class SchemaTests(unittest.TestCase):
     def test_service_identity_and_localized_page(self):
-        for lang in ('ru', 'en', 'fr', 'de', 'es'):
+        for lang in LANGUAGE_KEYS:
             route = lang + '/migration/rvp/'
             source = {'@context': 'https://schema.org', '@graph': [
                 {'@type': 'Service', 'name': lang, 'provider': {'@type': 'Organization',
@@ -19,6 +20,7 @@ class SchemaTests(unittest.TestCase):
             self.assertEqual(service['provider']['@id'], BASE + 'ru/#organization')
             self.assertEqual(service['name'], lang)
             self.assertEqual(page['@id'], BASE + route + '#webpage')
+            self.assertEqual(page['inLanguage'], language_tag(lang))
             self.assertEqual(page['mainEntity']['@id'], service['@id'])
             self.assertEqual(crumb['itemListElement'][-1]['item'], BASE + route)
             self.assertEqual(page['breadcrumb']['@id'], crumb['@id'])
@@ -43,6 +45,13 @@ class SchemaTests(unittest.TestCase):
             self.assertEqual(result['mainEntityOfPage']['@id'], BASE + route + '#webpage')
             self.assertNotIn('reviewedBy', result)
             self.assertNotIn('url', source['author'])
+
+    def test_chinese_article_page_language(self):
+        source = {'@type': 'Article', 'headline': '中国语文章', 'inLanguage': 'zh-Hans', 'dateModified': '2026-11-24'}
+        result = enrich_schema(source, BASE, 'zh/knowledge/articles/test/', LANGUAGE_KEYS)
+        self.assertEqual(result['inLanguage'], 'zh-Hans')
+        self.assertEqual(result['mainEntityOfPage']['inLanguage'], 'zh-Hans')
+        self.assertEqual(result['dateModified'], source['dateModified'])
 
     def test_shared_entities_and_page(self):
         source = {'@graph': [{'@type': 'Organization', '@id': '../../ru/#organization', 'url': '../../de/'},
