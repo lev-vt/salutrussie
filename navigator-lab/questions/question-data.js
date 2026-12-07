@@ -1394,6 +1394,21 @@ const NavigatorQuestionData=[
         "ru": "Официальное признание представляющим интерес для России"
       },
       {
+        "id": "repatriate",
+        "en": "Official repatriate participant status",
+        "ru": "Официальный статус участника-репатрианта"
+      },
+      {
+        "id": "repatriate_family",
+        "en": "Official family member status of a repatriate",
+        "ru": "Официальный статус члена семьи репатрианта"
+      },
+      {
+        "id": "883_family",
+        "en": "Family member of a person officially recognized under Decree 883",
+        "ru": "Член семьи лица, официально признанного по Указу № 883"
+      },
+      {
         "id": "protection",
         "en": "Refugee, asylum or stateless identity document",
         "ru": "Беженец, убежище или удостоверение лица без гражданства"
