@@ -7,9 +7,9 @@ with sync_playwright() as pw:
     page.goto("http://127.0.0.1:8765/navigator-lab/index.html?lang=zh")
     expect(page.locator("html")).to_have_attribute("lang","zh-Hans")
     expect(page.locator("#launchHeading")).to_have_text("寻找适合您的俄罗斯移民路径")
-    expect(page.locator("#localeNotice")).to_contain_text("简体中文部分预览")
+    expect(page.locator("#localeNotice")).to_contain_text("简体中文开发原型")
     expect(page.locator('.lab-languages a[lang="zh"]')).to_have_attribute("aria-current","page")
-    expect(page.locator("a[href='privacy/notice.html']")).to_contain_text("英文")
+    expect(page.locator("a[href='privacy/notice-zh.html']")).to_have_count(1)
     page.locator("#start").click()
     expect(page.locator("#question")).to_have_text("您的主要目标是什么？")
     expect(page.locator("#options")).to_contain_text("长期迁居俄罗斯或与家人团聚")
@@ -50,6 +50,29 @@ with sync_playwright() as pw:
     expect(page.locator("#serviceRecommendations")).to_contain_text("英文页面")
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert all("/en/" in x for x in links if x and x.startswith("../v3/"))
-    assert "guide/preview.html" in links
+    assert "guide/preview.html?lang=zh" in links
+    page.goto("http://127.0.0.1:8765/navigator-lab/privacy/notice-zh.html")
+    expect(page.locator("html")).to_have_attribute("lang","zh-Hans")
+    expect(page.locator("h1")).to_have_text("开发原型隐私说明")
+    expect(page.locator("a[href='../index.html?lang=zh']")).to_have_count(1)
+    page.goto("http://127.0.0.1:8765/navigator-lab/guide/preview.html?lang=zh")
+    expect(page.locator("html")).to_have_attribute("lang","zh-Hans")
+    expect(page.locator("#document h1")).to_have_text("个性化移民指南")
+    expect(page.locator("#document")).to_contain_text("非卖品")
+    expect(page.locator("#document")).to_contain_text("需要核查")
+    for scenario in ["fr","study","kz","invest"]:
+        page.locator("#scenario").select_option(scenario)
+        expect(page.locator("#print")).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    from pathlib import Path
+    out=Path("navigator-qa-report/zh")
+    out.mkdir(parents=True,exist_ok=True)
+    page.screenshot(path=str(out/"guide.png"))
+    page.pdf(path=str(out/"synthetic-guide.pdf"),format="A4",prefer_css_page_size=True)
+    assert (out/"synthetic-guide.pdf").read_bytes().startswith(b"%PDF-")
+    for scenario in ["urgent","unsure"]:
+        page.locator("#scenario").select_option(scenario)
+        expect(page.locator("#print")).to_be_disabled()
+        expect(page.locator("#document h1")).to_have_text("需要个别审查或比较方案")
     assert not errors,errors
     browser.close()
