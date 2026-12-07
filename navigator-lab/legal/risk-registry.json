@@ -1,18 +1,18 @@
 {
   "schemaVersion": "0.1",
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-07",
   "status": "draft_risk_model_not_approved_for_eligibility",
   "sources": {
     "rvp": {
-      "title": "115-ФЗ ст. 7, ред. с 25.10.2026",
-      "url": "https://klerk.systems/docs/fz_115_2002/article/7/date20261025/"
+      "title": "115-ФЗ ст.7 п.4–5",
+      "url": "https://base.garant.ru/184755/e88847e78ccd9fdb54482c7fa15982bf/"
     },
     "rvpo": {
-      "title": "115-ФЗ ст. 7.1",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/8fcd18df0de836ea9d6ba7abc81463967c153f6a/"
+      "title": "115-ФЗ ст.7.1 п.7–8",
+      "url": "https://klerk.systems/docs/fz_115_2002/article/7.1/date20261001/"
     },
     "vnzh": {
-      "title": "115-ФЗ ст. 9",
+      "title": "115-ФЗ ст.9, порядок обжалования и восстановления",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/"
     },
     "cit": {
@@ -20,19 +20,19 @@
       "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/5522e4ef868ea5d0186b287038ac4a38d04bdb31/"
     },
     "repeatCit": {
-      "title": "138-ФЗ ст. 35",
+      "title": "138-ФЗ ст.35",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/a4764c8ab7005b6b868178650119bf5ae481a52d/"
     },
     "ban26": {
-      "title": "114-ФЗ ст. 26",
+      "title": "114-ФЗ ст.26",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/c8aca7e43e8fb1078239ace74f7a52e1952af57b/"
     },
     "ban27": {
-      "title": "114-ФЗ ст. 27",
+      "title": "114-ФЗ ст.27",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/487ed23b6c4844a759ab5ed7121a4e7d4d950b12/"
     },
     "reg": {
-      "title": "115-ФЗ ст. 31.2",
+      "title": "115-ФЗ ст.31.2 п.1–2.1,7",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/1c720e98b3d69e67537743977f2c923d8c27d66a/"
     },
     "expulsionMode": {
@@ -44,11 +44,11 @@
       "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/9fd31330c216a11f7173795046a63b06e8fb5fcc/"
     },
     "departure": {
-      "title": "115-ФЗ ст. 31",
-      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/814484f631d1926e37920d01a482a86365ae97c5/"
+      "title": "115-ФЗ ст.31 п.1–3",
+      "url": "https://constitution.garant.ru/act/right/184755/chapter/802464714d4d10a819efb803557e9689/"
     },
     "koapAppeal": {
-      "title": "КоАП ст. 30.3",
+      "title": "КоАП ст.30.3",
       "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/9ae21ddd95d2541114102cce9c92efe6fc637266/"
     },
     "kas": {
@@ -56,8 +56,8 @@
       "url": "https://www.consultant.ru/document/cons_doc_LAW_176147/2f5aa04da27c7bf6acfe37bf09ff8fda2d86f306/"
     },
     "proportion": {
-      "title": "КоАП ст. 4.1, редакция с 03.11.2026",
-      "url": "https://klerk.systems/docs/koap_rf/article/4.1/date20261103/"
+      "title": "КоАП ст.4.1 ч.3.8, с исключениями",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/93fe5340f4a47211790c8cfa5ba3ac94e3766a3c/"
     },
     "plenum": {
       "title": "Постановление Пленума ВС № 5, ред. 09.12.2025",
@@ -79,6 +79,26 @@
     "departureFuture": {
       "title": "115-ФЗ ст. 31, будущий п. 1.1",
       "url": "https://base.garant.ru/483426300/802464714d4d10a819efb803557e9689/"
+    },
+    "koapProtest": {
+      "title": "КоАП ст.31.6",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/aa99b02af83a239909c959133bab3a738668a19a/"
+    },
+    "kasProtection": {
+      "title": "КАС ст.85",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_176147/86b5759d33ac521e66b22b319e0b2300b4581522/"
+    },
+    "citAppeal": {
+      "title": "138-ФЗ ст.38",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/0edda6197522b13da4d2ce0b967da908ac5662cc/"
+    },
+    "rklMvd": {
+      "title": "Разъяснение МВД о РКЛ; официальный сервис",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_497813/"
+    },
+    "rklService": {
+      "title": "Официальный сервис МВД",
+      "url": "https://мвд.рф/rkl"
     }
   },
   "flags": [
@@ -103,11 +123,13 @@
       "sourceIds": [
         "koapAppeal",
         "proportion",
-        "plenum"
+        "plenum",
+        "koapProtest"
       ],
-      "notes": "Получить копию, дату вручения, статью/часть, орган, форму исполнения и сведения об обжаловании. Не путать с депортацией.",
+      "notes": "Получить копию, дату вручения, статью/часть, орган, форму исполнения и сведения об обжаловании. Не путать с депортацией. КоАП ст.30.3: общий срок 10 дней от вручения или получения копии; восстановление возможно по ходатайству. Ч.3.8 ст.4.1 предусматривает соразмерность и альтернативу только в охватываемых случаях с многочисленными исключениями. Проверять стадию, вид исполнения и полномочия; протест на принудительное выдворение не приостанавливает исполнение по ст.31.6 ч.2.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.deportation",
@@ -116,11 +138,13 @@
       "en": "Deportation decision",
       "sourceIds": [
         "departure",
-        "kas"
+        "kas",
+        "kasProtection"
       ],
-      "notes": "Решение, орган, дата осведомленности, исполнение, предварительная защита. Не применять 10-дневный срок КоАП автоматически.",
+      "notes": "Решение, орган, дата осведомленности, исполнение, предварительная защита. Не применять 10-дневный срок КоАП автоматически. Отдельное решение по 115-ФЗ, проверка судебного порядка и предварительной защиты по КАС ст.85; не применять сроки КоАП. Подача иска сама по себе не является судебной мерой защиты.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.stay_shortened",
@@ -130,9 +154,10 @@
       "sourceIds": [
         "departure"
       ],
-      "notes": "Отдельно установить решение и момент начала срока выезда, возможность обжалования и приостановления.",
+      "notes": "Отдельно установить решение и момент начала срока выезда, возможность обжалования и приостановления. Ст.31 п.1 — общее правило трех дней. Отдельная будущая норма п.1.1 с 01.03.2027, не применять досрочно. Проверить вид и момент действия решения.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.permit_annulled",
@@ -143,11 +168,13 @@
         "departure",
         "rvp",
         "rvpo",
-        "vnzh"
+        "vnzh",
+        "kasProtection"
       ],
-      "notes": "Не смешивать отказ в выдаче и аннулирование. Установить дату и способ выдачи/направления уведомления; срочно проверить последствия обжалования.",
+      "notes": "Не смешивать отказ в выдаче и аннулирование. Установить дату и способ выдачи/направления уведомления; срочно проверить последствия обжалования. Те же специальные сроки обжалования для всех трех статусов; срок выезда по ст.31 п.2 отсчитывается от выдачи/направления уведомления, а не обязательно от получения. Жалоба не дает автоматически законного статуса; оценить меры предварительной защиты.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.rkl",
@@ -157,11 +184,14 @@
       "sourceIds": [
         "reg",
         "expulsionMode",
-        "restrictions"
+        "restrictions",
+        "rklMvd",
+        "rklService"
       ],
-      "notes": "Режим высылки с внесения; ограничения до исключения. Проверка официального сервиса самим человеком; не передавать паспортные данные через навигатор. Проверить основание и исправление ошибки.",
+      "notes": "Режим высылки с внесения; ограничения до исключения. Проверка официального сервиса самим человеком; не передавать паспортные данные через навигатор. Проверить основание и исправление ошибки. Ст.31.2 п.7: исключение при выезде, приобретении законного основания, отмене или признании судом незаконным основополагающего решения, смерти/объявлении умершим. Включение, исключение и запрет на въезд не тождественны. Справочный сервис МВД открывать отдельно без передачи ответов анкеты; не обещать действующую амнистию.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.expired_stay",
@@ -188,9 +218,10 @@
         "vnzh",
         "kas"
       ],
-      "notes": "Решение, орган, основание, дата, срок действия, исполнение; если в РФ, срочность critical. Отрицательная справочная проверка не гарантирует въезд.",
+      "notes": "Решение, орган, основание, дата, срок действия, исполнение; если в РФ, срочность critical. Отрицательная справочная проверка не гарантирует въезд. Ст.26 дискреционные и ст.27 обязательные основания не смешивать. Отсчет зависит от основания (выезд, вступление постановления в силу, исполнение, оплата и др.). Не считать отрицательный ответ справочного сервиса гарантией отсутствия ограничения.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.permit_refusal",
@@ -202,9 +233,10 @@
         "rvpo",
         "vnzh"
       ],
-      "notes": "Уточнить тип статуса, основания, получение уведомления и действующий законный статус; отдельный срок повторной подачи.",
+      "notes": "Уточнить тип статуса, основания, получение уведомления и действующий законный статус; отдельный срок повторной подачи. РВП, РВПО и ВНЖ: специальное обжалование в федеральный орган МВД за 3 рабочих дня или в суд за 3 месяца от получения уведомления. Отказ не является аннулированием уже имеющегося иного статуса; отдельно проверить срок пребывания.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.cit_refusal",
@@ -214,11 +246,13 @@
       "sourceIds": [
         "cit",
         "repeatCit",
-        "kas"
+        "kas",
+        "citAppeal"
       ],
-      "notes": "Проверить специальный порядок обжалования, орган, основание и уведомление. Не применять универсальный год ожидания.",
+      "notes": "Проверить специальный порядок обжалования, орган, основание и уведомление. Не применять универсальный год ожидания. Ст.38: территориальные решения МВД и действия обжалуются вышестоящему органу/должностному лицу или в суд; не использовать сроки РВП. Ст.35 различает отпадение основания, годичный и трехлетний сроки по конкретным основаниям. Не обещать прием повторного заявления автоматически.",
       "manualReview": true,
-      "approved": false
+      "approved": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "risk.medical_issue",
@@ -431,23 +465,37 @@
       "id": "appeal.rvp_vnzh_admin",
       "sourceIds": [
         "rvp",
+        "rvpo",
         "vnzh"
       ],
       "amount": 3,
       "unit": "workingDays",
       "trigger": "noticeReceived",
-      "scope": "RVP/VNZh refusal or annulment administrative appeal"
+      "scope": "RVP/RVPO/VNZh refusal or annulment administrative appeal",
+      "statuses": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "appeal.rvp_vnzh_court",
       "sourceIds": [
         "rvp",
+        "rvpo",
         "vnzh"
       ],
       "amount": 3,
       "unit": "months",
       "trigger": "noticeReceived",
-      "scope": "RVP/VNZh refusal or annulment court appeal"
+      "scope": "RVP/RVPO/VNZh refusal or annulment court appeal",
+      "statuses": [
+        "rvp",
+        "rvpo",
+        "vnzh"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "departure.shortened",
@@ -469,7 +517,8 @@
       "unit": "days",
       "trigger": "noticeIssuedOrSentAsStatutorilySpecified",
       "scope": "RVP/RVPO/VNZh annulment",
-      "notes": "Не считать от получения во всех случаях; проверить обжалование и приостановление."
+      "notes": "Не считать от получения во всех случаях; проверить обжалование и приостановление.",
+      "auditRef": "source-audit.json#targetedAudits.adverse_20261207"
     },
     {
       "id": "appeal.kas_general",
@@ -715,8 +764,107 @@
   "pending": [
     "Full line-by-line legal source audit of refusal/exemptions including exact provision mapping by status, 109-FZ, regional experiments, procedural rules, language/medical exceptions, criminal-law classification and current special decrees.",
     "Full ban grounds including security, visa, document, undesirability, treaty and constitutional exceptions; nine common patterns above are nonexhaustive.",
-    "Verify RVPO appeal-specific rule, citizenship appeal route, repeat filing restrictions, interim relief and court jurisdiction before calculator.",
-    "Audit official register access URL, no personal-data submission, consent and data minimization before launch.",
+    "RVPO special appeal period verified; citizenship arts.35/38 reviewed. Verify detailed repeat residence filings, judicial jurisdiction, restoration, interim relief and enforcement before any calculator.",
+    "Official RKL URL confirmed in МВД guidance; verify actual service access and data-minimizing external links before launch.",
     "No executable eligibility or automated deadlines; legal reviewer sign-off and adverse cases QA pending."
-  ]
+  ],
+  "targetedAdverseReview": {
+    "asOf": "2026-12-07",
+    "approval": false,
+    "executable": false,
+    "review": {
+      "residenceAppeal": {
+        "statuses": [
+          "rvp",
+          "rvpo",
+          "vnzh"
+        ],
+        "adminWorkingDays": 3,
+        "courtMonths": 3,
+        "trigger": "noticeReceived",
+        "departureDistinct": true,
+        "automaticStayFromComplaint": false,
+        "restorationWorkingDays": {
+          "rvpo": 3,
+          "vnzh": 10
+        },
+        "sourceIds": [
+          "rvp",
+          "rvpo",
+          "vnzh"
+        ]
+      },
+      "departure": {
+        "generalShorteningDays": 3,
+        "annulmentDays": 15,
+        "annulmentTrigger": "noticeIssuedOrSentAsStatutorilySpecified",
+        "futureIncomeRuleEffective": "2027-03-01",
+        "sourceIds": [
+          "departure"
+        ]
+      },
+      "expulsion": {
+        "appealDays": 10,
+        "trigger": "copyDeliveredOrReceived",
+        "restorationRequestPossible": true,
+        "proportionalityRequiresStatutoryScope": true,
+        "familyImmunity": false,
+        "protestSuspendsForcedExpulsion": false,
+        "sourceIds": [
+          "koapAppeal",
+          "koapProtest",
+          "proportion"
+        ]
+      },
+      "deportation": {
+        "koapDeadlineAutomatic": false,
+        "interimReliefRequiresSeparateAnalysis": true,
+        "sourceIds": [
+          "departure",
+          "kasProtection"
+        ]
+      },
+      "citizenship": {
+        "appealProvision": "138-ФЗ ст.38",
+        "residenceAppealDeadlineAutomatic": false,
+        "repeatCategories": [
+          "grounds_ceased",
+          "one_year_for_specified_grounds",
+          "three_years_for_specified_termination"
+        ],
+        "sourceIds": [
+          "citAppeal",
+          "repeatCit"
+        ]
+      },
+      "controlledRegister": {
+        "inclusionAndBanDistinct": true,
+        "removalGrounds": [
+          "departure",
+          "lawful_basis_acquired",
+          "underlying_decision_cancelled",
+          "underlying_decision_declared_unlawful",
+          "death_or_declared_dead"
+        ],
+        "service": "https://мвд.рф/rkl",
+        "navigatorCollectsPassport": false,
+        "negativeLookupGuaranteesEntry": false,
+        "sourceIds": [
+          "reg",
+          "rklMvd",
+          "rklService"
+        ]
+      },
+      "entryBan": {
+        "discretionaryArticle": 26,
+        "mandatoryArticle": 27,
+        "commonPatternsOnly": true,
+        "automaticConclusion": false,
+        "sourceIds": [
+          "ban26",
+          "ban27"
+        ]
+      }
+    }
+  }
 }

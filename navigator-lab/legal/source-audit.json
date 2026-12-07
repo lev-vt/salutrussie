@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.53 localized procedural checks; next targeted adverse-status audit and triage (refusals, annulment, entry bans, expulsion, deportation, controlled-person register), then scenario QA; no release.",
+  "next": "0.54 adverse-status targeted audit; next 0.55 contextual urgent-review UI and six-language guidance using existing broad risk answers, then full legal scenario QA. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3239,6 +3239,94 @@
         }
       },
       "remaining": "Targeted follow-up: exact registration/self-filing/treaty exceptions and Moscow experiment transition; implementing medical orders and regional lists, specific exemptions and procedural adverse decisions; case QA and final legal approval."
+    },
+    "adverse_20261207": {
+      "asOf": "2026-12-07",
+      "status": "targeted_statutory_review_not_approved",
+      "approval": false,
+      "releaseEnabled": false,
+      "registry": "risk-registry.json",
+      "sources": {
+        "rvp": {
+          "title": "115-ФЗ ст.7 п.4–5",
+          "url": "https://base.garant.ru/184755/e88847e78ccd9fdb54482c7fa15982bf/"
+        },
+        "rvpo": {
+          "title": "115-ФЗ ст.7.1 п.7–8",
+          "url": "https://klerk.systems/docs/fz_115_2002/article/7.1/date20261001/"
+        },
+        "vnzh": {
+          "title": "115-ФЗ ст.9, порядок обжалования и восстановления",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/"
+        },
+        "departure": {
+          "title": "115-ФЗ ст.31 п.1–3",
+          "url": "https://constitution.garant.ru/act/right/184755/chapter/802464714d4d10a819efb803557e9689/"
+        },
+        "koapAppeal": {
+          "title": "КоАП ст.30.3",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/9ae21ddd95d2541114102cce9c92efe6fc637266/"
+        },
+        "koapProtest": {
+          "title": "КоАП ст.31.6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/aa99b02af83a239909c959133bab3a738668a19a/"
+        },
+        "proportion": {
+          "title": "КоАП ст.4.1 ч.3.8, с исключениями",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/93fe5340f4a47211790c8cfa5ba3ac94e3766a3c/"
+        },
+        "kasProtection": {
+          "title": "КАС ст.85",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_176147/86b5759d33ac521e66b22b319e0b2300b4581522/"
+        },
+        "citAppeal": {
+          "title": "138-ФЗ ст.38",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/0edda6197522b13da4d2ce0b967da908ac5662cc/"
+        },
+        "repeatCit": {
+          "title": "138-ФЗ ст.35",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_445998/a4764c8ab7005b6b868178650119bf5ae481a52d/"
+        },
+        "reg": {
+          "title": "115-ФЗ ст.31.2 п.1–2.1,7",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/1c720e98b3d69e67537743977f2c923d8c27d66a/"
+        },
+        "rklMvd": {
+          "title": "Разъяснение МВД о РКЛ; официальный сервис",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_497813/"
+        },
+        "rklService": {
+          "title": "Официальный сервис МВД",
+          "url": "https://мвд.рф/rkl"
+        },
+        "ban26": {
+          "title": "114-ФЗ ст.26",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/c8aca7e43e8fb1078239ace74f7a52e1952af57b/"
+        },
+        "ban27": {
+          "title": "114-ФЗ ст.27",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/487ed23b6c4844a759ab5ed7121a4e7d4d950b12/"
+        }
+      },
+      "reviewedFlags": [
+        "risk.permit_refusal",
+        "risk.permit_annulled",
+        "risk.cit_refusal",
+        "risk.expulsion_order",
+        "risk.deportation",
+        "risk.rkl",
+        "risk.stay_shortened",
+        "risk.entry_ban"
+      ],
+      "assertions": 158,
+      "sourceLimits": "Reviewed current consolidated legal copies and МВД guidance; direct official originals and individual procedural cases not fully reviewed. Existing nine ban patterns not re-certified individually.",
+      "implementation": {
+        "version": "0.54",
+        "newQuestions": 0,
+        "uiChanged": false,
+        "automatedDeadlines": false
+      },
+      "remaining": "Exact special appeal procedures, all grounds and historical versions, judicial competence, restoration, interim measures and enforcement, decision-specific consequences, risk wording and cross-layer QA."
     }
   }
 }
