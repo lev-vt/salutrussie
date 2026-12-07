@@ -848,4 +848,48 @@ const urgentLocalized={
 };
 const translateUrgentBase=NavigatorI18n.translate;
 NavigatorI18n.translate=(lang,s)=>typeof s==="string"&&urgentLocalized[lang]&&Object.hasOwn(urgentLocalized[lang],s)?urgentLocalized[lang][s]:translateUrgentBase(lang,s);
+const pendingLocalized={
+  "ru": {
+    "Review your pending application first": "Сначала проверьте уже принятое заявление",
+    "You reported an officially accepted immigration application. Verify its type, acceptance, current status and lawful stay before deciding whether another application is appropriate. Acceptance alone does not guarantee approval, extension or employment rights.": "Вы указали, что миграционное заявление официально принято. Уточните его вид, факт принятия, стадию рассмотрения и законность пребывания, прежде чем решать вопрос о новой подаче. Само принятие заявления не гарантирует выдачу статуса, продление пребывания или право на работу.",
+    "Other pathways are for comparison after review of the pending application. No routine filing plan is recommended yet.": "Другие маршруты доступны для сравнения после проверки уже принятого заявления. Стандартный план новой подачи пока не предлагается.",
+    "Review the pending immigration application before choosing another procedure.": "Проверьте уже принятое миграционное заявление, прежде чем выбирать другую процедуру.",
+    "A pending immigration application requires individual review before a routine guide can be prepared.": "Перед подготовкой стандартного гайда необходимо индивидуально проверить уже принятое миграционное заявление.",
+    "DEVELOPMENT PROTOTYPE 0.57.": "ПРОТОТИП В РАЗРАБОТКЕ 0.57."
+  },
+  "fr": {
+    "Review your pending application first": "Vérifiez d’abord votre demande en cours",
+    "You reported an officially accepted immigration application. Verify its type, acceptance, current status and lawful stay before deciding whether another application is appropriate. Acceptance alone does not guarantee approval, extension or employment rights.": "Vous avez indiqué qu’une demande migratoire a été officiellement acceptée. Vérifiez son type, sa réception, son état de traitement et la légalité de votre séjour avant d’envisager une autre demande. L’acceptation seule ne garantit ni l’obtention du statut, ni la prolongation du séjour, ni le droit de travailler.",
+    "Other pathways are for comparison after review of the pending application. No routine filing plan is recommended yet.": "Les autres parcours peuvent être comparés après examen de la demande en cours. Aucun plan de nouvelle demande ordinaire n’est encore recommandé.",
+    "Review the pending immigration application before choosing another procedure.": "Examinez la demande migratoire en cours avant de choisir une autre procédure.",
+    "A pending immigration application requires individual review before a routine guide can be prepared.": "Un examen individuel de la demande migratoire en cours est nécessaire avant de préparer un guide ordinaire.",
+    "DEVELOPMENT PROTOTYPE 0.57.": "PROTOTYPE EN DÉVELOPPEMENT 0.57."
+  },
+  "de": {
+    "Review your pending application first": "Prüfen Sie zuerst Ihren laufenden Antrag",
+    "You reported an officially accepted immigration application. Verify its type, acceptance, current status and lawful stay before deciding whether another application is appropriate. Acceptance alone does not guarantee approval, extension or employment rights.": "Sie haben angegeben, dass ein migrationsrechtlicher Antrag offiziell angenommen wurde. Prüfen Sie Art, Annahme, Bearbeitungsstand und rechtmäßigen Aufenthalt, bevor Sie über einen weiteren Antrag entscheiden. Die Annahme allein garantiert weder die Erteilung noch eine Aufenthaltsverlängerung oder ein Arbeitsrecht.",
+    "Other pathways are for comparison after review of the pending application. No routine filing plan is recommended yet.": "Andere Wege können nach Prüfung des laufenden Antrags verglichen werden. Ein regulärer neuer Antragsplan wird derzeit nicht empfohlen.",
+    "Review the pending immigration application before choosing another procedure.": "Prüfen Sie den laufenden migrationsrechtlichen Antrag, bevor Sie ein anderes Verfahren wählen.",
+    "A pending immigration application requires individual review before a routine guide can be prepared.": "Vor der Erstellung eines regulären Leitfadens muss der laufende migrationsrechtliche Antrag individuell geprüft werden.",
+    "DEVELOPMENT PROTOTYPE 0.57.": "ENTWICKLUNGSPROTOTYP 0.57."
+  },
+  "es": {
+    "Review your pending application first": "Revise primero su solicitud pendiente",
+    "You reported an officially accepted immigration application. Verify its type, acceptance, current status and lawful stay before deciding whether another application is appropriate. Acceptance alone does not guarantee approval, extension or employment rights.": "Ha indicado que una solicitud migratoria ha sido admitida oficialmente. Compruebe su tipo, admisión, estado de tramitación y estancia legal antes de decidir si procede otra solicitud. La admisión por sí sola no garantiza la concesión, la prórroga ni el derecho a trabajar.",
+    "Other pathways are for comparison after review of the pending application. No routine filing plan is recommended yet.": "Las demás vías pueden compararse después de revisar la solicitud pendiente. Por ahora no se recomienda un plan ordinario de nueva solicitud.",
+    "Review the pending immigration application before choosing another procedure.": "Revise la solicitud migratoria pendiente antes de elegir otro procedimiento.",
+    "A pending immigration application requires individual review before a routine guide can be prepared.": "Antes de preparar una guía ordinaria, es necesaria una revisión individual de la solicitud migratoria pendiente.",
+    "DEVELOPMENT PROTOTYPE 0.57.": "PROTOTIPO EN DESARROLLO 0.57."
+  },
+  "zh": {
+    "Review your pending application first": "请先核查已受理的申请",
+    "You reported an officially accepted immigration application. Verify its type, acceptance, current status and lawful stay before deciding whether another application is appropriate. Acceptance alone does not guarantee approval, extension or employment rights.": "您表示移民申请已被正式受理。在决定是否另行提交申请前，请核查申请类型、受理情况、办理进度及合法停留依据。受理本身不保证获批、延长停留或取得工作权。",
+    "Other pathways are for comparison after review of the pending application. No routine filing plan is recommended yet.": "其他路径可在核查已受理申请后进行比较。目前不推荐常规的新申请方案。",
+    "Review the pending immigration application before choosing another procedure.": "在选择其他程序前，请核查已受理的移民申请。",
+    "A pending immigration application requires individual review before a routine guide can be prepared.": "在编制常规指南前，需要对已受理的移民申请进行个别审查。",
+    "DEVELOPMENT PROTOTYPE 0.57.": "开发原型 0.57。"
+  }
+};
+const translatePendingBase=NavigatorI18n.translate;
+NavigatorI18n.translate=(lang,s)=>typeof s==="string"&&pendingLocalized[lang]&&Object.hasOwn(pendingLocalized[lang],s)?pendingLocalized[lang][s]:translatePendingBase(lang,s);
 if(typeof module!=="undefined"&&module.exports)module.exports=NavigatorI18n;

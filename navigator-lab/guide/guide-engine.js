@@ -39,6 +39,7 @@ function makeGuideEngine(data){
  function build({result,roadmap,screen}){
   if(!result||!roadmap||!screen)throw Error("Missing assessment input");
   if(result.urgent||roadmap.urgent||screen.urgent)return {mode:"urgent_review",previewAllowed:false,issuanceAllowed:false,checkoutAllowed:false,reason:"Current immigration problem requires individual review; no routine paid guide."};
+  if(result.pendingReview||roadmap.pendingReview||screen.pendingReview)return {mode:"pending_review",previewAllowed:false,issuanceAllowed:false,checkoutAllowed:false,reason:"A pending immigration application requires individual review before a routine guide can be prepared."};
   if(!result.primary||!roadmap.primary||result.primary.id!==roadmap.primary.id||roadmap.primary.alternativeGoal)return {mode:"comparison_required",previewAllowed:false,issuanceAllowed:false,checkoutAllowed:false,reason:"No single coherent strategy selected; compare conditional options first."};
   const primary=roadmap.primary,used=new Set();
   const stages=primary.steps.map((s,i)=>{

@@ -38,6 +38,7 @@ function renderRoutes(target){
  const live=$(isPreview?"pathwayAnnouncement":"resultPathwayAnnouncement");live.textContent=T(view.message);
  if(view.urgent){dest.append(el("p","Address the current immigration problem first. Other options below remain conditional.","urgent"));if(isPreview)dest.append(urgentChecklist(NavigatorResultView.urgentChecks(active,true)));appendMaterials(dest,NavigatorMaterialsEngine.forRisk(active,LANG),"Urgent legal review resources");}
  if(result.reviewRequired&&!view.urgent)dest.append(el("p",(result.reviewReasons||[]).map(T).join(" "),"small"));
+ if(result.pendingReview&&!view.urgent&&!result.reviewRequired&&isPreview)dest.append(el("p","You reported an officially accepted immigration application. Verify its type, acceptance, current status and lawful stay before deciding whether another application is appropriate. Acceptance alone does not guarantee approval, extension or employment rights.","small"));
  if(view.riskUnclear)dest.append(el("p","Previous or uncertain immigration issues may require individual review.","small"));
  const card=r=>{
   const d=el("article",undefined,"path-card path-"+r.tone);
@@ -88,7 +89,7 @@ function renderResult(){
  const active=E.activeAnswers(answers),screen=NavigatorRouteEngine.evaluate(active),road=NavigatorRoadmapEngine.build(active,screen),view=NavigatorResultView.build(active,screen,road);
  renderServices(active,screen,road);
  $("resultHeading").textContent=T(view.heading);$("resultNotice").textContent=T(view.notice);
- $("resultUrgent").hidden=!view.urgent;$("urgentChecks").hidden=!view.urgent;$("urgentChecks").replaceChildren(...(view.urgent?[urgentChecklist(view.urgentChecks)]:[]));$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent;
+ $("resultUrgent").hidden=!view.urgent;$("urgentChecks").hidden=!view.urgent;$("urgentChecks").replaceChildren(...(view.urgent?[urgentChecklist(view.urgentChecks)]:[]));$("guideOffer").hidden=!view.commercial.guideVisible;$("strategyBlock").hidden=view.urgent||view.pendingReview;
  $("profileFacts").replaceChildren(...view.profile.flatMap(([k,v])=>[el("dt",k),el("dd",v,undefined,["Citizenship(s)","Permanent residence abroad"].includes(k)&&!["None reported","Not specified"].includes(v))]));
  const uncertainty=[];if(view.unresolved.length)uncertainty.push("Some country names could not be recognized. Review your country answers.");if(view.riskUnclear)uncertainty.push("Previous or uncertain immigration issues may require individual review.");
  $("resultUncertainty").hidden=!uncertainty.length;$("resultUncertainty").textContent=uncertainty.map(T).join(" ");

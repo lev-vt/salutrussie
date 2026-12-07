@@ -148,8 +148,9 @@ function makeRouteEngine(data){
    return {...r,state,relevance,reason:match?(r.id==="rvp.decree702"&&a.currentStatus==="rvp"&&a.rvpBasis==="702"?"You reported an existing RVP issued under Decree 702.":(r.id==="vnzh.russian_family"&&!has(a,"familyStatus:parent","russian")?"You reported a Russian child.":rule.reason)):prospect?"Relevant to your stated plans; prerequisites remain to be established.":"Not enough information to assess this route.",pending,legalConclusion:"not_assessed",repeatNote:r.id==="rvp.decree702"&&match&&(a.currentStatus!=="rvp"||a.rvpBasis==="702")?"A repeat-application rule is recorded from "+data.repeat702+"; verify the filing date and conditions. No guarantee of six years.":null};
   }).sort((a,b)=>b.relevance-a.relevance||a.key.localeCompare(b.key));
   const candidates=items.filter(x=>["reported_match","future_option"].includes(x.state));
-  const top=urgent(a)||reviewReasons.length?[]:candidates.filter(x=>!short||/^(entry|stay)\./.test(x.id)).slice(0,4);
-  return {releaseEnabled:false,stayWorkNotices:urgent(a)||reviewReasons.length?[]:stayWorkChecks(a,c,has,family,any,stayWorkNoticeText),reviewRequired:reviewReasons.length>0,reviewReasons,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
+  const pendingReview=["rvp","rvpo","vnzh","cit","other"].includes(a.pendingApplication);
+  const top=urgent(a)||reviewReasons.length||pendingReview?[]:candidates.filter(x=>!short||/^(entry|stay)\./.test(x.id)).slice(0,4);
+  return {releaseEnabled:false,pendingReview,stayWorkNotices:urgent(a)||reviewReasons.length?[]:stayWorkChecks(a,c,has,family,any,stayWorkNoticeText),reviewRequired:reviewReasons.length>0,reviewReasons,urgent:urgent(a),riskUnclear:riskUnclear(a),countryScreen:{citizenships:c,permanentResidence:p},top,remaining:candidates.filter(x=>!top.some(t=>t.key===x.key)),unassessed:items.filter(x=>x.state==="unassessed"),individualReview:items.filter(x=>x.state==="individual_review"),all:items};
  }
  return {evaluate,countryScreen};
 }

@@ -1822,7 +1822,7 @@
     {
       "id": "A04",
       "priority": "release_blocker",
-      "detail": "Legal approval and executable conditions not completed; isolated CI through 0.43 passed. Existing RVP basis/expiry conditional screening implemented 0.44; statutory dates and certificate planning remain unapproved. Criminal grounds remain private manual review."
+      "detail": "Targeted audits and conditional screening through 0.57 implemented; full CI through 0.56 passed (47852042834). Legal approval and executable conditions remain incomplete. Pending accepted application suppresses routine filing and paid guide; criminal grounds remain private manual review."
     },
     {
       "id": "A05",
@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.56 cross-layer scenario QA; next 0.57 release-blocker inventory and source/ranking edge-case review; no release.",
+  "next": "0.57 pending-application safety gate and release readiness; next 0.58 prioritized source-to-user-output acceptance matrix, no release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -1920,6 +1920,23 @@
         "pendingApplication reachable for ordinary visa/visa-free stay in Russia outside urgent flow"
       ],
       "report": "FULL-SCENARIO-QA.md"
+    },
+    "pendingApplication_20261207": {
+      "version": "0.57",
+      "knownTypes": [
+        "rvp",
+        "rvpo",
+        "vnzh",
+        "cit",
+        "other"
+      ],
+      "residentQuestionReachable": true,
+      "primaryPaused": true,
+      "guidePaused": true,
+      "routesPreserved": true,
+      "newDefinitions": 0,
+      "legalApproval": false,
+      "ci": "pending"
     }
   },
   "targetedAudits": {

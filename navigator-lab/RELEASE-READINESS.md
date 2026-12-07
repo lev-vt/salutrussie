@@ -1,0 +1,25 @@
+# Release readiness — 0.57 (2026-12-07)
+Decision: keep free conditional navigation and paid individualized guide as separate release gates. Proposed staging only, subject to owner approval. Neither is authorized for production. 0.56 full CI passed (47852042834); 0.57 checks pending.
+
+## Closed engineering gap
+Known accepted applications (RVP, RVPO, VNZh, citizenship or other reported accepted procedure) now pause routine filing and commercial guide suggestions. Route inventory remains available for conditional comparison; urgency and applicant-specific review take precedence. Existing pendingApplication question also appears for routine RVP/RVPO/VNZh holders in Russia. No new question definitions (44), no automatic inference of lawful stay, approval or employment. Appointments, unknown and declined answers are not accepted filings. Consular pending cases without a reachable status question still require separate review. No deployment.
+
+## Remaining work, ordered by dependency
+| ID | Owner decision / implementation | Gate |
+|---|---|---|
+| 12 | Source ledger: verify official originals and operative provisions, future dates, country/treaty exceptions, legal procedure scope. Prioritize rules actually displayed/promoted. Unverified paths stay review-only, not silently excluded. | Legal reviewer approval per displayed rule |
+| 15 | Separate reported match from legal eligibility. Review route priorities, contradictory facts and unknowns, never promise entitlement. Keep unapproved routes conditional. | Approved decision policy and tests |
+| 27 | Repeat cross-layer, native CI/browser checks; reviewer signs off selected real-world synthetic cases and edge cases. | Signed legal and engineering acceptance |
+| 29 | Native/professional review in six languages; check site links, mobile/desktop and Chinese materials. | No misleading or broken user-facing content |
+| 26 | Separate anonymous/free client-side assessment from commercial processing. Verify hosting, logs, privacy notices, consent, data-flow, retention/deletion, access, applicable localization and security. No sensitive collection by default. | Production privacy/security sign-off |
+| 24 | Paid product only: agree price, payment provider, server-side verification, idempotency, guide creation, reviewer approval, delivery, refunds and data handling. No live payments until these pass. | Verified commercial end-to-end flow |
+| 30 | Owner reviews staging demo, expressly approves scope, integration, domain/paths, rollback and monitoring. | Written release approval; no automatic deployment |
+
+## Proposed staged product
+A: Free navigator with preliminary routes, legal-review warnings and consultation links. Can be considered independently of paid automation only after its own legal/privacy/language/technical gates and explicit owner approval.
+B: Paid individualized guide. Separate backend/payment/review/delivery gates; disabled until separately approved.
+C: Optional enhancements after initial release: broader jurisdiction/visa reference, richer automation. Do not equate this with permission to omit legally material exceptions in A/B.
+No task marked complete merely by planning. 23/30 remains a task count, not launch readiness.
+
+## Next increment
+0.58: create source-to-user-output acceptance matrix for prioritized free pathways; explicitly mark unverified legal coverage and reviewer decisions. Then language/link and privacy staging review. No production release without approval.
