@@ -4,7 +4,9 @@ function makeRoadmapEngine(data){
  const cit=a=>a.primaryGoal==="citizenship"||a.horizon==="citizenship";
  const long=a=>cit(a)||a.primaryGoal==="settle"||["multi","settle"].includes(a.horizon)||["rvp","vnzh"].includes(a.goalDetail);
  const routeIds=new Set(data.routes.map(r=>r.id));
- const step=(id,en,ru,detail,refs=[],kind="conditional")=>({id,en,ru,detail,refs,kind});
+ const warning821="Check whether Decree 821 applies: it sets additional requirements for certain applications by legally capable men aged 18–65, with an exception for Belarusian citizens. Individual review is required.";
+ const covered821=new Set(["vnzh.general_rvp","vnzh.russian_family","vnzh.former_citizen","vnzh.russian_child_court","cit.general","cit.parent","cit.child","cit.marriage_child","cit.former_minor"]);
+ const step=(id,en,ru,detail,refs=[],kind="conditional")=>({id,en,ru,detail:detail+(refs.some(x=>covered821.has(x))?" "+warning821:""),refs,kind});
  const verify=()=>step("verify","Check your legal starting position","Проверить исходный миграционный статус","Confirm documents, applicable law, admissibility and any existing restrictions. No status is assumed.",[],"review");
  const entry=(id="entry")=>step(id,"Confirm entry or lawful stay","Проверить законный въезд или пребывание","If abroad, verify the appropriate entry procedure before travel. If already in Russia, check current lawful stay and whether applying in Russia is possible.",[]);
  const permanent=(ref="vnzh.general_rvp")=>step("vnzh","Check and apply for permanent residence (VNZh)","Проверить основание и подать на ВНЖ","Confirm the independent or transition ground, applicable residence period, filing window and restrictions. Approval is not assumed.",[ref]);
@@ -27,12 +29,12 @@ function makeRoadmapEngine(data){
   if(screen?.reviewRequired)return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary:null,alternatives:[],nextActions:[step("verify","Review status and applicant-specific requirements","Проверить статус и требования к заявителю",(screen.reviewReasons||[]).join(" "),[],"review")],unplanned:candidates.map(r=>r.id),notice:"Individual review is required before selecting a strategy."};
   if(existingVnzh){
    if(cit(a)){
-    for(const id of ["cit.d962_by","cit.d962_kz_md","cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.compatriot","cit.treaty1999"])add("existing_vnzh_"+id,"Citizenship from your existing VNZh","Гражданство при уже имеющемся ВНЖ",id,[verify(),directCit(id)],{priority:score(id)+25});
+    for(const id of ["cit.d962_by","cit.d962_kz_md","cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.rsfsr","cit.compatriot","cit.treaty1999"])add("existing_vnzh_"+id,"Citizenship from your existing VNZh","Гражданство при уже имеющемся ВНЖ",id,[verify(),directCit(id)],{priority:score(id)+25});
     add("existing_vnzh_general","Citizenship through your existing VNZh","Гражданство на основании имеющегося ВНЖ","cit.general",[verify(),generalCit()]);
    }
    plans.push(mk("retain_vnzh","Review and maintain your existing VNZh","Проверить и сохранить имеющийся ВНЖ",null,[verify(),step("maintain","Check ongoing obligations","Проверить текущие обязанности","Confirm validity, applicable notifications, permitted absences and employment conditions. No new residence permit is assumed necessary.")],{priority:cit(a)?10:120,basisState:"reported_status"}));
   } else {
-   const direct=["vnzh.kzmdua","vnzh.belarus","vnzh.russian_family","vnzh.honours_degree","rvpo.to_vnzh","vnzh.it","vnzh.hqs","vnzh.qualified_profession","vnzh.investor","vnzh.decree883_principal","vnzh.ancestry"];
+   const direct=["vnzh.kzmdua","vnzh.belarus","vnzh.russian_family","vnzh.sole_parent","vnzh.rsfsr","vnzh.honours_degree","rvpo.to_vnzh","vnzh.it","vnzh.hqs","vnzh.qualified_profession","vnzh.investor","vnzh.decree883_principal","vnzh.ancestry"];
    for(const id of direct){
     const r=get(id);if(!r)continue;
     let prep=[];
@@ -79,7 +81,7 @@ function makeRoadmapEngine(data){
      add("education","Education-based pathway","Образовательный маршрут","rvpo.initial",finish(steps,a),{priority:score("rvpo.initial")+8});
     }
    }
-   if(cit(a))for(const id of ["cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.d962_by","cit.d962_kz_md","cit.treaty1999","cit.compatriot","cit.exceptional_interest"]){
+   if(cit(a))for(const id of ["cit.parent","cit.child","cit.marriage_child","cit.honours","cit.education_work","cit.ancestry","cit.rsfsr","cit.d962_by","cit.d962_kz_md","cit.treaty1999","cit.compatriot","cit.exceptional_interest"]){
     if(!get(id))continue;
     // Do not assume every simplified citizenship ground requires VNZh; inspect prerequisites explicitly.
     add("cit_check_"+id,"Check a special citizenship pathway","Проверить специальный маршрут к гражданству",id,[verify(),step("prerequisites","Establish the required residence or special status","Установить необходимый статус или основание","Verify whether this particular procedure requires VNZh, another status or no prior residence permit. Compare direct VNZh candidates if needed.",[id]),directCit(id)],{priority:score(id)+6});
