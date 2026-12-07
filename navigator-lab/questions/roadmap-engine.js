@@ -37,12 +37,13 @@ function makeRoadmapEngine(data){
    }
    plans.push(mk("retain_vnzh","Review and maintain your existing VNZh","Проверить и сохранить имеющийся ВНЖ",null,[verify(),step("maintain","Check ongoing obligations","Проверить текущие обязанности","Confirm validity, applicable notifications, permitted absences and employment conditions. No new residence permit is assumed necessary.")],{priority:cit(a)?10:120,basisState:"reported_status"}));
   } else {
-   const direct=["vnzh.kzmdua","vnzh.belarus","vnzh.russian_family","vnzh.sole_parent","vnzh.rsfsr","vnzh.honours_degree","rvpo.to_vnzh","vnzh.it","vnzh.hqs","vnzh.qualified_profession","vnzh.investor","vnzh.decree883_principal","vnzh.ancestry"];
+   const direct=["vnzh.kzmdua","vnzh.belarus","vnzh.russian_family","vnzh.sole_parent","vnzh.rsfsr","vnzh.honours_degree","rvpo.to_vnzh","vnzh.it","vnzh.hqs","vnzh.qualified_profession","vnzh.investor","vnzh.decree883_principal","vnzh.decree883_family","vnzh.repatriate","vnzh.repatriate_family","vnzh.ancestry"];
    for(const id of direct){
     const r=get(id);if(!r)continue;
     let prep=[];
     if(id==="vnzh.investor")prep=[step("investment","Assess a qualifying investment or business criterion","Проверить инвестиционный или предпринимательский критерий","Compare four alternative criteria: RUB 15 million in qualifying regional social projects; a qualifying own company with annual taxes and contributions of at least RUB 4 million; RUB 30 million in a qualifying existing company with prior-year taxes and contributions of at least RUB 6 million; or qualifying property with cadastral values of at least RUB 50 million in Moscow, RUB 20 million in the Far Eastern Federal District or RUB 25 million elsewhere. Verify time periods, ownership, encumbrances and official assessment; budget alone is insufficient.",[id])];
-    if(id==="vnzh.decree883_principal")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite; achievements alone do not establish it.",[id])];
+    if(id==="vnzh.decree883_principal"||id==="vnzh.decree883_family")prep=[step("recognition","Check the recognition procedure","Проверить процедуру признания",r.pending,[id])];
+    if(["vnzh.repatriate","vnzh.repatriate_family"].includes(id))prep=[step("verify","Check your legal starting position","Проверить исходный миграционный статус",r.pending,[id],"review")];
     add("direct_"+id,"Direct permanent residence — "+r.en,"Прямой ВНЖ — "+r.ru,id,finish([verify(),entry(),...prep,(id==="rvpo.to_vnzh"?permanentAfterStudy():professionalDetails[id]?professionalPermanent(id,professionalDetails[id]):permanent(id))],a),{priority:score(id)+(long(a)?12:0)});
    }
    if(existingRvp){
@@ -66,10 +67,10 @@ function makeRoadmapEngine(data){
      if(long(a)&&!cit(a)&&a.goalDetail!=="vnzh")add("shared_values_vnzh","Decree 702 with possible transition to VNZh","Указ № 702 с возможным переходом на ВНЖ","rvp.decree702",[...steps,permanent()],{priority:score("rvp.decree702")-5});
      if(long(a)&&a.goalDetail!=="vnzh")add("shared_values_repeat","Multi-year stay through Decree 702","Многолетнее проживание по Указу № 702","rvp.decree702",[...steps,step("repeat702","Check a subsequent RVP application","Проверить повторное получение РВП","Enacted rule recorded from "+data.repeat702+". Verify filing-date law and the six-to-four-month window before expiry. The previous permit ends upon new issuance; about six years is illustrative, not guaranteed.",["rvp.decree702"])],{priority:score("rvp.decree702")+(cit(a)?-18:3),alternativeGoal:cit(a)});
     }
-    for(const id of ["rvp.marriage","rvp.compatriot","rvp.kzmdua","rvp.ex_ussr_education","rvp.decree883_principal","rvp.quota"]){
+    for(const id of ["rvp.marriage","rvp.compatriot","rvp.kzmdua","rvp.ex_ussr_education","rvp.decree883_principal","rvp.decree883_family","rvp.quota"]){
      const r=get(id);if(!r)continue;
      // Prospective 883 requires prior recognition, not a direct application based on achievements.
-     const prep=id==="rvp.decree883_principal"&&r.state==="future_option"?[step("recognition","Check the recognition procedure","Проверить процедуру признания","Official recognition is a prerequisite.",[id])]:[];
+     const prep=["rvp.decree883_principal","rvp.decree883_family"].includes(id)?[step("recognition","Check the recognition procedure","Проверить процедуру признания",r.pending,[id])]:[];
      add("temporary_"+id,"Temporary residence — "+r.en,"РВП — "+r.ru,id,finish([verify(),entry(),...prep,rvp(id),...(cit(a)||a.goalDetail==="vnzh"?[permanent()]:[])],a));
     }
    }
