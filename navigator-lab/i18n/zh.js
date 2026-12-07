@@ -658,7 +658,8 @@ const NavigatorChinese={
     "Check the specific entry, stay or work conditions": "核查具体入境、停留或工作条件",
     "DEVELOPMENT PROTOTYPE 0.37.": "开发原型 0.37。",
     "DEVELOPMENT PROTOTYPE 0.38.": "开发原型 0.38。",
-    "DEVELOPMENT PROTOTYPE 0.40.": "开发原型 0.40。"
+    "DEVELOPMENT PROTOTYPE 0.40.": "开发原型 0.40。",
+    "DEVELOPMENT PROTOTYPE 0.41.": "开发原型 0.41。"
   },
   "notes": {
     "primaryGoal": "请选择最符合您计划的目标。",
