@@ -679,6 +679,7 @@ const NavigatorChinese={
     "Preferred next step": "优先考虑的后续步骤",
     "Planned repeat application date": "计划再次申请的日期",
     "DEVELOPMENT PROTOTYPE 0.44.": "开发原型 0.44。",
+    "DEVELOPMENT PROTOTYPE 0.45.": "开发原型 0.45。",
     "The reported filing date precedes the new rule or is on or after permit expiry. Verify dates and lawful status individually before relying on repeat issuance.": "您报告的申请日期早于新规定生效日期，或等于／晚于许可届满日期。考虑再次取得许可前，请个别核查相关日期和合法居留状态。"
   },
   "notes": {
