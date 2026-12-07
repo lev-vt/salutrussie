@@ -58,7 +58,9 @@
       "effectiveFrom": "2025-11-05",
       "textUrl": "https://base.garant.ru/412994303/",
       "review": "targeted_text",
-      "officialTextOpened": false
+      "officialTextOpened": false,
+      "officialUrl": "https://publication.pravo.gov.ru/document/0001202511050039",
+      "lastChecked": "2026-12-07"
     },
     "883": {
       "title": "Указ 883",
@@ -219,7 +221,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "rvp",
@@ -228,7 +231,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "rvp",
@@ -237,7 +241,8 @@
         "law6"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "rvp",
@@ -395,7 +400,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -405,7 +411,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -415,7 +422,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -426,7 +434,8 @@
         "decree821"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -456,7 +465,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -615,7 +625,8 @@
         "decree821"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -625,7 +636,8 @@
         "law8second"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "vnzh",
@@ -735,7 +747,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "citizenship",
@@ -744,7 +757,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "citizenship",
@@ -753,7 +767,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "citizenship",
@@ -762,7 +777,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "citizenship",
@@ -771,7 +787,8 @@
         "a16"
       ],
       "canonicalRouteRef": null,
-      "releaseState": "blocked_pending_legal_approval"
+      "releaseState": "blocked_pending_legal_approval",
+      "targetedAuditRef": "targetedAudits.family_20261207"
     },
     {
       "registry": "citizenship",
@@ -1778,7 +1795,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.46 education route audit and conditional screening completed; next targeted family and ancestry residence/citizenship grounds. Official originals, procedural requirements and reviewer approval pending. No new questionnaire fields.",
+  "next": "0.47 family and origin targeted review; next audit professional/work and investment residence routes and 2027 amendments. No eligibility or commercial release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -2575,6 +2592,141 @@
         "Full refusal/annulment exemptions, recognition of education documents and legal reviewer sign-off",
         "No automated deadlines, legal eligibility, commercial or production release"
       ]
+    },
+    "family_20261207": {
+      "asOf": "2026-12-07",
+      "approval": false,
+      "releaseEnabled": false,
+      "status": "targeted_statutory_text_review_not_approved",
+      "sources": {
+        "art6": "https://constitution.garant.ru/act/right/184755/chapter/8b7b3c1c76e91f88d33c08b3736aa67a/",
+        "art8": "https://www.consultant.ru/document/cons_doc_LAW_37868/cd5e24d0cd9cb837fa7a84e8f45ab9df1a3dbbbb/",
+        "art16": "https://www.consultant.ru/document/cons_doc_LAW_445998/5050313ec016b284e360d8585518f78bce9c9a3a/",
+        "law358": "https://base.garant.ru/410613508/",
+        "law517": "https://www.kontur-extern.ru/info/normativ/document/1/485657-federalnyy-zakon-ot-28-12-2024-n-517-fz",
+        "art7": "https://klerk.systems/docs/fz_115_2002/article/7/date20261025/",
+        "art9": "https://www.consultant.ru/document/cons_doc_LAW_37868/6ca38bcc11f0c2245ade0c7e66649a2cb8161a37/",
+        "decree821": {
+          "textUrl": "https://legalacts.ru/doc/ukaz-prezidenta-rf-ot-05112025-n-821-o-vremennom/",
+          "officialUrl": "https://publication.pravo.gov.ru/document/0001202511050039",
+          "officialTextOpened": false,
+          "effectiveFrom": "2025-11-05"
+        }
+      },
+      "routes": [
+        "rvp.marriage",
+        "rvp.child_parent_rvp",
+        "rvp.child_joint",
+        "vnzh.child_parent_vnzh",
+        "vnzh.child_joint",
+        "vnzh.russian_family",
+        "vnzh.russian_child_court",
+        "vnzh.sole_parent",
+        "vnzh.rsfsr",
+        "vnzh.ancestry",
+        "cit.rsfsr",
+        "cit.ancestry",
+        "cit.parent",
+        "cit.child",
+        "cit.marriage_child"
+      ],
+      "findings": [
+        {
+          "ids": [
+            "rvp.marriage"
+          ],
+          "provision": "115-ФЗ ст.6 п.3 подп.4",
+          "effectiveFrom": "2025-01-25",
+          "rule": "Current marriage to Russian citizen permanently residing in RF: three years OR common child born/adopted in that marriage; spouse residence region. No automatic VNZh or citizenship."
+        },
+        {
+          "ids": [
+            "rvp.child_parent_rvp",
+            "rvp.child_joint",
+            "vnzh.child_parent_vnzh",
+            "vnzh.child_joint"
+          ],
+          "provision": "115-ФЗ ст.6 п.3 подп.2–3; ст.8 п.2 подп.2–3",
+          "rule": "Under 18, existing corresponding permit of foreign parent/adopter/guardian/trustee or joint application; linked RVP duration. Minor applicant gate remains manual, no new automated ranking."
+        },
+        {
+          "ids": [
+            "vnzh.russian_family"
+          ],
+          "provision": "115-ФЗ ст.8 п.2 подп.4",
+          "rule": "Russian parent/adopter/guardian/trustee, child born/adopted in marriage to Russian permanent resident, or adult child; qualifying relative Russian and permanently residing in RF. Multiple persons not correlated automatically."
+        },
+        {
+          "ids": [
+            "vnzh.russian_child_court"
+          ],
+          "provision": "115-ФЗ ст.8 п.2 подп.23",
+          "rule": "Russian child permanently resident, other parent Russian, qualifying judicially established facts of cohabitation and support/upbringing or cohabitation/common household with other parent for statutory three-year period. Exact scope of duration and evidence individually reviewed."
+        },
+        {
+          "ids": [
+            "vnzh.sole_parent"
+          ],
+          "provision": "115-ФЗ ст.8 п.2 подп.24",
+          "rule": "Sole legal parent/adopter, not merely separated or sole caregiver, Russian child permanently resident."
+        },
+        {
+          "ids": [
+            "vnzh.rsfsr",
+            "cit.rsfsr"
+          ],
+          "provision": "115-ФЗ ст.8 п.2 подп.1; 138-ФЗ ст.16 ч.2 п.1",
+          "rule": "VNZh requires birth in RSFSR and former Soviet citizenship; citizenship alternatively birth OR permanent residence in RSFSR and former Soviet citizenship, plus current permanent residence in Russia."
+        },
+        {
+          "ids": [
+            "vnzh.ancestry",
+            "cit.ancestry"
+          ],
+          "provision": "115-ФЗ ст.8 п.2 подп.7.1; 138-ФЗ ст.16 ч.2 п.2",
+          "rule": "Direct ascending line; birth or permanent residence in RSFSR or qualifying territory of Russian Empire/USSR within statutory RF border. Not every former Soviet ancestor. Historical territorial evidence manual."
+        },
+        {
+          "ids": [
+            "cit.parent",
+            "cit.child",
+            "cit.marriage_child"
+          ],
+          "provision": "138-ФЗ ст.16 ч.2 п.3–5",
+          "rule": "Adult legally capable applicant permanently residing in RF regardless of duration; Russian relative residing in RF; marriage plus common child including adopted, no three-year marriage requirement or express same-marriage birth criterion. Waiver of art.15(1) items 1–3 only; other conditions apply."
+        }
+      ],
+      "decree821": {
+        "vnzh": [
+          "vnzh.general_rvp",
+          "vnzh.russian_family",
+          "vnzh.former_citizen",
+          "vnzh.russian_child_court"
+        ],
+        "citizenship": [
+          "cit.general",
+          "cit.parent",
+          "cit.child",
+          "cit.marriage_child",
+          "cit.former_minor"
+        ],
+        "scope": "Both regulations p.2–3; legally capable men 18–65, Belarusian citizens exception. Specific document conditions assessed privately; no collection of military or medical information; not all grounds covered, sole-parent and ancestry not listed in VNZh p.2.",
+        "manualReview": true
+      },
+      "risk": {
+        "provisions": [
+          "115-ФЗ ст.7 п.1 подп.12,16",
+          "115-ФЗ ст.9 child-based annulment provision"
+        ],
+        "rule": "Divorce/invalid marriage when basis of RVP; qualifying child-related loss/restriction of parental rights, annulment of adoption or removal from birth record. Individual review, not automated annulment."
+      },
+      "implementation": {
+        "version": "0.47",
+        "newQuestions": 0,
+        "state": "conditional_screening_only",
+        "facts": "Existing familyDetails, familyStatus, familyResidence, roots and former citizenship. Existing familyDetail asked if common child reported. Court routes manual; known residence conflict routes manual; minor gate unchanged. 821 caveat applies to exact covered route references only; no sex/gender or sensitive questions.",
+        "remaining": "No inference that statuses and residence of multiple persons refer to same person. Court, exact birth/territory, direct line, minor representatives and decree821 conditions need individual review."
+      }
     }
   }
 }
