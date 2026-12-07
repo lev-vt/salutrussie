@@ -1830,7 +1830,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.49 special programme screening and audit; next entry/work/stay and 2027 income/reporting changes. No release.",
+  "next": "0.50 targeted entry/work/stay and 241-FZ effective-date audit; next 0.51 conditional UI/guide explanations across six languages and further procedural verification. No release.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -3018,6 +3018,176 @@
         ],
         "facts": "Existing specialStatus plus receipt-date question. Ordinary or unspecified compatriot status does not establish repatriate. Recognition is not citizenship approval. No automatic date calculator or proof.",
         "remaining": "Exact family and status documentation, operative lists and procedures, date boundary, refusal/annulment and operator assistance verification before legal sign-off; official original inaccessible."
+      }
+    },
+    "entryWorkStay_20261207": {
+      "asOf": "2026-12-07",
+      "approval": false,
+      "releaseEnabled": false,
+      "status": "targeted_statutory_review_not_approved",
+      "routes": [
+        "entry.evisa",
+        "entry.visafree",
+        "stay.visafree",
+        "stay.visa",
+        "stay.pending_residence",
+        "stay.study_bridge",
+        "stay.study_family",
+        "stay.family",
+        "stay.work_contract",
+        "work.eaeu",
+        "work.patent",
+        "stay.patent",
+        "stay.patent_child"
+      ],
+      "sources": {
+        "art5": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/",
+          "review": "current art.5(1),(2),(5),(7),(9–11)"
+        },
+        "evisa": {
+          "url": "https://evisa.kdmid.ru/Home/Instruction?culture=ru-RU",
+          "review": "official MFA instructions; art.25.16-1 cross-check"
+        },
+        "evisaLaw": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/af1950c179db5ac2b6ae709416d1504f28f402e1/"
+        },
+        "eaeu": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_163855/fcf2c38d3616dbe10077fe0638a3c0583855f5cd/",
+          "review": "art.97(1),(4–9)"
+        },
+        "patent": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/78903dca1f0ac1f3abc08d2f8cd1c0e2fddc826b/",
+          "review": "art.13.3(1–8)"
+        },
+        "law241a1": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/3d0cac60971a511280cbba229d9b6329c07731f7/",
+          "review": "art.1 paras.1,3,4,6,7,9,11–14; targeted clauses"
+        },
+        "law241a2": {
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_540338/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/",
+          "review": "art.2(1–6)"
+        }
+      },
+      "current": {
+        "visaFree": {
+          "calendarYearDays": 90,
+          "continuousDays": 90,
+          "exceptions": true,
+          "borderRunReset": false
+        },
+        "evisa": {
+          "validityDays": 120,
+          "maxStayDays": 30,
+          "singleEntry": true,
+          "workAuthorization": false
+        },
+        "pendingResidence": {
+          "formalAcceptanceByExpiry": true,
+          "appointmentSufficient": false,
+          "workAuthorizationInferred": false
+        },
+        "eaeu": {
+          "registrationTreatyExemptionDays": 30,
+          "earlyTerminationAfterEntryDays": 90,
+          "newContractDays": 15
+        },
+        "patent": {
+          "applicationCalendarDays": 30,
+          "noticeMonths": 2,
+          "maxMonths": 12,
+          "reissueWorkingDaysBeforeExpiry": 10
+        },
+        "familyStay": {
+          "maxYearsEachExtension": 1,
+          "visaFreeRequired": true,
+          "workAuthorizationInferred": false
+        },
+        "studyBridge": {
+          "maxCalendarDays": 30,
+          "otherEducationLevel": true,
+          "automatic": false
+        }
+      },
+      "future": {
+        "taxExchange": {
+          "effectiveFrom": "2026-10-01",
+          "provision": "115-ФЗ art.13(13); 241-ФЗ art.2(2),(5)",
+          "periodMonths": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "transferDays": 45,
+          "npdPeriod": "calendar_year",
+          "sanctionDataFromYear": 2027
+        },
+        "general": {
+          "effectiveFrom": "2027-01-01",
+          "provision": "115-ФЗ art.4(3)",
+          "dependentScope": "all dependent family in Russia",
+          "regionalCoefficientFloor": 1,
+          "multipleRegions": "highest applicable minimum",
+          "cap": "regional average nominal accrued wage from latest statistical year",
+          "salaryOnly": false
+        },
+        "patentChild": {
+          "effectiveFrom": "2027-01-01",
+          "provision": "115-ФЗ art.5(5)",
+          "maxAgeExclusive": 18,
+          "dependent": true,
+          "advanceForEachChild": true,
+          "age18ExitOrPatentApplicationDays": 30,
+          "parentPatentEndExitDays": 15,
+          "otherLawfulBasisException": true
+        },
+        "patentIncome": {
+          "effectiveFrom": "2027-01-01",
+          "provision": "115-ФЗ art.13.3(22)(6–7); 241-ФЗ art.2(5)",
+          "dependentScope": "minor dependent children in Russia",
+          "firstIssueException": true,
+          "exclusiveHouseholdEmployerException": true,
+          "combinedSpousesIfSharedChildAndBothData": true,
+          "dataFromYear": 2027
+        },
+        "ordinaryPermitIncome": {
+          "effectiveFrom": "2027-01-01",
+          "provision": "115-ФЗ art.18(9.1)(2–3); 241-ФЗ art.2(5)",
+          "dependentScope": "worker only for this ground",
+          "firstIssueException": true,
+          "dataFromYear": 2027
+        },
+        "exemptWorkerStay": {
+          "effectiveFrom": "2027-03-01",
+          "provision": "115-ФЗ art.5(9.1), art.31(1.1), art.31.2(2)(7.1); 241-ФЗ art.2(3),(5)",
+          "dependentScope": "all dependent family in Russia",
+          "period": "average over full or partial months worked in calendar year",
+          "unionStateCitizenAndFamilyException": true,
+          "combinedSpousesIfSharedDependentsAndBothData": true,
+          "npdCovered": true,
+          "exclusiveHouseholdEmployer": "fixed advance for worker and dependents; NPD exception",
+          "requiresMvdVerification": true,
+          "decisionEffectiveAfterCalendarDays": 15,
+          "departureDaysAfterEffectiveDecision": 3,
+          "dataFromYear": 2027
+        },
+        "residenceReporting": {
+          "effectiveFrom": "2027-01-01",
+          "provision": "115-ФЗ art.6(9), art.8(11), art.7(1)(8), art.9(1)(8)",
+          "ordinaryNotificationMonths": 2,
+          "documentedLateReasonMaxMonths": 6,
+          "reportPeriod": "each successive year from receipt, tax declaration uses preceding calendar year",
+          "multipleEmployerIncomeDocuments": true,
+          "individualExceptionsAndAnnulmentReview": true,
+          "earlierTaxRequestProvisionFrom": "2026-10-25"
+        }
+      },
+      "implementation": {
+        "version": "0.50",
+        "newQuestions": 0,
+        "scope": "legal registry and regression fixtures only; UI wording and conditional screening deferred to 0.51; no new eligibility, no automated calculation",
+        "remaining": "Full visa category and treaty country tables, current work permit and student exceptions, 926 procedure, income-specific RVP/VNZh exemptions and implementing orders, regional coefficients, Belarus treaty interaction and source-original verification."
       }
     }
   }

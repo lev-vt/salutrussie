@@ -1,6 +1,6 @@
 {
   "schemaVersion": "0.1",
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-07",
   "status": "draft_inventory_not_approved_for_eligibility",
   "sources": {
     "visa": {
@@ -28,8 +28,8 @@
       "url": "https://dublin.kdmid.ru/ru/consular-functions/vizy-soglasno-ukazu-702/"
     },
     "stay": {
-      "title": "115-ФЗ ст. 5, действующая редакция",
-      "url": "https://klerk.systems/docs/fz_115_2002/article/5/date20261025/"
+      "title": "115-ФЗ ст. 5, редакция, действующая с 25.10.2026",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37868/e9d581e7e11d7901295efd89c869ae044dd3d20f/"
     },
     "work": {
       "title": "115-ФЗ ст. 13",
@@ -75,6 +75,10 @@
       "title": "Федеральный закон от 04.08.2026 № 314-ФЗ",
       "url": "https://www.kontur-extern.ru/info/normativ/document/1/507582-federalnyy-zakon-ot-04-08-2026-n-314-fz",
       "effectiveFrom": "2027-02-01"
+    },
+    "evisaLaw": {
+      "title": "114-ФЗ ст. 25.16-1",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_11376/af1950c179db5ac2b6ae709416d1504f28f402e1/"
     }
   },
   "routes": [
@@ -93,19 +97,21 @@
         "purpose",
         "applicableVisaFreeTreatyOrRule"
       ],
-      "notes": "Общее правило 90 суток суммарно за календарный год и не более 90 непрерывно; проверить меньший срок, специальные режимы и исключения. Не сбрасывать счётчик выездом.",
+      "notes": "Ст. 5(1): не более 90 суток суммарно за календарный год и не более 90 непрерывно по общему правилу. Исключения по закону, договорам и продлению; выезд сам по себе не сбрасывает годовой лимит. Проверить именно используемый паспорт и цель.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "entry.evisa",
       "dimension": "entry",
       "ru": "Единая электронная виза",
       "en": "Unified electronic visa",
-      "provision": "114-ФЗ; правила МИД",
+      "provision": "114-ФЗ ст.25.16-1; правила МИД",
       "sourceIds": [
         "evisa",
-        "mid"
+        "mid",
+        "evisaLaw"
       ],
       "requiredFacts": [
         "eligibleTravelDocumentNationality",
@@ -113,9 +119,10 @@
         "eligibleCheckpoint",
         "passportValidity"
       ],
-      "notes": "Однократная; 120 суток действия, до 30 суток пребывания в пределах действия. Заявление от 86 до 4 дней до въезда; паспорт не менее 6 месяцев от заявления. Не рабочая виза.",
+      "notes": "Однократная; 120 суток действия, до 30 суток пребывания в пределах действия, дни въезда и выезда учитываются. Заявление от 86 до 4 дней до въезда; паспорт не менее 6 месяцев от заявления; разрешенные гражданства, цели, пункты пропуска и страхование проверяются отдельно. Не рабочая виза.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "entry.tourist",
@@ -410,7 +417,9 @@
       "provision": "115-ФЗ ст. 13.3",
       "sourceIds": [
         "patent",
-        "stay"
+        "stay",
+        "future241",
+        "future241a2"
       ],
       "requiredFacts": [
         "eligibleVisaFreeWorker",
@@ -418,9 +427,10 @@
         "patentIssuedAndPaid",
         "regionalAndOccupationConditions"
       ],
-      "notes": "Общий срок обращения 30 календарных дней от въезда, при пропуске отдельная проверка штрафа и статуса; уведомление работника в течение 2 месяцев от выдачи. Платежи НДФЛ и срок действия. Изменение цели при выдаче патента по п. 2.1 возможно при соблюдении условий.",
+      "notes": "Ст. 13.3: законное безвизовое пребывание, 18+; общий срок подачи 30 календарных дней от въезда, просрочка/исключения отдельно. Патент 1–12 месяцев, суммарно с продлениями не более 12 месяцев от выдачи; оплаченный период продлевает срок, прекращение на следующий день после оплаченного периода. Переоформление не позднее 10 рабочих дней до истечения 12 месяцев. В 2026 уведомление работника в течение 2 месяцев от выдачи; с 01.01.2027 исключение для работодателей из абз.1 п.1, отдельно обязанности работодателя. Проверить регион, профессию, платежи, договор и допустимость изменения цели.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "work.eaeu",
@@ -430,15 +440,18 @@
       "provision": "Договор ЕАЭС ст. 97",
       "sourceIds": [
         "eaeu",
-        "stay"
+        "stay",
+        "future241",
+        "future241a2"
       ],
       "requiredFacts": [
         "citizenshipAM_BY_KZ_KG",
         "qualifyingEmploymentOrCivilContract"
       ],
-      "notes": "Без патента и разрешения; срок пребывания работника/семьи связан с договором. При досрочном прекращении после 90 суток от въезда 15 дней для нового договора.",
+      "notes": "Ст. 97 Договора ЕАЭС: граждане AM/BY/KZ/KG без патента/разрешения; договор определяет пребывание работника и семьи. При досрочном прекращении после 90 суток от въезда — 15 дней для нового договора. Для прибывших на работу/трудоустройство и семьи 30 суток освобождения от учета по Договору; проверить более льготные договоры. Изменение цели при законном пребывании и договоре возможно по процедуре. Не обещать бессрочное пребывание. С 01.03.2027 отдельно проверить п.9.1 ст.5 и международно-правовую применимость, исключение Союзного государства и семьи.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "work.hqs",
@@ -544,9 +557,10 @@
         "permittedStayDays",
         "entryDates"
       ],
-      "notes": "Срок действия визы и разрешённые дни отдельно.",
+      "notes": "Срок действия визы, кратность и разрешенные дни пребывания проверяются отдельно; действующая виза сама по себе не доказывает остаток разрешенных дней.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.visafree",
@@ -563,9 +577,10 @@
         "allRelevantEntryExitDates",
         "applicableExceptions"
       ],
-      "notes": "90 суммарно за календарный год и 90 непрерывно по общему правилу. Проверить более строгий договорный срок.",
+      "notes": "Ст. 5(1): не более 90 суток суммарно за календарный год и 90 непрерывно по общему правилу; договорные и законные исключения и продление отдельно. Не рассчитывать срок без полной истории.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.pending_residence",
@@ -581,9 +596,10 @@
         "applicationAndRequiredDocumentsOfficiallyAccepted",
         "acceptedBeforeStayExpires"
       ],
-      "notes": "Не путать запись на прием/квоту/черновик с приемом заявления. Проверить фиксацию продления МВД, отдельно визу, учет и работу.",
+      "notes": "Ст. 5(2): на день истечения срока должны быть приняты заявление и необходимые документы на РВП либо заявление на ВНЖ. Запись, квота, черновик не равны приему. Проверить подтверждение приема, фиксацию продления МВД, отдельно визу, учет и работу.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.study",
@@ -617,9 +633,10 @@
         "intendsNextQualifyingEducationLevel",
         "extensionPetition"
       ],
-      "notes": "Возможно продление до 30 календарных дней после завершения обучения; не автоматически.",
+      "notes": "Ст. 5(7): возможно продление до 30 календарных дней со дня завершения соответствующей программы для поступления на профессиональное образование другого уровня в предусмотренных законом программах. Ходатайство, не автоматический срок; не любой перерыв в учебе.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.study_family",
@@ -634,9 +651,10 @@
         "qualifyingStudentInstitutionProgramAndFamily",
         "dependencyWhereRequired"
       ],
-      "notes": "Проверить точный круг семьи и специальные случаи, не считать любую семью студента автоматически соответствующей.",
+      "notes": "Ст. 5(7): дети до 18 лет на иждивении студента указанных категорий — на срок пребывания студента; супруг и несовершеннолетние дети на иждивении в специальной ветке ведомственных учебных организаций. Не переносить круг семьи учебной визы на продление пребывания.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.patent",
@@ -646,15 +664,18 @@
       "provision": "115-ФЗ ст. 5 п. 5",
       "sourceIds": [
         "stay",
-        "patent"
+        "patent",
+        "future241",
+        "future241a2"
       ],
       "requiredFacts": [
         "validPatentAndTimelyPayments",
         "treatyAllowsEmployment"
       ],
-      "notes": "Отдельно проверять сроки учета, регион и прекращение патента.",
+      "notes": "Ст. 5(5), 13.3: выдача/продление/переоформление патента продлевает пребывание в предусмотренных случаях; договорное ограничение на безвизовую работу проверяется отдельно. Не продленный/аннулированный патент: в 2026 выезд при истечении законного пребывания; с 01.01.2027 специальный срок выезда 15 дней при отсутствии иных законных оснований. Не считать его новым правом работать.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.patent_child",
@@ -672,9 +693,10 @@
         "validParentPatent",
         "applicablePaymentRules"
       ],
-      "notes": "Даты будущих требований проверять отдельно; не распространять на супруга. Индивидуальная проверка действующей редакции.",
+      "notes": "Ст. 5(5): дети-иностранцы до 18 лет на иждивении, включая усыновленных и под опекой, — срок патента родителя. С 01.01.2027 необходим фиксированный аванс НДФЛ с учетом каждого такого ребенка, не далее достижения 18 лет. При достижении 18 лет — выезд в 30 дней при отсутствии другого законного основания либо подача на патент в этот срок и аванс по специальной норме. При непродлении/аннулировании патента родителя — 15 дней для выезда родителя и указанных детей, если нет иных оснований. Не распространять на супруга.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.work_contract",
@@ -685,16 +707,19 @@
       "sourceIds": [
         "stay",
         "eaeu",
-        "order926"
+        "order926",
+        "future241",
+        "future241a2"
       ],
       "requiredFacts": [
         "qualifyingWorkExemption",
         "validContract",
         "familyWhereApplicable"
       ],
-      "notes": "При бессрочном договоре в предусмотренных случаях продление до года от въезда с повторным продлением до года; проверить отдельное заявление.",
+      "notes": "Ст. 5(9): только применимое освобождение от патента/разрешения и действующий договор. Семья лишь в предусмотренных законом/договором случаях; состав семьи и иждивение отдельно. Бессрочный договор — до года от въезда, повторное продление до года. С 01.03.2027 специальное сокращение по п.9.1 при подтвержденных обстоятельствах; см. overlay.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.family",
@@ -710,9 +735,10 @@
         "visaFreeEntry",
         "qualifyingFamilyRussianOrForeignPermanentResidentWithResidenceInRussia"
       ],
-      "notes": "До года с даты въезда, повторно до года каждый раз; супруги, дети, родители, дедушки, бабушки, внуки по норме. Не даёт автоматически права работать.",
+      "notes": "Ст. 5(10): безвизовый въезд; член семьи гражданина РФ или постоянно проживающего иностранца, имеющего место жительства в РФ. Супруг, дети (включая усыновленных и под опекой), родители (усыновители), дедушки, бабушки, внуки. До года от въезда, повторно до года каждый раз; не автоматическое право работы.",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.compatriot",
@@ -837,7 +863,8 @@
         "future241",
         "future241a1"
       ],
-      "notes": "Обязанность содержания себя и находящихся в РФ на иждивении членов семьи (не только несовершеннолетних), прожиточный минимум на душу населения × региональный коэффициент не ниже 1; при нескольких регионах работы берется наибольшая величина; ограничение верхней границей средней номинальной зарплаты по субъекту. Проверка применимости и отчетных периодов по ст. 2 ч. 5 241-ФЗ; не приравнивать к обязательному размеру оклада. Отдельно проверять исключения, местные коэффициенты и НДФЛ за детей обладателей патента."
+      "notes": "Обязанность содержания себя и находящихся в РФ на иждивении членов семьи (не только несовершеннолетних), прожиточный минимум на душу населения × региональный коэффициент не ниже 1; при нескольких регионах работы берется наибольшая величина; ограничение верхней границей средней номинальной зарплаты по субъекту. Проверка применимости и отчетных периодов по ст. 2 ч. 5 241-ФЗ; не приравнивать к обязательному размеру оклада. Отдельно проверять исключения, местные коэффициенты и НДФЛ за детей обладателей патента. Не смешивать общее правило с отдельными составами п.9.1 ст.5, п.22 ст.13.3 и п.9.1 ст.18: круг иждивенцев, исключения и дата различаются.",
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207"
     },
     {
       "id": "stay.2027",
@@ -846,6 +873,66 @@
         "law314"
       ],
       "notes": "Ст. 5 п. 4.1 с 01.02.2027: непосредственно, электронно через ЕПГУ или через подведомственное предприятие/уполномоченную организацию; проверить процедуру и доступность услуги."
+    },
+    {
+      "id": "work.reporting.future",
+      "effectiveFrom": "2026-10-01",
+      "sourceIds": [
+        "future241a1",
+        "future241a2"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207",
+      "notes": "Targeted statutory review only; see structured audit. No automatic date or income computation."
+    },
+    {
+      "id": "stay.patent_child.future",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "future241a1",
+        "future241a2"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207",
+      "notes": "Targeted statutory review only; see structured audit. No automatic date or income computation."
+    },
+    {
+      "id": "work.patent.income.future",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "future241a1",
+        "future241a2"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207",
+      "notes": "Targeted statutory review only; see structured audit. No automatic date or income computation."
+    },
+    {
+      "id": "work.permit.income.future",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "future241a1",
+        "future241a2"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207",
+      "notes": "Targeted statutory review only; see structured audit. No automatic date or income computation."
+    },
+    {
+      "id": "stay.work_contract.income.future",
+      "effectiveFrom": "2027-03-01",
+      "sourceIds": [
+        "future241a1",
+        "future241a2"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207",
+      "notes": "Targeted statutory review only; see structured audit. No automatic date or income computation."
+    },
+    {
+      "id": "residence.reporting.future",
+      "effectiveFrom": "2027-01-01",
+      "sourceIds": [
+        "future241a1",
+        "future241a2"
+      ],
+      "auditRef": "source-audit.json#targetedAudits.entryWorkStay_20261207",
+      "notes": "Targeted statutory review only; see structured audit. No automatic date or income computation."
     }
   ],
   "questions": [
