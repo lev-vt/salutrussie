@@ -232,6 +232,47 @@ def main():
                 review.append("terminology candidate: "+term)
         records.append({"route":"/zh/"+route, "errors":list(dict.fromkeys(errors)), "review":list(dict.fromkeys(review)),
                         "links":link_count, "anchors":anchor_count, "schemas":len(p.schemas), "tables":p.tags["table"]})
+    # Compare visible catalogue titles, searchable index, H1, title, OG and article schema.
+    from html import unescape
+    catalog = (SITE / "zh/knowledge/index.html").read_text(encoding="utf-8")
+    cards = re.findall(r'<a\b([^>]*\bdata-index="[^"]*"[^>]*)>(.*?)</a>', catalog, re.S)
+    catalogue_results = []
+    def clean(s):
+        return " ".join(unescape(re.sub(r"<[^>]*>", "", s)).split())
+    for attrs, inner in cards:
+        href = re.search(r'href="([^"]+)"', attrs)
+        index = re.search(r'data-index="([^"]*)"', attrs)
+        heading = re.search(r'<h3\b[^>]*>(.*?)</h3>', inner, re.S)
+        if not (href and heading and index):
+            global_errors.append("incomplete catalogue card")
+            continue
+        target, _ = resolve(pages[(SITE / "zh/knowledge/index.html").resolve()], href.group(1))
+        if target not in pages:
+            global_errors.append("catalogue target missing: "+href.group(1))
+            continue
+        article = pages[target]
+        article_html = target.read_text(encoding="utf-8")
+        h1 = re.search(r'<h1\b[^>]*>(.*?)</h1>', article_html, re.S)
+        card_title = clean(heading.group(1))
+        page_title = clean(h1.group(1)) if h1 else ""
+        headlines = [obj.get("headline") for obj in map(json.loads, article.schemas) if obj.get("@type") == "Article"]
+        issues = []
+        if card_title != page_title:
+            issues.append("catalogue H3 differs from article H1")
+        if not clean(index.group(1)).startswith(card_title):
+            issues.append("search index title mismatch")
+        if not article.title.startswith(page_title):
+            issues.append("HTML title mismatch")
+        if article.meta.get("og:title") not in (page_title, page_title+" | SalutRussie", page_title+" · SalutRussie"):
+            issues.append("OG title mismatch")
+        if headlines != [page_title]:
+            issues.append("Article headline mismatch")
+        catalogue_results.append({"route": str(target.relative_to(SITE)), "card":card_title, "h1":page_title, "issues":issues})
+    if len(catalogue_results) != 12 or len({x["route"] for x in catalogue_results}) != 12:
+        global_errors.append("expected exactly 12 distinct article catalogue targets")
+    for item in catalogue_results:
+        if item["issues"]:
+            global_errors.append(item)
     report = {
         "expected": len(expected), "actual": len(actual), "checked": len(records),
         "global_errors":global_errors,
@@ -239,11 +280,13 @@ def main():
         "review_pages":sum(bool(x.get("review")) for x in records),
         "totals": {k:sum(x.get(k,0) for x in records) for k in ("links","anchors","schemas","tables")},
         "records":records,
+        "catalogue_titles_checked":len(catalogue_results),
+        "catalogue_titles":catalogue_results,
         "scope": "Static source HTML, not native-speaker review, legal verification, runtime or deployment.",
     }
     out = ROOT / "zh-audit-report.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k != "records"}, ensure_ascii=False))
+    print(json.dumps({k:v for k,v in report.items() if k not in ("records", "catalogue_titles")}, ensure_ascii=False))
     for row in records:
         if row["errors"] or row.get("review"):
             print(json.dumps(row, ensure_ascii=False))
