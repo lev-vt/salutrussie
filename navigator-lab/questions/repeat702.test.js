@@ -41,7 +41,7 @@ for(const [delta,id,hasRepeat] of cases){
  if(repeat){A.ok(repeat.steps.some(s=>s.id==="repeat702"));A.ok(!repeat.steps.some(s=>["rvp","entry702"].includes(s.id)));A.equal(repeat.status,"conditional")}
  if(delta.rvpBasis==="other"||delta.rvpBasis==="unknown")A.equal(r.all.find(x=>x.id==="rvp.decree702").repeatNote,null);
  if(delta.rvpPreference==="compare"){A.equal(v.mode,"compare");A.equal(v.primary,null);A.ok(v.alternatives.some(p=>p.id==="existing_rvp"));}
- if(delta.repeatFilingDate&&delta.repeatFilingDate!=="unknown")A.equal(repeat.alternativeGoal,true);
+ if(delta.repeatFilingDate&&delta.repeatFilingDate!=="unknown"){A.equal(repeat.alternativeGoal,true);A.ok(repeat.reviewNote);const shown=v.alternatives.find(p=>p.id===repeat.id);A.equal(shown.pending,repeat.reviewNote);for(const lang of ["ru","fr","de","es","zh"])A.notEqual(I.translate(lang,shown.pending),shown.pending);}
 }
 const r=R.evaluate(pre),m=M.build(pre,r),v=V.build(pre,r,m),g=G.build({result:v,roadmap:m,screen:r});
 A.equal(g.previewAllowed,true);A.equal(g.issuanceAllowed,false);A.equal(g.checkoutAllowed,false);A.ok(g.stages.every(s=>s.timing.value===null&&s.officialFee.amount===null));
