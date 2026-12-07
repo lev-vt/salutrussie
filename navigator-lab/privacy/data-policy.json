@@ -1,6 +1,6 @@
 {
-  "version": "0.1",
-  "asOf": "2026-12-06",
+  "version": "0.62",
+  "asOf": "2026-12-07",
   "mode": "development_only",
   "publicRelease": false,
   "serverCollectionEnabled": false,
@@ -89,6 +89,39 @@
     {
       "title": "GDPR",
       "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/"
+    },
+    {
+      "title": "152-ФЗ ст.22, редакция от 26.07.2026",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/"
     }
-  ]
+  ],
+  "staging": {
+    "state": "not_deployed",
+    "proposedFreeArchitecture": "static isolated page; no analytics, accounts, payment or server answer collection",
+    "productionHost": null,
+    "operatorConfirmed": false,
+    "processorInventoryConfirmed": false,
+    "logRetentionConfirmed": false,
+    "legalReviewApproved": false,
+    "headerVerificationPassed": false,
+    "liveNetworkVerificationPassed": false,
+    "sourceLevelChecksOnly": true,
+    "releaseAuthorized": false,
+    "requiredHeaders": [
+      "Content-Security-Policy with frame-ancestors 'none'",
+      "Referrer-Policy: no-referrer",
+      "X-Content-Type-Options: nosniff",
+      "Cache-Control: no-store for questionnaire HTML",
+      "Permissions-Policy: camera=(), microphone=(), geolocation=()",
+      "HTTPS with host-reviewed HSTS"
+    ],
+    "requiredChecks": [
+      "verify hosting logs and location",
+      "verify no global analytics or service worker affects navigator",
+      "confirm local assets and all destination paths in final deployment",
+      "verify actual HTTP headers; meta CSP alone is not sufficient",
+      "verify no request payload or query contains answers",
+      "separate paid deployment and data processing"
+    ]
+  }
 }

@@ -31,3 +31,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.60: all 21 original priority inventory-only references have recorded targeted reviews. Zero inventory-only priority gaps is not final legal acceptance; user-facing claim, localization, authoritative-source, privacy and approval gates remain. Next 0.61 wording/localization/link review.
 
 0.61: language and local source-link acceptance reviewed; 210 references resolve in branch. Chinese site targets, live HTTP checks, legal proofreading and manual visual review remain open. Next 0.62 privacy/security staging audit; no deployment.
+
+0.62: source-level privacy/security review, guard and browser regression hardening, staging requirements documented. Actual host, processor/log policy, production notice and headers not verified. Next 0.63 local staging package/acceptance checklist. No publication.

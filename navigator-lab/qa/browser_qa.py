@@ -63,6 +63,7 @@ def clean(page):
     visible(page,"#landing")
     check("answers and draft cleared",page.evaluate("Object.keys(answers).length===0 && draft===null"))
     check("rendered profile cleared",page.locator("#profileFacts").inner_text()=="")
+    check("rendered answer containers cleared",page.evaluate("""["summary","profileFacts","nextActions","roadmap","resultTopics","topics","options","serviceRecommendations","stayWorkList","procedureList","urgentChecks"].every(id=>document.getElementById(id).childNodes.length===0)"""))
     check("wizard hidden after reset",not page.locator("#wizard").is_visible())
 def main(browser):
     context=browser.new_context(viewport={"width":args.width,"height":args.height},device_scale_factor=1)
@@ -70,6 +71,8 @@ def main(browser):
     errors=[]
     external=[]
     failed=[]
+    requests=[]
+    page.on("request",lambda req: requests.append((req.url,req.method,req.post_data)))
     context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(origin+"/") else (external.append(route.request.url),route.abort()))
     page.on("pageerror",lambda e: errors.append(str(e)))
     page.on("requestfailed",lambda req: failed.append(req.url))
@@ -164,6 +167,9 @@ def main(browser):
     check("no JS errors",not errors)
     check("no browser storage written",page.evaluate("localStorage.length===0 && sessionStorage.length===0"))
     check("no cookies written",context.cookies()==[])
+    check("no IndexedDB databases or Cache Storage entries",page.evaluate("""async()=> (!indexedDB.databases || (await indexedDB.databases()).length===0) && (!window.caches || (await caches.keys()).length===0)"""))
+    check("no service worker registered",page.evaluate("async()=>!navigator.serviceWorker || (await navigator.serviceWorker.getRegistrations()).length===0"))
+    check("only expected static GET requests",all(method=="GET" and body is None and (urlparse(u).path.startswith("/navigator-lab/") or urlparse(u).path.startswith("/v3/assets/")) and urlparse(u).query in ("","lang=ru") for u,method,body in requests))
     # Inspect rendered link values, without visiting external destinations or sending data.
     links=page.locator("#result a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     check("no assessment in link query",all(("?" not in x and "#" not in x) or x=="guide/preview.html?lang=ru" for x in links if x))
@@ -172,6 +178,17 @@ def main(browser):
         check("Russian related service links",all("/ru/" in x for x in links if x and x.startswith("../v3/")))
         check("no unlocalized roadmap or service prose",page.locator("#roadmap [lang=en], #nextActions [lang=en], #serviceRecommendations [lang=en]").count()==0)
         check("Russian privacy link",page.locator("a[href='privacy/notice-ru.html']").count()==1)
+    clean(page)
+    start(page)
+    respond(page,current(page),"temporary")
+    marker="QA-SYNTHETIC-MARKER"
+    respond(page,current(page),"France, "+marker)
+    walk(page,visitor)
+    check("synthetic marker appears locally",marker in page.locator("#profileFacts").inner_text())
+    check("marker not in links",page.evaluate("(m)=>Array.from(document.querySelectorAll('a[href]')).every(a=>!a.href.includes(m))",marker))
+    check("marker not in network",all(marker not in u and marker not in (body or "") for u,method,body in requests))
+    clean(page)
+    check("marker removed from DOM",marker not in page.locator("body").inner_text() and marker not in page.content())
     page.goto(origin+"/navigator-lab/guide/preview.html"+("?lang=ru" if args.lang=="ru" else ""),wait_until="networkidle")
     expect(page.locator("#print")).to_be_enabled()
     check("guide sample marked", ("НЕ ДЛЯ ПРОДАЖИ" if args.lang=="ru" else "NOT FOR SALE") in page.locator("#document").inner_text())
@@ -198,6 +215,7 @@ def main(browser):
     check("urgent sample blocked",("проверк" if args.lang=="ru" else "review") in page.locator("#document").inner_text().lower())
     check("guide no JS errors",not errors)
     check("guide no unexpected network",not external and not failed)
+    check("guide only static GET requests",all(method=="GET" and body is None and (urlparse(u).path.startswith("/navigator-lab/") or urlparse(u).path.startswith("/v3/assets/")) and urlparse(u).query in ("","lang=ru") for u,method,body in requests))
     context.close()
 
 try:

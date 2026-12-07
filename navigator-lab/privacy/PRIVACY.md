@@ -32,3 +32,6 @@ Default Russian infrastructure for assessment/order data subject to approval. Se
 - syntax: PASS
 - production processing disabled: PASS
 32 existing questionnaire assertions passed with V8 CommonJS/strict assertion adapters on modified engine, plus 23 targeted/static checks. No browser, network capture, penetration test or provider audit. Task 26 is a partial milestone: source-level improvements complete, production privacy/security readiness blocked. Next task 27 legal scenario QA. Tasks 12/15/24 remain open.
+
+## 0.62 — source-level security hardening and staging plan
+See STAGING-SECURITY.md. Expanded multilingual accidental identifier checks and added network-method/body, marker, storage and DOM-clear browser assertions. No deployment, no legal approval, host details and actual headers pending. Do not mistake source review for production security audit.

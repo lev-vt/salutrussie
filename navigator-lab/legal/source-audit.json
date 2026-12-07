@@ -1851,7 +1851,7 @@
       "detail": "Administrative and court appeal triggers, special exemptions, full migration registration and stay rules, fee schedules, medical/language requirements and procedural acts need targeted audit."
     }
   ],
-  "next": "0.61 user-facing copy and source-link review; next 0.62 privacy/security staging audit and deployment path plan. No release.",
+  "next": "0.62 source-level privacy/security staging review; next 0.63 isolated local staging package and acceptance checklist, no deployment.",
   "structuralChecks": [
     {
       "name": "156 records",
@@ -4076,5 +4076,15 @@
     "liveLinksVerified": false,
     "professionalLegalProofreadingApproved": false,
     "releaseEnabled": false
+  },
+  "privacyAcceptance": {
+    "version": "0.62",
+    "sourceReview": true,
+    "hostVerified": false,
+    "headerVerificationPassed": false,
+    "legalApproval": false,
+    "releaseAuthorized": false,
+    "browserChecksAdded": true,
+    "productionChanges": false
   }
 }
