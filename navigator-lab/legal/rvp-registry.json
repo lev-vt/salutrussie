@@ -215,7 +215,8 @@
       "duration": "linked",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "rvp.child_joint",
@@ -234,7 +235,8 @@
       "duration": "general_subject_to_review",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "rvp.marriage",
@@ -254,7 +256,8 @@
       "duration": "general",
       "review": "verified_text",
       "approved": false,
-      "executable": false
+      "executable": false,
+      "sourceAuditRef": "source-audit.json#targetedAudits.family_20261207"
     },
     {
       "id": "rvp.adult_joint",
