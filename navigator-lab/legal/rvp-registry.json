@@ -485,7 +485,7 @@
           "previousPermitInvalidatedOnNewIssuance": true,
           "transitionSource": "314-ФЗ ст. 1 п. 4 подп. б",
           "guaranteedTotalYears": null,
-          "implementationGap": "Existing RVP legal basis and exact expiry not yet verified by the questionnaire; no automated deadline or eligibility."
+          "implementationGap": "0.44 conditional existing RVP basis and expiry questions implemented. Actual evidence, exact statutory date window, abroad cases and reviewer approval pending; no automated legal deadlines or eligibility."
         }
       ],
       "sourceAuditRef": "source-audit.json#targetedAudits.decree702_20261207"
