@@ -37,3 +37,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.63: local-only staging package builder and owner acceptance checklist. GitHub CI artifact generation after Node tests; not a public release. See qa/STAGING-ACCEPTANCE.md. Next owner review and targeted fixes, then separate release authorization.
 
 0.64: automated practical scenario review confirms baseline 0.63 full CI (47864361490), staging artifact 16080120879. Guide offer now requires a coherent primary strategy; user acceptance and final legal/host/privacy/language decisions remain open. Next 0.65 acceptance checklist. No release.
+
+0.65 (2026-12-08): 0.64 full CI successful (47874172488), local archive 16084361511 verified. Free-only acceptance decision and seven gates recorded in qa/FREE-RELEASE-ACCEPTANCE.md. Local review ready; public release NO-GO. Paid workflow is a separate product. Owner, legal, host, language and privacy approvals pending. No runtime or production changes.

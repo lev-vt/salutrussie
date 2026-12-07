@@ -18,3 +18,5 @@ Artifact is created in the existing isolated CI workflow, not published to a web
 Next 0.64: owner review and targeted corrections, then release acceptance decision. No deployment.
 
 0.64: baseline 0.63 archive verified via completed CI; comparison-only/no-primary results now hide the planned guide offer. Updated package builder to 0.64. Owner acceptance remains pending. See PRACTICAL-REVIEW.md.
+
+0.65: latest verified local archive is 0.64 (run 47874172488, artifact 16084361511; all nine jobs successful). Use this archive for owner review. See FREE-RELEASE-ACCEPTANCE.md for required decisions. No inferred approval.
