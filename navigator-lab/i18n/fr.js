@@ -188,7 +188,10 @@ const NavigatorFrench={
     "On another basis": "Sur un autre fondement",
     "Apply for another RVP under Decree 702": "Demander un nouveau RVP en vertu du décret n° 702",
     "Transition to VNZh": "Passer au VNZh",
-    "Compare both options": "Comparer les deux options"
+    "Compare both options": "Comparer les deux options",
+    "Official repatriate participant status": "Statut officiel de participant rapatrié",
+    "Official family member status of a repatriate": "Statut officiel de membre de la famille d’un rapatrié",
+    "Family member of a person officially recognized under Decree 883": "Membre de la famille d’une personne reconnue officiellement au titre du décret 883"
   },
   "titles": {
     "rvp.quota": "Demande de RVP dans le cadre du quota",
@@ -693,7 +696,19 @@ const NavigatorFrench={
     "You reported existing HQS status and VNZh.": "Vous avez déclaré détenir le statut HQS et un VNZh.",
     "Check indefinite VNZh after HQS status": "Examiner un VNZh sans durée limitée après le statut HQS",
     "Company registration or ownership alone does not grant a right to stay or work. Check the intended role, lawful stay and work authorization separately.": "La création ou la détention d’une société ne confère pas à elle seule un droit de séjour ou de travail. Vérifiez séparément le rôle, la légalité du séjour et l’autorisation de travail.",
-    "DEVELOPMENT PROTOTYPE 0.48.": "PROTOTYPE EN DÉVELOPPEMENT 0.48."
+    "DEVELOPMENT PROTOTYPE 0.48.": "PROTOTYPE EN DÉVELOPPEMENT 0.48.",
+    "Verify the principal's recognition letter from the Ministry of Internal Affairs and its receipt date. Apply before one year expires; a recommendation or achievements alone do not suffice. The 30-day residence decision period starts after filing the required documents.": "Vérifiez la lettre de reconnaissance du ministère de l’Intérieur du demandeur principal et sa date de réception. Déposez avant l’expiration d’un an ; une recommandation ou des réalisations ne suffisent pas. Le délai de décision de 30 jours commence après le dépôt des documents requis.",
+    "Verify the family relationship under paragraph 6 of Decree 883 and the principal's valid recognition, receipt date and residence status. Annulment of the principal's permit may affect family permits.": "Vérifiez le lien familial au sens du point 6 du décret 883, la validité de la reconnaissance du demandeur principal, la date de réception et son statut de séjour. L’annulation de son permis peut affecter ceux de sa famille.",
+    "Verify official repatriate status, not merely ancestry or ordinary programme participation. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Vérifiez le statut officiel de rapatrié, et non la seule ascendance ou participation ordinaire. Le VNZh direct est possible ; vérifiez la région et le mode de dépôt selon l’article 8(5.2).",
+    "Verify official family member status of a repatriate. Direct VNZh is possible; check the chosen region and filing channel under article 8(5.2).": "Vérifiez le statut officiel de membre de la famille d’un rapatrié. Le VNZh direct est possible ; vérifiez la région et le mode de dépôt selon l’article 8(5.2).",
+    "Verify official participant or family status and residence in Russia. Article 16(3) does not automatically require VNZh; language and other conditions remain unless separately exempt.": "Vérifiez le statut officiel de participant ou de membre de sa famille et la résidence en Russie. L’article 16(3) n’impose pas automatiquement un VNZh ; les exigences linguistiques et autres subsistent sauf dispense distincte.",
+    "You reported a family connection to a recognized Decree 883 applicant.": "Vous avez déclaré un lien familial avec un demandeur reconnu au titre du décret 883.",
+    "You reported official repatriate participant status.": "Vous avez déclaré le statut officiel de participant rapatrié.",
+    "You reported official family member status of a repatriate.": "Vous avez déclaré le statut officiel de membre de la famille d’un rapatrié.",
+    "Official repatriate participant status": "Statut officiel de participant rapatrié",
+    "Official family member status of a repatriate": "Statut officiel de membre de la famille d’un rapatrié",
+    "Family member of a person officially recognized under Decree 883": "Membre de la famille d’une personne reconnue officiellement au titre du décret 883",
+    "DEVELOPMENT PROTOTYPE 0.49.": "PROTOTYPE EN DÉVELOPPEMENT 0.49."
   },
   "notes": {
     "primaryGoal": "Choisissez l’objectif le plus proche de votre projet.",
