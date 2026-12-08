@@ -28,10 +28,19 @@ jobs:
       - run: python -m playwright install --with-deps chromium firefox webkit
       - name: Build and verify six-locale local-only archive
         run: python navigator-integration/six_locale_review.py --site pinned-site --out navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip --browser
+      - name: Verify guarded six-locale delta and rollback
+        run: python navigator-integration/six_locale_delta.py --site pinned-site --archive navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip --out navigator-staging/SalutRussie-Navigator-SixLocale-Delta-0.68.1.zip --self-test
       - uses: actions/upload-artifact@v4
         with:
           name: SalutRussie-Navigator-SixLocale-0.68.1
           path: navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-Navigator-SixLocale-Delta-0.68.1
+          path: navigator-staging/SalutRussie-Navigator-SixLocale-Delta-0.68.1.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
