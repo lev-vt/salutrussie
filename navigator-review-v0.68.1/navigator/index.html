@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"><meta name="theme-color" content="#131B2E"><title>Find your path to Russia | SalutRussie Navigator — Lab</title>
+<link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/fonts.css"><style>
+:root{color-scheme:light;--ink:#131B2E;--seal:#79172B;--gold:#A9803E;--cream:#F7F0E4;--paper:#FCFAF6;--green:#24564B;--line:#e5d7bd;--muted:#555c68}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font-body,Inter,system-ui,sans-serif)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}[hidden]{display:none!important}.nav{background:var(--ink);color:var(--cream);padding:17px max(20px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:600 24px/1.2 var(--font-display,Fraunces,Georgia,serif)}.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase}.nav .tag{color:#e8d2ac;text-align:right}main{max-width:1100px;margin:auto;padding:clamp(18px,4vw,48px) 20px 56px}.hero{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,6vw,72px);position:relative;overflow:hidden}.hero .kicker,.kicker{color:var(--seal);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1,h2,h3{font-family:var(--font-display,Fraunces,Georgia,serif);font-weight:550;line-height:1.15;margin:0}h1{font-size:clamp(38px,6vw,70px);max-width:750px;margin:17px 0}h2{font-size:clamp(27px,4vw,40px);margin:12px 0}h3{font-size:23px}p{margin:10px 0 18px}.lede{max-width:56ch;font-size:clamp(16px,2.1vw,20px);color:var(--muted)}.primary,.secondary{min-height:48px;border-radius:8px;font-weight:650;padding:13px 20px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}.primary{background:var(--green);border:1px solid var(--green);color:white}.primary:hover{background:#1b443b}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.hero .primary{margin-top:12px}.small{font-size:13px;color:var(--muted)}.hero .small{margin:12px 0 0}.notice{font-size:13px;color:var(--muted);max-width:80ch;margin:16px 0}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:22px;align-items:start}.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,34px);overflow-wrap:anywhere}.progress{height:5px;border-radius:8px;background:var(--cream);margin:14px 0 24px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);transition:width .2s}.options{display:grid;gap:10px;margin:20px 0}.option{display:flex;gap:12px;align-items:center;min-height:48px;padding:12px 15px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.option:has(input:checked){border-color:var(--green);background:#eff5f1}.option input{accent-color:var(--green);width:19px;height:19px;flex-shrink:0}.field{width:100%;min-height:48px;padding:12px;border:1px solid #aeb1b5;border-radius:8px;margin:15px 0;font-size:16px}.actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:22px}.topic{border-top:1px solid var(--line);padding:14px 0}.topic:last-child{padding-bottom:0}.topic b{display:block;font-size:16px}.topic p{margin:5px 0;font-size:14px;color:var(--muted)}.summary{padding:0;list-style:none}.summary li{padding:10px 0;border-bottom:1px solid var(--line)}.summary strong{display:block;font-size:13px;color:var(--muted)}footer{max-width:1100px;margin:auto;padding:0 20px 24px;color:var(--muted);font-size:13px}.lab{display:inline-block;color:var(--seal);font-size:12px;font-weight:700}
+@media(max-width:720px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px 40px}.nav{padding:15px 14px}.brand{font-size:21px}.hero .primary{width:100%}.panel{padding:20px}.actions .primary{flex:1}.tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.urgent{background:#fff8ee;border-left:3px solid var(--gold);padding:12px;margin:12px 0}.error{color:var(--seal);font-size:14px}.summary li .secondary{display:block;font-size:13px;min-height:36px;margin-top:8px;padding:6px 12px}.summary li span{display:block}
+.route-details{border-top:1px solid var(--line);padding:10px 0}.route-details summary{cursor:pointer;font-weight:600;min-height:44px;padding:8px 0}.topic .route-state{font-size:12px;color:var(--green);font-weight:600}
+.roadmap-plan{padding:18px 0;border-top:1px solid var(--line)}.roadmap-steps{padding-left:24px}.roadmap-steps li{padding:7px 0}.roadmap-steps p{margin:5px 0 8px;font-size:14px;color:var(--muted)}
+.material-links{margin:8px 0 12px}.material-links ul{padding-left:18px;margin:6px 0}.material-links li{padding:3px 0;font-size:14px}.material-links a{color:var(--green);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.material-links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Launch screen — independent of questionnaire and legal engines. */
+.launch{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,48px);padding:clamp(24px,4.6vw,52px)}
+.launch-copy,.launch-preview{min-width:0;overflow-wrap:break-word}
+.launch h1{font-size:clamp(38px,5.4vw,64px);line-height:1.07;letter-spacing:-.025em;max-width:13ch;margin:16px 0 20px}
+.launch .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.6;margin:0 0 22px;max-width:47ch}
+.launch .launch-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;margin:0;max-width:100%;text-align:center}
+.launch-cta span{flex:none}
+.launch-meta{margin:12px 0 0;font-size:14px;font-weight:650;color:var(--ink)}
+.launch-privacy{margin:10px 0 0;font-size:13px;color:var(--muted);max-width:46ch}
+.launch-preview{padding:clamp(19px,3vw,30px);background:#fffdf9;border:1px solid var(--line);border-radius:12px}
+.launch-eyebrow{margin:0 0 8px;color:var(--seal);font-size:11px;letter-spacing:.11em;font-weight:700}
+.launch-preview h2{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:0 0 18px}
+.launch-steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.launch-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.launch-number{font-size:13px;line-height:34px;text-align:center;border-radius:50%;background:#e8efeb;color:var(--green);font-weight:700}
+.launch-steps strong{display:block;font-size:15px;line-height:1.4}
+.launch-steps p{font-size:13px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+.launch-caveat{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:18px 0 0;line-height:1.5}
+.sr-lab-skip{position:absolute;left:12px;top:-100px;z-index:10;padding:10px 14px;background:var(--ink);color:var(--cream)}
+.sr-lab-skip:focus{top:12px;outline:3px solid var(--gold)}
+@media(max-width:780px){.launch{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.launch h1{max-width:18ch}.launch-preview{padding:20px}}
+@media(max-width:420px){.launch{padding:20px;gap:20px}.launch h1{font-size:clamp(32px,9vw,38px);margin:12px 0 14px}.launch .lede{font-size:16px;margin-bottom:18px}.launch .launch-cta{width:100%;padding:13px 10px;gap:8px}.launch-preview{padding:16px}.launch-preview h2{font-size:24px}.launch-meta{font-size:13px}}
+
+
+.question-header,.question-phase{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.question-phase{font-size:13px;font-weight:650;margin:10px 0 6px}
+.phase-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 22px}
+.phase-progress span{height:5px;border-radius:4px;background:var(--cream)}
+.phase-progress .current{background:var(--green)}.phase-progress .done{background:#a2b9ae}
+#question{overflow-wrap:break-word}#hint{margin:8px 0 14px}.option{min-height:54px}.option:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+#error{background:#fff3ef;padding:10px;border-left:3px solid var(--seal);margin:10px 0}
+#form .actions{align-items:stretch}#next{min-width:132px}
+@media(max-width:720px){#wizard .panel{padding:18px}#wizard #question{font-size:clamp(26px,7vw,34px)}#wizard .option{padding:12px;min-height:54px}#wizard .actions{gap:8px}#wizard .actions button{min-height:52px}#wizard #next{flex:1;min-width:0}#wizard .options{margin:16px 0}}
+
+/* Pathway cards: status is text-first, color only reinforces it. */
+.path-announcement{font-size:13px;font-weight:650;color:var(--ink);margin:12px 0}
+.path-list{display:grid;gap:10px;min-width:0}
+.path-card{padding:14px;border:1px solid var(--line);border-left:3px solid #aeb1b5;border-radius:9px;background:#fffdf9;min-width:0;overflow-wrap:anywhere}
+.path-match{border-left-color:var(--green)}.path-future{border-left-color:var(--gold)}.path-review{border-left-color:var(--seal)}
+.path-card h4{font-family:var(--font-display,Georgia,serif);font-size:19px;line-height:1.25;margin:5px 0}
+.path-card p{font-size:13px;line-height:1.5;margin:6px 0;color:var(--muted)}
+.path-card .path-category{font-size:11px;letter-spacing:.04em;color:var(--muted);margin:0}
+.path-card .path-state{font-size:12px;font-weight:700;color:var(--ink)}
+.path-match .path-state{color:var(--green)}
+.path-more{margin-top:8px}.path-more summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--green);font-weight:650;font-size:13px}
+.path-more summary:focus-visible,.route-details summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.path-empty{font-size:14px;color:var(--muted);padding:10px 0}
+.path-groups{margin-top:12px}.path-groups .path-list{margin:8px 0}
+@media(min-width:950px){#resultTopics>.path-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.path-card{padding:12px}#wizard aside.panel{padding:16px}.path-card h4{font-size:18px}}
+
+.result-shell{padding:clamp(18px,4vw,36px)}.result-header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.result-header h2{max-width:24ch}.result-notice{max-width:76ch;color:var(--muted);font-size:14px;margin-bottom:0}
+.result-block{padding:20px 0;border-bottom:1px solid var(--line)}.result-block h3{margin:0 0 14px}
+.profile-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;margin:0}
+.profile-facts dt{color:var(--muted);font-size:13px}.profile-facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.result-plan,.support-option{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fffdf9;min-width:0}
+.result-primary{border-top:3px solid var(--green);background:var(--paper)}.result-plan h4,.support-option h4{font-family:var(--font-display,Georgia,serif);font-size:20px;line-height:1.3;margin:6px 0 10px}
+.result-plan p,.support-option p{font-size:14px;margin:8px 0;color:var(--muted)}.result-plan .path-category{font-size:12px;font-weight:650;color:var(--green)}
+.result-alternatives,.result-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-support .support-link{color:var(--green);font-weight:650;text-decoration:underline;display:inline-block;min-height:44px;padding:10px 0}
+.result-disclosure{margin-top:12px}.result-shell #nextActions .roadmap-steps{margin-bottom:0}
+@media(max-width:720px){.result-alternatives,.result-support{grid-template-columns:minmax(0,1fr)}.result-shell{padding:18px}.profile-facts{gap:7px 10px}.result-plan,.support-option{padding:14px}}
+/* Task 22: reflow, touch, keyboard and forced-color improvements. */
+:root{--control-line:#777b83;--focus:#79172B}
+a,button,input,summary{scroll-margin-block:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.nav .brand,.nav .tag{min-width:0;overflow-wrap:anywhere}
+.option,.field,.secondary{border-color:var(--control-line)}
+.option:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.option span{min-width:0;overflow-wrap:anywhere}
+.field{min-width:0;max-width:100%;font-size:16px}
+.actions button{max-width:100%;min-height:48px}
+.summary li .secondary{min-height:44px}
+.path-more summary:focus-visible,.route-details summary:focus-visible,.material-links a:focus-visible{outline-color:var(--focus)}
+#question,#resultHeading{scroll-margin-block:16px;font-size:clamp(27px,4vw,40px);max-width:100%;margin:12px 0}
+.result-header #resultHeading{max-width:24ch}
+.material-links a{display:inline-block;min-height:44px;padding:8px 0}
+#topicsTitle{scroll-margin-top:16px}
+.jump-preview{display:none}
+.profile-facts dd,.profile-facts dt{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.jump-preview{display:inline-flex;min-height:44px;align-items:center;color:var(--green);font-size:14px;text-decoration:underline}}
+@media(max-width:420px){main{padding-inline:10px}.nav{padding-inline:12px;flex-wrap:wrap}.launch,.panel,#wizard .panel,.result-shell{padding:16px}.actions{gap:8px}.actions button{flex:1 1 112px;padding-inline:12px}.profile-facts{grid-template-columns:minmax(0,1fr);gap:3px}.profile-facts dd{margin-bottom:9px}.question-header,.question-phase{gap:6px}.launch h1{overflow-wrap:anywhere}.launch .launch-cta{flex-wrap:wrap}}
+@media(forced-colors:active){.option:has(input:checked){outline:2px solid Highlight;outline-offset:1px}.phase-progress .current{background:Highlight;forced-color-adjust:none}.path-card,.result-primary{border-color:CanvasText}.primary{border:2px solid ButtonText}.path-state{color:CanvasText}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.result-block h2{font-size:clamp(21px,3vw,27px);margin:0 0 14px}#topicsTitle{font-size:23px;margin:0 0 10px}.path-card h3,.result-plan h3,.support-option h3{font-size:19px;line-height:1.3;margin:6px 0 10px}
+
+.service-recommendations{min-width:0;display:grid;gap:12px}.service-recommendations .support-option{min-width:0}.service-contact{display:inline-block;min-height:44px;padding:12px 16px;border-radius:6px;background:var(--green);color:white;text-decoration:none;font-weight:650;overflow-wrap:anywhere}.service-recommendations .service-contact:focus-visible{outline:3px solid var(--seal);outline-offset:3px}.service-recommendations .small{margin:4px 0}
+.privacy-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 20px}.privacy-controls a{color:var(--green);font-size:13px;overflow-wrap:anywhere;padding:10px 0}.privacy-controls button{font-size:13px;min-height:44px}
+.lab-languages{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px;font-size:13px}.lab-languages a{color:var(--green);font-weight:650;padding:7px 0}.lab-languages a[aria-current=page]{text-decoration:none;border-bottom:2px solid var(--green)}#languageNote{flex-basis:100%;color:var(--muted)}
+.result-support{grid-template-columns:minmax(0,1fr)}</style></head><body><a class="sr-lab-skip" href="#mainContent">Skip to main content</a><header class="nav"><a id="siteBack" class="brand" href="../en/" style="color:inherit;text-decoration:none">SalutRussie</a><span class="tag">Immigration Navigator · Lab</span></header>
+<main id="mainContent" tabindex="-1"><section class="hero launch" id="landing" aria-labelledby="launchHeading">
+  <div class="launch-copy"><nav class="lab-languages" aria-label="Language / Язык"><a href="?lang=en" lang="en">English</a><a href="?lang=ru" lang="ru">Русский</a><a href="?lang=fr" lang="fr">Français</a><a href="?lang=de" lang="de">Deutsch</a><a href="?lang=es" lang="es">Español</a><a href="?lang=zh" lang="zh">简体中文</a><span id="languageNote">Language change starts a new assessment.</span></nav><p class="small" id="localeNotice" hidden>Русский прототип. Юридическая проверка не завершена.</p>
+    <span class="kicker">SalutRussie Immigration Navigator</span>
+    <h1 id="launchHeading">Find your path to Russia</h1>
+    <p class="lede">Explore immigration pathways based on your goals and personal circumstances. Compare options and understand what to check before your next step.</p>
+    <button class="primary launch-cta" id="start" type="button" disabled>Find my immigration pathway <span aria-hidden="true">→</span></button>
+    <p class="launch-meta">Free assessment · Personalized results</p>
+    <p class="launch-privacy">No account required. Answers are used in this page only; the navigator does not send them to a server. Do not enter names, contact details, document numbers, medical or other sensitive details.</p>
+  </div>
+  <div class="launch-preview" aria-labelledby="launchPreviewHeading">
+    <p class="launch-eyebrow">HOW IT WORKS</p>
+    <h2 id="launchPreviewHeading">From your goal to your next step</h2>
+    <ol class="launch-steps">
+      <li><span class="launch-number" aria-hidden="true">01</span><div><strong>Tell us your goal</strong><p>A visit, work, study, a long-term move or citizenship.</p></div></li>
+      <li><span class="launch-number" aria-hidden="true">02</span><div><strong>Answer relevant questions</strong><p>The questionnaire adapts to your circumstances.</p></div></li>
+      <li><span class="launch-number" aria-hidden="true">03</span><div><strong>Explore your pathways</strong><p>Compare conditional strategies, next steps and related resources.</p></div></li>
+    </ol>
+    <p class="launch-caveat">The navigator is an initial orientation tool, not a decision on legal eligibility.</p>
+  </div>
+</section>
+<p class="notice" id="labNotice"><span class="lab">DEVELOPMENT PROTOTYPE 0.68.1.</span> This preview tests adaptive questions, pathway screening, conditional roadmaps and contextual site links. It does not determine legal eligibility. The navigator does not store or transmit your answers. Hosting and external services may process technical connection data.</p>
+<div class="privacy-controls"><button type="button" class="secondary" id="clearAssessment" disabled>Clear my assessment</button><a href="privacy/notice.html" target="_blank" rel="noopener noreferrer">Privacy information for this preview (new tab)</a></div>
+<div id="wizard" class="layout" hidden><section class="panel" aria-labelledby="question"><div class="question-header"><span class="kicker" id="step"></span><span class="small" id="answeredCount"></span></div><div class="question-phase"><span id="phase"></span><span class="small">Adaptive assessment</span></div><div class="phase-progress" aria-hidden="true"><span id="phaseStart"></span><span id="phaseDetails"></span><span></span></div><h1 id="question" tabindex="-1"></h1><p id="hint" class="small"></p><div id="urgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not wait for this questionnaire if there is an urgent deadline.</div><form id="form" autocomplete="off"><div id="options"></div><p id="error" role="alert" tabindex="-1" class="error" hidden></p><div class="actions"><button type="button" class="secondary" id="back">← Back</button><button type="submit" class="primary" id="next">Continue →</button></div></form><a class="jump-preview" href="#topicsTitle" id="jumpPreview">View potential pathways ↓</a></section><aside class="panel" aria-labelledby="topicsTitle"><span class="kicker">Your exploration</span><h2 id="topicsTitle" tabindex="-1">Pathways to explore</h2><p class="small">Preliminary screening only. Legal eligibility remains unverified.</p><p id="pathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="topics"></div></aside></div>
+<section class="panel result-shell" id="result" hidden aria-labelledby="resultHeading">
+ <div class="result-header"><span class="kicker">Your assessment · Free result</span><h1 id="resultHeading" tabindex="-1">Your personal immigration roadmap</h1><p id="resultNotice" class="result-notice"></p></div>
+ <div id="resultUrgent" class="urgent" hidden>Prompt individual legal review may be needed. Do not rely on this preview for appeal or departure deadlines.</div><section id="urgentChecks" class="result-block" hidden></section>
+ <section class="result-block" aria-labelledby="profileHeading"><h2 id="profileHeading">Your starting profile</h2><dl id="profileFacts" class="profile-facts"></dl><p id="resultUncertainty" class="small" hidden></p><div id="stayWorkChecks" hidden><h3 id="stayWorkHeading">Checks relevant to your stay and work</h3><ul id="stayWorkList" class="small"></ul></div><div id="procedureChecks" hidden><h3 id="procedureHeading">Procedures to prepare for</h3><ul id="procedureList" class="small"></ul></div></section>
+ <section class="result-block" aria-labelledby="nextHeading"><h2 id="nextHeading">What to do next</h2><div id="nextActions"></div></section>
+ <section id="strategyBlock" class="result-block" aria-labelledby="strategyHeading"><h2 id="strategyHeading">Your strategies to explore</h2><div id="roadmap"></div></section>
+ <section class="result-block" aria-labelledby="supportHeading"><h2 id="supportHeading">Further help</h2><div class="result-support">
+  
+  <div id="serviceRecommendations" class="service-recommendations"></div>
+ </div></section>
+ <details class="route-details result-disclosure"><summary>All pathways to explore</summary><p id="resultPathwayAnnouncement" class="path-announcement" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultTopics"></div></details>
+ <details class="route-details result-disclosure"><summary>Your answers — review or edit</summary><ul class="summary" id="summary"></ul></details>
+ <div class="actions"><button class="secondary" id="edit" type="button">← Edit answers</button><button class="secondary" id="restart" type="button">Start again</button></div>
+</section><noscript><p>JavaScript is required to start the interactive navigator. Enable JavaScript and reload this page.</p></noscript></main><footer>SalutRussie · Isolated interface preview · Not for public use</footer>
+<script src="goals.js"></script>
+<script src="questions/question-data.js"></script>
+<script src="questions/answer-reuse.js"></script>
+<script src="privacy/privacy-guard.js"></script>
+<script src="questions/question-engine.js"></script>
+<script src="questions/route-data.js"></script>
+<script src="questions/route-engine.js"></script>
+<script src="questions/roadmap-engine.js"></script>
+<script src="questions/material-data.js"></script>
+<script src="questions/materials-engine.js"></script>
+<script src="questions/card-view.js"></script>
+<script src="questions/result-view.js"></script>
+<script src="commerce/service-data.js"></script>
+<script src="commerce/service-engine.js"></script>
+<script src="i18n/fr.js"></script><script src="i18n/de.js"></script><script src="i18n/es.js"></script><script src="i18n/zh.js"></script><script src="i18n/i18n.js"></script>
+<script src="questions/question-ui.js"></script></body></html>
