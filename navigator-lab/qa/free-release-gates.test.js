@@ -5,9 +5,9 @@ assert.equal(g.version,"0.68");assert.equal(g.decision,"NO_GO_PUBLIC_RELEASE; LO
 assert.equal(g.freeze.runtimeCommit,g.reviewedCommit);
 assert.equal(g.freeze.runtimeFrozen,true);
 assert.equal(g.freeze.kind,"owner_review_candidate");
-assert.equal(g.baseline.version,"0.67");
-assert.equal(g.baseline.runId,47942535212);
-assert.equal(g.baseline.artifactId,16115455894);
+assert.equal(g.baseline.version,"0.68.1");
+assert.equal(g.baseline.runId,47984130547);
+assert.equal(g.baseline.artifactId,16132868578);
 assert.equal(g.baseline.unitTestFiles,37);
 assert.equal(g.baseline.unitFailures,0);
 assert.equal(g.baseline.integration.menuEntries,270);
@@ -16,3 +16,5 @@ assert.equal(g.baseline.integration.completedAssessments.length,3);
 assert.equal(g.baseline.integration.guideIncluded,false);
 assert.equal(g.baseline.integration.productionHostVerified,false);
 console.log("PASS frozen owner-review candidate; no deployment authorization");
+
+assert.equal(g.delta.productionAuthorized,false);assert.equal(g.delta.actualHostBaselineVerified,false);assert.equal(g.delta.applyToSeparateCopyOnly,true);assert.equal(g.delta.requiresExactTouchedFileHashes,true);assert.equal(g.delta.requiresPageInventoryMatch,true);

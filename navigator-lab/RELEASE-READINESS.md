@@ -47,3 +47,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.68: freeze tested integrated 0.67 candidate at cea67ffbed0c6e83efcdf8662d7bafff4bff89f6 for owner review (CI 47942535212, artifact 16115455894). All approval gates remain closed, 23/30 original tasks unchanged. Next: owner review and specific approved corrections/private staging decision, not an automatic new feature version.
 
 0.68.1: specific post-freeze repeat-RVP goal conflict fixed; 883 wording confirmed, no change. Candidate 0.67 remains last verified until new CI. No approval or deployment.
+
+0.68.1 follow-up: full CI confirmed; candidate baseline refreshed. Guarded delta generation for the repository's v3-under-root layout includes only changed/new paths plus originals for rollback. Checks reject stale source, page inventory mismatch and existing navigator; operates on new local copy only. CI of delta pending. Actual hosting source, owner/legal/privacy gates remain open.

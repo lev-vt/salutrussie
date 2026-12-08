@@ -48,6 +48,8 @@ Separate legal rules, question definitions, translations, route output and UI in
 Start with a client-side HTML/CSS/JS shell, no backend, no storage or collection; retain only transient in-memory answers. Later paid features need separate server-side implementation, payment confirmation, privacy and review. Use unit tests for legal predicates and scenario fixtures, browser tests at 320/390/768/1440 widths, WebKit/Chromium/Firefox, keyboard/focus/back/edit/restart/long labels.
 
 ## Next increment
+0.68.1 follow-up: full corrected candidate CI 47984130547 passed. Updated owner-review baseline to integrated artifact 16132868578. Guarded local-only delta builder and apply/rollback conflict tests added, no source-site change or hosting action. Exact actual production snapshot/layout remains a blocker; new delta CI pending.
+
 0.68.1: fix explicit repeat-RVP preference when already detected date conflict would silently promote VNZh. Preserve comparison and require date review; no deadline calculator. Verified 883 recognition letter wording against regulation points 26–27, no change needed. New CI pending, 0.67 remains last verified frozen candidate. No publication.
 
 0.68: 0.67 verified integrated archive frozen for owner review. See qa/OWNER-REVIEW-RU.md; all nine CI jobs successful. No further speculative increments, only specific defects or approved changes. No deployment.

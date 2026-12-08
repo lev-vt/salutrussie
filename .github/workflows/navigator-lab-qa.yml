@@ -39,6 +39,15 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+      - name: Build and verify guarded local integration delta
+        run: python3 navigator-lab/qa/integration_delta.py --self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-Navigator-Delta-0.68.1
+          path: navigator-staging/SalutRussie-Navigator-Delta-0.68.1.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
   browser:
     if: github.ref == 'refs/heads/feature/immigration-navigator'
     runs-on: ubuntu-24.04
