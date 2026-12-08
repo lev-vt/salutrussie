@@ -20,6 +20,47 @@ import six_locale_review as six
 PREFIX = "SalutRussie-Navigator-ReleaseLayout-0.68.1/"
 SITE_URL = "https://salutrussie.ru/"
 
+def audit_release_diff(site, root, baseline, menu_counts):
+    """Compare two non-indexable release copies; never infer host file equality."""
+    release = site / "v3-release"
+    subprocess.run([sys.executable,str(release/"prepare_seo.py"),"--source",str(site/"v3"),"--output",str(baseline),"--site-url",SITE_URL],check=True)
+    subprocess.run([sys.executable,str(release/"validate_release.py"),"--root",str(baseline),"--site-url",SITE_URL],check=True)
+    old = {p.relative_to(baseline).as_posix():p.read_bytes() for p in baseline.rglob("*") if p.is_file()}
+    new = {p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    assert set(old) <= set(new)
+    assert all(p.startswith("navigator/") or p=="start.py" for p in set(new)-set(old))
+    platform = "assets/platform.js"
+    assert new[platform].decode("utf-8") == six.patch_platform(old[platform].decode("utf-8"))
+    old_version, new_version = six.digest(old[platform])[:12], six.digest(new[platform])[:12]
+    assert old_version != new_version
+    changed = []
+    removed_menus = dict.fromkeys(menu_counts,0)
+    version_references = 0
+    for p,data in old.items():
+        if new[p] == data:
+            continue
+        changed.append(p)
+        if p == platform:
+            continue
+        assert p.endswith(".html"), p
+        doc = new[p].decode("utf-8")
+        lang = p.split("/")[0]
+        if lang in menu_counts and p.endswith("/index.html"):
+            entry = six.original.menu_link(p,lang)
+            if entry in doc:
+                doc = six.original.once(doc,entry,"")
+                removed_menus[lang] += 1
+        # The release builder refreshes the query hash for platform.js.
+        # Restore only that asset reference, not any unrelated query values.
+        pattern = r'(\b(?:src|href)=["\'][^"\']*platform\.js\?[^"\']*?\bv=)' + re.escape(new_version) + r'(?=["\'&])'
+        doc,n = re.subn(pattern,lambda m:m.group(1)+old_version,doc)
+        version_references += n
+        assert doc.encode("utf-8") == data, "Unexpected release difference: "+p
+    assert removed_menus == menu_counts, removed_menus
+    assert version_references >= sum(menu_counts.values()), version_references
+    print("PASS exact release-copy diff; only menus, platform JS and its cache references changed",json.dumps({"siteFiles":len(old),"changed":len(changed),"menuCounts":removed_menus,"versionReferences":version_references}))
+    return {"siteFiles":len(old),"changedSiteFiles":len(changed),"menuCounts":removed_menus,"platformVersionReferences":version_references,"exactReversibleSiteDiff":True}
+
 def build(site, archive, dest):
     site, archive, dest = map(lambda p: Path(p).resolve(), (site, archive, dest))
     if dest.exists() or dest.is_relative_to(site) or dest.is_relative_to(six.ROOT / "v3"):
@@ -90,6 +131,7 @@ def build(site, archive, dest):
         assert 'content="noindex,nofollow"' in (root/"navigator/index.html").read_text(encoding="utf-8")
         assert (root/"assets/platform.css").read_bytes()==before["v3/assets/platform.css"]
         assert six.snapshot(site)==before
+        diff_evidence = audit_release_diff(site, root, tmp/"baseline", m["menuCounts"])
         browser_check(root)
         (root/"START-HERE-RU.md").write_text(
             "# Локальная проверка структуры публикации\n\nНе публиковать. Вымышленные данные.\n"
@@ -99,7 +141,7 @@ def build(site, archive, dest):
         files={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob("*") if p.is_file()}
         manifest={"mode":"local_release_layout_review","productionAuthorized":False,"stagingAuthorized":False,
                   "siteCommit":six.SITE_COMMIT,"navigatorCommit":m["navigatorCommit"],"menuCounts":m["menuCounts"],
-                  "indexing":False,"actualHostVerified":False,"hashes":{p:six.digest(v) for p,v in files.items()}}
+                  "indexing":False,"actualHostVerified":False,"releaseDiffAudit":diff_evidence,"hashes":{p:six.digest(v) for p,v in files.items()}}
         dest.parent.mkdir(parents=True,exist_ok=True)
         with ZipFile(dest,"x",ZIP_DEFLATED,compresslevel=6) as z:
             for p,data in sorted(files.items()):
