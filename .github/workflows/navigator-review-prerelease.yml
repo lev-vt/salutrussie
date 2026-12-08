@@ -1,0 +1,68 @@
+name: Publish verified navigator review ZIP as GitHub prerelease
+on:
+  push:
+    branches:
+      - release/navigator-review-0.68.1
+    paths:
+      - '.github/workflows/navigator-review-prerelease.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: lev-vt/salutrussie
+      REVIEW_TAG: navigator-review-v0.68.1
+      REVIEW_COMMIT: f5cf0fe68e9feaa393748b466844ab21ab8d2693
+    steps:
+      - name: Download exact previously tested artifact and verify checksums
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/actions/artifacts/16148656559/zip > artifact.zip
+          echo "51c1042a953b0a3252c3d4d7588356d46995d6ab5442ef89f4bb073361a3e387  artifact.zip" | sha256sum -c
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import json,hashlib
+          name = "SalutRussie-Navigator-ReleaseLayout-0.68.1.zip"
+          with ZipFile("artifact.zip") as outer:
+              assert outer.testzip() is None
+              members=[p for p in outer.namelist() if p.endswith("/"+name) or p==name]
+              assert len(members)==1, outer.namelist()
+              Path(name).write_bytes(outer.read(members[0]))
+          with ZipFile(name) as z:
+              assert z.testzip() is None
+              paths=[p for p in z.namelist() if p.endswith("/manifest.json") and p.count("/") == 1]
+              assert len(paths)==1
+              m=json.loads(z.read(paths[0]))
+              assert m["mode"]=="local_release_layout_review"
+              assert m["navigatorCommit"]=="f5cf0fe68e9feaa393748b466844ab21ab8d2693"
+              assert m["productionAuthorized"] is False and m["stagingAuthorized"] is False
+              assert m["indexing"] is False and m["actualHostVerified"] is False
+              assert m["releaseDiffAudit"]["exactReversibleSiteDiff"] is True
+              prefix=paths[0].removesuffix("manifest.json")
+              assert all(hashlib.sha256(z.read(prefix+p)).hexdigest()==h for p,h in m["hashes"].items())
+              assert prefix+"start.py" in z.namelist()
+              assert prefix+"navigator/index.html" in z.namelist()
+          print("Verified exact locally tested review ZIP and all manifest hashes")
+          PY
+          sha256sum SalutRussie-Navigator-ReleaseLayout-0.68.1.zip > SHA256SUMS.txt
+      - name: Create non-production GitHub prerelease
+        run: |
+          set -euo pipefail
+          if gh release view "$REVIEW_TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          cat > RELEASE-NOTES.md <<'EOF'
+          Локальная тестовая версия миграционного навигатора SalutRussie 0.68.1, шесть языков. Не для загрузки на REG.RU. Юридическое согласование не завершено. Использовать вымышленные данные.
+
+          Скачайте ZIP, распакуйте его и в папке с start.py выполните python3 start.py. Адрес: http://127.0.0.1:8765/navigator/index.html?lang=ru
+
+          Проверенная сборка: GitHub Actions run 48016447416, commit f5cf0fe68e9feaa393748b466844ab21ab8d2693. Публичный сайт и его индексация не изменяются.
+          EOF
+          gh release create "$REVIEW_TAG" SalutRussie-Navigator-ReleaseLayout-0.68.1.zip SHA256SUMS.txt --target "$REVIEW_COMMIT" --prerelease --latest=false --title "SalutRussie Navigator 0.68.1 — local review" --notes-file RELEASE-NOTES.md
+          gh release view "$REVIEW_TAG" --json url,tagName,isPrerelease,assets
