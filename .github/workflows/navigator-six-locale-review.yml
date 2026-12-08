@@ -32,6 +32,8 @@ jobs:
         run: python navigator-integration/six_locale_review.py --site pinned-site --out navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip --browser
       - name: Complete 18 synthetic assessments and check privacy in all six locales
         run: python navigator-integration/six_locale_end_to_end.py --archive navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip
+      - name: Verify root-level release-layout review and SEO
+        run: python navigator-integration/release_layout_review.py --site pinned-site --archive navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip --out navigator-staging/SalutRussie-Navigator-ReleaseLayout-0.68.1.zip
       - name: Verify guarded six-locale delta and rollback
         run: python navigator-integration/six_locale_delta.py --site pinned-site --archive navigator-staging/SalutRussie-Navigator-SixLocale-0.68.1.zip --out navigator-staging/SalutRussie-Navigator-SixLocale-Delta-0.68.1.zip --self-test
       - uses: actions/upload-artifact@v4
@@ -45,6 +47,13 @@ jobs:
         with:
           name: SalutRussie-Navigator-SixLocale-Delta-0.68.1
           path: navigator-staging/SalutRussie-Navigator-SixLocale-Delta-0.68.1.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-Navigator-ReleaseLayout-0.68.1
+          path: navigator-staging/SalutRussie-Navigator-ReleaseLayout-0.68.1.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
