@@ -1,0 +1,77 @@
+name: Prepare isolated navigator browser preview
+on:
+  push:
+    branches:
+      - preview/navigator-browser-0.68.1
+    paths:
+      - '.github/workflows/navigator-browser-preview.yml'
+permissions:
+  contents: write
+  pages: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: lev-vt/salutrussie
+    steps:
+      - name: Read current Pages configuration without changing it
+        run: |
+          set -euo pipefail
+          if gh api repos/$GH_REPO/pages > pages.json; then
+            jq '{html_url, cname, build_type, source, status, public}' pages.json
+            jq -e '.html_url == "https://lev-vt.github.io/salutrussie/" and (.cname == null or .cname == "") and .source.branch == "gh-pages" and .source.path == "/" and .build_type == "legacy"' pages.json
+          else
+            echo "Cannot confirm current Pages configuration; do not activate preview automatically."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: preview/navigator-pages-content-0.68.1
+          fetch-depth: 1
+      - name: Stage exact reviewed web files in a new subdirectory only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e8204aeeb750d3f54cb585c09e4e9b2c5ada1ce1"
+          test ! -e navigator-review-v0.68.1
+          test ! -e CNAME
+          test -f .nojekyll
+          grep -Fx 'Disallow: /' robots.txt
+          gh release download navigator-review-v0.68.1 --pattern SalutRussie-Navigator-ReleaseLayout-0.68.1.zip --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/navigator-review"
+          (cd "$RUNNER_TEMP/navigator-review" && sha256sum -c SHA256SUMS.txt)
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path, PurePosixPath
+          import os,json,hashlib
+          dest=Path("navigator-review-v0.68.1").resolve()
+          dest.mkdir()
+          with ZipFile(Path(os.environ["RUNNER_TEMP"])/"navigator-review"/"SalutRussie-Navigator-ReleaseLayout-0.68.1.zip") as z:
+              assert z.testzip() is None
+              paths=[p for p in z.namelist() if p.endswith("/manifest.json") and p.count("/") == 1]
+              assert len(paths)==1
+              m=json.loads(z.read(paths[0]))
+              assert m["navigatorCommit"]=="f5cf0fe68e9feaa393748b466844ab21ab8d2693"
+              assert m["productionAuthorized"] is False and m["indexing"] is False
+              prefix=paths[0].removesuffix("manifest.json")
+              for p,h in m["hashes"].items():
+                  data=z.read(prefix+p)
+                  assert hashlib.sha256(data).hexdigest()==h
+                  parts=PurePosixPath(p).parts
+                  if parts[0] not in {"ru","en","fr","de","es","zh","assets","navigator","index.html"}: continue
+                  target=(dest/p).resolve()
+                  assert target.is_relative_to(dest)
+                  if p.endswith(".html"): assert b"noindex" in data.lower(), p
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(data)
+              assert (dest/"navigator/index.html").is_file()
+          print("Prepared local-review website only; existing Pages files untouched.")
+          PY
+          git add -- navigator-review-v0.68.1/
+          git diff --cached --name-status | python3 -c 'import sys; rows=[s.rstrip().split("\t") for s in sys.stdin]; assert rows and all(len(r)==2 and r[0]=="A" and r[1].startswith("navigator-review-v0.68.1/") for r in rows); print(len(rows),"new preview files only")'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add isolated noindex navigator browser review"
+          git push origin HEAD:preview/navigator-pages-content-0.68.1
+          git rev-parse HEAD
