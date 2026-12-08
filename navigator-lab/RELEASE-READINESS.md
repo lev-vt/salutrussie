@@ -45,3 +45,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.67: integration artifact 0.66 verified, 270 source-copy menu entries, five site locales desktop/mobile and direct Chinese entry passed. Expanded integrated smoke to completed assessments and local handler security checks. Actual public-host, legal and owner gates remain closed. No site changes.
 
 0.68: freeze tested integrated 0.67 candidate at cea67ffbed0c6e83efcdf8662d7bafff4bff89f6 for owner review (CI 47942535212, artifact 16115455894). All approval gates remain closed, 23/30 original tasks unchanged. Next: owner review and specific approved corrections/private staging decision, not an automatic new feature version.
+
+0.68.1: specific post-freeze repeat-RVP goal conflict fixed; 883 wording confirmed, no change. Candidate 0.67 remains last verified until new CI. No approval or deployment.

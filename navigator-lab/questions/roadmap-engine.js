@@ -106,12 +106,15 @@ function makeRoadmapEngine(data){
    if(a.goalDetail==="rvp"&&!existingRvp&&!ids.includes("rvp"))plan.alternativeGoal=true;
    if(cit(a)&&!ids.includes("citizenship"))plan.alternativeGoal=true;
   }
+  // An explicit repeat-RVP preference must not silently become a VNZh recommendation when the reported date conflicts.
+  const repeatConflict=existingRvp&&a.rvpBasis==="702"&&a.rvpPreference==="repeat"&&!cit(a)&&a.goalDetail!=="vnzh"?plans.find(p=>p.id==="existing_702_repeat"&&p.reviewNote):null;
+  if(repeatConflict)for(const plan of plans)plan.alternativeGoal=true;
   const selected=plans.filter(x=>!x.alternativeGoal);
   const compareExisting=existingRvp&&a.rvpBasis==="702"&&a.rvpPreference==="compare"&&!cit(a)&&a.goalDetail!=="vnzh";
-  const primary=undecided||compareExisting?null:selected[0]||null;
+  const primary=undecided||compareExisting||repeatConflict?null:selected[0]||null;
   const represented=new Set(plans.flatMap(x=>[x.anchor,...x.steps.flatMap(s=>s.refs)].filter(Boolean)));
   const unplanned=candidates.filter(r=>!represented.has(r.id)).map(r=>r.id);
-  return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary,alternatives:plans.filter(x=>x.id!==primary?.id),nextActions:[verify()],unplanned,notice:undecided?"Your final goal is not yet fixed; compare options rather than choosing a single strategy.":"All steps are conditional. The order is a product heuristic, not a legal decision. Other routes remain accessible in the pathway list."};
+  return {releaseEnabled:false,urgent:false,goal:a.primaryGoal||"unknown",primary,alternatives:plans.filter(x=>x.id!==primary?.id),nextActions:repeatConflict?[step("verify","Review the planned application date","Проверить планируемую дату подачи",repeatConflict.reviewNote,["rvp.decree702"],"review")]:[verify()],unplanned,notice:undecided?"Your final goal is not yet fixed; compare options rather than choosing a single strategy.":"All steps are conditional. The order is a product heuristic, not a legal decision. Other routes remain accessible in the pathway list."};
  }
  return {build,routeIds};
 }

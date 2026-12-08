@@ -34,8 +34,8 @@ jobs:
         run: python3 navigator-lab/qa/build_integration.py
       - uses: actions/upload-artifact@v4
         with:
-          name: SalutRussie-Navigator-Integration-0.67
-          path: navigator-staging/SalutRussie-Navigator-Integration-0.67.zip
+          name: SalutRussie-Navigator-Integration-0.68.1
+          path: navigator-staging/SalutRussie-Navigator-Integration-0.68.1.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
