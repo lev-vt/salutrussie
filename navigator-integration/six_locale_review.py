@@ -43,6 +43,30 @@ def patch_platform(text):
     assert patched.replace(CAPTURE, "", 1).replace(INSERT, "", 1) == text
     return patched
 
+def localize_catalog(data, collection, languages, files):
+    text = data.decode("utf-8")
+    start, end = text.index("{"), text.rindex("};") + 1
+    obj = json.loads(text[start:end])
+    assert "zh" not in obj[languages]
+    obj[languages].append("zh")
+    for item in obj[collection].values():
+        path = "v3/zh/" + item["path"] + "/index.html"
+        assert path in files, path
+        page = files[path].decode("utf-8")
+        import re
+        assert re.search(r'<html\b[^>]*\blang=["\']zh(?:-Hans|-CN)?["\']', page, re.I), path
+        assert item["languagePaths"]["en"] == "v3/en/" + item["path"] + "/index.html"
+        assert "zh" not in item["languagePaths"]
+        item["languagePaths"]["zh"] = path
+    updated = text[:start] + json.dumps(obj, ensure_ascii=False, indent=2) + text[end:]
+    # Verify that the only semantic changes to the catalogs are the locale and link targets.
+    restored = json.loads(updated[updated.index("{"):updated.rindex("};") + 1])
+    restored[languages].remove("zh")
+    for item in restored[collection].values():
+        del item["languagePaths"]["zh"]
+    assert restored == json.loads(text[start:end])
+    return updated.encode("utf-8"), len(obj[collection])
+
 def build(site, output):
     site, output = Path(site).resolve(), Path(output).resolve()
     if revision(site) != SITE_COMMIT:
@@ -89,12 +113,21 @@ def build(site, output):
     text = files[ui].decode("utf-8")
     text = original.once(text, '返回网站（英文）', '返回网站')
     text = original.once(text, '(LANG==="zh"?"en":LANG)+"/";siteBack', 'LANG+"/";siteBack')
+    text = original.once(text, "简体中文开发原型。链接指向的相关网站资料暂为英文。法律审查尚未完成。", "简体中文开发原型。法律审查尚未完成。")
     files[ui] = text.encode("utf-8")
+    link_counts = {}
+    for path, collection, languages, expected in (
+        ("navigator/questions/material-data.js", "materials", "sourceLanguages", 26),
+        ("navigator/commerce/service-data.js", "catalog", "languages", 16),
+    ):
+        files[path], count = localize_catalog(files[path], collection, languages, files)
+        assert count == expected
+        link_counts[collection] = count
     files["START-HERE-RU.md"] = (
         "# Локальная шестиязычная демонстрация\n\n"
         "Не публиковать. Вымышленные данные. Запуск: python3 start.py.\n"
         "Навигатор доступен из меню всех шести языков. Китайский возврат ведёт на китайский сайт.\n"
-        "Ссылки на англоязычные юридические материалы пока сохраняются с имеющимися предупреждениями.\n"
+        "Ссылки на справочные материалы и услуги ведут на соответствующие страницы на китайском языке.\n"
         "Платный гайд, платежи, аккаунты и загрузка документов не включены.\n"
         "Остановка: Control-C. Юридическое согласование и проверка хостинга не завершены.\n"
     ).encode()
@@ -111,7 +144,8 @@ def build(site, output):
         "menuCounts": counts, "skippedNoMenu": skipped,
         "changedSitePaths": changed,
         "sourceSiteUnchanged": True,
-        "chineseLegalMaterialFallbackRetained": True,
+        "chineseLegalMaterialFallbackRetained": False,
+        "chineseLocalizedLinks": link_counts,
         "before": {p: digest(source[p]) for p in changed},
         "hashes": {p: digest(data) for p, data in files.items()},
     }
@@ -179,6 +213,31 @@ def browser_check(archive):
                             expect(page).to_have_url(origin + "/v3/" + lang + "/")
                             ctx.close()
                         print("PASS", engine, width, "all six menus and return links")
+                    if engine == "chromium":
+                        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                        ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+                        page = ctx.new_page()
+                        errors = []
+                        page.on("pageerror", lambda e: errors.append(str(e)))
+                        page.goto(origin + "/navigator/index.html?lang=zh")
+                        assert page.evaluate("""() => {
+                            const m=NavigatorMaterialData, s=NavigatorServiceData;
+                            if(!m.sourceLanguages.includes("zh") || !s.languages.includes("zh")) return false;
+                            const valid = x => x.languagePaths.zh === "v3/zh/"+x.path+"/index.html";
+                            if(!Object.values(m.materials).every(valid) || !Object.values(s.catalog).every(valid)) return false;
+                            const local = x => x.lang==="zh" && x.href.startsWith("../v3/zh/");
+                            const routes=Object.keys(m.routeMap).flatMap(id=>NavigatorMaterialsEngine.forRoute(id,"zh").items);
+                            const stages=Object.keys(m.stageMap).flatMap(id=>NavigatorMaterialsEngine.forStage({id},"zh"));
+                            const risks=NavigatorMaterialsEngine.forRisk({primaryGoal:"status",riskTypes:Object.keys(m.riskMap)},"zh");
+                            const services=NavigatorServiceEngine.build({primaryGoal:"status"},{urgent:true},{},"zh").cards;
+                            const routine=NavigatorServiceEngine.build({primaryGoal:"temporary"},{all:[]},{},"zh").cards;
+                            return routes.length>0 && stages.length>0 && risks.length>0 && services.length>0 && routine.length>0 &&
+                                [...routes,...stages,...risks,...services,...routine].every(local);
+                        }""")
+                        assert "暂为英文" not in page.locator("#localeNotice").text_content()
+                        assert not errors, errors
+                        ctx.close()
+                        print("PASS Chinese catalog and generated material/service paths")
                     browser.close()
         finally:
             server.shutdown()
