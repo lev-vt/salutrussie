@@ -29,3 +29,5 @@ Prepare isolated integration only after scope/path approval. Pin actual producti
 Machine-readable decision: qa/free-release-gates.json. This document supersedes stale progress statements, not earlier legal limitations. No payment or production gate is opened.
 
 0.66: mock integration preparation only, no owner approval inferred. New local builder and smoke check in qa/INTEGRATION-MOCK.md. Free-release gates unchanged.
+
+0.68: candidate frozen at cea67ffbed0c6e83efcdf8662d7bafff4bff89f6; full 0.67 CI 47942535212 successful, integrated artifact 16115455894. See OWNER-REVIEW-RU.md. No new runtime features; no owner/legal/privacy approval or public deployment. Further changes only for concrete defects or approved scope.

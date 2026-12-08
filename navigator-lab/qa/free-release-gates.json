@@ -1,7 +1,7 @@
 {
-  "version": "0.65",
+  "version": "0.68",
   "date": "2026-12-08",
-  "reviewedCommit": "c03930790c9ed41cea2fb8b365e38015ba6d2652",
+  "reviewedCommit": "cea67ffbed0c6e83efcdf8662d7bafff4bff89f6",
   "scope": "free navigator only; separate paid product",
   "releaseAuthorized": false,
   "stagingAuthorized": false,
@@ -11,12 +11,12 @@
   "productionChanges": false,
   "decision": "NO_GO_PUBLIC_RELEASE; LOCAL_REVIEW_READY",
   "baseline": {
-    "version": "0.64",
-    "runId": 47874172488,
+    "version": "0.67",
+    "runId": 47942535212,
     "conclusion": "success",
     "jobs": 9,
-    "artifactId": 16084361511,
-    "artifactBytes": 4290452,
+    "artifactId": 16115455894,
+    "artifactBytes": 4274641,
     "artifactRetentionDays": 7,
     "routeRecords": 130,
     "approvedRouteRecords": 0,
@@ -27,6 +27,32 @@
     "originalPlan": {
       "complete": 23,
       "total": 30
+    },
+    "unitTestFiles": 37,
+    "unitFailures": 0,
+    "integration": {
+      "files": 330,
+      "menuEntries": 270,
+      "menuLocales": [
+        "ru",
+        "en",
+        "fr",
+        "de",
+        "es"
+      ],
+      "menuChecks": 10,
+      "completedAssessments": [
+        "ru:entry.tourist",
+        "en:urgent",
+        "zh:pending"
+      ],
+      "chineseNavigatorDirectEntry": true,
+      "guideIncluded": false,
+      "localResponseHeadersChecked": true,
+      "productionHostVerified": false,
+      "skippedNoMenu": [
+        "v3/ru/migration/decree-702-design/index.html"
+      ]
     }
   },
   "gates": [
@@ -52,7 +78,7 @@
       "id": "F03",
       "task": 27,
       "status": "review_required",
-      "verified": "0.64 full CI successful; urgent, pending, comparison, minor and reported Russian-citizen safeguards tested",
+      "verified": "0.67 full CI successful; three completed integrated assessments (RU tourist, EN urgent, ZH pending); earlier cross-layer scenario and safety tests remain.",
       "required": "Accept synthetic cases and user-facing advice; verify legally material edge cases and reviewer decisions. Programmatic PASS is not legal approval.",
       "owner": "legal reviewer",
       "approved": false
@@ -61,7 +87,7 @@
       "id": "F04",
       "task": 29,
       "status": "review_required",
-      "verified": "Six interface drafts; 210 local link references checked; automated browser checks passed; Chinese destination fallback explicitly English",
+      "verified": "Six navigator language drafts, 210 local link references; 270 menu entries across five actual site locales, 10 desktop/mobile menu checks; Chinese direct entry and labeled English fallback.",
       "required": "Approve professional legal-language wording and manual device review; verify live final paths and links, resolve or explicitly accept labeled Chinese fallback.",
       "owner": "owner and language reviewer",
       "approved": false
@@ -70,7 +96,7 @@
       "id": "F05",
       "task": 26,
       "status": "review_required",
-      "verified": "Client-side answers; no server collection, storage or telemetry in isolated code; request-marker and reset tests passed in CI",
+      "verified": "0.67 integrated archive tests passed for local HTTP headers, no assessment transport/storage and clearing; production hosting and policies not verified.",
       "required": "Confirm actual hosting provider/location/logs, operator and processors, approved privacy notice, required notifications and cross-border assessment as applicable; verify deployed security headers, network and no inherited analytics/service worker. No real data in test environment.",
       "owner": "owner and privacy reviewer",
       "approved": false
@@ -79,7 +105,7 @@
       "id": "F06",
       "task": 30,
       "status": "owner_review_required",
-      "verified": "0.64 downloadable local archive, full CI successful, no public deployment",
+      "verified": "0.67 verified integrated archive (artifact 16115455894); local owner review ready; no deployment.",
       "required": "Owner reviews local demonstration, chooses integration path and authorizes private staging only; then verify staging, rollback and separately authorize public release.",
       "owner": "owner",
       "approved": false
@@ -88,7 +114,7 @@
       "id": "F07",
       "task": 30,
       "status": "not_started",
-      "verified": "No production merge, hosting or site navigation changes",
+      "verified": "Local-copy integration mock generated and tested. No actual production diff, host deployment, site source or navigation changes.",
       "required": "After separate authorization, prepare isolated integration diff, build manifest, private staging and rollback from pinned production source; verify live destination paths and hosting; publish only after final explicit approval.",
       "owner": "owner and deployment reviewer",
       "approved": false
@@ -138,5 +164,12 @@
       "question": "Authorize public release only after staging evidence and rollback verification",
       "status": "pending"
     }
-  ]
+  ],
+  "freeze": {
+    "runtimeCommit": "cea67ffbed0c6e83efcdf8662d7bafff4bff89f6",
+    "kind": "owner_review_candidate",
+    "runtimeFrozen": true,
+    "changePolicy": "Only documented defects or approved changes; no further speculative feature increments. Separate private staging authorization, legal/privacy review and public release approval still required.",
+    "artifactUrl": "https://github.com/lev-vt/salutrussie/actions/runs/47942535212/artifacts/16115455894"
+  }
 }

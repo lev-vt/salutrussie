@@ -43,3 +43,5 @@ No task marked complete merely by planning. 23/30 remains a task count, not laun
 0.66: prepared a non-deployed local integration mock, not private or public staging authorization. Source site remains unchanged. Five site languages in checked snapshot; Chinese template pending actual pages. See qa/INTEGRATION-MOCK.md. Legal, owner, host and live-link gates remain closed.
 
 0.67: integration artifact 0.66 verified, 270 source-copy menu entries, five site locales desktop/mobile and direct Chinese entry passed. Expanded integrated smoke to completed assessments and local handler security checks. Actual public-host, legal and owner gates remain closed. No site changes.
+
+0.68: freeze tested integrated 0.67 candidate at cea67ffbed0c6e83efcdf8662d7bafff4bff89f6 for owner review (CI 47942535212, artifact 16115455894). All approval gates remain closed, 23/30 original tasks unchanged. Next: owner review and specific approved corrections/private staging decision, not an automatic new feature version.
