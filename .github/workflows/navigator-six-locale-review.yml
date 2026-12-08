@@ -4,6 +4,8 @@ on:
     branches: ['feature/immigration-navigator']
     paths:
       - 'navigator-integration/**'
+      - 'navigator-lab/questions/route-engine.js'
+      - 'navigator-lab/i18n/**'
       - '.github/workflows/navigator-six-locale-review.yml'
 permissions:
   contents: read
