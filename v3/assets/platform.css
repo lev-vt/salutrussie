@@ -962,3 +962,27 @@ html[lang="de"] .sr-legal-identity :is(dt,dd){overflow-wrap:anywhere;min-width:0
 .sr-b2b-page :is(h1,h2,h3,p,summary){overflow-wrap:break-word;hyphens:auto}
 .sr-b2b-page :is(.sr-cta,.sr-ui-intro-inner) .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
 @media(max-width:360px){.sr-b2b-page .sr-ui-benefits{grid-template-columns:minmax(0,1fr)}.sr-b2b-page .sr-ui-benefit{min-height:48px}.sr-b2b-page .sr-cta .btn{width:100%}}
+
+/* V3.4 B2B reading layout: flexible height, aligned cards and natural wrapping. */
+html[lang] body .sr-b2b-page :is(.sr-top,.sr-b2b-copy,.sr-card,.sr-cta,.sr-ui-intro-inner){text-align:start}
+html[lang] body .sr-b2b-page :is(.sr-top,.sr-b2b-copy,.sr-card,.sr-cta,.sr-ui-intro-inner) :is(h1,h2,h3,p,summary,a,span){min-width:0;max-width:100%;overflow-wrap:break-word}
+html[lang] body .sr-b2b-page :is(.sr-b2b-copy,.sr-card,.sr-cta,.sr-ui-intro-inner) :is(h2,h3,p,summary){height:auto;max-height:none;white-space:normal;overflow:visible}
+html[lang] body .sr-b2b-page .sr-b2b-copy > h2:first-child{margin-top:0}
+html[lang] body .sr-b2b-page .sr-b2b-copy > p{margin:0 0 .85em;line-height:1.65}
+html[lang] body .sr-b2b-page .sr-b2b-copy details{margin-top:20px;overflow:visible}
+html[lang] body .sr-b2b-page .sr-b2b-copy details p{margin:12px 0;line-height:1.65}
+html[lang] body .sr-b2b-page .sr-b2b-copy details h3{margin:20px 0 8px;line-height:1.3}
+html[lang] body .sr-b2b-page .sr-grid.sr-b2b-three{align-items:stretch}
+html[lang] body .sr-b2b-page .sr-b2b-three .sr-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:0;height:auto;max-height:none;overflow:visible}
+html[lang] body .sr-b2b-page .sr-b2b-three .sr-card h3{font-size:clamp(20px,1.7vw,24px);line-height:1.28;margin:0;text-wrap:balance}
+html[lang] body .sr-b2b-page .sr-b2b-three .sr-card p{margin:0 0 8px;line-height:1.6}
+html[lang] body .sr-b2b-page .sr-b2b-three .sr-card .sr-link{margin-top:auto;white-space:normal}
+html[lang] body .sr-b2b-page .sr-cta{align-items:center;gap:22px;overflow:visible}
+html[lang] body .sr-b2b-page .sr-cta:not(.sr-business-office) > div{flex:1 1 0;min-width:0}
+html[lang] body .sr-b2b-page .sr-cta:not(.sr-business-office) > .btn{flex:0 1 auto;min-width:0}
+html[lang] body .sr-b2b-page .sr-business-office p{margin:12px 0 0;line-height:1.65}
+html[lang] body .sr-b2b-page .sr-business-office p.eyebrow{margin-top:0}
+html[lang] body .v3-home-b2b :is(h2,p){max-width:100%;overflow-wrap:break-word;text-align:start}
+@media(min-width:901px) and (max-width:1100px){html[lang] body .sr-b2b-page .sr-grid.sr-b2b-three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){html[lang] body .sr-b2b-page .sr-cta:not(.sr-business-office){display:flex;flex-direction:column;align-items:stretch}html[lang] body .sr-b2b-page .sr-cta:not(.sr-business-office) > div{flex:auto}html[lang] body .sr-b2b-page .sr-cta:not(.sr-business-office) > .btn{align-self:flex-start;margin-top:0}}
+@media(max-width:600px){html[lang] body .sr-b2b-page .sr-cta{padding:20px 18px;gap:16px}html[lang] body .sr-b2b-page .sr-cta:not(.sr-business-office) > .btn{width:100%;align-self:stretch}html[lang] body .sr-b2b-page .sr-b2b-three .sr-card{gap:10px}html[lang] body .sr-b2b-page .sr-b2b-copy > p{line-height:1.65}}
