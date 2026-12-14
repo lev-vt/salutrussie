@@ -1,0 +1,101 @@
+name: B2B SEO and release regression
+on:
+  push:
+    branches: [b2b-development]
+    paths:
+      - 'v3/**'
+      - 'v3-release/**'
+      - '.github/workflows/b2b-seo-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/b2b-development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: eae5335261df84d0643dae70fabb6423092e1496
+          path: stable-v33
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate two local indexable simulations (not deployment)
+        run: |
+          python stable-v33/v3-release/prepare_seo.py --source stable-v33/v3 --output old-index --site-url https://salutrussie.ru/ --enable-indexing
+          python v3-release/prepare_seo.py --source v3 --output new-index --site-url https://salutrussie.ru/ --enable-indexing
+          python v3-release/validate_release.py --root old-index --site-url https://salutrussie.ru/ --indexable
+          python v3-release/validate_release.py --root new-index --site-url https://salutrussie.ru/ --indexable
+      - name: Compare exact scope, all SEO fields, schema identities and public content
+        run: |
+          PYTHONPATH=v3-release python - <<'PY'
+          from pathlib import Path
+          from compare_zh_seo import SEOPage, nodes, locs
+          import json, re
+          old,new=Path('old-index'),Path('new-index')
+          langs=['ru','en','fr','de','es','zh']
+          suffix=['','for-business/','for-business/employers/','for-business/foreign-companies/','for-business/recruitment-partners/']
+          approved={l+'/'+s for l in langs for s in suffix}
+          b2b={l+'/'+s for l in langs for s in suffix[1:]}
+          routes=['']+json.loads(Path('v3-release/v3-seo-manifest.json').read_text())['routes']
+          errors=[]
+          def check(ok,msg):
+              if not ok: errors.append(msg)
+          def paths(root): return {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
+          check(paths(old)==paths(new),'release path set changed')
+          check(set(locs(old))==set(locs(new)) and len(locs(new))==307,'sitemap changed')
+          check((old/'robots.txt').read_bytes()==(new/'robots.txt').read_bytes(),'robots changed')
+          article_count=0; changed_titles=[]; changed_descriptions=[]; alternates=0
+          for route in routes:
+              a=SEOPage(old/route/'index.html'); b=SEOPage(new/route/'index.html')
+              for key in ['canonical','robots','lang','alternates','language_links']:
+                  check(getattr(a,key)==getattr(b,key),route+' changed '+key)
+              alternates+=len(b.alternates)
+              if a.title!=b.title: changed_titles.append(route)
+              if a.meta.get('description')!=b.meta.get('description'): changed_descriptions.append(route)
+              for k in set(a.meta)|set(b.meta):
+                  if route not in b2b or k not in {'description','og:title','og:description'}:
+                      check(a.meta.get(k)==b.meta.get(k),route+' changed meta '+k)
+              sa=[json.loads(s) for s in a.schemas]; sb=[json.loads(s) for s in b.schemas]
+              article_count+=sum(n.get('@type')=='Article' for n in nodes(sb))
+              if route not in b2b:
+                  check(sa==sb,route+' changed schema outside B2B')
+                  check(a.title==b.title,route+' changed title outside B2B')
+              else:
+                  for data in [sa,sb]:
+                      for n in nodes(data):
+                          if n.get('@type')=='Service':
+                              n.pop('name',None);n.pop('description',None)
+                  check(sa==sb,route+' unexpected schema change')
+              if route not in approved:
+                  def unversion(p): return re.sub(r'(platform\\.(?:js|css)\\?v=)[0-9a-f]{12}',r'\\1HASH',p.read_text())
+                  check(unversion(old/route/'index.html')==unversion(new/route/'index.html'),route+' content changed outside approved scope')
+              if route in b2b:
+                  raw=(new/route/'index.html').read_text()
+                  main=re.search(r'<main\\b[\\s\\S]*?</main>',raw).group(0)
+                  for bad in [r'(?i)franchise|франшиз|franquicia|Franchising|特许经营',r'(?i)exclusive partnership|эксклюзивн|exklusiv|exclusivit|exclusividad|独家合作',r'(?i)partner programme|партнёрская программа|programme de partenariat|Partnerprogramm|programa de socios|合作伙伴计划',r'(?i)Al Vakil|\\$\\s*\\d|\\d[\\d ,.]*\\s*(?:USD|EUR|RUB|₽)',r'foreign-worker-quota-2027|Find your path to Russia']:
+                      check(not re.search(bad,main),route+' prohibited material: '+bad)
+                  for schema in b.schemas:
+                      check(not re.search(r'(?i)priceSpecification|"price"|"offers"',schema),route+' unexpected pricing schema')
+          check(set(changed_titles)==b2b,'expected 24 B2B title changes only')
+          check(set(changed_descriptions)==b2b,'expected 24 B2B description changes only')
+          check(article_count==72,'existing article count changed')
+          check(not any('navigator' in p.lower() or 'foreign-worker-quota-2027' in p.lower() for p in paths(new)-paths(old)),'unexpected module')
+          report={'pages_compared':len(routes),'preserved_sitemap_urls':len(locs(new)),'hreflang_entries':alternates,'changed_titles':len(changed_titles),'changed_descriptions':len(changed_descriptions),'articles_preserved':article_count,'errors':errors,'scope':'Offline indexable simulations; no publication or ranking guarantee'}
+          Path('b2b-seo-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          raise SystemExit(bool(errors))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: B2B-SEO-comparison
+          path: b2b-seo-report.json
+          if-no-files-found: warn
+          retention-days: 14
