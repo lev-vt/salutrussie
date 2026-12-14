@@ -65,8 +65,15 @@ jobs:
                       block=page.locator('.v3-home-b2b')
                       assert 'Ваш деловой партнёр' in block.inner_text()
                       block.scroll_into_view_if_needed()
+                      block.screenshot(path=f'screenshots/{w}-{i}.png')
                     else:
                       assert page.locator('main a.btn-primary').count()>=1
+                      assert page.locator('.sr-ui-intro a').inner_text()=='Обсудить сотрудничество →'
+                      assert page.locator('.sr-ui-benefits').count()==1
+                      assert 'Рабочие визы и разрешения' not in page.locator('.sr-ui-benefits').inner_text()
+                      assert page.locator('.sr-ui-side').count()==0
+                      page.evaluate('window.scrollTo(0,0)')
+                      page.screenshot(path=f'screenshots/{w}-{i}.png',full_page=True)
                       if i>=2:
                         d=page.locator('main details').filter(has_text=re.compile('Юридические требования|Юридические аспекты|Правовые вопросы')).first
                         assert d.count()==1
@@ -74,8 +81,9 @@ jobs:
                         assert d.get_attribute('open') is not None
                         d.locator('summary').click()
                         assert d.get_attribute('open') is None
-                      if i==3: assert page.locator('#business-office').count()==1
-                    page.screenshot(path=f'screenshots/{w}-{i}.png',full_page=(i>0))
+                      if i==3:
+                        assert page.locator('#business-office').count()==1
+                        assert page.locator('.sr-business-office').evaluate("el=>getComputedStyle(el).backgroundColor")=='rgb(19, 27, 46)'
                     if i>0:
                       page.locator('main a.btn-primary').first.click()
                       assert page.locator('dialog[open]').count()==1, 'contact dialog did not open'
