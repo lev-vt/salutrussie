@@ -1,0 +1,43 @@
+name: B2B V3.4 Russian review
+on:
+  push:
+    branches: [b2b-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/b2b-development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm restricted scope
+        run: |
+          git fetch --no-tags --depth=1 origin eae5335261df84d0643dae70fabb6423092e1496
+          git diff --name-only eae5335261df84d0643dae70fabb6423092e1496 HEAD -- v3 v3-release | sort > changed.txt
+          printf '%s\n' v3/ru/index.html v3/ru/for-business/index.html v3/ru/for-business/employers/index.html v3/ru/for-business/foreign-companies/index.html v3/ru/for-business/recruitment-partners/index.html | sort > expected.txt
+          diff -u expected.txt changed.txt
+      - name: Build non-indexable preview
+        run: |
+          python -m unittest discover -s v3-release -p 'test_*.py' -v
+          python v3-release/prepare_seo.py --source v3 --output release-review --site-url https://salutrussie.ru/
+          python v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
+          test ! -e release-review/sitemap.xml
+          python v3-release/audit_review.py --root release-review --archive SalutRussie-V3.4-B2B-RU-review-noindex.zip
+          unzip -tq SalutRussie-V3.4-B2B-RU-review-noindex.zip
+          sha256sum SalutRussie-V3.4-B2B-RU-review-noindex.zip > SHA256SUMS.txt
+      - name: Preserve preview only; no deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: SalutRussie-V3.4-B2B-RU-review-noindex
+          path: |
+            SalutRussie-V3.4-B2B-RU-review-noindex.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
