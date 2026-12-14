@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Non-indexable review copy; use access control for private staging.
