@@ -19,8 +19,8 @@ jobs:
           python-version: '3.12'
       - name: Build exact approved-for-review source only
         run: |
-          git fetch --no-tags --depth=1 origin 6d7b09e12ecc86837168d8fa0b9cbff40a742c03
-          git diff --exit-code 6d7b09e12ecc86837168d8fa0b9cbff40a742c03 HEAD -- v3 v3-release
+          git fetch --no-tags --depth=1 origin 22391a8ae986e52bb91016df7f133d2f64f4bd79
+          git diff --exit-code 22391a8ae986e52bb91016df7f133d2f64f4bd79 HEAD -- v3 v3-release
           python v3-release/prepare_seo.py --source v3 --output "$RUNNER_TEMP/b2b-review" --site-url https://lev-vt.github.io/salutrussie/b2b-review-v3.4/
           python v3-release/validate_release.py --root "$RUNNER_TEMP/b2b-review" --site-url https://lev-vt.github.io/salutrussie/b2b-review-v3.4/
           test ! -e "$RUNNER_TEMP/b2b-review/sitemap.xml"
@@ -28,8 +28,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --orphan b2b-preview-build
+          git switch --orphan b2b-preview-build-r2
           mv "$RUNNER_TEMP/b2b-review" preview
           git add -f preview
           git commit -m "Validated noindex V3.4 B2B browser preview"
-          git push origin HEAD:refs/heads/b2b-preview-build
+          git push origin HEAD:refs/heads/b2b-preview-build-r2

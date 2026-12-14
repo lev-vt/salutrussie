@@ -11,7 +11,7 @@ jobs:
   browser:
     if: github.ref == 'refs/heads/b2b-development'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -28,7 +28,7 @@ jobs:
           python v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps ${{ matrix.browser }}
-      - name: Review 30 edited pages at three widths
+      - name: Review 30 edited pages at seven widths and inspect text clipping
         env:
           BROWSER: ${{ matrix.browser }}
         run: |
@@ -49,12 +49,37 @@ jobs:
           brands={"ru":"Ваш деловой партнёр в России","en":"Your Business Partner in Russia","fr":"Votre partenaire d’affaires en Russie","de":"Ihr Geschäftspartner in Russland","es":"Su socio empresarial en Rusia","zh":"您在俄罗斯的商业合作伙伴"}
           ctas={"ru":"Обсудить сотрудничество →","en":"Discuss your project →","fr":"Discuter de votre projet →","de":"Ihr Projekt besprechen →","es":"Hablemos de su proyecto →","zh":"洽谈合作 →"}
           benefits={"ru":[["Выход на российский рынок","Развитие бизнеса","Международный найм","Юридическое сопровождение"],["Международный подбор","Квоты и разрешения","Законное трудоустройство","Миграционное сопровождение"],["Выход на российский рынок","Деловые партнёры","Коммерческое присутствие","Юридическое сопровождение"],["Российские работодатели","Развитие бизнеса","Международный найм","Юридическое сопровождение"]],"en":[["Russia market entry","Business development","International recruitment","Legal support"],["International recruitment","Quotas and permits","Lawful employment","Immigration support"],["Russia market entry","Business partners","Commercial presence","Legal support"],["Russian employers","Business development","International recruitment","Legal support"]],"fr":[["Accès au marché russe","Développement commercial","Recrutement international","Accompagnement juridique"],["Recrutement international","Quotas et autorisations","Emploi régulier","Accompagnement migratoire"],["Accès au marché russe","Partenaires commerciaux","Présence commerciale","Accompagnement juridique"],["Employeurs russes","Développement commercial","Recrutement international","Accompagnement juridique"]],"de":[["Markteintritt in Russland","Geschäftsentwicklung","Internationale Personalgewinnung","Rechtliche Begleitung"],["Internationale Personalgewinnung","Quoten und Genehmigungen","Rechtmäßige Beschäftigung","Migrationsrechtliche Begleitung"],["Markteintritt in Russland","Geschäftspartner","Geschäftliche Präsenz","Rechtliche Begleitung"],["Russische Arbeitgeber","Geschäftsentwicklung","Internationale Personalgewinnung","Rechtliche Begleitung"]],"es":[["Acceso al mercado ruso","Desarrollo empresarial","Selección internacional","Asesoramiento jurídico"],["Selección internacional","Cuotas y permisos","Contratación legal","Apoyo migratorio"],["Acceso al mercado ruso","Socios comerciales","Presencia comercial","Asesoramiento jurídico"],["Empleadores rusos","Desarrollo empresarial","Contratación internacional","Asesoramiento jurídico"]],"zh":[["进入俄罗斯市场","业务拓展","国际招聘","法律支持"],["国际人才招聘","配额及许可","合法用工","移民事务支持"],["进入俄罗斯市场","商业合作伙伴","商业运营","法律支持"],["俄罗斯雇主","业务拓展","国际招聘","法律支持"]]}
+          # Inspect rendered text line boxes, not merely document-level overflow.
+          def check_text(page,selector):
+              issues=page.evaluate("""selector => {
+                const roots=Array.from(document.querySelectorAll(selector)), seen=new Set(), errors=[];
+                const viewport=document.documentElement.clientWidth;
+                for(const root of roots){
+                  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+                  for(let n; n=walker.nextNode();){
+                    if(seen.has(n)||!n.textContent.trim())continue;seen.add(n);
+                    const e=n.parentElement;if(!e||e.closest('script,style,[aria-hidden="true"]'))continue;
+                    if(!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')continue;
+                    const range=document.createRange();range.selectNodeContents(n);
+                    for(const r of range.getClientRects()){
+                      if(!r.width||!r.height)continue;
+                      if(r.left < -2 || r.right > viewport+2) errors.push({kind:'viewport',text:n.textContent.slice(0,90),left:r.left,right:r.right});
+                      for(let a=e;a&&a!==document.body;a=a.parentElement){
+                        const s=getComputedStyle(a),b=a.getBoundingClientRect();
+                        if((['hidden','clip'].includes(s.overflowX)&&(r.left < b.left-2||r.right>b.right+2))||(['hidden','clip'].includes(s.overflowY)&&(r.top < b.top-2||r.bottom>b.bottom+2)))errors.push({kind:'clipped',text:n.textContent.slice(0,90),container:a.className});
+                      }
+                    }
+                  }
+                }
+                return errors.slice(0,12);
+              }""",selector)
+              assert not issues, issues
           errors=[]; checked=0
           Path('screenshots').mkdir()
           try:
             with sync_playwright() as p:
               b=getattr(p,os.environ['BROWSER']).launch()
-              for w,h in [(1440,1000),(390,844),(320,568)]:
+              for w,h in [(320,568),(390,844),(600,900),(768,1024),(1024,768),(1440,1000),(1920,1080)]:
                 ctx=b.new_context(viewport={'width':w,'height':h})
                 ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
                 for j,r in enumerate(routes):
@@ -71,7 +96,8 @@ jobs:
                       block=page.locator('.v3-home-b2b')
                       assert brands[lang] in block.inner_text()
                       block.scroll_into_view_if_needed()
-                      block.screenshot(path=f'screenshots/{lang}-{w}-{i}.png')
+                      check_text(page,'.v3-home-b2b')
+                      if w in (320,768,1440): block.screenshot(path=f'screenshots/{lang}-{w}-{i}.png')
                     else:
                       assert page.locator('main a.btn-primary').count()>=1
                       assert page.locator('.sr-ui-intro a').inner_text()==ctas[lang]
@@ -79,12 +105,15 @@ jobs:
                       assert page.locator('.sr-ui-benefits .sr-ui-benefit > span:not(.sr-line-icon)').all_inner_texts()==benefits[lang][i-1], page.locator('.sr-ui-benefits .sr-ui-benefit').all_inner_texts()
                       assert page.locator('.sr-ui-side').count()==0
                       page.evaluate('window.scrollTo(0,0)')
-                      page.screenshot(path=f'screenshots/{lang}-{w}-{i}.png',full_page=True)
+                      check_text(page,'.sr-top,.sr-ui-benefits,.sr-ui-intro,.sr-b2b-three,.sr-b2b-copy,.sr-cta')
+                      if w in (320,768,1440): page.screenshot(path=f'screenshots/{lang}-{w}-{i}.png',full_page=True)
                       if i>=2:
                         d=page.locator('main .sr-b2b-copy details')
                         assert d.count()==1
                         d.locator('summary').click()
                         assert d.get_attribute('open') is not None
+                        assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth+2'), 'overflow with legal details open'
+                        check_text(page,'.sr-b2b-copy details')
                         d.locator('summary').click()
                         assert d.get_attribute('open') is None
                       if i==3:
@@ -104,10 +133,10 @@ jobs:
               b.close()
           finally:
             server.shutdown()
-          report={'browser':os.environ['BROWSER'],'checked':checked,'expected':90,'errors':errors,'scope':'Local offline preview, no external messages sent'}
+          report={'browser':os.environ['BROWSER'],'checked':checked,'expected':210,'errors':errors,'scope':'Local offline preview, no external messages sent'}
           Path('report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           print(json.dumps(report,ensure_ascii=False,indent=2))
-          raise SystemExit(bool(errors) or checked!=90)
+          raise SystemExit(bool(errors) or checked!=210)
           PY
       - uses: actions/upload-artifact@v4
         if: always()

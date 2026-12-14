@@ -4,8 +4,6 @@ on:
     branches:
       - b2b-development
     paths:
-      - 'v3/**'
-      - 'v3-release/**'
       - '.github/workflows/b2b-final-candidate.yml'
   workflow_dispatch:
 permissions:
@@ -79,8 +77,8 @@ jobs:
           python-version: '3.12'
       - name: Confirm exact reviewed site source
         run: |
-          git fetch --no-tags --depth=1 origin ed72838ece0a5249237a3231861ef0d63fd41af4
-          git diff --exit-code ed72838ece0a5249237a3231861ef0d63fd41af4 HEAD -- v3 v3-release
+          git fetch --no-tags --depth=1 origin 22391a8ae986e52bb91016df7f133d2f64f4bd79
+          git diff --exit-code 22391a8ae986e52bb91016df7f133d2f64f4bd79 HEAD -- v3 v3-release
           python -m unittest discover -s v3-release -p 'test_*.py' -v
       - name: Prepare indexable candidate for manual approval only
         run: |
