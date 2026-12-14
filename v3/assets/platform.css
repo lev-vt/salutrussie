@@ -953,3 +953,12 @@ html[lang] body .sr-footer .sr-company-id a{display:inline;color:inherit!importa
 html[lang="de"] :is(main h1,main h2,main h3,.sr-card,.sr-cta,.sr-feature,.sr-content,.sr-founder-copy){hyphens:auto;overflow-wrap:break-word;min-width:0}
 html[lang="de"] .sr-legal-identity :is(dt,dd){overflow-wrap:anywhere;min-width:0}
 @media(max-width:480px){html[lang] body .sr-header.sr-nav-v33:has(.lang-switch a[hreflang="de"]) .nav{grid-template-columns:minmax(0,1fr) auto auto;column-gap:5px}html[lang] body .sr-header.sr-nav-v33:has(.lang-switch a[hreflang="de"]) .lang-switch{gap:2px}html[lang] body .sr-header.sr-nav-v33:has(.lang-switch a[hreflang="de"]) .lang-switch a{min-width:25px;padding:4px;min-height:44px}html[lang] body .sr-header.sr-nav-v33:has(.lang-switch a[hreflang="de"]) .brand span{font-size:19px}html[lang] body .sr-header.sr-nav-v33:has(.lang-switch a[hreflang="de"]) .brand .seal-mark{width:22px;height:22px}}
+
+/* Compact B2B pages: preserve readable labels and CTAs on narrow screens. */
+.sr-b2b-page .sr-ui-benefit{min-width:0}
+.sr-b2b-page .sr-ui-benefit > span:not(.sr-line-icon){min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.sr-b2b-page .sr-ui-benefit .sr-line-icon{flex-shrink:0}
+.sr-b2b-page .sr-cta > div{min-width:0}
+.sr-b2b-page :is(h1,h2,h3,p,summary){overflow-wrap:break-word;hyphens:auto}
+.sr-b2b-page :is(.sr-cta,.sr-ui-intro-inner) .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+@media(max-width:360px){.sr-b2b-page .sr-ui-benefits{grid-template-columns:minmax(0,1fr)}.sr-b2b-page .sr-ui-benefit{min-height:48px}.sr-b2b-page .sr-cta .btn{width:100%}}

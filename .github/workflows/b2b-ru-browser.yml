@@ -38,7 +38,7 @@ jobs:
           from functools import partial
           from threading import Thread
           from playwright.sync_api import sync_playwright
-          import os, re, json
+          import os, re, json, traceback
           root=Path('release-review').resolve()
           server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
           Thread(target=server.serve_forever,daemon=True).start()
@@ -64,7 +64,7 @@ jobs:
                     res=page.goto(origin+r,wait_until='load')
                     assert res.status==200
                     assert page.locator('h1').count()==1
-                    assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth+2'), 'horizontal overflow'
+                    assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth+2'), page.evaluate("""() => Array.from(document.querySelectorAll('body *')).filter(e => {const r=e.getBoundingClientRect();return r.width>0 && r.right>document.documentElement.clientWidth+2 && getComputedStyle(e).position!=='fixed'}).slice(0,12).map(e=>[e.tagName,e.className,String(e.textContent).slice(0,80),Math.round(e.getBoundingClientRect().right)])""")
                     assert page.locator('.lang-switch a').count()==6
                     assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
                     if i==0:
@@ -76,7 +76,7 @@ jobs:
                       assert page.locator('main a.btn-primary').count()>=1
                       assert page.locator('.sr-ui-intro a').inner_text()==ctas[lang]
                       assert page.locator('.sr-ui-benefits').count()==1
-                      assert page.locator('.sr-ui-benefits .sr-ui-benefit span').all_inner_texts()==benefits[lang][i-1]
+                      assert page.locator('.sr-ui-benefits .sr-ui-benefit > span:not(.sr-line-icon)').all_inner_texts()==benefits[lang][i-1], page.locator('.sr-ui-benefits .sr-ui-benefit').all_inner_texts()
                       assert page.locator('.sr-ui-side').count()==0
                       page.evaluate('window.scrollTo(0,0)')
                       page.screenshot(path=f'screenshots/{lang}-{w}-{i}.png',full_page=True)
@@ -98,7 +98,7 @@ jobs:
                     assert not pe, pe
                     checked+=1
                   except Exception as e:
-                    errors.append({'width':w,'route':r,'error':str(e),'page_errors':pe})
+                    errors.append({'width':w,'route':r,'error':str(e),'traceback':traceback.format_exc(),'page_errors':pe})
                   finally: page.close()
                 ctx.close()
               b.close()
