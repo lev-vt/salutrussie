@@ -74,12 +74,12 @@ jobs:
                               n.pop('name',None);n.pop('description',None)
                   check(sa==sb,route+' unexpected schema change')
               if route not in approved:
-                  def unversion(p): return re.sub(r'(platform\\.(?:js|css)\\?v=)[0-9a-f]{12}',r'\\1HASH',p.read_text())
+                  def unversion(p): return re.sub(r'(platform\.(?:js|css)\?v=)[0-9a-f]{12}',r'\1HASH',p.read_text())
                   check(unversion(old/route/'index.html')==unversion(new/route/'index.html'),route+' content changed outside approved scope')
               if route in b2b:
                   raw=(new/route/'index.html').read_text()
-                  main=re.search(r'<main\\b[\\s\\S]*?</main>',raw).group(0)
-                  for bad in [r'(?i)franchise|франшиз|franquicia|Franchising|特许经营',r'(?i)exclusive partnership|эксклюзивн|exklusiv|exclusivit|exclusividad|独家合作',r'(?i)partner programme|партнёрская программа|programme de partenariat|Partnerprogramm|programa de socios|合作伙伴计划',r'(?i)Al Vakil|\\$\\s*\\d|\\d[\\d ,.]*\\s*(?:USD|EUR|RUB|₽)',r'foreign-worker-quota-2027|Find your path to Russia']:
+                  main=re.search(r'<main\b[\s\S]*?</main>',raw).group(0)
+                  for bad in [r'(?i)franchise|франшиз|franquicia|Franchising|特许经营',r'(?i)exclusive partnership|эксклюзивн|exklusiv|exclusivit|exclusividad|独家合作',r'(?i)partner programme|партнёрская программа|programme de partenariat|Partnerprogramm|programa de socios|合作伙伴计划',r'(?i)Al Vakil|\$\s*\d|\d[\d ,.]*\s*(?:USD|EUR|RUB|₽)',r'foreign-worker-quota-2027|Find your path to Russia']:
                       check(not re.search(bad,main),route+' prohibited material: '+bad)
                   for schema in b.schemas:
                       check(not re.search(r'(?i)priceSpecification|"price"|"offers"',schema),route+' unexpected pricing schema')
