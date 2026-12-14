@@ -1,4 +1,4 @@
-name: B2B Russian page browser audit
+name: B2B six-language browser audit
 on:
   push:
     branches: [b2b-development]
@@ -11,7 +11,7 @@ jobs:
   browser:
     if: github.ref == 'refs/heads/b2b-development'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -28,7 +28,7 @@ jobs:
           python v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps ${{ matrix.browser }}
-      - name: Review all five edited Russian pages at three widths
+      - name: Review 30 edited pages at three widths
         env:
           BROWSER: ${{ matrix.browser }}
         run: |
@@ -43,7 +43,12 @@ jobs:
           server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
           Thread(target=server.serve_forever,daemon=True).start()
           origin=f'http://127.0.0.1:{server.server_port}/'
-          routes=['ru/','ru/for-business/','ru/for-business/employers/','ru/for-business/foreign-companies/','ru/for-business/recruitment-partners/']
+          languages=["ru","en","fr","de","es","zh"]
+          suffixes=['','for-business/','for-business/employers/','for-business/foreign-companies/','for-business/recruitment-partners/']
+          routes=[l+'/'+s for l in languages for s in suffixes]
+          brands={"ru":"Ваш деловой партнёр в России","en":"Your Business Partner in Russia","fr":"Votre partenaire d’affaires en Russie","de":"Ihr Geschäftspartner in Russland","es":"Su socio empresarial en Rusia","zh":"您在俄罗斯的商业合作伙伴"}
+          ctas={"ru":"Обсудить сотрудничество →","en":"Discuss your project →","fr":"Discuter de votre projet →","de":"Ihr Projekt besprechen →","es":"Hablemos de su proyecto →","zh":"洽谈合作 →"}
+          benefits={"ru":[["Выход на российский рынок","Развитие бизнеса","Международный найм","Юридическое сопровождение"],["Международный подбор","Квоты и разрешения","Законное трудоустройство","Миграционное сопровождение"],["Выход на российский рынок","Деловые партнёры","Коммерческое присутствие","Юридическое сопровождение"],["Российские работодатели","Развитие бизнеса","Международный найм","Юридическое сопровождение"]],"en":[["Russia market entry","Business development","International recruitment","Legal support"],["International recruitment","Quotas and permits","Lawful employment","Immigration support"],["Russia market entry","Business partners","Commercial presence","Legal support"],["Russian employers","Business development","International recruitment","Legal support"]],"fr":[["Accès au marché russe","Développement commercial","Recrutement international","Accompagnement juridique"],["Recrutement international","Quotas et autorisations","Emploi régulier","Accompagnement migratoire"],["Accès au marché russe","Partenaires commerciaux","Présence commerciale","Accompagnement juridique"],["Employeurs russes","Développement commercial","Recrutement international","Accompagnement juridique"]],"de":[["Markteintritt in Russland","Geschäftsentwicklung","Internationale Personalgewinnung","Rechtliche Begleitung"],["Internationale Personalgewinnung","Quoten und Genehmigungen","Rechtmäßige Beschäftigung","Migrationsrechtliche Begleitung"],["Markteintritt in Russland","Geschäftspartner","Geschäftliche Präsenz","Rechtliche Begleitung"],["Russische Arbeitgeber","Geschäftsentwicklung","Internationale Personalgewinnung","Rechtliche Begleitung"]],"es":[["Acceso al mercado ruso","Desarrollo empresarial","Selección internacional","Asesoramiento jurídico"],["Selección internacional","Cuotas y permisos","Contratación legal","Apoyo migratorio"],["Acceso al mercado ruso","Socios comerciales","Presencia comercial","Asesoramiento jurídico"],["Empleadores rusos","Desarrollo empresarial","Contratación internacional","Asesoramiento jurídico"]],"zh":[["进入俄罗斯市场","业务拓展","国际招聘","法律支持"],["国际人才招聘","配额及许可","合法用工","移民事务支持"],["进入俄罗斯市场","商业合作伙伴","商业运营","法律支持"],["俄罗斯雇主","业务拓展","国际招聘","法律支持"]]}
           errors=[]; checked=0
           Path('screenshots').mkdir()
           try:
@@ -52,7 +57,8 @@ jobs:
               for w,h in [(1440,1000),(390,844),(320,568)]:
                 ctx=b.new_context(viewport={'width':w,'height':h})
                 ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
-                for i,r in enumerate(routes):
+                for j,r in enumerate(routes):
+                  i=j%5; lang=r.split('/')[0]
                   page=ctx.new_page(); pe=[];page.on('pageerror',lambda e:pe.append(str(e)))
                   try:
                     res=page.goto(origin+r,wait_until='load')
@@ -63,19 +69,19 @@ jobs:
                     assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
                     if i==0:
                       block=page.locator('.v3-home-b2b')
-                      assert 'Ваш деловой партнёр' in block.inner_text()
+                      assert brands[lang] in block.inner_text()
                       block.scroll_into_view_if_needed()
-                      block.screenshot(path=f'screenshots/{w}-{i}.png')
+                      block.screenshot(path=f'screenshots/{lang}-{w}-{i}.png')
                     else:
                       assert page.locator('main a.btn-primary').count()>=1
-                      assert page.locator('.sr-ui-intro a').inner_text()=='Обсудить сотрудничество →'
+                      assert page.locator('.sr-ui-intro a').inner_text()==ctas[lang]
                       assert page.locator('.sr-ui-benefits').count()==1
-                      assert 'Рабочие визы и разрешения' not in page.locator('.sr-ui-benefits').inner_text()
+                      assert page.locator('.sr-ui-benefits .sr-ui-benefit span').all_inner_texts()==benefits[lang][i-1]
                       assert page.locator('.sr-ui-side').count()==0
                       page.evaluate('window.scrollTo(0,0)')
-                      page.screenshot(path=f'screenshots/{w}-{i}.png',full_page=True)
+                      page.screenshot(path=f'screenshots/{lang}-{w}-{i}.png',full_page=True)
                       if i>=2:
-                        d=page.locator('main details').filter(has_text=re.compile('Юридические требования|Юридические аспекты|Правовые вопросы')).first
+                        d=page.locator('main .sr-b2b-copy details')
                         assert d.count()==1
                         d.locator('summary').click()
                         assert d.get_attribute('open') is not None
@@ -98,15 +104,15 @@ jobs:
               b.close()
           finally:
             server.shutdown()
-          report={'browser':os.environ['BROWSER'],'checked':checked,'expected':15,'errors':errors,'scope':'Local offline preview, no external messages sent'}
+          report={'browser':os.environ['BROWSER'],'checked':checked,'expected':90,'errors':errors,'scope':'Local offline preview, no external messages sent'}
           Path('report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           print(json.dumps(report,ensure_ascii=False,indent=2))
-          raise SystemExit(bool(errors) or checked!=15)
+          raise SystemExit(bool(errors) or checked!=90)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: B2B-RU-${{ matrix.browser }}-review
+          name: B2B-six-language-${{ matrix.browser }}-review
           path: |
             report.json
             screenshots/
