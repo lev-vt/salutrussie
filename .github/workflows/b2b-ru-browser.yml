@@ -1,0 +1,106 @@
+name: B2B Russian page browser audit
+on:
+  push:
+    branches: [b2b-development]
+    paths:
+      - '.github/workflows/b2b-ru-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/b2b-development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python v3-release/prepare_seo.py --source v3 --output release-review --site-url https://salutrussie.ru/
+          python v3-release/validate_release.py --root release-review --site-url https://salutrussie.ru/
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Review all five edited Russian pages at three widths
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright
+          import os, re, json
+          root=Path('release-review').resolve()
+          server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+          Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}/'
+          routes=['ru/','ru/for-business/','ru/for-business/employers/','ru/for-business/foreign-companies/','ru/for-business/recruitment-partners/']
+          errors=[]; checked=0
+          Path('screenshots').mkdir()
+          try:
+            with sync_playwright() as p:
+              b=getattr(p,os.environ['BROWSER']).launch()
+              for w,h in [(1440,1000),(390,844),(320,568)]:
+                ctx=b.new_context(viewport={'width':w,'height':h})
+                ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
+                for i,r in enumerate(routes):
+                  page=ctx.new_page(); pe=[];page.on('pageerror',lambda e:pe.append(str(e)))
+                  try:
+                    res=page.goto(origin+r,wait_until='load')
+                    assert res.status==200
+                    assert page.locator('h1').count()==1
+                    assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth+2'), 'horizontal overflow'
+                    assert page.locator('.lang-switch a').count()==6
+                    assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
+                    if i==0:
+                      block=page.locator('.v3-home-b2b')
+                      assert 'Ваш деловой партнёр' in block.inner_text()
+                      block.scroll_into_view_if_needed()
+                    else:
+                      assert page.locator('main a.btn-primary').count()>=1
+                      if i>=2:
+                        d=page.locator('main details').filter(has_text=re.compile('Юридические требования|Юридические аспекты|Правовые вопросы')).first
+                        assert d.count()==1
+                        d.locator('summary').click()
+                        assert d.get_attribute('open') is not None
+                        d.locator('summary').click()
+                        assert d.get_attribute('open') is None
+                      if i==3: assert page.locator('#business-office').count()==1
+                    page.screenshot(path=f'screenshots/{w}-{i}.png',full_page=(i>0))
+                    if i>0:
+                      page.locator('main a.btn-primary').first.click()
+                      assert page.locator('dialog[open]').count()==1, 'contact dialog did not open'
+                      page.keyboard.press('Escape')
+                      assert page.locator('dialog[open]').count()==0
+                    assert not pe, pe
+                    checked+=1
+                  except Exception as e:
+                    errors.append({'width':w,'route':r,'error':str(e),'page_errors':pe})
+                  finally: page.close()
+                ctx.close()
+              b.close()
+          finally:
+            server.shutdown()
+          report={'browser':os.environ['BROWSER'],'checked':checked,'expected':15,'errors':errors,'scope':'Local offline preview, no external messages sent'}
+          Path('report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          raise SystemExit(bool(errors) or checked!=15)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: B2B-RU-${{ matrix.browser }}-review
+          path: |
+            report.json
+            screenshots/
+          if-no-files-found: warn
+          retention-days: 14
